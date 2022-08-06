@@ -25,6 +25,7 @@ class _NoticeScreenState extends State<NoticeScreen> {
   Future<NoticeList> notices;
 
   String _token;
+  String _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -32,12 +33,16 @@ class _NoticeScreenState extends State<NoticeScreen> {
     });
     super.initState();
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    Utils.getStringValue('id').then((value) {
-      setState(() {
-        notices = getNotices(int.parse(value));
+    Utils.getStringValue('schoolId').then((value1) {
+      _schoolId = value1;
+      Utils.getStringValue('id').then((value) {
+        setState(() {
+          notices = getNotices(int.parse(value), _schoolId);
+        });
       });
     });
   }
@@ -58,7 +63,7 @@ class _NoticeScreenState extends State<NoticeScreen> {
           future: notices,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.notices.length >0){
+              if (snapshot.data.notices.length > 0) {
                 return Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ListView.separated(
@@ -77,7 +82,7 @@ class _NoticeScreenState extends State<NoticeScreen> {
                     },
                   ),
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -91,11 +96,15 @@ class _NoticeScreenState extends State<NoticeScreen> {
     );
   }
 
-  Future<NoticeList> getNotices(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getNoticeUrl(id)),headers: Utils.setHeader(_token.toString()));
-
+  Future<NoticeList> getNotices(dynamic id, String schoolId) async {
+    print(InfixApi.getNoticeUrl(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getNoticeUrl(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return NoticeList.fromJson(jsonData['data']['allNotices']);
     } else {
       throw Exception('Failed to load');

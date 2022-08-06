@@ -22,49 +22,70 @@ class StudentAttendanceRow extends StatefulWidget {
   // Student student;
   Attendance attendanceStudents;
   dynamic mClass, mSection;
-  String date,token;
-
-  StudentAttendanceRow(this.attendanceStudents, this.mClass, this.mSection, this.date,this.token);
+  String date, token;
+  dynamic schoolId;
+  Function changeAttenStatus;
+  StudentAttendanceRow(
+      {this.attendanceStudents,
+      this.mClass,
+      this.mSection,
+      this.date,
+      this.token,
+      this.schoolId,
+      this.changeAttenStatus});
 
   @override
-  _StudentAttendanceRowState createState() =>
-      _StudentAttendanceRowState(attendanceStudents, mClass, mSection, date,token);
+  _StudentAttendanceRowState createState() => _StudentAttendanceRowState(
+      attendanceStudents,
+      mClass,
+      mSection,
+      date,
+      token,
+      schoolId,
+      changeAttenStatus);
 }
 
 class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
   Attendance attendanceStudents;
-  bool isSelected = true;
+  Function changeAttenStatus;
+  bool isSelected = false;
   dynamic mClass, mSection;
   String date;
   String atten = 'P';
   var function = GlobalDatae();
   Future<bool> isChecked;
   String token;
-
+  dynamic schoolId;
   Future getAttend;
 
   _StudentAttendanceRowState(
-      this.attendanceStudents, this.mClass, this.mSection, this.date,this.token);
+      this.attendanceStudents,
+      this.mClass,
+      this.mSection,
+      this.date,
+      this.token,
+      this.schoolId,
+      this.changeAttenStatus);
 
- @override
- void didChangeDependencies() {
-   super.didChangeDependencies();
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
 
-   // isChecked = checkAttendance();
-   // isChecked.then((value){
-   //   if(value){
-   //     setDefaultAttendance();
-   //   }
-   // });
-   // getAttend = getAttendance();
-
- }
+    // isChecked = checkAttendance();
+    // isChecked.then((value){
+    //   if(value){
+    //     setDefaultAttendance();
+    //   }
+    // });
+    // getAttend = getAttendance();
+  }
 
   @override
   Widget build(BuildContext context) {
-    String image = attendanceStudents.photo == null || attendanceStudents.photo == ''
-        ? 'http://saskolhmg.com/images/studentprofile.png'
-        : InfixApi.root + attendanceStudents.photo;
+    String image =
+        attendanceStudents.photo == null || attendanceStudents.photo == ''
+            ? 'http://saskolhmg.com/images/studentprofile.png'
+            : InfixApi.root + attendanceStudents.photo;
     return InkWell(
       onTap: () {
         setState(() {
@@ -79,20 +100,22 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
         children: <Widget>[
           ListTile(
             contentPadding: EdgeInsets.only(left: 8.0),
-            leading: !isSelected
-                ? CircleAvatar(
-                    radius: 25.0,
-                    backgroundColor: Colors.red.shade700,
-                    child: Icon(
-                      Icons.cancel_outlined,
-                      color: Colors.white,
-                    ),
-                  )
-                : CircleAvatar(
-                    radius: 25.0,
-                    backgroundImage: NetworkImage(image),
-                    backgroundColor: Colors.grey,
-                  ),
+            leading: CircleAvatar(
+              radius: 25.0,
+              backgroundImage: NetworkImage(image),
+              backgroundColor: Colors.grey,
+            ),
+
+            //  !isSelected
+            //     ? CircleAvatar(
+            //         radius: 25.0,
+            //         backgroundColor: Colors.red.shade700,
+            //         child: Icon(
+            //           Icons.cancel_outlined,
+            //           color: Colors.white,
+            //         ),
+            //       ):
+
             title: Text(
               attendanceStudents.name,
               style: Theme.of(context).textTheme.headline6,
@@ -105,8 +128,6 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
                 Text(
                     'Class : ${attendanceStudents.className} | Section : ${attendanceStudents.sectionName}',
                     style: Theme.of(context).textTheme.headline4),
-
-
                 CustomRadioButton(
                   defaultSelected: attendanceStudents.attendanceType,
                   elevation: 0,
@@ -130,17 +151,53 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
                   radioButtonValue: (value) {
                     print(value);
                     setState(() {
-                      // isSelected = !isSelected;
-                      atten = value;
                       // isSelected ? function.sub() : function.add();
+                      if (isSelected == false) {
+                        if (value == "P") {
+                          function.addPresent();
+                        } else if (value == "A") {
+                          function.addAbsent();
+                        } else if (value == "L") {
+                          function.addLate();
+                        } else if (value == "H") {
+                          function.addhalfDay();
+                        }
+                        atten = value;
+                      } else {
+                        if (atten == "P") {
+                          function.subPrsent();
+                        } else if (atten == "A") {
+                          function.subAbsent();
+                        } else if (atten == "L") {
+                          function.subLate();
+                        } else if (atten == "H") {
+                          function.subhalfDay();
+                        }
+
+                        if (value == "P") {
+                          function.addPresent();
+                        } else if (value == "A") {
+                          function.addAbsent();
+                        } else if (value == "L") {
+                          function.addLate();
+                        } else if (value == "H") {
+                          function.addhalfDay();
+                        }
+                        atten = value;
+                      }
+                      isSelected = true;
+                      print("Present ${function.getPresent()}");
+                      print("Absent  ${function.getAbsent()}");
+                      print("Late ${function.getLate()}");
+                      print("Half Day ${function.getHalfDay()}");
                       setAttendance();
+                      changeAttenStatus();
                     });
                   },
                   selectedColor: Theme.of(context).accentColor,
                   enableShape: true,
                   customShape: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Colors.transparent, width: 1),
+                    borderSide: BorderSide(color: Colors.transparent, width: 1),
                     borderRadius: BorderRadius.all(Radius.circular(5)),
                   ),
                   horizontal: false,
@@ -149,7 +206,6 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
                   enableButtonWrap: false,
                   wrapAlignment: WrapAlignment.start,
                 ),
-
               ],
             ),
           ),
@@ -169,13 +225,17 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
   }
 
   void setAttendance() async {
-   print('ATTEN: ${InfixApi.attendanceDataSend(
-       '${attendanceStudents.sId}', atten, date, mClass, mSection)}');
-    final response = await http.get(Uri.parse(InfixApi.attendanceDataSend(
-        '${attendanceStudents.sId}', atten, date, mClass, mSection)),headers: Utils.setHeader(token));
+    print(
+        'ATTEN: ${InfixApi.attendanceDataSend('${attendanceStudents.sId}', atten, date, mClass, mSection, schoolId)}');
+    final response = await http.get(
+        Uri.parse(InfixApi.attendanceDataSend('${attendanceStudents.sId}',
+            atten, date, mClass, mSection, schoolId)),
+        headers: Utils.setHeader(token));
     print(response.request.url);
+    print(response.statusCode);
     if (response.statusCode == 200) {
       debugPrint('Attendance successful');
+      print(response.body);
       Utils.showToast('Attendance set');
     } else {
       throw Exception('Failed to load');
@@ -191,10 +251,15 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
 //    }
 //  }
   Future<bool> checkAttendance() async {
-    final response =
-        await http.get(Uri.parse(InfixApi.attendanceCheck(date, mClass, mSection)),headers: Utils.setHeader(token));
+    print(InfixApi.attendanceCheck(date, mClass, mSection, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.attendanceCheck(date, mClass, mSection, schoolId)),
+        headers: Utils.setHeader(token));
+    print(response.statusCode);
+
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return jsonData['success'];
     } else {
       throw Exception('Failed to load');

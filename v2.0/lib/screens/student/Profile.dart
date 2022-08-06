@@ -36,11 +36,12 @@ import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
 class Profile extends StatefulWidget {
   String id;
   String image;
-
-  Profile({this.id, this.image});
+  String schoolId;
+  Profile({this.id, this.image, this.schoolId});
 
   @override
-  _ProfileState createState() => _ProfileState(id: id, image: image);
+  _ProfileState createState() =>
+      _ProfileState(id: id, image: image, schoolId: schoolId);
 }
 
 class _ProfileState extends State<Profile> {
@@ -60,7 +61,7 @@ class _ProfileState extends State<Profile> {
   var progress = "";
   var received;
 
-  _ProfileState({this.id, this.image});
+  _ProfileState({this.id, this.image, this.schoolId});
 
   static List<Tab> tabs = <Tab>[
     Tab(
@@ -79,6 +80,7 @@ class _ProfileState extends State<Profile> {
 
   @override
   void initState() {
+    print("Profile $schoolId");
     Utils.getStringValue('token').then((value) {
       _token = value;
     });
@@ -92,11 +94,11 @@ class _ProfileState extends State<Profile> {
         _email = value;
       });
     });
-    Utils.getStringValue('schoolId').then((value) {
-      setState(() {
-        schoolId = value;
-      });
-    });
+    // Utils.getStringValue('schoolId').then((value) {
+    //   setState(() {
+    //     schoolId = value;
+    //   });
+    // });
     super.didChangeDependencies();
   }
 
@@ -196,7 +198,7 @@ class _ProfileState extends State<Profile> {
                   SizedBox(
                     width: 15.0,
                   ),
-                  Expanded(child: getProfileHeader()),
+                  Expanded(child: getProfileHeader(schoolId)),
                 ],
               ),
             ),
@@ -262,10 +264,10 @@ class _ProfileState extends State<Profile> {
                             Expanded(
                               child: TabBarView(
                                 children: [
-                                  getProfileList(0),
-                                  getParentDetails(),
-                                  getProfileList(2),
-                                  getOtherDetails(),
+                                  getProfileList(0, schoolId),
+                                  getParentDetails(schoolId),
+                                  getProfileList(2, schoolId),
+                                  getOtherDetails(schoolId),
                                 ],
                               ),
                             ),
@@ -283,7 +285,7 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Widget getOtherDetails() {
+  Widget getOtherDetails(String _schoolId) {
     return Container(
       height: MediaQuery.of(context).size.height,
       margin: EdgeInsets.symmetric(horizontal: 16),
@@ -294,14 +296,16 @@ class _ProfileState extends State<Profile> {
 
           profileService = id == null
               ? ProfileService(
-                  email: _email, password: _password, schoolId: schoolId)
+                  email: _email, password: _password, schoolId: _schoolId)
               : ProfileService(id: id, token: _token);
 
           return FutureBuilder<UserDetails>(
-            future: fetchParentDetails(),
+            future: fetchParentDetails(_schoolId),
             builder:
                 (BuildContext context, AsyncSnapshot<UserDetails> snapshot) {
               if (snapshot.hasData) {
+                var customField = json.decode(snapshot.data.customField);
+                String casteCertifiacte = customField["Caste Certificate No."];
                 return Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SingleChildScrollView(
@@ -309,185 +313,229 @@ class _ProfileState extends State<Profile> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        snapshot.data.height == null ||
-                                snapshot.data.height == ""
-                            ? Container()
+                        // snapshot.data.height == null ||
+                        //         snapshot.data.height == ""
+                        //     ? Container()
+                        //     : ProfileDetailsRow(
+                        //         title: "Height",
+                        //         value: snapshot.data.height,
+                        //       ),
+                        // snapshot.data.weight == null ||
+                        //         snapshot.data.weight == ""
+                        //     ? Container()
+                        //     : ProfileDetailsRow(
+                        //         title: "Weight",
+                        //         value: snapshot.data.weight,
+                        //       ),
+                        casteCertifiacte == null || casteCertifiacte == ""
+                            ? ProfileDetailsRow(
+                                title: "Caste Certificate No.",
+                                value: "NA",
+                              )
                             : ProfileDetailsRow(
-                                title: "Height",
-                                value: snapshot.data.height,
-                              ),
-                        snapshot.data.weight == null ||
-                                snapshot.data.weight == ""
-                            ? Container()
-                            : ProfileDetailsRow(
-                                title: "Weight",
-                                value: snapshot.data.weight,
+                                title: "Caste Certificate No.",
+                                value: casteCertifiacte,
                               ),
                         snapshot.data.nationalIdNo == null ||
                                 snapshot.data.nationalIdNo == ""
-                            ? Container()
+                            ? ProfileDetailsRow(
+                                title: "Aadhar Number",
+                                value: "NA",
+                              )
                             : ProfileDetailsRow(
-                                title: "National ID Number",
+                                title: "Aadhar Number",
                                 value: snapshot.data.nationalIdNo,
                               ),
-                        snapshot.data.localIdNo == null ||
-                                snapshot.data.localIdNo == ""
-                            ? Container()
-                            : ProfileDetailsRow(
-                                title: "Local ID Number",
-                                value: snapshot.data.localIdNo,
-                              ),
+                        // snapshot.data.localIdNo == null ||
+                        //         snapshot.data.localIdNo == ""
+                        //     ? Container()
+                        //     : ProfileDetailsRow(
+                        //         title: "Local ID Number",
+                        //         value: snapshot.data.localIdNo,
+                        //       ),
                         snapshot.data.bankName == null ||
                                 snapshot.data.bankName == ""
-                            ? Container()
+                            ? ProfileDetailsRow(
+                                title: "Bank Name",
+                                value: "NA",
+                              )
                             : ProfileDetailsRow(
                                 title: "Bank Name",
                                 value: snapshot.data.bankName,
                               ),
                         snapshot.data.bankAccountNo == null ||
                                 snapshot.data.bankAccountNo == ""
-                            ? Container()
+                            ? ProfileDetailsRow(
+                                title: "Bank Account Number",
+                                value: "NA",
+                              )
                             : ProfileDetailsRow(
                                 title: "Bank Account Number",
                                 value: snapshot.data.bankAccountNo,
                               ),
+                        snapshot.data.ifscCode == null ||
+                                snapshot.data.ifscCode == ""
+                            ? ProfileDetailsRow(
+                                title: "IFSC Code",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "IFSC Code",
+                                value: snapshot.data.ifscCode,
+                              ),
+                        snapshot.data.sssmStudentId == null ||
+                                snapshot.data.sssmStudentId == ""
+                            ? ProfileDetailsRow(
+                                title: "SSSM Student ID",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "SSSM Student ID",
+                                value: snapshot.data.sssmStudentId,
+                              ),
                         SizedBox(
                           height: 5,
                         ),
-                        isNullOrEmpty(snapshot.data.documentFile1) ||
-                                isNullOrEmpty(snapshot.data.documentFile2) ||
-                                isNullOrEmpty(snapshot.data.documentFile3) ||
-                                isNullOrEmpty(snapshot.data.documentFile4)
-                            ? Container()
-                            : Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 8),
-                                child: Text(
-                                  "Documents",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .subtitle2
-                                      .copyWith(
-                                        color: Color(0xff727fc8),
-                                        fontWeight: FontWeight.normal,
-                                        fontSize: ScreenUtil().setSp(12),
-                                      ),
-                                ),
-                              ),
-                        snapshot.data.documentFile1 == null ||
-                                snapshot.data.documentFile1 == ""
-                            ? Container()
-                            : ListTile(
-                                onTap: () {
-                                  showDownloadAlertDialog(
-                                    context,
-                                    snapshot.data.documentTitle1,
-                                    snapshot.data.documentFile1,
-                                  );
-                                },
-                                visualDensity:
-                                    VisualDensity(horizontal: 0, vertical: -4),
-                                dense: true,
-                                contentPadding: EdgeInsets.zero,
-                                leading: Icon(Icons.file_present),
-                                title: Text(
-                                  isNullOrEmpty(snapshot.data.documentTitle1)
-                                      ? ""
-                                      : snapshot.data.documentTitle1,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .subtitle2
-                                      .copyWith(
-                                        color: Color(0xff727fc8),
-                                        fontWeight: FontWeight.normal,
-                                        fontSize: ScreenUtil().setSp(12),
-                                      ),
-                                ),
-                              ),
-                        snapshot.data.documentFile2 == null ||
-                                snapshot.data.documentFile2 == ""
-                            ? Container()
-                            : ListTile(
-                                onTap: () {
-                                  showDownloadAlertDialog(
-                                    context,
-                                    snapshot.data.documentTitle2,
-                                    snapshot.data.documentFile2,
-                                  );
-                                },
-                                visualDensity:
-                                    VisualDensity(horizontal: 0, vertical: -4),
-                                dense: true,
-                                contentPadding: EdgeInsets.zero,
-                                leading: Icon(Icons.file_present),
-                                title: Text(
-                                  isNullOrEmpty(snapshot.data.documentTitle2) ? "" : snapshot.data.documentTitle2,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .subtitle2
-                                      .copyWith(
-                                        color: Color(0xff727fc8),
-                                        fontWeight: FontWeight.normal,
-                                        fontSize: ScreenUtil().setSp(12),
-                                      ),
-                                ),
-                              ),
-                        snapshot.data.documentFile3 == null ||
-                                snapshot.data.documentFile3 == ""
-                            ? Container()
-                            : ListTile(
-                                onTap: () {
-                                  showDownloadAlertDialog(
-                                    context,
-                                    snapshot.data.documentTitle3,
-                                    snapshot.data.documentFile3,
-                                  );
-                                },
-                                visualDensity:
-                                    VisualDensity(horizontal: 0, vertical: -4),
-                                dense: true,
-                                contentPadding: EdgeInsets.zero,
-                                leading: Icon(Icons.file_present),
-                                title: Text(
-                                  isNullOrEmpty(snapshot.data.documentTitle3) ? "" : "",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .subtitle2
-                                      .copyWith(
-                                        color: Color(0xff727fc8),
-                                        fontWeight: FontWeight.normal,
-                                        fontSize: ScreenUtil().setSp(12),
-                                      ),
-                                ),
-                              ),
-                        snapshot.data.documentFile4 == null ||
-                                snapshot.data.documentFile4 == ""
-                            ? Container()
-                            : ListTile(
-                                onTap: () {
-                                  showDownloadAlertDialog(
-                                    context,
-                                    snapshot.data.documentTitle4,
-                                    snapshot.data.documentFile4,
-                                  );
-                                },
-                                visualDensity:
-                                    VisualDensity(horizontal: 0, vertical: -4),
-                                dense: true,
-                                contentPadding: EdgeInsets.zero,
-                                leading: Icon(Icons.file_present),
-                                title: Text(
-                                  isNullOrEmpty(snapshot.data.documentTitle4) ? "" : snapshot.data.documentTitle4,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .subtitle2
-                                      .copyWith(
-                                        color: Color(0xff727fc8),
-                                        fontWeight: FontWeight.normal,
-                                        fontSize: ScreenUtil().setSp(12),
-                                      ),
-                                ),
-                              ),
+                        // isNullOrEmpty(snapshot.data.documentFile1) ||
+                        //         isNullOrEmpty(snapshot.data.documentFile2) ||
+                        //         isNullOrEmpty(snapshot.data.documentFile3) ||
+                        //         isNullOrEmpty(snapshot.data.documentFile4)
+                        //     ? Container()
+                        //     : Padding(
+                        //         padding: const EdgeInsets.symmetric(
+                        //             horizontal: 8, vertical: 8),
+                        //         child: Text(
+                        //           "Documents",
+                        //           style: Theme.of(context)
+                        //               .textTheme
+                        //               .subtitle2
+                        //               .copyWith(
+                        //                 color: Color(0xff727fc8),
+                        //                 fontWeight: FontWeight.normal,
+                        //                 fontSize: ScreenUtil().setSp(12),
+                        //               ),
+                        //         ),
+                        //       ),
+                        // snapshot.data.documentFile1 == null ||
+                        //         snapshot.data.documentFile1 == ""
+                        //     ? Container()
+                        //     : ListTile(
+                        //         onTap: () {
+                        //           showDownloadAlertDialog(
+                        //             context,
+                        //             snapshot.data.documentTitle1,
+                        //             snapshot.data.documentFile1,
+                        //           );
+                        //         },
+                        //         visualDensity:
+                        //             VisualDensity(horizontal: 0, vertical: -4),
+                        //         dense: true,
+                        //         contentPadding: EdgeInsets.zero,
+                        //         leading: Icon(Icons.file_present),
+                        //         title: Text(
+                        //           isNullOrEmpty(snapshot.data.documentTitle1)
+                        //               ? ""
+                        //               : snapshot.data.documentTitle1,
+                        //           style: Theme.of(context)
+                        //               .textTheme
+                        //               .subtitle2
+                        //               .copyWith(
+                        //                 color: Color(0xff727fc8),
+                        //                 fontWeight: FontWeight.normal,
+                        //                 fontSize: ScreenUtil().setSp(12),
+                        //               ),
+                        //         ),
+                        //       ),
+                        // snapshot.data.documentFile2 == null ||
+                        //         snapshot.data.documentFile2 == ""
+                        //     ? Container()
+                        //     : ListTile(
+                        //         onTap: () {
+                        //           showDownloadAlertDialog(
+                        //             context,
+                        //             snapshot.data.documentTitle2,
+                        //             snapshot.data.documentFile2,
+                        //           );
+                        //         },
+                        //         visualDensity:
+                        //             VisualDensity(horizontal: 0, vertical: -4),
+                        //         dense: true,
+                        //         contentPadding: EdgeInsets.zero,
+                        //         leading: Icon(Icons.file_present),
+                        //         title: Text(
+                        //           isNullOrEmpty(snapshot.data.documentTitle2)
+                        //               ? ""
+                        //               : snapshot.data.documentTitle2,
+                        //           style: Theme.of(context)
+                        //               .textTheme
+                        //               .subtitle2
+                        //               .copyWith(
+                        //                 color: Color(0xff727fc8),
+                        //                 fontWeight: FontWeight.normal,
+                        //                 fontSize: ScreenUtil().setSp(12),
+                        //               ),
+                        //         ),
+                        //       ),
+                        // snapshot.data.documentFile3 == null ||
+                        //         snapshot.data.documentFile3 == ""
+                        //     ? Container()
+                        //     : ListTile(
+                        //         onTap: () {
+                        //           showDownloadAlertDialog(
+                        //             context,
+                        //             snapshot.data.documentTitle3,
+                        //             snapshot.data.documentFile3,
+                        //           );
+                        //         },
+                        //         visualDensity:
+                        //             VisualDensity(horizontal: 0, vertical: -4),
+                        //         dense: true,
+                        //         contentPadding: EdgeInsets.zero,
+                        //         leading: Icon(Icons.file_present),
+                        //         title: Text(
+                        //           isNullOrEmpty(snapshot.data.documentTitle3)
+                        //               ? ""
+                        //               : "",
+                        //           style: Theme.of(context)
+                        //               .textTheme
+                        //               .subtitle2
+                        //               .copyWith(
+                        //                 color: Color(0xff727fc8),
+                        //                 fontWeight: FontWeight.normal,
+                        //                 fontSize: ScreenUtil().setSp(12),
+                        //               ),
+                        //         ),
+                        //       ),
+                        // snapshot.data.documentFile4 == null ||
+                        //         snapshot.data.documentFile4 == ""
+                        //     ? Container()
+                        //     : ListTile(
+                        //         onTap: () {
+                        //           showDownloadAlertDialog(
+                        //             context,
+                        //             snapshot.data.documentTitle4,
+                        //             snapshot.data.documentFile4,
+                        //           );
+                        //         },
+                        //         visualDensity:
+                        //             VisualDensity(horizontal: 0, vertical: -4),
+                        //         dense: true,
+                        //         contentPadding: EdgeInsets.zero,
+                        //         leading: Icon(Icons.file_present),
+                        //         title: Text(
+                        //           isNullOrEmpty(snapshot.data.documentTitle4)
+                        //               ? ""
+                        //               : snapshot.data.documentTitle4,
+                        //           style: Theme.of(context)
+                        //               .textTheme
+                        //               .subtitle2
+                        //               .copyWith(
+                        //                 color: Color(0xff727fc8),
+                        //                 fontWeight: FontWeight.normal,
+                        //                 fontSize: ScreenUtil().setSp(12),
+                        //               ),
+                        //         ),
+                        //       ),
                       ],
                     ),
                   ),
@@ -505,7 +553,7 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Widget getParentDetails() {
+  Widget getParentDetails(String _schoolId) {
     return Container(
       height: MediaQuery.of(context).size.height,
       margin: EdgeInsets.symmetric(horizontal: 20),
@@ -513,14 +561,13 @@ class _ProfileState extends State<Profile> {
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
           _password = snapshot.data;
-
           profileService = id == null
               ? ProfileService(
-                  email: _email, password: _password, schoolId: schoolId)
+                  email: _email, password: _password, schoolId: _schoolId)
               : ProfileService(id: id, token: _token);
 
           return FutureBuilder<UserDetails>(
-            future: fetchParentDetails(),
+            future: fetchParentDetails(_schoolId),
             builder:
                 (BuildContext context, AsyncSnapshot<UserDetails> snapshot) {
               if (snapshot.hasData) {
@@ -582,8 +629,9 @@ class _ProfileState extends State<Profile> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 ParentsDetailsRow(
-                                    title: "Name",
-                                    value: snapshot.data.fathersName,),
+                                  title: "Name",
+                                  value: snapshot.data.fathersName,
+                                ),
                                 GestureDetector(
                                   onTap: () async {
                                     await canLaunch(
@@ -770,8 +818,7 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value:
-                                      snapshot.data.guardiansOccupation,
+                                  value: snapshot.data.guardiansOccupation,
                                 ),
                                 ParentsDetailsRow(
                                   title: "Relation",
@@ -822,11 +869,12 @@ class _ProfileState extends State<Profile> {
     }
   }
 
-  Future<UserDetails> fetchParentDetails() async {
+  Future<UserDetails> fetchParentDetails(String _schoolId) async {
+    print("FetchPArentsDetail $_schoolId");
     final response = await http.get(
         Uri.parse(id == null
             ? InfixApi.login(_email, _password)
-            : InfixApi.getChildren(id)),
+            : InfixApi.getChildren(id, _schoolId)),
         headers: id == null ? null : Utils.setHeader(_token.toString()));
 
     print(response.body);
@@ -839,7 +887,8 @@ class _ProfileState extends State<Profile> {
     }
   }
 
-  Widget getProfileList(int index) {
+  Widget getProfileList(int index, String _schoolId) {
+    print("Profile Header $_schoolId");
     return Container(
       height: MediaQuery.of(context).size.height,
       margin: EdgeInsets.symmetric(horizontal: 22),
@@ -848,14 +897,13 @@ class _ProfileState extends State<Profile> {
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
           _password = snapshot.data;
-
           profileService = id == null
               ? ProfileService(
-                  email: _email, password: _password, schoolId: schoolId)
+                  email: _email, password: _password, schoolId: _schoolId)
               : ProfileService(id: id, token: _token);
 
           return FutureBuilder(
-            future: profileService.fetchPersonalServices(index),
+            future: profileService.fetchPersonalServices(index, _schoolId),
             builder:
                 (BuildContext context, AsyncSnapshot<List<InfixMap>> snapshot) {
               if (snapshot.hasData) {
@@ -879,20 +927,21 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Widget getProfileHeader() {
+  Widget getProfileHeader(String _schoolId) {
+    print("Profile Header $_schoolId");
     return FutureBuilder(
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
           _password = snapshot.data;
           profileService = id == null
               ? ProfileService(
-                  email: _email, password: _password, schoolId: schoolId)
+                  email: _email, password: _password, schoolId: _schoolId)
               : ProfileService(id: id, token: _token);
 
           return FutureBuilder(
-            future: profileService.fetchPersonalServices(4),
+            future: profileService.fetchPersonalServices(4, _schoolId),
             builder: (context, snapshot1) {
-              if (snapshot1.data != null) {
+              if (snapshot1.hasData) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -922,9 +971,9 @@ class _ProfileState extends State<Profile> {
                     ),
                     Text(
                       'Roll : ' +
-                          snapshot1.data[3].value +
+                          snapshot1.data[3].value.toString() +
                           ' | Admission : ' +
-                          snapshot1.data[4].value,
+                          snapshot1.data[4].value.toString(),
                       style: Theme.of(context).textTheme.headline6.copyWith(
                             color: Color(0xFF727FC8),
                             fontWeight: FontWeight.normal,
@@ -1246,4 +1295,5 @@ class ParentsDetailsRow extends StatelessWidget {
     );
   }
 }
+
 bool isNullOrEmpty(Object o) => o == null || o == "";

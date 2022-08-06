@@ -6,23 +6,34 @@ import 'package:infixedu/screens/parent/ChildDashboardScreen.dart';
 import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Child.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // ignore: must_be_immutable
+
+Future<bool> saveStringValue(String key, String value) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+  return prefs.setString(key, value);
+}
+
 class ChildRow extends StatefulWidget {
   Child child;
   String token;
-
-  ChildRow(this.child, this.token);
+  String schoolId;
+  String parentId;
+  ChildRow(this.parentId, this.child, this.token, this.schoolId);
 
   @override
-  _ChildRowState createState() => _ChildRowState(child, token);
+  _ChildRowState createState() =>
+      _ChildRowState(parentId, child, token, schoolId);
 }
 
 class _ChildRowState extends State<ChildRow> {
   Child child;
   String token;
-
-  _ChildRowState(this.child, this.token);
+  String parentId;
+  String schoolId;
+  _ChildRowState(this.parentId, this.child, this.token, this.schoolId);
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +42,18 @@ class _ChildRowState extends State<ChildRow> {
         : InfixApi.root + child.photo;
     return InkWell(
       onTap: () {
+        print("Child User_id->");
+        print(child.user_id);
         Route route = MaterialPageRoute(
-            builder: (context) => ChildHome(AppFunction.students,
-                AppFunction.studentIcons, child.id, image, token, child.name));
+            builder: (context) => ChildHome(
+                AppFunction.students,
+                AppFunction.studentIcons,
+                child.user_id,
+                image,
+                token,
+                child.name,
+                schoolId,
+                parentId));
         Navigator.pushReplacement(context, route);
       },
       splashColor: Colors.purple.shade200,
@@ -48,7 +68,9 @@ class _ChildRowState extends State<ChildRow> {
             title: Text(
               child.name,
               style: Theme.of(context).textTheme.subtitle2.copyWith(
-                  fontWeight: FontWeight.w600, color: Color(0xff415094),),
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xff415094),
+                  ),
             ),
             subtitle: Text(
                 'Class : ${child.className} | Section : ${child.sectionName}',

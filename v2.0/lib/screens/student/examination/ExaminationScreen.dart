@@ -12,11 +12,12 @@ class ExaminationHome extends StatefulWidget {
   var _titles;
   var _images;
   var id;
-
-  ExaminationHome(this._titles, this._images, {this.id});
+  var schoolId;
+  ExaminationHome(this._titles, this._images, {this.id, this.schoolId});
 
   @override
-  _HomeState createState() => _HomeState(_titles, _images, sId: id);
+  _HomeState createState() =>
+      _HomeState(_titles, _images, sId: id, schoolId: schoolId);
 }
 
 class _HomeState extends State<ExaminationHome> {
@@ -25,8 +26,8 @@ class _HomeState extends State<ExaminationHome> {
   var _titles;
   var _images;
   var sId;
-
-  _HomeState(this._titles, this._images, {this.sId});
+  var schoolId;
+  _HomeState(this._titles, this._images, {this.sId, this.schoolId});
 
   @override
   void initState() {
@@ -48,7 +49,7 @@ class _HomeState extends State<ExaminationHome> {
         appBar: CustomAppBarWidget(title: 'Examination'),
         backgroundColor: Colors.white,
         body: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: GridView.builder(
             itemCount: _titles.length,
             gridDelegate:
@@ -62,7 +63,7 @@ class _HomeState extends State<ExaminationHome> {
                     currentSelectedIndex = index;
                     AppFunction.getExaminationDashboardPage(
                         context, _titles[index],
-                        id: sId);
+                        id: sId, schoolId: schoolId);
                   });
                 },
                 headline: _titles[index],

@@ -51,9 +51,9 @@ class _RazorPaymentState extends State<RazorPayment> {
             Container(
               child: FeePaymentRow(widget.fee),
             ),
-            Container(
-              child: Image(image: AssetImage("images/about.png")),
-            ),
+            // Container(
+            //   child: Image(image: AssetImage("assets/images/about.png")),
+            // ),
             Container(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -86,7 +86,7 @@ class _RazorPaymentState extends State<RazorPayment> {
                           .copyWith(color: Colors.white),
                     ),
                   ),
-//                onPressed: openCheckout,
+                  //  onPressed: openCheckout,
                 ),
               ),
             ),
@@ -159,7 +159,7 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
                       labelText: "amount",
                       labelStyle: Theme.of(context).textTheme.headline4,
                       errorStyle:
-                      TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
                       )),
@@ -263,7 +263,11 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
 
   Future<bool> isPaymentSuccesful() async {
     final response = await http.get(Uri.parse(InfixApi.studentFeePayment(
-        widget.id, int.parse(widget.fee.feesTypeId.toString()), amountController.text, widget.id, 'C')));
+        widget.id,
+        int.parse(widget.fee.feesTypeId.toString()),
+        amountController.text,
+        widget.id,
+        'C')));
     var jsonData = json.decode(response.body);
     return jsonData['success'];
   }

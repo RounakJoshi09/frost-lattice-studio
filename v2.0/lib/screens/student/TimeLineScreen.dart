@@ -30,13 +30,19 @@ class _TimelineScreenState extends State<TimelineScreen> {
   Future<TimelineList> timelinelist;
 
   String _token;
+  String _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
     });
+    Utils.getStringValue('schoolId').then((value) {
+      _schoolId = value;
+    });
+
     super.initState();
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -64,7 +70,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
           future: timelinelist,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.timelines.length > 0){
+              if (snapshot.data.timelines.length > 0) {
                 return Padding(
                   padding: EdgeInsets.only(top: 10.0),
                   child: ListView.builder(
@@ -76,7 +82,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                     },
                   ),
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -91,9 +97,14 @@ class _TimelineScreenState extends State<TimelineScreen> {
   }
 
   Future<TimelineList> getAllTimeline(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentTimeline(id)),headers: Utils.setHeader(_token.toString()));
+    print(InfixApi.getStudentTimeline(id, _schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentTimeline(id, _schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return TimelineList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');

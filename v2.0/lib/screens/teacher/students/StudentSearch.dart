@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
+import 'package:infixedu/screens/admin/fees/AdminFeeList.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -16,6 +17,8 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/Section.dart';
+import 'package:infixedu/utils/model/SubjectClasses.dart';
+import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'StudentListScreen.dart';
 
@@ -33,36 +36,54 @@ class _StudentSearchState extends State<StudentSearch> {
   String _id;
   dynamic classId;
   dynamic sectionId;
-  String _selectedClass;
-  String _selectedSection;
   TextEditingController nameController = TextEditingController();
   TextEditingController rollController = TextEditingController();
+  TextEditingController admissionController = TextEditingController();
+  String _selectedClass;
+  String _selectedSection;
   Future<ClassList> classes;
-  Future<SectionList> sections;
+  Future<ClassList> sections;
   String url;
   String status;
   String _token;
-
+  String _schoolId;
   _StudentSearchState({this.status});
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
       });
       Utils.getStringValue('id').then((value) {
-        setState(() {
-          _id = value;
-          classes = getAllClass(int.parse(_id));
-          classes.then((value) {
-            _selectedClass = value.classes[0].name;
-            classId = value.classes[0].id;
-            sections = getAllSection(int.parse(_id), classId);
-            sections.then((sectionValue) {
-              _selectedSection = sectionValue.sections[0].name;
-              sectionId = sectionValue.sections[0].id;
+        _id = value;
+        Utils.getStringValue('schoolId').then((value) {
+          setState(() {
+            _schoolId = value;
+
+            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+
+            classes.then((value) {
+              final uniqueClass = Set();
+              value.classes
+                  .retainWhere((element) => uniqueClass.add(element.className));
+              _selectedClass = value.classes[0].className;
+              classId = value.classes[0].classId;
+              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
+              sections.then((sectionValue) {
+                sectionValue.classes = sectionValue.classes
+                    .where((sec) => sec.classId == classId)
+                    .toList();
+                final set = Set();
+                sectionValue.classes
+                    .retainWhere((element) => set.add(element.sectionName));
+                _selectedSection = sectionValue.classes[0].sectionName;
+                sectionId = sectionValue.classes[0].sectionId;
+                url = InfixApi.getStudentByClassAndSection(
+                    classId, sectionId, _schoolId);
+              });
             });
           });
         });
@@ -95,11 +116,11 @@ class _StudentSearchState extends State<StudentSearch> {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(snapshot.data.classes),
-                      FutureBuilder<SectionList>(
+                      FutureBuilder<ClassList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.sections);
+                            return getSectionDropdown(secSnap.data.classes);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -142,6 +163,23 @@ class _StudentSearchState extends State<StudentSearch> {
                               )),
                         ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: TextFormField(
+                          keyboardType: TextInputType.text,
+                          style: Theme.of(context).textTheme.headline4,
+                          controller: admissionController,
+                          decoration: InputDecoration(
+                              hintText: "Search by Admission Number",
+                              labelText: "Admission Number",
+                              labelStyle: Theme.of(context).textTheme.headline4,
+                              errorStyle: TextStyle(
+                                  color: Colors.pinkAccent, fontSize: 15.0),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                              )),
+                        ),
+                      ),
                     ],
                   );
                 } else {
@@ -161,43 +199,54 @@ class _StudentSearchState extends State<StudentSearch> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Search",
-                style: Theme.of(context)
-                    .textTheme
-                    .headline4
-                    .copyWith(color: Colors.white, fontSize: ScreenUtil().setSp(14)),
+                style: Theme.of(context).textTheme.headline4.copyWith(
+                    color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
           ),
           onTap: () {
             String name = nameController.text;
             String roll = rollController.text;
-
+            String admission = admissionController.text;
             if (name.isNotEmpty) {
-              url = InfixApi.getStudentByName(name);
+              url = InfixApi.getStudentByName(name, _schoolId);
               Navigator.push(
                   context,
                   ScaleRoute(
                       page: StudentListScreen(
-                        classCode: classId,
-                        sectionCode: sectionId,
-                        url: url,
-                        status: status,
-                        token: _token,
-                      )));
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
             } else if (roll.isNotEmpty) {
-              url = InfixApi.getStudentByRoll(roll);
+              url = InfixApi.getStudentByRoll(roll, _schoolId);
               Navigator.push(
                   context,
                   ScaleRoute(
                       page: StudentListScreen(
-                        classCode: classId,
-                        sectionCode: sectionId,
-                        url: url,
-                        status: status,
-                        token: _token,
-                      )));
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
+            } else if (admission.isNotEmpty) {
+              url = InfixApi.getStudentByAdmission(admission, _schoolId);
+              Navigator.push(
+                  context,
+                  ScaleRoute(
+                      page: StudentListScreen(
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
             } else {
-              url = InfixApi.getStudentByClassAndSection(classId, sectionId);
+              url = InfixApi.getStudentByClassAndSection(
+                  classId, sectionId, _schoolId);
               print('URL: $url');
               Navigator.push(
                   context,
@@ -243,42 +292,61 @@ class _StudentSearchState extends State<StudentSearch> {
   }
 
   Widget getClassDropdown(List<Classes> classes) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
-      child: DropdownButton(
-        elevation: 0,
-        isExpanded: true,
-        items: classes.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.name,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
-            ),
-          );
-        }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
-          setState(() {
-            _selectedClass = value;
-            classId = getCode(classes, value);
+    return Builder(builder: (context) {
+      return Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 10.0),
+        child: DropdownButton(
+          elevation: 0,
+          isExpanded: true,
+          items: classes.map((item) {
+            return DropdownMenuItem<String>(
+              value: item.className,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8.0),
+                child: Text(
+                  item.className,
+                  style: Theme.of(context).textTheme.headline4,
+                ),
+              ),
+            );
+          }).toList(),
+          style: Theme.of(context)
+              .textTheme
+              .headline4
+              .copyWith(fontSize: ScreenUtil().setSp(15)),
+          onChanged: (value) {
+            setState(() {
+              _selectedClass = value;
+              classId = getClassCode(classes, value);
+              print("CLass Id $classId");
+              // final uniqueClass = Set();
+              // value.classes
+              //     .retainWhere((element) => uniqueClass.add(element.name));
 
-            sections = getAllSection(int.parse(_id), classId);
-            sections.then((sectionValue) {
-              _selectedSection = sectionValue.sections[0].name;
-              sectionId = sectionValue.sections[0].id;
+              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
+              sections.then((sectionValue) {
+                sectionValue.classes = sectionValue.classes
+                    .where((sec) => sec.classId == classId)
+                    .toList();
+                final set = Set();
+                sectionValue.classes
+                    .retainWhere((element) => set.add(element.sectionName));
+                _selectedSection = sectionValue.classes[0].sectionName;
+                sectionId = sectionValue.classes[0].sectionId;
+                url = InfixApi.getStudentByClassAndSection(
+                    classId, sectionId, _schoolId.toString());
+              });
+              debugPrint('User select class $classId');
             });
-
-            debugPrint('User select class $classId');
-          });
-        },
-        value: _selectedClass,
-      ),
-    );
+          },
+          value: _selectedClass,
+        ),
+      );
+    });
   }
 
-  Widget getSectionDropdown(List<Section> sectionlist) {
+  Widget getSectionDropdown(List<Classes> sectionlist) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0),
@@ -287,21 +355,28 @@ class _StudentSearchState extends State<StudentSearch> {
         isExpanded: true,
         items: sectionlist.map((item) {
           return DropdownMenuItem<String>(
-            value: item.name,
+            value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(
+                item.sectionName,
+                style: Theme.of(context).textTheme.headline4,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: ScreenUtil().setSp(15)),
+        style: Theme.of(context)
+            .textTheme
+            .headline4
+            .copyWith(fontSize: ScreenUtil().setSp(15)),
         onChanged: (value) {
           setState(() {
             _selectedSection = value;
 
-            sectionId = getCode(sectionlist, value);
+            sectionId = getSectionCode(sectionlist, value);
 
-            sections = getAllSection(int.parse(_id), classId);
+            // sections =
+            //     getAllSection(int.parse(_id), classId, int.parse(_schoolId));
 
             debugPrint('User select section $sectionId');
           });
@@ -311,38 +386,54 @@ class _StudentSearchState extends State<StudentSearch> {
     );
   }
 
-  int getCode<T>(T t, String title) {
+  int getSectionCode<T>(T t, String title) {
     int code;
     for (var cls in t) {
-      if (cls.name == title) {
-        code = cls.id;
+      if (cls.sectionName == title) {
+        code = cls.sectionId;
         break;
       }
     }
     return code;
   }
 
-  Future<ClassList> getAllClass(int id) async {
-    final response = await http.get(Uri.parse(InfixApi.getClassById(id)),
+  int getClassCode<T>(T t, String title) {
+    int code;
+    for (var cls in t) {
+      if (cls.className == title) {
+        code = cls.classId;
+        break;
+      }
+    }
+    return code;
+  }
+
+  Future<ClassList> getAllClass(int id, int schoolId) async {
+    print(InfixApi.getClassById(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getClassById(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
-    print(InfixApi.getClassById(id));
-    print(response.body);
+
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return ClassList.fromJson(jsonData['data']['teacher_classes']);
     } else {
       throw Exception('Failed to load');
     }
   }
 
-  Future<SectionList> getAllSection(dynamic id, dynamic classId) async {
-    final response = await http.get(Uri.parse(InfixApi.getSectionById(id, classId)),
+  Future<SectionList> getAllSection(int id, int classId, int schoolId) async {
+    print(InfixApi.getSectionById(id, classId, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getSectionById(id, classId, schoolId)),
         headers: Utils.setHeader(_token.toString()));
 
-    print(InfixApi.getSectionById(id, classId));
-
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return SectionList.fromJson(jsonData['data']['teacher_sections']);
     } else {
       throw Exception('Failed to load');

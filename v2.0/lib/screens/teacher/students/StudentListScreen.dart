@@ -31,16 +31,19 @@ class StudentListScreen extends StatefulWidget {
       this.name,
       this.roll,
       this.url,
-      this.status,this.token});
+      this.status,
+      this.token});
 
   @override
   _StudentListScreenState createState() => _StudentListScreenState(
-      classCode: classCode,
-      sectionCode: sectionCode,
-      name: name,
-      roll: roll,
-      url: url,
-      status: status,token:token,);
+        classCode: classCode,
+        sectionCode: sectionCode,
+        name: name,
+        roll: roll,
+        url: url,
+        status: status,
+        token: token,
+      );
 }
 
 class _StudentListScreenState extends State<StudentListScreen> {
@@ -59,7 +62,8 @@ class _StudentListScreenState extends State<StudentListScreen> {
       this.name,
       this.roll,
       this.url,
-      this.status,this.token});
+      this.status,
+      this.token});
 
   @override
   void didChangeDependencies() {
@@ -86,8 +90,16 @@ class _StudentListScreenState extends State<StudentListScreen> {
         body: FutureBuilder<StudentList>(
           future: students,
           builder: (context, snapshot) {
+            print("${snapshot.data}");
             if (snapshot.hasData) {
               print('STATUS::: $status');
+              print("Size   ${snapshot.data.students.length}");
+              snapshot.data.students.sort((a, b) {
+                return a.name
+                    .toString()
+                    .toLowerCase()
+                    .compareTo(b.name.toString().toLowerCase());
+              });
               return ListView.builder(
                 itemCount: snapshot.data.students.length,
                 itemBuilder: (context, index) {
@@ -117,15 +129,17 @@ class _StudentListScreenState extends State<StudentListScreen> {
 
   Future<StudentList> getAllStudent() async {
     print(url);
-    final response = await http.get(Uri.parse(url),headers: Utils.setHeader(token.toString()));
-
+    final response = await http.get(Uri.parse(url),
+        headers: Utils.setHeader(token.toString()));
 
     print(response.body);
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
-      return StudentList.fromJson(jsonData['data']['students']);
+      if (jsonData['data']['students'] is List)
+        return StudentList.fromJson(jsonData['data']['students']);
+      else
+        return StudentList.fromJson2(jsonData['data']['students']);
     } else {
       throw Exception('Failed to load');
     }

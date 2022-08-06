@@ -11,11 +11,11 @@ import 'package:infixedu/utils/FunctinsData.dart';
 class LeaveHomeScreen extends StatefulWidget {
   var _titles;
   var _images;
-
-  LeaveHomeScreen(this._titles, this._images);
+  var schoolId;
+  LeaveHomeScreen(this._titles, this._images, this.schoolId);
 
   @override
-  _HomeState createState() => _HomeState(_titles, _images);
+  _HomeState createState() => _HomeState(_titles, _images, schoolId);
 }
 
 class _HomeState extends State<LeaveHomeScreen> {
@@ -23,8 +23,8 @@ class _HomeState extends State<LeaveHomeScreen> {
   int currentSelectedIndex;
   var _titles;
   var _images;
-
-  _HomeState(this._titles, this._images);
+  var schoolId;
+  _HomeState(this._titles, this._images, this.schoolId);
 
   @override
   void initState() {
@@ -46,7 +46,7 @@ class _HomeState extends State<LeaveHomeScreen> {
         appBar: CustomAppBarWidget(title: 'Leave'),
         backgroundColor: Colors.white,
         body: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: GridView.builder(
             itemCount: _titles.length,
             gridDelegate:
@@ -58,7 +58,8 @@ class _HomeState extends State<LeaveHomeScreen> {
                 onSelect: () {
                   setState(() {
                     currentSelectedIndex = index;
-                    AppFunction.getLeaveDashboardPage(context, _titles[index]);
+                    AppFunction.getLeaveDashboardPage(
+                        context, _titles[index], schoolId);
                   });
                 },
                 headline: _titles[index],

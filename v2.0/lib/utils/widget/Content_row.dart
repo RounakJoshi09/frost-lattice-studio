@@ -105,7 +105,9 @@ class _ContentRowState extends State<ContentRow> {
                                           style: Theme.of(context)
                                               .textTheme
                                               .headline4
-                                              .copyWith(fontSize: ScreenUtil().setSp(12)),
+                                              .copyWith(
+                                                  fontSize:
+                                                      ScreenUtil().setSp(12)),
                                         ),
                                       ],
                                     ),
@@ -198,7 +200,11 @@ class _ContentRowState extends State<ContentRow> {
                             Text(
                               widget.content.type == null
                                   ? 'not assigned'
-                                  : widget.content.type,
+                                  : widget.content.type == "as"
+                                      ? "Assignment"
+                                      : widget.content.type == "cn"
+                                          ? "Class Notes"
+                                          : "Syllabus",
                               // : AppFunction.getContentType(content.type),
                               maxLines: 1,
                               style: Theme.of(context).textTheme.headline4,
@@ -247,9 +253,11 @@ class _ContentRowState extends State<ContentRow> {
                               height: 10.0,
                             ),
                             Text(
-                              widget.content.availableFor == null
+                              widget.content.availableForAdmin == null
                                   ? 'N/A'
-                                  : widget.content.availableFor,
+                                  : widget.content.availableForAdmin == "1"
+                                      ? "All Admins"
+                                      : "N/A",
                               style: Theme.of(context).textTheme.headline4,
                             ),
                           ],

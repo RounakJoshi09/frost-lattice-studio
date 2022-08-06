@@ -33,10 +33,12 @@ class _DormitoryScreenState extends State<DormitoryScreen> {
       setState(() {
         _token = value;
       });
-    })..then((value) {
-      dormitories = getAllDormitory();
-    });
+    })
+      ..then((value) {
+        dormitories = getAllDormitory();
+      });
   }
+
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
@@ -53,14 +55,14 @@ class _DormitoryScreenState extends State<DormitoryScreen> {
           future: dormitories,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.dormitories.length > 0){
+              if (snapshot.data.dormitories.length > 0) {
                 return ListView.builder(
                   itemCount: snapshot.data.dormitories.length,
                   itemBuilder: (context, index) {
                     return DormitoryRow(snapshot.data.dormitories[index]);
                   },
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -75,10 +77,13 @@ class _DormitoryScreenState extends State<DormitoryScreen> {
   }
 
   Future<DormitoryList> getAllDormitory() async {
-    final response = await http.get(Uri.parse(InfixApi.studentDormitoryList),headers: Utils.setHeader(_token.toString()));
+    print(InfixApi.studentDormitoryList);
+    final response = await http.get(Uri.parse(InfixApi.studentDormitoryList),
+        headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return DormitoryList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');

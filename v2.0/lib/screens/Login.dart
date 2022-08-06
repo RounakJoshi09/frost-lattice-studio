@@ -30,6 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String password = '123456';
   bool isResponse = false;
   bool isDemo = false;
+  bool _passwordVisible = true;
 
   @override
   Widget build(BuildContext context) {
@@ -69,97 +70,102 @@ class _LoginScreenState extends State<LoginScreen> {
                   padding: const EdgeInsets.only(left: 10.0, right: 10.0),
                   child: ListView(
                     children: <Widget>[
-                      isDemo ? Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                user = 'student';
-                                futureEmail = getEmail(user);
-                                futureEmail.then((value) {
-                                  setState(() {
-                                    email = value;
-                                    emailController.text = email;
-                                    passwordController.text = password;
-                                  });
-                                });
-                              },
-                              style: ElevatedButton.styleFrom(
-                                  primary: Colors.purpleAccent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(8.0),
-                                      bottomLeft: Radius.circular(8.0),
+                      isDemo
+                          ? Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      user = 'student';
+                                      futureEmail = getEmail(user);
+                                      futureEmail.then((value) {
+                                        setState(() {
+                                          email = value;
+                                          emailController.text = email;
+                                          passwordController.text = password;
+                                        });
+                                      });
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                        primary:
+                                            Color.fromARGB(255, 255, 190, 0),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(8.0),
+                                            bottomLeft: Radius.circular(8.0),
+                                          ),
+                                        )),
+                                    child: Text(
+                                      "Student",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headline4
+                                          .copyWith(color: Colors.white),
                                     ),
-                                  )),
-                              child: Text(
-                                "Student",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headline4
-                                    .copyWith(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                setState(() {
-                                  user = 'teacher';
-                                  futureEmail = getEmail(user);
-                                  futureEmail.then((value) {
-                                    setState(() {
-                                      email = value;
-                                      emailController.text = email;
-                                      passwordController.text = password;
-                                    });
-                                  });
-                                });
-                              },
-                              style: ElevatedButton.styleFrom(
-                                  primary: Colors.purpleAccent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(0.0),
-                                    ),
-                                  )),
-                              child: Text("Teacher",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headline4
-                                      .copyWith(color: Colors.white)),
-                            ),
-                          ),
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                user = 'parent';
-                                futureEmail = getEmail(user);
-                                futureEmail.then((value) {
-                                  setState(() {
-                                    email = value;
-                                    emailController.text = email;
-                                    passwordController.text = password;
-                                  });
-                                });
-                              },
-                              style: ElevatedButton.styleFrom(
-                                  primary: Colors.purpleAccent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.only(
-                                      topRight: Radius.circular(8.0),
-                                      bottomRight: Radius.circular(8.0),
-                                    ),
-                                  )),
-                              child: Text("Parents",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headline4
-                                      .copyWith(color: Colors.white)),
-                            ),
-                          ),
-                        ],
-                      ) : Container(),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        user = 'teacher';
+                                        futureEmail = getEmail(user);
+                                        futureEmail.then((value) {
+                                          setState(() {
+                                            email = value;
+                                            emailController.text = email;
+                                            passwordController.text = password;
+                                          });
+                                        });
+                                      });
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                        primary:
+                                            Color.fromARGB(255, 255, 190, 0),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(0.0),
+                                          ),
+                                        )),
+                                    child: Text("Teacher",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headline4
+                                            .copyWith(color: Colors.white)),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      user = 'parent';
+                                      futureEmail = getEmail(user);
+                                      futureEmail.then((value) {
+                                        setState(() {
+                                          email = value;
+                                          emailController.text = email;
+                                          passwordController.text = password;
+                                        });
+                                      });
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                        primary:
+                                            Color.fromARGB(255, 255, 190, 0),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.only(
+                                            topRight: Radius.circular(8.0),
+                                            bottomRight: Radius.circular(8.0),
+                                          ),
+                                        )),
+                                    child: Text("Parents",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headline4
+                                            .copyWith(color: Colors.white)),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : Container(),
                       SizedBox(
                         height: 30,
                       ),
@@ -181,7 +187,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               labelText: "Email",
                               labelStyle: textStyle,
                               errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
+                                  color: Color.fromARGB(255, 7, 7, 7),
+                                  fontSize: 15.0),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
                               )),
@@ -190,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 1.0),
                         child: TextFormField(
-                          obscureText: false,
+                          obscureText: _passwordVisible,
                           keyboardType: TextInputType.visiblePassword,
                           style: textStyle,
                           controller: passwordController,
@@ -202,14 +209,26 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                           decoration: InputDecoration(
-                              hintText: "password",
-                              labelText: "Password",
-                              labelStyle: textStyle,
-                              errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5.0),
-                              )),
+                            hintText: "password",
+                            labelText: "Password",
+                            labelStyle: textStyle,
+                            errorStyle: TextStyle(
+                                color: Color.fromARGB(255, 19, 18, 18),
+                                fontSize: 15.0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                            ),
+                            suffixIcon: new GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  _passwordVisible = !_passwordVisible;
+                                });
+                              },
+                              child: new Icon(_passwordVisible
+                                  ? Icons.visibility
+                                  : Icons.visibility_off),
+                            ),
+                          ),
                         ),
                       ),
                     ],

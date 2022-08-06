@@ -16,15 +16,17 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/ClassExamList.dart';
 import 'package:infixedu/utils/model/ClassExamSchedule.dart';
 import 'package:infixedu/utils/widget/ExamRow.dart';
+import 'package:intl/intl.dart';
 
 // ignore: must_be_immutable
 class ScheduleScreen extends StatefulWidget {
   var id;
-
-  ScheduleScreen({this.id});
+  var schoolId;
+  ScheduleScreen({this.id, this.schoolId});
 
   @override
-  _ScheduleScreenState createState() => _ScheduleScreenState(id: id);
+  _ScheduleScreenState createState() =>
+      _ScheduleScreenState(id: id, schoolId: schoolId);
 }
 
 class _ScheduleScreenState extends State<ScheduleScreen> {
@@ -34,10 +36,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   Future<classExamScheduleList> examlist;
   var id;
   dynamic code;
-
+  String schoolId;
   String _token;
 
-  _ScheduleScreenState({this.id});
+  _ScheduleScreenState({this.id, this.schoolId});
 
   @override
   void initState() {
@@ -53,12 +55,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         id = id != null ? id : value;
-        exams = getAllClassExam(id);
-        examlist = getAllClassExamSchedule(id, code);
+        exams = getAllClassExam(id, schoolId);
+        examlist = getAllClassExamSchedule(id, code, schoolId);
         exams.then((val) {
-          _selected = val.exams.length !=0 ? val.exams[0].examName: '';
-          code = val.exams.length !=0  ? val.exams[0].examId: 0;
-          examlist = getAllClassExamSchedule(id, code);
+          _selected = val.exams.length != 0 ? val.exams[0].examName : '';
+          code = val.exams.length != 0 ? val.exams[0].examId : 0;
+          examlist = getAllClassExamSchedule(id, code, schoolId);
         });
       });
     });
@@ -81,7 +83,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.exams.length >0){
+              if (snapshot.data.exams.length > 0) {
                 return Column(
                   children: <Widget>[
                     getDropdown(snapshot.data.exams),
@@ -91,7 +93,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                     Expanded(child: getExamList())
                   ],
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -115,10 +117,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         items: exams.map((item) {
           return DropdownMenuItem<String>(
             value: item.examName,
-            child: Text(item.examName,style: Theme.of(context)
-                .textTheme
-                .subtitle1
-                .copyWith(),),
+            child: Text(
+              item.examName,
+              style: Theme.of(context).textTheme.subtitle1.copyWith(),
+            ),
           );
         }).toList(),
         style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
@@ -130,7 +132,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
             debugPrint('User select $value');
 
-            examlist = getAllClassExamSchedule(id, code);
+            examlist = getAllClassExamSchedule(id, code, schoolId);
 
             getExamList();
           });
@@ -145,6 +147,9 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       future: examlist,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
+          snapshot.data.exams.sort((a, b) =>
+              DateTime.parse(a.date).compareTo(DateTime.parse(b.date)));
+
           return ListView.builder(
             itemCount: snapshot.data.exams.length,
             shrinkWrap: true,
@@ -173,11 +178,15 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     return code;
   }
 
-  Future<ClassExamList> getAllClassExam(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentClassExamName(id)),headers: Utils.setHeader(_token.toString()));
-
+  Future<ClassExamList> getAllClassExam(var id, String schoolId) async {
+    print(InfixApi.getStudentClassExamName(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentClassExamName(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return ClassExamList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');
@@ -185,10 +194,13 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   Future<classExamScheduleList> getAllClassExamSchedule(
-      var id, dynamic code) async {
+      var id, dynamic code, String schoolId) async {
     print('ID: $id code $code');
-    final response =
-        await http.get(Uri.parse(InfixApi.getStudentClsExamShedule(id, code)),headers: Utils.setHeader(_token.toString()));
+    print(InfixApi.getStudentClsExamShedule(id, code, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentClsExamShedule(id, code, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print('JSON: $jsonData');

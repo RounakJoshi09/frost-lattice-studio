@@ -24,12 +24,15 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
 class CustomAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
-  CustomAppBarWidget({this.title});
+  final GlobalKey<ScaffoldState> scaffoldKey;
+  int homeIndicator = 1;
+  CustomAppBarWidget({this.title, this.scaffoldKey, this.homeIndicator});
 
   String title;
 
   @override
-  _CustomAppBarWidgetState createState() => _CustomAppBarWidgetState();
+  _CustomAppBarWidgetState createState() =>
+      _CustomAppBarWidgetState(scaffoldKey, homeIndicator);
 
   @override
   Size get preferredSize => Size.fromHeight(100);
@@ -47,7 +50,9 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
   String schoolId;
   String isAdministrator;
   String _token;
-
+  int _homeIndicator = 1;
+  final GlobalKey<ScaffoldState> scaffoldKey;
+  _CustomAppBarWidgetState(this.scaffoldKey, this._homeIndicator);
   void navigateToPreviousPage(BuildContext context) {
     Navigator.pop(context);
   }
@@ -70,7 +75,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                   decoration:
                       BoxDecoration(shape: BoxShape.rectangle, boxShadow: [
                     BoxShadow(
-                      color: Colors.deepPurple,
+                      color: Color.fromARGB(255, 179, 7, 7),
                       blurRadius: 20.0,
                     ),
                   ]),
@@ -121,9 +126,10 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                         end: Alignment
                                                             .bottomCenter,
                                                         colors: [
-                                                          Colors.purpleAccent,
-                                                          Colors
-                                                              .deepPurpleAccent
+                                                          Color.fromARGB(255,
+                                                              218, 136, 136),
+                                                          Color.fromARGB(
+                                                              255, 179, 7, 7)
                                                         ]),
                                                     borderRadius:
                                                         BorderRadius.circular(
@@ -194,7 +200,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                     Icon(
                                                       FontAwesomeIcons
                                                           .solidBell,
-                                                      color: Colors.deepPurple,
+                                                      color: Color.fromARGB(
+                                                          255, 179, 7, 7),
                                                       size: ScreenUtil()
                                                           .setSp(15),
                                                     ),
@@ -292,7 +299,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                             ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        primary: Colors.deepPurple,
+                                        primary: Color.fromARGB(255, 179, 7, 7),
                                       ),
                                     ),
                                   ],
@@ -333,7 +340,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
         "Yes",
         style: Theme.of(context).textTheme.headline5.copyWith(
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.green,
+              color: Colors.blue,
             ),
       ),
       onPressed: () async {
@@ -394,7 +401,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                       //color: const Color(0xFF66BB6A),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.deepPurple,
+                          color: Color.fromARGB(255, 179, 7, 7),
                           blurRadius: 20.0,
                         ),
                       ]),
@@ -489,7 +496,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                       //color: const Color(0xFF66BB6A),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.deepPurple.shade300,
+                          color: Color.fromARGB(186, 179, 7, 7),
                           blurRadius: 20.0,
                         ),
                       ]),
@@ -571,7 +578,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                   ),
                   placeholder: (context, url) => CupertinoActivityIndicator(),
                   errorWidget: (context, url, error) => CachedNetworkImage(
-                    imageUrl: InfixApi.root + 'public/uploads/staff/demo/staff.jpg',
+                    imageUrl:
+                        InfixApi.root + 'public/uploads/staff/demo/staff.jpg',
                     imageBuilder: (context, imageProvider) => Container(
                       decoration: BoxDecoration(
                         image: DecorationImage(
@@ -733,31 +741,49 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(AppConfig.appToolbarBackground),
-                  fit: BoxFit.fill,
+                  //fit: BoxFit.fill,
+                  opacity: 0.05,
                 ),
-                color: Colors.deepPurple,
+                color: Color.fromARGB(255, 255, 190, 0),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.max,
+                //mainAxisSize: MainAxisSize.max,
                 children: <Widget>[
-                  Material(
-                    color: Colors.transparent,
-                    child: Container(
-                      height: 70.h,
-                      width: 70.w,
-                      child: IconButton(
-                          tooltip: 'Back',
-                          icon: Icon(
-                            Icons.arrow_back,
-                            size: ScreenUtil().setSp(20),
+                  _homeIndicator == 0
+                      ? Material(
+                          color: Colors.transparent,
+                          child: Container(
+                            height: 30.h,
+                            width: 50.w,
+                            child: IconButton(
+                                tooltip: 'Drawer',
+                                icon: Icon(
+                                  Icons.list,
+                                  size: ScreenUtil().setSp(30),
+                                ),
+                                onPressed: () {
+                                  scaffoldKey.currentState.openDrawer();
+                                }),
                           ),
-                          onPressed: () {
-                            navigateToPreviousPage(context);
-                          }),
-                    ),
-                  ),
+                        )
+                      : Material(
+                          color: Colors.transparent,
+                          child: Container(
+                            height: 70.h,
+                            width: 70.w,
+                            child: IconButton(
+                                tooltip: 'Back',
+                                icon: Icon(
+                                  Icons.arrow_back,
+                                  size: ScreenUtil().setSp(20),
+                                ),
+                                onPressed: () {
+                                  navigateToPreviousPage(context);
+                                }),
+                          ),
+                        ),
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.only(left: 0.0),
@@ -765,7 +791,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                         widget.title,
                         style: Theme.of(context).textTheme.subtitle1.copyWith(
                             fontSize: ScreenUtil().setSp(20),
-                            color: Colors.white),
+                            color: Colors.black),
                       ),
                     ),
                   ),
@@ -807,8 +833,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                           begin: Alignment.topCenter,
                                           end: Alignment.bottomCenter,
                                           colors: [
-                                            Colors.purpleAccent,
-                                            Colors.deepPurpleAccent
+                                            Color.fromARGB(255, 255, 249, 161),
+                                            Colors.white
                                           ],
                                         ),
                                         borderRadius: BorderRadius.all(
@@ -824,7 +850,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                               .textTheme
                                               .headline3
                                               .copyWith(
-                                                color: Colors.white,
+                                                color: Colors.black,
                                                 fontSize:
                                                     ScreenUtil().setSp(12),
                                               ),
@@ -860,8 +886,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                           begin: Alignment.topCenter,
                                           end: Alignment.bottomCenter,
                                           colors: [
-                                            Colors.purpleAccent,
-                                            Colors.deepPurpleAccent
+                                            Color.fromARGB(255, 255, 249, 161),
+                                            Colors.white
                                           ],
                                         ),
                                         borderRadius: BorderRadius.all(

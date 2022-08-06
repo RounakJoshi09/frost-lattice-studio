@@ -25,7 +25,8 @@ class _TeacherHomeworkState extends State<TeacherHomework> {
   Future<HomeworkList> homeworks;
 
   String _token;
-
+  String _id;
+  String _schoolId;
   @override
   void initState() {
     super.initState();
@@ -34,8 +35,12 @@ class _TeacherHomeworkState extends State<TeacherHomework> {
       setState(() {
         _token = value;
         Utils.getStringValue('id').then((value) {
-          setState(() {
-            homeworks = fetchHomework(int.parse(value));
+          _id = value;
+          Utils.getStringValue('schoolId').then((value) {
+            _schoolId = value;
+            setState(() {
+              homeworks = fetchHomework(int.parse(_id), _schoolId);
+            });
           });
         });
       });
@@ -76,10 +81,12 @@ class _TeacherHomeworkState extends State<TeacherHomework> {
     );
   }
 
-  Future<HomeworkList> fetchHomework(int id) async {
-    print(InfixApi.getHomeWorkListUrl(id));
-    final response = await http.get(Uri.parse(InfixApi.getHomeWorkListUrl(id)),headers: Utils.setHeader(_token.toString()));
-
+  Future<HomeworkList> fetchHomework(int id, String schoolId) async {
+    print(InfixApi.getHomeWorkListUrl(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getHomeWorkListUrl(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print('HOMEWORK $jsonData');

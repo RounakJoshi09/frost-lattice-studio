@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:infixedu/paymentGateway/FeePaymentMain.dart';
+import 'package:infixedu/paymentGateway/OnlinePayment.dart';
 import 'package:infixedu/utils/model/Fee.dart';
 import 'ScaleRoute.dart';
 
@@ -10,8 +11,8 @@ import 'ScaleRoute.dart';
 class FeesRow extends StatelessWidget {
   FeeElement fee;
   String id;
-
-  FeesRow(this.fee, this.id);
+  String schoolId;
+  FeesRow(this.fee, this.id, this.schoolId);
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +26,13 @@ class FeesRow extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
+                // Expanded(
+                //   child: Text(
+                //     fee.academic_id.toString(),
+                //     style: Theme.of(context).textTheme.headline5,
+                //     maxLines: 1,
+                //   ),
+                // ),
                 Expanded(
                   child: Text(
                     fee.feesName,
@@ -43,7 +51,9 @@ class FeesRow extends StatelessWidget {
                       textAlign: TextAlign.end,
                       style: Theme.of(context).textTheme.headline4.copyWith(
                           decoration: TextDecoration.underline,
-                          fontWeight: FontWeight.bold),
+                          fontWeight: FontWeight.bold,
+                          color: Color.fromARGB(237, 7, 21, 226),
+                          fontSize: 17),
                     ),
                   ),
                 ),
@@ -70,14 +80,14 @@ class FeesRow extends StatelessWidget {
                         ),
                         fee.dueDate == null
                             ? Text(
-                          'N/A',
-                          style: Theme.of(context).textTheme.headline4,
-                        )
+                                'N/A',
+                                style: Theme.of(context).textTheme.headline4,
+                              )
                             : Text(
-                          fee.dueDate.toLocal().toString(),
-                          maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
-                        ),
+                                fee.dueDate.toLocal().toString(),
+                                maxLines: 1,
+                                style: Theme.of(context).textTheme.headline4,
+                              ),
                       ],
                     ),
                   ),
@@ -142,7 +152,8 @@ class FeesRow extends StatelessWidget {
                           height: 10.0,
                         ),
                         Text(
-                          fee.currencySymbol.toString() + fee.balance.toString(),
+                          fee.currencySymbol.toString() +
+                              fee.balance.toString(),
                           maxLines: 1,
                           style: Theme.of(context).textTheme.headline4,
                         ),
@@ -236,10 +247,10 @@ class FeesRow extends StatelessWidget {
                                     height: 10.0,
                                   ),
                                   Text(
-                                    '\$' + fee.amount.toString(),
+                                    '₹' + fee.amount.toString(),
                                     maxLines: 1,
                                     style:
-                                    Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -263,10 +274,10 @@ class FeesRow extends StatelessWidget {
                                     fee.discountAmount == null
                                         ? 'N/A'
                                         : '${fee.currencySymbol.toString()}' +
-                                        fee.discountAmount.toString(),
+                                            fee.discountAmount.toString(),
                                     maxLines: 1,
                                     style:
-                                    Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -287,10 +298,10 @@ class FeesRow extends StatelessWidget {
                                     height: 10.0,
                                   ),
                                   Text(
-                                    '\$' + fee.fine.toString(),
+                                    '₹' + fee.fine.toString(),
                                     maxLines: 1,
                                     style:
-                                    Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -311,10 +322,10 @@ class FeesRow extends StatelessWidget {
                                     height: 10.0,
                                   ),
                                   Text(
-                                    '\$' + fee.paid.toString(),
+                                    '₹' + fee.paid.toString(),
                                     maxLines: 1,
                                     style:
-                                    Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -335,11 +346,11 @@ class FeesRow extends StatelessWidget {
                                     height: 10.0,
                                   ),
                                   Text(
-                                    '\$' + fee.balance.toString(),
+                                    '₹' + fee.balance.toString(),
                                     textAlign: TextAlign.center,
                                     maxLines: 1,
                                     style:
-                                    Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -349,37 +360,37 @@ class FeesRow extends StatelessWidget {
                       ),
                       fee.balance > 0
                           ? GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              ScaleRoute(
-                                  page: FeePaymentMain(fee, id)))
-                              .then((result) {
-                            Navigator.of(context).pop();
-                          });
-                        },
-                        child: Container(
-                          margin: EdgeInsets.only(top: 16.0, right: 16.0),
-                          decoration: BoxDecoration(
-                            color: Colors.blueAccent,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          alignment: Alignment.bottomRight,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: Center(
-                                child: Text(
-                                  'Payment',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headline6
-                                      .copyWith(
-                                      color: Colors.white,
-                                      fontSize: 16.0),
-                                )),
-                          ),
-                        ),
-                      )
+                              onTap: () {
+                                Navigator.push(
+                                        context,
+                                        ScaleRoute(
+                                            page: OnlinePayment(fee, id)))
+                                    .then((result) {
+                                  Navigator.of(context).pop();
+                                });
+                              },
+                              child: Container(
+                                margin: EdgeInsets.only(top: 16.0, right: 16.0),
+                                decoration: BoxDecoration(
+                                  color: Colors.blueAccent,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                alignment: Alignment.bottomRight,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Center(
+                                      child: Text(
+                                    'Payment',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headline6
+                                        .copyWith(
+                                            color: Colors.white,
+                                            fontSize: 16.0),
+                                  )),
+                                ),
+                              ),
+                            )
                           : Text(''),
                     ],
                   ),

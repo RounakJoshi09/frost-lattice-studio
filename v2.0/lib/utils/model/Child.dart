@@ -1,19 +1,26 @@
-class Child{
-
+class Child {
   dynamic id;
+  dynamic user_id;
   String photo;
   String name;
   dynamic roll;
   String className;
   String sectionName;
+  String schoolId;
 
-  Child({this.id, this.photo, this.name, this.roll, this.className,
-    this.sectionName});
+  Child(
+      {this.id,
+      this.user_id,
+      this.photo,
+      this.name,
+      this.roll,
+      this.className,
+      this.sectionName});
 
-
-  factory Child.fromJson(Map<String,dynamic> json){
+  factory Child.fromJson(Map<String, dynamic> json) {
     return Child(
-      id: json['user_id'],
+      id: json['id'],
+      user_id: json['user_id'],
       photo: json['student_photo'],
       name: json['student_name'],
       roll: json['roll_no'],
@@ -22,20 +29,17 @@ class Child{
     );
   }
 }
-class ChildList{
 
+class ChildList {
   List<Child> students;
 
   ChildList(this.students);
 
-  factory ChildList.fromJson(List<dynamic> json){
-
+  factory ChildList.fromJson(List<dynamic> json) {
     List<Child> studentlist = [];
 
     studentlist = json.map((i) => Child.fromJson(i)).toList();
 
     return ChildList(studentlist);
-
   }
-
 }

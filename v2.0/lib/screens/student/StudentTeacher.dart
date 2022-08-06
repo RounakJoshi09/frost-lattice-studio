@@ -22,7 +22,7 @@ class StudentTeacher extends StatefulWidget {
   String id;
   String token;
 
-  StudentTeacher({this.id,this.token});
+  StudentTeacher({this.id, this.token});
 
   @override
   _StudentTeacherState createState() => _StudentTeacherState();
@@ -35,14 +35,17 @@ class _StudentTeacherState extends State<StudentTeacher>
   dynamic perm = -1;
   AnimationController controller;
   Animation animation;
-
+  String _schoolId;
   @override
   void initState() {
     super.initState();
-    Utils.getStringValue('id').then((value) {
-      setState(() {
-        mId = widget.id != null ? int.parse(widget.id) : int.parse(value);
-        teachers = getAllTeacher(mId);
+    Utils.getStringValue('schoolId').then((value1) {
+      _schoolId = value1;
+      Utils.getStringValue('id').then((value) {
+        setState(() {
+          mId = widget.id != null ? int.parse(widget.id) : int.parse(value);
+          teachers = getAllTeacher(mId, _schoolId);
+        });
       });
     });
     controller =
@@ -78,7 +81,7 @@ class _StudentTeacherState extends State<StudentTeacher>
             future: teachers,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if(snapshot.data.teachers.length > 0){
+                if (snapshot.data.teachers.length > 0) {
                   About.phonePermission(widget.token).then((val) {
                     if (mounted) {
                       setState(() {
@@ -88,20 +91,20 @@ class _StudentTeacherState extends State<StudentTeacher>
                   });
                   return perm != -1
                       ? ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: snapshot.data.teachers.length,
-                    separatorBuilder: (context, index) {
-                      return Divider(
-                        thickness: 1.0,
-                      );
-                    },
-                    itemBuilder: (context, index) {
-                      return StudentTeacherRowLayout(
-                          snapshot.data.teachers[index], perm);
-                    },
-                  )
+                          shrinkWrap: true,
+                          itemCount: snapshot.data.teachers.length,
+                          separatorBuilder: (context, index) {
+                            return Divider(
+                              thickness: 1.0,
+                            );
+                          },
+                          itemBuilder: (context, index) {
+                            return StudentTeacherRowLayout(
+                                snapshot.data.teachers[index], perm);
+                          },
+                        )
                       : Container();
-                }else{
+                } else {
                   return Utils.noDataWidget();
                 }
               } else {
@@ -114,12 +117,16 @@ class _StudentTeacherState extends State<StudentTeacher>
     );
   }
 
-  Future<TeacherList> getAllTeacher(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentTeacherUrl(id)),headers: Utils.setHeader(widget.token.toString()));
-
+  Future<TeacherList> getAllTeacher(dynamic id, String schoolId) async {
+    print(InfixApi.getStudentTeacherUrl(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentTeacherUrl(id, schoolId)),
+        headers: Utils.setHeader(widget.token.toString()));
     print(response.statusCode);
+
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return TeacherList.fromJson(jsonData['data']['teacher_list']);
     } else {
       throw Exception('Failed to load');

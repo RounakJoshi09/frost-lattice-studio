@@ -30,11 +30,14 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
   Future<BookIssuedList> bookList;
 
   String _token;
-
+  String _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
+    });
+    Utils.getStringValue('schoolId').then((value) {
+      _schoolId = value;
     });
     super.initState();
   }
@@ -45,7 +48,8 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         bookList = getIssuedBooks(
-            widget.id != null ? int.parse(widget.id) : int.parse(value));
+            widget.id != null ? int.parse(widget.id) : int.parse(value),
+            _schoolId);
       });
     });
   }
@@ -66,7 +70,7 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
           future: bookList,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.bookIssues.length > 0){
+              if (snapshot.data.bookIssues.length > 0) {
                 return Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ListView.builder(
@@ -76,7 +80,7 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
                     },
                   ),
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -88,8 +92,11 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
     );
   }
 
-  Future<BookIssuedList> getIssuedBooks(int id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentIssuedBook(id)),headers: Utils.setHeader(_token.toString()));
+  Future<BookIssuedList> getIssuedBooks(int id, String schoolId) async {
+    print(InfixApi.getStudentIssuedBook(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentIssuedBook(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);

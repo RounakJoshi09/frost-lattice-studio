@@ -12,16 +12,26 @@ class Homework {
   dynamic sectionId;
   dynamic subjectId;
   String obtainedMarks;
+  String className;
+  String sectionName;
 
-  Homework(
-      {this.id,this.description,
-      this.subjectName,
-      this.homeworkDate,
-      this.submissionDate,
-      this.evaluationDate,
-      this.fileUrl,
-      this.status,
-      this.marks,this.classId,this.sectionId,this.subjectId,this.obtainedMarks});
+  Homework({
+    this.id,
+    this.description,
+    this.subjectName,
+    this.homeworkDate,
+    this.submissionDate,
+    this.evaluationDate,
+    this.fileUrl,
+    this.status,
+    this.marks,
+    this.classId,
+    this.sectionId,
+    this.subjectId,
+    this.obtainedMarks,
+    this.className,
+    this.sectionName,
+  });
 
   factory Homework.fromJson(Map<String, dynamic> json) {
     return Homework(
@@ -34,10 +44,12 @@ class Homework {
       fileUrl: json['file'],
       status: json['status'],
       marks: json['marks'],
-      obtainedMarks: json['obtained_marks'],
+      obtainedMarks: json['obtain_marks'],
       classId: json['class_id'],
       sectionId: json['section_id'],
       subjectId: json['subject_id'],
+      className: json['class_name'],
+      sectionName: json['section_name'],
     );
   }
 }

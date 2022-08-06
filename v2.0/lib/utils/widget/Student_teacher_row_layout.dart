@@ -37,11 +37,13 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
             SizedBox(
               width: 2,
             ),
-            Text(widget.teacher.teacherName,
-                style: Theme.of(context)
-                    .textTheme
-                    .headline4
-                    .copyWith(fontSize: ScreenUtil().setSp(18.0), fontWeight: FontWeight.w500)),
+            Text(
+                widget.teacher.teacherName != null
+                    ? widget.teacher.teacherName
+                    : "N/A",
+                style: Theme.of(context).textTheme.headline4.copyWith(
+                    fontSize: ScreenUtil().setSp(18.0),
+                    fontWeight: FontWeight.w500)),
           ],
         ),
       ),
@@ -69,7 +71,10 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
                     SizedBox(
                       width: 5,
                     ),
-                    Text(widget.teacher.teacherEmail,
+                    Text(
+                        widget.teacher.teacherEmail != null
+                            ? widget.teacher.teacherEmail
+                            : "N/A",
                         style: Theme.of(context)
                             .textTheme
                             .headline4
@@ -106,7 +111,8 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
                               style: Theme.of(context)
                                   .textTheme
                                   .headline4
-                                  .copyWith(fontSize: ScreenUtil().setSp(14.0))),
+                                  .copyWith(
+                                      fontSize: ScreenUtil().setSp(14.0))),
                         ],
                       ),
                     ),

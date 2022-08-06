@@ -1,13 +1,18 @@
 class Classes {
-  String name;
-  dynamic id;
+  String className;
+  dynamic classId;
+  String sectionName;
+  dynamic sectionId;
 
-  Classes({this.name, this.id});
+  Classes({this.className, this.classId, this.sectionName, this.sectionId});
 
   factory Classes.fromJson(Map<String, dynamic> json) {
     return Classes(
-        name: json['class_name'],
-        id: (json['class_id'] != null) ? json['class_id'] : json['id']);
+      className: json['class_name'],
+      classId: json['class_id'],
+      sectionName: json['section_name'],
+      sectionId: json['section_id'],
+    );
   }
 }
 

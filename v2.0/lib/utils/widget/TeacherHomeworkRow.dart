@@ -10,6 +10,7 @@ import 'package:dio/dio.dart';
 import 'package:file_utils/file_utils.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:infixedu/screens/teacher/homework/UpdateHomeworkScreen.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permissions_plugin/permissions_plugin.dart';
@@ -42,11 +43,14 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
 
   GlobalKey _globalKey = GlobalKey();
   String id;
-
+  dynamic schoolId;
   @override
   void initState() {
     Utils.getStringValue('id').then((value) {
       id = value;
+    });
+    Utils.getStringValue('schoolId').then((value) {
+      schoolId = value;
     });
     super.initState();
   }
@@ -64,6 +68,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                       classId: widget.homework.classId,
                       sectionId: widget.homework.sectionId,
                       homeworkId: widget.homework.id,
+                      schoolId: schoolId,
                     )));
           },
           child: Column(
@@ -80,15 +85,29 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                       maxLines: 1,
                     ),
                   ),
-                  Container(
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) => UploadHomeworkScreen(
+                                classId: widget.homework.classId,
+                                sectionId: widget.homework.sectionId,
+                                subjectId: widget.homework.subjectId,
+                                description: widget.homework.description,
+                                marks: widget.homework.marks,
+                                homeworkId: widget.homework.id,
+                                subjectName: widget.homework.subjectName,
+                                homeworkDate: widget.homework.homeworkDate,
+                                submissionDate: widget.homework.submissionDate,
+                              )));
+                    },
                     child: Text(
-                      'Evaluation',
+                      'Update',
                       textAlign: TextAlign.end,
                       style: Theme.of(context).textTheme.headline6.copyWith(
                           color: Colors.deepPurpleAccent,
                           decoration: TextDecoration.underline),
                     ),
-                  ),
+                  )
                 ],
               ),
               Padding(
@@ -137,7 +156,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           ),
                           Text(
                             widget.homework.submissionDate == null
-                                ? 'not assigned'
+                                ? 'N/A'
                                 : widget.homework.submissionDate,
                             maxLines: 1,
                             style: Theme.of(context).textTheme.headline4,
@@ -162,7 +181,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           ),
                           Text(
                             widget.homework.evaluationDate == null
-                                ? 'not assigned'
+                                ? 'N/A'
                                 : widget.homework.evaluationDate,
                             maxLines: 1,
                             style: Theme.of(context).textTheme.headline4,
@@ -191,6 +210,67 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                 : widget.homework.marks.toString(),
                             maxLines: 1,
                             style: Theme.of(context).textTheme.headline4,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 5.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            'Class',
+                            maxLines: 1,
+                            style: Theme.of(context)
+                                .textTheme
+                                .headline4
+                                .copyWith(fontWeight: FontWeight.w500),
+                          ),
+                          SizedBox(
+                            height: 10.0,
+                          ),
+                          Text(
+                            widget.homework.className == null
+                                ? 'N/A'
+                                : widget.homework.className,
+                            maxLines: 1,
+                            style: Theme.of(context)
+                                .textTheme
+                                .subtitle2
+                                .copyWith(fontWeight: FontWeight.w500),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            'Section',
+                            maxLines: 1,
+                            style: Theme.of(context)
+                                .textTheme
+                                .headline4
+                                .copyWith(fontWeight: FontWeight.w500),
+                          ),
+                          SizedBox(
+                            height: 10.0,
+                          ),
+                          Text(
+                            widget.homework.sectionName == null
+                                ? 'N/A'
+                                : widget.homework.sectionName,
+                            maxLines: 1,
+                            style: Theme.of(context).textTheme.subtitle2,
                           ),
                         ],
                       ),
@@ -320,7 +400,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                   ),
                                   Text(
                                     widget.homework.evaluationDate == null
-                                        ? 'not assigned'
+                                        ? 'N/A'
                                         : widget.homework.evaluationDate,
                                     maxLines: 1,
                                     style:

@@ -16,6 +16,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
+import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/utils/model/ReceivedSms.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -81,7 +82,7 @@ class _HomeState extends State<Home> {
   String _password;
   String _rule;
   String _id;
-  String schoolId;
+  String _schoolId;
   String isAdministrator;
   var _titles;
   var _images;
@@ -114,7 +115,7 @@ class _HomeState extends State<Home> {
       _password = value;
     });
     Utils.getStringValue('schoolId').then((value) {
-      schoolId = value;
+      _schoolId = value;
     });
     Utils.getStringValue('rule').then((value) {
       _rule = value;
@@ -207,16 +208,17 @@ class _HomeState extends State<Home> {
 
       final receivedSms = receivedSmsFromJson(message.data['message']);
 
-      if(receivedSms.phoneNumber == null){
+      if (receivedSms.phoneNumber == null) {
         if (message.notification != null) {
-          print('Message also contained a notification: ${message.notification}');
+          print(
+              'Message also contained a notification: ${message.notification}');
           if (mounted) {
             EdgeAlert.show(
               context,
               title: message.notification.title,
               description: message.notification.body,
               gravity: EdgeAlert.TOP,
-              backgroundColor: Colors.deepPurple,
+              backgroundColor: Color.fromARGB(255, 179, 7, 7),
               icon: Icons.notifications_active,
               duration: 5,
             );
@@ -238,7 +240,6 @@ class _HomeState extends State<Home> {
               ));
         }
       }
-
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
@@ -254,7 +255,7 @@ class _HomeState extends State<Home> {
             title: message.notification.title,
             description: message.notification.body,
             gravity: EdgeAlert.TOP,
-            backgroundColor: Colors.deepPurple,
+            backgroundColor: Color.fromARGB(255, 179, 7, 7),
             icon: Icons.notifications_active,
             duration: 5,
           );
@@ -268,12 +269,16 @@ class _HomeState extends State<Home> {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.deepPurple, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
+        // drawer: Drawer(
+        //   child: Column(children: [Text('Hare Krsna')]),
+        // ),
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(60.h),
           child: AppBar(
@@ -284,8 +289,9 @@ class _HomeState extends State<Home> {
                 image: DecorationImage(
                   image: AssetImage(AppConfig.appToolbarBackground),
                   fit: BoxFit.fill,
+                  opacity: 0.05,
                 ),
-                color: Colors.deepPurple,
+                color: Color.fromARGB(255, 255, 190, 0),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -296,7 +302,9 @@ class _HomeState extends State<Home> {
                     padding: const EdgeInsets.all(16.0),
                     child: Image.asset(
                       AppConfig.appLogo,
-                      width: ScreenUtil().setWidth(65.0),
+                      width: ScreenUtil().setWidth(100.0),
+                      height: ScreenUtil().setHeight(60.0),
+                      fit: BoxFit.fitWidth,
                     ),
                   ),
                   Expanded(child: Container()),
@@ -338,11 +346,12 @@ class _HomeState extends State<Home> {
                                             begin: Alignment.topCenter,
                                             end: Alignment.bottomCenter,
                                             colors: [
-                                              Colors.purpleAccent,
-                                              Colors.deepPurpleAccent
+                                              Color.fromARGB(
+                                                  255, 255, 249, 161),
+                                              Colors.white
                                             ]),
-                                        borderRadius:
-                                            BorderRadius.all(Radius.circular(50)),
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(50)),
                                       ),
                                       child: Center(
                                         child: Text(
@@ -354,8 +363,9 @@ class _HomeState extends State<Home> {
                                               .textTheme
                                               .headline3
                                               .copyWith(
-                                                color: Colors.white,
-                                                fontSize: ScreenUtil().setSp(12),
+                                                color: Colors.black,
+                                                fontSize:
+                                                    ScreenUtil().setSp(12),
                                               ),
                                         ),
                                       ),
@@ -389,12 +399,12 @@ class _HomeState extends State<Home> {
                                           begin: Alignment.topCenter,
                                           end: Alignment.bottomCenter,
                                           colors: [
-                                            Colors.purpleAccent,
-                                            Colors.deepPurpleAccent
+                                            Color.fromARGB(255, 218, 136, 136),
+                                            Color.fromARGB(255, 179, 7, 7)
                                           ],
                                         ),
-                                        borderRadius:
-                                            BorderRadius.all(Radius.circular(50)),
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(50)),
                                       ),
                                       child: Center(
                                         child: Text(
@@ -404,7 +414,8 @@ class _HomeState extends State<Home> {
                                               .headline3
                                               .copyWith(
                                                 color: Colors.white,
-                                                fontSize: ScreenUtil().setSp(12),
+                                                fontSize:
+                                                    ScreenUtil().setSp(12),
                                               ),
                                         ),
                                       ),
@@ -423,9 +434,10 @@ class _HomeState extends State<Home> {
                     padding: const EdgeInsets.only(right: 10.0),
                     child: FutureBuilder(
                       future: Utils.getStringValue('email'),
-                      builder:
-                          (BuildContext context, AsyncSnapshot<String> snapshot) {
-                        return getProfileImage(context, _email, _password, _rule);
+                      builder: (BuildContext context,
+                          AsyncSnapshot<String> snapshot) {
+                        return getProfileImage(
+                            context, _email, _password, _rule);
                       },
                     ),
                   ),
@@ -436,45 +448,87 @@ class _HomeState extends State<Home> {
             elevation: 0.0,
           ),
         ),
-        body: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: GridView.builder(
-            itemCount: _titles.length,
-            gridDelegate:
-                SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3),
-            itemBuilder: (context, index) {
-              return CustomWidget(
-                index: index,
-                isSelected: currentSelectedIndex == index,
-                onSelect: () {
-                  setState(() {
-                    currentSelectedIndex = index;
-                    if (_rule == '2') {
-                      AppFunction.getDashboardPage(context, _titles[index],
-                          id: _id, token: _token);
-                    } else if (_rule == '4') {
-                      AppFunction.getTeacherDashboardPage(
-                          context, _titles[index], _id);
-                    } else if (_rule == '3') {
-                      AppFunction.getParentDashboardPage(
-                          context, _titles[index], _id);
-                    } else if (_rule == '1' || _rule == '5') {
-                      if (isAdministrator == 'yes') {
-                        AppFunction.getSaasAdminDashboardPage(
-                            context, _titles[index], _id);
-                      } else {
-                        AppFunction.getAdminDashboardPage(
-                            context, _titles[index], _id);
-                      }
-                    }
-                  });
-                },
-                headline: _titles[index],
-                icon: _images[index],
-              );
-            },
-          ),
-        ),
+        body: _rule == '3'
+            ? ChildListScreen(id: _id)
+            : Container(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: GridView.builder(
+                  itemCount: _titles.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3),
+                  itemBuilder: (context, index) {
+                    return CustomWidget(
+                      index: index,
+                      isSelected: currentSelectedIndex == index,
+                      onSelect: () {
+                        setState(() {
+                          currentSelectedIndex = index;
+                          if (_rule == '2') {
+                            AppFunction.getDashboardPage(
+                                context, _titles[index],
+                                id: _id, token: _token, schoolId: _schoolId);
+                          } else if (_rule == '4') {
+                            AppFunction.getTeacherDashboardPage(
+                                context, _titles[index], _id, _schoolId);
+                          } else if (_rule == '3') {
+                            AppFunction.getParentDashboardPage(
+                                context, _titles[index], _id);
+                          } else if (_rule == '1' || _rule == '5') {
+                            if (isAdministrator == 'yes') {
+                              AppFunction.getSaasAdminDashboardPage(
+                                  context, _titles[index], _id);
+                            } else {
+                              AppFunction.getAdminDashboardPage(
+                                  context, _titles[index], _id);
+                            }
+                          }
+                        });
+                      },
+                      headline: _titles[index],
+                      icon: _images[index],
+                    );
+                  },
+                ),
+              ),
+        // body: Container(
+        //   padding: EdgeInsets.symmetric(horizontal: 20),
+        //   child: GridView.builder(
+        //     itemCount: _titles.length,
+        //     gridDelegate:
+        //         SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3),
+        //     itemBuilder: (context, index) {
+        //       return CustomWidget(
+        //         index: index,
+        //         isSelected: currentSelectedIndex == index,
+        //         onSelect: () {
+        //           setState(() {
+        //             currentSelectedIndex = index;
+        //             if (_rule == '2') {
+        //               AppFunction.getDashboardPage(context, _titles[index],
+        //                   id: _id, token: _token, schoolId: _schoolId);
+        //             } else if (_rule == '4') {
+        //               AppFunction.getTeacherDashboardPage(
+        //                   context, _titles[index], _id, _schoolId);
+        //             } else if (_rule == '3') {
+        //               AppFunction.getParentDashboardPage(
+        //                   context, _titles[index], _id);
+        //             } else if (_rule == '1' || _rule == '5') {
+        //               if (isAdministrator == 'yes') {
+        //                 AppFunction.getSaasAdminDashboardPage(
+        //                     context, _titles[index], _id);
+        //               } else {
+        //                 AppFunction.getAdminDashboardPage(
+        //                     context, _titles[index], _id);
+        //               }
+        //             }
+        //           });
+        //         },
+        //         headline: _titles[index],
+        //         icon: _images[index],
+        //       );
+        //     },
+        //   ),
+        // ),
       ),
     );
   }
@@ -497,7 +551,7 @@ class _HomeState extends State<Home> {
                   decoration:
                       BoxDecoration(shape: BoxShape.rectangle, boxShadow: [
                     BoxShadow(
-                      color: Colors.deepPurple,
+                      color: Color.fromARGB(255, 179, 7, 7),
                       blurRadius: 20.0,
                     ),
                   ]),
@@ -546,8 +600,10 @@ class _HomeState extends State<Home> {
                                                       end: Alignment
                                                           .bottomCenter,
                                                       colors: [
-                                                        Colors.purpleAccent,
-                                                        Colors.deepPurpleAccent
+                                                        Color.fromARGB(
+                                                            255, 218, 136, 136),
+                                                        Color.fromARGB(
+                                                            255, 179, 7, 7)
                                                       ]),
                                                   borderRadius:
                                                       BorderRadius.circular(
@@ -616,7 +672,8 @@ class _HomeState extends State<Home> {
                                                 children: [
                                                   Icon(
                                                     FontAwesomeIcons.solidBell,
-                                                    color: Colors.deepPurple,
+                                                    color: Color.fromARGB(
+                                                        255, 179, 7, 7),
                                                     size:
                                                         ScreenUtil().setSp(15),
                                                   ),
@@ -707,7 +764,7 @@ class _HomeState extends State<Home> {
                                             ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        primary: Colors.deepPurple,
+                                        primary: Color.fromARGB(255, 179, 7, 7),
                                       ),
                                     ),
                                   ],
@@ -731,25 +788,25 @@ class _HomeState extends State<Home> {
 
   showAlertDialog(BuildContext context) {
     Widget cancelButton = TextButton(
-      child: Text("Cancel",style: Theme.of(context)
-          .textTheme
-          .headline5
-          .copyWith(
-        fontSize: ScreenUtil().setSp(12),
-        color: Colors.red,
-      ),),
+      child: Text(
+        "Cancel",
+        style: Theme.of(context).textTheme.headline5.copyWith(
+              fontSize: ScreenUtil().setSp(12),
+              color: Colors.red,
+            ),
+      ),
       onPressed: () {
         Navigator.of(context).pop();
       },
     );
     Widget yesButton = TextButton(
-      child: Text("Yes",style: Theme.of(context)
-          .textTheme
-          .headline5
-          .copyWith(
-        fontSize: ScreenUtil().setSp(12),
-        color: Colors.green,
-      ),),
+      child: Text(
+        "Yes",
+        style: Theme.of(context).textTheme.headline5.copyWith(
+              fontSize: ScreenUtil().setSp(12),
+              color: Colors.green,
+            ),
+      ),
       onPressed: () async {
         Utils.clearAllValue();
         Utils.saveIntValue('locale', rtlValue);
@@ -899,7 +956,7 @@ class _HomeState extends State<Home> {
                       //color: const Color(0xFF66BB6A),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.deepPurple.shade300,
+                          color: Color.fromARGB(255, 175, 88, 54),
                           blurRadius: 20.0,
                         ),
                       ]),
@@ -981,7 +1038,8 @@ class _HomeState extends State<Home> {
                   ),
                   placeholder: (context, url) => CupertinoActivityIndicator(),
                   errorWidget: (context, url, error) => CachedNetworkImage(
-                    imageUrl: InfixApi.root + 'public/uploads/staff/demo/staff.jpg',
+                    imageUrl:
+                        InfixApi.root + 'public/uploads/staff/demo/staff.jpg',
                     imageBuilder: (context, imageProvider) => Container(
                       decoration: BoxDecoration(
                         image: DecorationImage(
@@ -1085,6 +1143,7 @@ class _HomeState extends State<Home> {
 
   void sendTokenToServer(String token) async {
     print('Send token: $token');
+    print('id:$_id');
     final response = await http.get(Uri.parse(InfixApi.setToken(_id, token)),
         headers: Utils.setHeader(_token));
 

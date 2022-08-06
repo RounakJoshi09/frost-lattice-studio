@@ -22,18 +22,18 @@ import 'package:infixedu/utils/widget/Line.dart';
 // ignore: must_be_immutable
 class LeaveListStudent extends StatefulWidget {
   String id;
-
-  LeaveListStudent({this.id});
+  String schoolId;
+  LeaveListStudent({this.id, this.schoolId});
 
   @override
-  _LeaveListStudentState createState() => _LeaveListStudentState();
+  _LeaveListStudentState createState() => _LeaveListStudentState(schoolId);
 }
 
 class _LeaveListStudentState extends State<LeaveListStudent> {
   var id;
 
   String _token;
-
+  String _schoolId;
   Future myLeaves;
   Future pendingLeaves;
   Future approvedLeaves;
@@ -42,30 +42,41 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
   var progress = "Download";
 
   var received;
-
+  _LeaveListStudentState(_schoolId);
   // final _globalKey = GlobalKey();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    Utils.getStringValue('token').then((value) {
+    Utils.getStringValue('schoolId').then((value) {
       setState(() {
-        _token = value;
+        _schoolId = value;
       });
-      Utils.getStringValue('id').then((value) {
+      Utils.getStringValue('token').then((value) {
         setState(() {
-          myLeaves = getMyLeaves(
-              widget.id != null ? int.parse(widget.id) : int.parse(value));
-          pendingLeaves = getPendingLeaves(
-              widget.id != null ? int.parse(widget.id) : int.parse(value));
-          approvedLeaves = getApprovedLeaves(
-              widget.id != null ? int.parse(widget.id) : int.parse(value));
-          rejectedLeaves = getRejectedLeaves(
-              widget.id != null ? int.parse(widget.id) : int.parse(value));
+          _token = value;
+        });
+        Utils.getStringValue('id').then((value) {
+          setState(() {
+            myLeaves = getMyLeaves(
+                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                _schoolId);
+            pendingLeaves = getPendingLeaves(
+                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                _schoolId);
+            approvedLeaves = getApprovedLeaves(
+                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                _schoolId);
+            rejectedLeaves = getRejectedLeaves(
+                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                _schoolId);
+          });
         });
       });
     });
+
+    //  print("didChangeDependencies $_schoolId");
   }
 
   static const List<Tab> tabs = <Tab>[
@@ -500,8 +511,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                           children: <Widget>[
                             Expanded(
                               child: Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
                                     'Leave To',
@@ -509,8 +519,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .headline4
-                                        .copyWith(
-                                        fontWeight: FontWeight.w500),
+                                        .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
@@ -518,17 +527,15 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.leaveTo,
                                     maxLines: 1,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline4,
+                                    style:
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
                             ),
                             Expanded(
                               child: Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
                                     'Apply Date',
@@ -536,8 +543,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .headline4
-                                        .copyWith(
-                                        fontWeight: FontWeight.w500),
+                                        .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
@@ -545,9 +551,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.applyDate,
                                     maxLines: 1,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline4,
+                                    style:
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -561,8 +566,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                           children: <Widget>[
                             Expanded(
                               child: Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
                                     'Leave Type',
@@ -570,8 +574,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .headline4
-                                        .copyWith(
-                                        fontWeight: FontWeight.w500),
+                                        .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
@@ -579,17 +582,15 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.type,
                                     maxLines: 1,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline4,
+                                    style:
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
                             ),
                             Expanded(
                               child: Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
                                     'Leave From',
@@ -597,8 +598,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .headline4
-                                        .copyWith(
-                                        fontWeight: FontWeight.w500),
+                                        .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
@@ -606,9 +606,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.leaveFrom,
                                     maxLines: 1,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline4,
+                                    style:
+                                        Theme.of(context).textTheme.headline4,
                                   ),
                                 ],
                               ),
@@ -620,44 +619,44 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                       data.file == null || data.file == ''
                           ? Container()
                           : GestureDetector(
-                        onTap: () {
-                          PermissionCheck().checkPermissions(context);
-                          showDialog<void>(
-                            barrierDismissible: true,
-                            context: context,
-                            builder: (BuildContext context) {
-                              return DownloadDialog(
-                                file: data.file,
-                                title: data.reason,
-                              );
-                            },
-                          );
-                        },
-                        child: Row(
-                          children: [
-                            Text(
-                              'Attached File: ',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headline4
-                                  .copyWith(fontSize: 16),
+                              onTap: () {
+                                PermissionCheck().checkPermissions(context);
+                                showDialog<void>(
+                                  barrierDismissible: true,
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return DownloadDialog(
+                                      file: data.file,
+                                      title: data.reason,
+                                    );
+                                  },
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Text(
+                                    'Attached File: ',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headline4
+                                        .copyWith(fontSize: 16),
+                                  ),
+                                  SizedBox(
+                                    width: 5,
+                                  ),
+                                  Text(
+                                    'Download',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headline4
+                                        .copyWith(
+                                            decoration:
+                                                TextDecoration.underline,
+                                            fontSize: 16),
+                                  ),
+                                ],
+                              ),
                             ),
-                            SizedBox(
-                              width: 5,
-                            ),
-                            Text(
-                              'Download',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headline4
-                                  .copyWith(
-                                  decoration:
-                                  TextDecoration.underline,
-                                  fontSize: 16),
-                            ),
-                          ],
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -669,22 +668,30 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
     );
   }
 
-  Future<StudentMyLeavesList> getMyLeaves(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.studentApplyLeave(id)),
+  Future<StudentMyLeavesList> getMyLeaves(var id, var schoolId) async {
+    print(InfixApi.studentApplyLeave(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.studentApplyLeave(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return StudentMyLeavesList.fromJson(jsonData['data']['my_leaves']);
     } else {
       throw Exception('Failed to load');
     }
   }
 
-  Future<LeaveAdminList> getApprovedLeaves(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.approvedLeaves(id)),
+  Future<LeaveAdminList> getApprovedLeaves(var id, var schoolId) async {
+    print(InfixApi.approvedLeaves(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.approvedLeaves(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       print(jsonData['data']['aprrove_request']);
       return LeaveAdminList.fromJson(jsonData['data']['aprrove_request']);
     } else {
@@ -692,9 +699,12 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
     }
   }
 
-  Future<LeaveAdminList> getPendingLeaves(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.pendingLeaves(id)),
+  Future<LeaveAdminList> getPendingLeaves(var id, var schoolId) async {
+    print(InfixApi.pendingLeaves(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.pendingLeaves(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData['data']['pending_leaves']);
@@ -704,9 +714,12 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
     }
   }
 
-  Future<LeaveAdminList> getRejectedLeaves(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.rejectedLeaves(id)),
+  Future<LeaveAdminList> getRejectedLeaves(var id, var schoolId) async {
+    print(InfixApi.rejectedLeaves(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.rejectedLeaves(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData['data']['rejected_request']);

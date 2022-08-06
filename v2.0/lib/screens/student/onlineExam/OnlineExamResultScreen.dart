@@ -19,11 +19,13 @@ import 'package:infixedu/utils/widget/OnlineExamResultRow.dart';
 // ignore: must_be_immutable
 class OnlineExamResultScreen extends StatefulWidget {
   var id;
+  var schoolId;
 
-  OnlineExamResultScreen({this.id});
+  OnlineExamResultScreen({this.id, this.schoolId});
 
   @override
-  _OnlineExamResultScreenState createState() => _OnlineExamResultScreenState();
+  _OnlineExamResultScreenState createState() =>
+      _OnlineExamResultScreenState(schoolId: schoolId);
 }
 
 class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
@@ -33,7 +35,8 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
   var _selected;
   Future<OnlineExamNameList> exams;
   String _token;
-
+  String schoolId;
+  _OnlineExamResultScreenState({this.schoolId});
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -48,11 +51,11 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         id = widget.id != null ? widget.id : value;
-        exams = getAllOnlineExam(id);
+        exams = getAllOnlineExam(id, schoolId);
         exams.then((val) {
-          _selected = val.names.length !=0 ? val.names[0].title: '';
-          code = val.names.length !=0 ? val.names[0].id: 0;
-          results = getAllOnlineExamResult(id, code);
+          _selected = val.names.length != 0 ? val.names[0].title : '';
+          code = val.names.length != 0 ? val.names[0].id : 0;
+          results = getAllOnlineExamResult(id, code, schoolId);
         });
       });
     });
@@ -75,7 +78,7 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.names.length >0){
+              if (snapshot.data.names.length > 0) {
                 return Column(
                   children: <Widget>[
                     getDropdown(snapshot.data.names),
@@ -85,7 +88,7 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
                     Expanded(child: getExamResultList())
                   ],
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -107,10 +110,13 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
         items: names.map((item) {
           return DropdownMenuItem<String>(
             value: item.title,
-            child: Text(item.title,style: Theme.of(context)
-                .textTheme
-                .headline4
-                .copyWith(fontWeight: FontWeight.w500),),
+            child: Text(
+              item.title,
+              style: Theme.of(context)
+                  .textTheme
+                  .headline4
+                  .copyWith(fontWeight: FontWeight.w500),
+            ),
           );
         }).toList(),
         style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
@@ -122,7 +128,7 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
 
             debugPrint('User select $code');
 
-            results = getAllOnlineExamResult(id, code);
+            results = getAllOnlineExamResult(id, code, schoolId);
 
             getExamResultList();
           });
@@ -132,23 +138,32 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
     );
   }
 
-  Future<OnlineExamResultList> getAllOnlineExamResult(var id, dynamic code) async {
-    final response =
-        await http.get(Uri.parse(InfixApi.getStudentOnlineActiveExamResult(id, code)),headers: Utils.setHeader(_token.toString()));
+  Future<OnlineExamResultList> getAllOnlineExamResult(
+      var id, dynamic code, String schoolId) async {
+    print(InfixApi.getStudentOnlineActiveExamResult(id, code, schoolId));
+    final response = await http.get(
+        Uri.parse(
+            InfixApi.getStudentOnlineActiveExamResult(id, code, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return OnlineExamResultList.fromJson(jsonData['data']['exam_result']);
     } else {
       throw Exception('Failed to load');
     }
   }
 
-  Future<OnlineExamNameList> getAllOnlineExam(var id) async {
-    final response =
-        await http.get(Uri.parse(InfixApi.getStudentOnlineActiveExamName(id)),headers: Utils.setHeader(_token.toString()));
-
+  Future<OnlineExamNameList> getAllOnlineExam(var id, var schoolId) async {
+    print(InfixApi.getStudentOnlineActiveExamName(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentOnlineActiveExamName(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return OnlineExamNameList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');

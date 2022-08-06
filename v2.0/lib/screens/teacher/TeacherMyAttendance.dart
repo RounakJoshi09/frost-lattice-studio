@@ -27,6 +27,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
   Future<StudentAttendanceList> attendances;
   int id;
   String _token;
+  dynamic schoolId;
 
   @override
   void didChangeDependencies() {
@@ -35,10 +36,14 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
       setState(() {
         _token = value;
         Utils.getStringValue('id').then((value) {
-          setState(() {
-            id = int.parse(value);
-            DateTime date = DateTime.now();
-            attendances = getTeacherAttendance(id, date.month, date.year);
+          id = int.parse(value);
+          Utils.getStringValue('schoolId').then((value) {
+            setState(() {
+              schoolId = int.parse(value);
+              DateTime date = DateTime.now();
+              attendances =
+                  getTeacherAttendance(id, date.month, date.year, schoolId);
+            });
           });
         });
       });
@@ -71,8 +76,8 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                 },
                 onCalendarChanged: (DateTime date) {
                   setState(() {
-                    attendances =
-                        getTeacherAttendance(id, date.month, date.year);
+                    attendances = getTeacherAttendance(
+                        id, date.month, date.year, schoolId);
                   });
                 },
                 weekendTextStyle: Theme.of(context).textTheme.headline6,
@@ -241,15 +246,17 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
   }
 
   Future<StudentAttendanceList> getTeacherAttendance(
-      int id, int month, int year) async {
+      int id, int month, int year, dynamic schoolId) async {
     debugPrint('call');
+    InfixApi.getTeacherAttendence(id, month, year, schoolId);
+    final response = await http.get(
+        Uri.parse(InfixApi.getTeacherAttendence(id, month, year, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
-    final response =
-        await http.get(Uri.parse(InfixApi.getTeacherAttendence(id, month, year)),headers: Utils.setHeader(_token.toString()));
-
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
+      print(jsonData);
       return StudentAttendanceList.fromJson(jsonData['data']['attendances']);
     } else {
       throw Exception('Failed to load');

@@ -25,15 +25,16 @@ import 'package:infixedu/utils/model/LeaveType.dart';
 // ignore: must_be_immutable
 class LeaveStudentApply extends StatefulWidget {
   String id;
-
-  LeaveStudentApply(this.id);
+  String schoolId;
+  LeaveStudentApply(this.id, this.schoolId);
 
   @override
-  _LeaveStudentApplyState createState() => _LeaveStudentApplyState();
+  _LeaveStudentApplyState createState() => _LeaveStudentApplyState(schoolId);
 }
 
 class _LeaveStudentApplyState extends State<LeaveStudentApply> {
   var _id;
+  var _schoolId;
   String applyDate;
   String fromDate;
   String toDate;
@@ -54,29 +55,32 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
   bool leaveAvailable = false;
 
   String _token;
-
+  _LeaveStudentApplyState(_schoolId);
   @override
   void initState() {
     super.initState();
-    Utils.getStringValue('token').then((value) {
-      setState(() {
-        _token = value;
-        Utils.getStringValue('id').then((value) {
-          setState(() {
-            _id = widget.id != null ? int.parse(widget.id) : int.parse(value);
-            date = DateTime.now();
-            initDateTime =
-                '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-            _dateTime = DateTime.parse(initDateTime);
-            leaves = getAllLeaveType(_id);
-            leaves.then((value) {
-              setState(() {
-                if (value.types.length > 0) {
-                  leaveAvailable = true;
-                  leaveId = value.types.length != 0 ? value.types[0].id : 0;
-                  leaveType =
-                      value.types.length != 0 ? value.types[0].type : '';
-                }
+    Utils.getStringValue('schoolId').then((value1) {
+      _schoolId = value1;
+      Utils.getStringValue('token').then((value) {
+        setState(() {
+          _token = value;
+          Utils.getStringValue('id').then((value) {
+            setState(() {
+              _id = widget.id != null ? int.parse(widget.id) : int.parse(value);
+              date = DateTime.now();
+              initDateTime =
+                  '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+              _dateTime = DateTime.parse(initDateTime);
+              leaves = getAllLeaveType(_id, _schoolId);
+              leaves.then((value) {
+                setState(() {
+                  if (value.types.length > 0) {
+                    leaveAvailable = true;
+                    leaveId = value.types.length != 0 ? value.types[0].id : 0;
+                    leaveType =
+                        value.types.length != 0 ? value.types[0].type : '';
+                  }
+                });
               });
             });
           });
@@ -484,11 +488,15 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
     return code;
   }
 
-  Future<LeaveList> getAllLeaveType(id) async {
-    final response = await http.get(Uri.parse(InfixApi.userLeaveType(id)),
+  Future<LeaveList> getAllLeaveType(id, schoolId) async {
+    print(InfixApi.userLeaveType(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.userLeaveType(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return LeaveList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');

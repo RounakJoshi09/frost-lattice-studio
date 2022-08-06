@@ -35,7 +35,8 @@ class _SettingScreenState extends State<SettingScreen> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -45,20 +46,20 @@ class _SettingScreenState extends State<SettingScreen> {
         key: _scaffold,
         body: ListView(
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.all(5.0),
-              child: Card(
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 10.0),
-                  child: toggleButton(context),
-                ),
-                elevation: 5.0,
-              ),
-            ),
-            BottomLine(),
+            // Padding(
+            //   padding: const EdgeInsets.all(5.0),
+            //   child: Card(
+            //     child: Padding(
+            //       padding: EdgeInsets.only(bottom: 10.0),
+            //       child: toggleButton(context),
+            //     ),
+            //     elevation: 5.0,
+            //   ),
+            // ),
+            // BottomLine(),
             ListTile(
               leading: CircleAvatar(
-                backgroundColor: Colors.deepPurpleAccent,
+                backgroundColor: Color.fromARGB(255, 255, 190, 0),
                 child: Icon(
                   Icons.language,
                   color: Colors.white,
@@ -75,7 +76,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 },
                 child: Container(
                     decoration: BoxDecoration(
-                        color: Colors.redAccent,
+                        color: Color.fromARGB(255, 255, 190, 0),
                         borderRadius: BorderRadius.circular(8)),
                     child: Padding(
                       padding: const EdgeInsets.all(5.0),
@@ -97,66 +98,66 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-  Widget toggleButton(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.all(5.0),
-            child: Text(
-              'System Locale',
-              style: Theme.of(context).textTheme.headline5,
-            ),
-          ),
-          ToggleButtons(
-            borderColor: Colors.deepPurple,
-            fillColor: Colors.deepPurple.shade200,
-            borderWidth: 2,
-            selectedBorderColor: Colors.deepPurple,
-            selectedColor: Colors.white,
-            borderRadius: BorderRadius.circular(0),
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  'RTL',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontFamily: 'popins',
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  'LTL',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontFamily: 'popins',
-                  ),
-                ),
-              ),
-            ],
-            onPressed: (int index) {
-              setState(() {
-                Utils.saveIntValue('locale', index);
-                rebuildAllChildren(context);
-                for (int i = 0; i < isSelected.length; i++) {
-                  if (i == index) {
-                    isSelected[i] = true;
-                  } else {
-                    isSelected[i] = false;
-                  }
-                }
-              });
-            },
-            isSelected: isSelected,
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget toggleButton(BuildContext context) {
+  //   return Center(
+  //     child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //       children: <Widget>[
+  //         Padding(
+  //           padding: const EdgeInsets.all(5.0),
+  //           child: Text(
+  //             'System Locale',
+  //             style: Theme.of(context).textTheme.headline5,
+  //           ),
+  //         ),
+  //         ToggleButtons(
+  //           borderColor: Color.fromARGB(255, 255, 190, 0),
+  //           fillColor: Colors.deepPurple.shade200,
+  //           borderWidth: 2,
+  //           selectedBorderColor: Color.fromARGB(255, 255, 190, 0),
+  //           selectedColor: Colors.white,
+  //           borderRadius: BorderRadius.circular(0),
+  //           children: <Widget>[
+  //             Padding(
+  //               padding: const EdgeInsets.all(8.0),
+  //               child: Text(
+  //                 'RTL',
+  //                 style: TextStyle(
+  //                   fontSize: 16,
+  //                   fontFamily: 'popins',
+  //                 ),
+  //               ),
+  //             ),
+  //             Padding(
+  //               padding: const EdgeInsets.all(8.0),
+  //               child: Text(
+  //                 'LTL',
+  //                 style: TextStyle(
+  //                   fontSize: 16,
+  //                   fontFamily: 'popins',
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //           onPressed: (int index) {
+  //             setState(() {
+  //               Utils.saveIntValue('locale', index);
+  //               rebuildAllChildren(context);
+  //               for (int i = 0; i < isSelected.length; i++) {
+  //                 if (i == index) {
+  //                   isSelected[i] = true;
+  //                 } else {
+  //                   isSelected[i] = false;
+  //                 }
+  //               }
+  //             });
+  //           },
+  //           isSelected: isSelected,
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   showChangeLanguageAlert(BuildContext context) {
     showDialog<void>(

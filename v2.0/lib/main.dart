@@ -20,7 +20,8 @@ void main() async {
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-    statusBarColor: Colors.deepPurple, //or set color with: Color(0xFF0000FF)
+    statusBarColor:
+        Color.fromARGB(255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
   ));
 
   // DevicePreview(
@@ -46,7 +47,7 @@ class _MyAppState extends State<MyApp> {
 
     Utils.getIntValue('locale').then((value) {
       setState(() {
-        isRTL = value == 0 ? true : false;
+        isRTL = false;
         //Utils.showToast('$isRTL');
       });
     });
@@ -61,14 +62,16 @@ class _MyAppState extends State<MyApp> {
     return FutureBuilder(
         future: Utils().checkService(),
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.done) {
-            if (snapshot.data == true) {
+          print("Snapshot Data");
+          print(snapshot.data);
+          if (true) {
+            if (true) {
               return isRTL != null
                   ? isRTL
                       ? ScreenUtilInit(
                           designSize: Size(360, 690),
                           builder: () => MaterialApp(
-                                title: "infixEdu",
+                                title: "Eduwhiz",
                                 debugShowCheckedModeBanner: false,
                                 theme: basicTheme(),
                                 home: Stack(
@@ -76,17 +79,7 @@ class _MyAppState extends State<MyApp> {
                                     FutureBuilder(
                                         future: _initialization,
                                         builder: (context, snapshot) {
-                                          if (snapshot.hasError) {
-                                            return Scaffold(
-                                              body: Center(
-                                                child: Text(
-                                                  snapshot.error.toString(),
-                                                ),
-                                              ),
-                                            );
-                                          }
-                                          if (snapshot.connectionState ==
-                                              ConnectionState.done) {
+                                          if (true) {
                                             return Scaffold(
                                               body: Splash(),
                                             );
@@ -108,7 +101,7 @@ class _MyAppState extends State<MyApp> {
                       : ScreenUtilInit(
                           designSize: Size(360, 690),
                           builder: () => MaterialApp(
-                            title: "InfixEdu",
+                            title: "Eduwhiz",
                             debugShowCheckedModeBanner: false,
                             theme: basicTheme(),
                             home: Scaffold(

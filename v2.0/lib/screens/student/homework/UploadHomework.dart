@@ -162,15 +162,19 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                   filename: files[i].path));
                             }
                             // print(multipart);
+                            print("user_id ${widget.userID}");
+                            print("homework_id ${widget.homework.id}");
                             FormData formData = FormData.fromMap({
                               "user_id": widget.userID,
                               "homework_id": widget.homework.id,
-                              'files[]': multipart,
+                              'files': multipart,
                             });
 
                             Response response;
                             var dio = Dio();
-
+                            print(
+                              InfixApi.studentUploadHomework,
+                            );
                             response = await dio.post(
                               InfixApi.studentUploadHomework,
                               data: formData,

@@ -12,12 +12,12 @@ class LeaveStudentHome extends StatefulWidget {
   var _titles;
   var _images;
   var id;
-
-  LeaveStudentHome(this._titles, this._images, {this.id});
+  var schoolId;
+  LeaveStudentHome(this._titles, this._images, {this.id, this.schoolId});
 
   @override
   _LeaveStudentHomeState createState() =>
-      _LeaveStudentHomeState(_titles, _images, sId: id);
+      _LeaveStudentHomeState(_titles, _images, sId: id, schoolId: schoolId);
 }
 
 class _LeaveStudentHomeState extends State<LeaveStudentHome> {
@@ -26,8 +26,8 @@ class _LeaveStudentHomeState extends State<LeaveStudentHome> {
   var _titles;
   var _images;
   var sId;
-
-  _LeaveStudentHomeState(this._titles, this._images, {this.sId});
+  var schoolId;
+  _LeaveStudentHomeState(this._titles, this._images, {this.sId, this.schoolId});
 
   @override
   void initState() {
@@ -49,7 +49,7 @@ class _LeaveStudentHomeState extends State<LeaveStudentHome> {
         appBar: CustomAppBarWidget(title: 'Leave'),
         backgroundColor: Colors.white,
         body: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: GridView.builder(
             itemCount: _titles.length,
             gridDelegate:
@@ -61,9 +61,11 @@ class _LeaveStudentHomeState extends State<LeaveStudentHome> {
                 onSelect: () {
                   setState(() {
                     currentSelectedIndex = index;
+                    print("SCHOOL ID");
+                    print(schoolId);
                     AppFunction.getStudentLeaveDashboardPage(
                         context, _titles[index],
-                        id: sId);
+                        id: sId, schoolId: schoolId);
                   });
                 },
                 headline: _titles[index],

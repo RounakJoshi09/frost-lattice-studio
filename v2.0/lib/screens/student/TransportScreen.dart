@@ -33,9 +33,10 @@ class _TransportState extends State<TransportScreen> {
       setState(() {
         _token = value;
       });
-    })..then((value) {
-      transports = getAllTransport();
-    });
+    })
+      ..then((value) {
+        transports = getAllTransport();
+      });
   }
 
   @override
@@ -53,14 +54,14 @@ class _TransportState extends State<TransportScreen> {
             future: transports,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if(snapshot.data.transports.length > 0){
+                if (snapshot.data.transports.length > 0) {
                   return ListView.builder(
                     itemCount: snapshot.data.transports.length,
                     itemBuilder: (context, index) {
                       return TransportRow(snapshot.data.transports[index]);
                     },
                   );
-                }else{
+                } else {
                   return Utils.noDataWidget();
                 }
               } else {
@@ -74,12 +75,13 @@ class _TransportState extends State<TransportScreen> {
   }
 
   Future<TransportList> getAllTransport() async {
-
-    final response = await http.get(Uri.parse(InfixApi.studentTransportList),headers: Utils.setHeader(_token.toString()));
+    print(Uri.parse(InfixApi.studentTransportList));
+    final response = await http.get(Uri.parse(InfixApi.studentTransportList),
+        headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
+      print(jsonData);
       return TransportList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');

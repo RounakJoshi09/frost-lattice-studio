@@ -13,6 +13,9 @@ import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
+import 'package:infixedu/paymentGateway/OnlinePayment.dart';
+import 'package:infixedu/paymentGateway/RazorPay/RazorPayHome.dart';
+import 'package:infixedu/paymentGateway/paytm/PaytmHomeScreen.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -28,8 +31,8 @@ import 'package:infixedu/utils/widget/fees_payment_row_widget.dart';
 class FeePaymentMain extends StatefulWidget {
   final FeeElement fee;
   final String id;
-
-  FeePaymentMain(this.fee, this.id);
+  final String schoolId;
+  FeePaymentMain(this.fee, this.id, this.schoolId);
 
   @override
   _FeePaymentMainState createState() => _FeePaymentMainState();
@@ -40,6 +43,9 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
 
   @override
   void initState() {
+    // Utils.getStringValue('school_id').then((value) {
+    //   _schoolId = value;
+    // });
     Utils.getStringValue('email').then((value) {
       _email = value;
     });
@@ -67,8 +73,8 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
                 Navigator.push(
                     context,
                     ScaleRoute(
-                        page: BankOrCheque(
-                            widget.id, widget.fee, _email, 'Bank Payment')));
+                        page: BankOrCheque(widget.id, widget.fee, _email,
+                            'Bank Payment', widget.schoolId)));
               },
               child: Card(
                 elevation: 4.0,
@@ -96,11 +102,40 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
             ),
             GestureDetector(
               onTap: () {
+                Navigator.push(context,
+                    ScaleRoute(page: OnlinePayment(widget.fee, widget.id)));
+              },
+              child: Card(
+                elevation: 4.0,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(15),
+                  leading: CircleAvatar(
+                    radius: 25.0,
+                    backgroundColor: Colors.white,
+                    child: Container(
+                      width: ScreenUtil().setWidth(25),
+                      child: Image.asset(
+                        'assets/images/fees_icon.png',
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    'Online Payment',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headline5
+                        .copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
                 Navigator.push(
                     context,
                     ScaleRoute(
-                        page: BankOrCheque(
-                            widget.id, widget.fee, _email, 'Cheque Payment')));
+                        page: BankOrCheque(widget.id, widget.fee, _email,
+                            'Cheque Payment', widget.schoolId)));
               },
               child: Card(
                 elevation: 4.0,
@@ -139,8 +174,9 @@ class BankOrCheque extends StatefulWidget {
   String email;
   final String id;
   final String paymentType;
+  final String schoolId;
 
-  BankOrCheque(this.id, this.fee, this.email, this.paymentType);
+  BankOrCheque(this.id, this.fee, this.email, this.paymentType, this.schoolId);
 
   @override
   _BankOrChequeState createState() => _BankOrChequeState();
@@ -172,12 +208,12 @@ class _BankOrChequeState extends State<BankOrCheque> {
         bank = getBankList();
         bank.then((value) {
           _selectedBank =
-          value.banks.length != 0 ? value.banks[0].bankName : '';
+              value.banks.length != 0 ? value.banks[0].bankName : '';
           bankId = value.banks.length != 0 ? value.banks[0].id : 0;
           bankAccountName =
-          value.banks.length != 0 ? value.banks[0].accountName : '';
+              value.banks.length != 0 ? value.banks[0].accountName : '';
           bankAccountNumber =
-          value.banks.length != 0 ? value.banks[0].accountNumber : '';
+              value.banks.length != 0 ? value.banks[0].accountNumber : '';
           print(
               'Bank ID: $bankId, Bank Selected: $_selectedBank, Account Name: $bankAccountName, Account Name: $bankAccountNumber');
           if (widget.paymentType == "Bank Payment") {
@@ -196,7 +232,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
 
     _dateTime = DateTime.now();
     paymentDate =
-    '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+        '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
 
     super.initState();
   }
@@ -213,12 +249,14 @@ class _BankOrChequeState extends State<BankOrCheque> {
   }
 
   Future<BankList> getBankList() async {
+    print(Uri.parse(InfixApi.bankList));
     final response = await http.get(Uri.parse(InfixApi.bankList),
         headers: Utils.setHeader(_token.toString()));
 
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = json.decode(response.body);
+      print(jsonData);
       return BankList.fromJson(jsonData['data']['banks']);
     } else {
       throw Exception('Failed to load from api');
@@ -382,7 +420,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
         backgroundColor: Colors.white,
         body: SingleChildScrollView(
           child: FutureBuilder<UserDetails>(
-              future: fetchUserDetails(widget.id),
+              future: fetchUserDetails(widget.id, widget.schoolId),
               builder: (context, snapshot) {
                 if (snapshot.hasData) {
                   final user = snapshot.data;
@@ -398,78 +436,84 @@ class _BankOrChequeState extends State<BankOrCheque> {
                           // Utils.checkTextValue("CLASS",user.classId),
                           widget.paymentType == "Bank Payment"
                               ? FutureBuilder<BankList>(
-                              future: bank,
-                              builder: (context, snapshot) {
-                                print(snapshot.data);
-                                if (snapshot.hasData) {
-                                  return Container(
-                                    width:
-                                    MediaQuery.of(context).size.width,
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 10.0),
-                                    child: Column(
-                                      children: [
-                                        DropdownButton(
-                                          elevation: 0,
-                                          isExpanded: true,
-                                          items: snapshot.data.banks
-                                              .map((item) {
-                                            return DropdownMenuItem<String>(
-                                              value: item.bankName,
-                                              child: Padding(
-                                                padding:
-                                                const EdgeInsets.only(
-                                                    left: 8.0),
-                                                child: Text(item.bankName),
+                                  future: bank,
+                                  builder: (context, snapshot) {
+                                    print(snapshot.data);
+                                    if (snapshot.hasData) {
+                                      return Container(
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 10.0),
+                                        child: Column(
+                                          children: [
+                                            DropdownButton(
+                                              elevation: 0,
+                                              isExpanded: true,
+                                              items: snapshot.data.banks
+                                                  .map((item) {
+                                                return DropdownMenuItem<String>(
+                                                  value: item.bankName,
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 8.0),
+                                                    child: Text(item.bankName),
+                                                  ),
+                                                );
+                                              }).toList(),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .headline4
+                                                  .copyWith(fontSize: 15.0),
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  _selectedBank = value;
+                                                  bankId = getCode(
+                                                      snapshot.data.banks,
+                                                      value);
+                                                  bankAccountName =
+                                                      getBankAccountName(
+                                                          snapshot.data.banks,
+                                                          value);
+                                                  bankAccountNumber =
+                                                      getBankAccountNumber(
+                                                          snapshot.data.banks,
+                                                          value);
+                                                  debugPrint(
+                                                      'User select $bankId');
+                                                });
+                                              },
+                                              value: _selectedBank,
+                                            ),
+                                            ListTile(
+                                              contentPadding:
+                                                  EdgeInsets.only(left: 8),
+                                              title: Text(
+                                                bankAccountName,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .headline5
+                                                    .copyWith(fontSize: 14),
                                               ),
-                                            );
-                                          }).toList(),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline4
-                                              .copyWith(fontSize: 15.0),
-                                          onChanged: (value) {
-                                            setState(() {
-                                              _selectedBank = value;
-                                              bankId = getCode(
-                                                  snapshot.data.banks,
-                                                  value);
-                                              bankAccountName =
-                                                  getBankAccountName(
-                                                      snapshot.data.banks,
-                                                      value);
-                                              bankAccountNumber =
-                                                  getBankAccountNumber(
-                                                      snapshot.data.banks,
-                                                      value);
-                                              debugPrint(
-                                                  'User select $bankId');
-                                            });
-                                          },
-                                          value: _selectedBank,
+                                              subtitle: Text(
+                                                bankAccountNumber,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .headline5
+                                                    .copyWith(
+                                                        fontSize: 12,
+                                                        fontWeight:
+                                                            FontWeight.normal),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        ListTile(
-                                          contentPadding:
-                                          EdgeInsets.only(left: 8),
-                                          title: Text(
-                                            bankAccountName,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .headline5
-                                                .copyWith(fontSize: 14),
-                                          ),
-                                          subtitle: Text(bankAccountNumber,style: Theme.of(context)
-                                              .textTheme
-                                              .headline5
-                                              .copyWith(fontSize: 12,fontWeight: FontWeight.normal),),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                } else {
-                                  return Container();
-                                }
-                              })
+                                      );
+                                    } else {
+                                      return Container();
+                                    }
+                                  })
                               : Container(),
                           Padding(
                             padding: const EdgeInsets.all(10.0),
@@ -479,7 +523,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                               style: Theme.of(context).textTheme.headline6,
                               controller: amountController,
                               autovalidateMode:
-                              AutovalidateMode.onUserInteraction,
+                                  AutovalidateMode.onUserInteraction,
                               validator: (String value) {
                                 RegExp regExp = new RegExp(r'^[0-9]*$');
                                 if (value.isEmpty) {
@@ -492,7 +536,8 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                   return 'Please enter a number';
                                 }
                                 if (int.tryParse(value) >
-                                    int.tryParse(widget.fee.balance.toString())) {
+                                    int.tryParse(
+                                        widget.fee.balance.toString())) {
                                   return 'Amount must not greater than balance';
                                 }
                                 return null;
@@ -501,7 +546,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                 hintText: "Amount",
                                 labelText: "Amount",
                                 labelStyle:
-                                Theme.of(context).textTheme.headline4,
+                                    Theme.of(context).textTheme.headline4,
                                 errorStyle: TextStyle(
                                     color: Colors.pinkAccent, fontSize: 15.0),
                                 border: OutlineInputBorder(
@@ -521,7 +566,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                   border: Border.all(
                                       color: Colors.black.withOpacity(0.3)),
                                   borderRadius:
-                                  BorderRadius.all(Radius.circular(5.0)),
+                                      BorderRadius.all(Radius.circular(5.0)),
                                 ),
                                 padding: EdgeInsets.symmetric(vertical: 20.0),
                                 child: Row(
@@ -529,13 +574,13 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                     Expanded(
                                       child: Padding(
                                         padding:
-                                        const EdgeInsets.only(left: 8.0),
+                                            const EdgeInsets.only(left: 8.0),
                                         child: Text(
                                           _file == null
                                               ? widget.paymentType ==
-                                              "Bank Payment"
-                                              ? 'Select Bank payment slip'
-                                              : 'Select Cheque payment slip'
+                                                      "Bank Payment"
+                                                  ? 'Select Bank payment slip'
+                                                  : 'Select Cheque payment slip'
                                               : _file.path.split('/').last,
                                           style: Theme.of(context)
                                               .textTheme
@@ -551,9 +596,9 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                           .textTheme
                                           .headline4
                                           .copyWith(
-                                        decoration:
-                                        TextDecoration.underline,
-                                      ),
+                                            decoration:
+                                                TextDecoration.underline,
+                                          ),
                                     ),
                                     SizedBox(
                                       width: 10,
@@ -568,35 +613,35 @@ class _BankOrChequeState extends State<BankOrCheque> {
                           ),
                           bankAvailable
                               ? Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10.0, vertical: 10),
-                            child: GestureDetector(
-                              child: Container(
-                                alignment: Alignment.center,
-                                width: MediaQuery.of(context).size.width,
-                                height: 50.0,
-                                decoration: Utils.gradientBtnDecoration,
-                                child: Text(
-                                  "PAY",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headline5
-                                      .copyWith(color: Colors.white),
-                                ),
-                              ),
-                              onTap: () {
-                                submitPayment(context, user);
-                              },
-                            ),
-                          )
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10.0, vertical: 10),
+                                  child: GestureDetector(
+                                    child: Container(
+                                      alignment: Alignment.center,
+                                      width: MediaQuery.of(context).size.width,
+                                      height: 50.0,
+                                      decoration: Utils.gradientBtnDecoration,
+                                      child: Text(
+                                        "PAY",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headline5
+                                            .copyWith(color: Colors.white),
+                                      ),
+                                    ),
+                                    onTap: () {
+                                      submitPayment(context, user);
+                                    },
+                                  ),
+                                )
                               : Container(
-                            child: Text(
-                              "No Bank Available for payment. Please use a different payment method.",
-                              textAlign: TextAlign.center,
-                              style:
-                              Theme.of(context).textTheme.headline5,
-                            ),
-                          ),
+                                  child: Text(
+                                    "No Bank Available for payment. Please use a different payment method.",
+                                    textAlign: TextAlign.center,
+                                    style:
+                                        Theme.of(context).textTheme.headline5,
+                                  ),
+                                ),
                           SizedBox(
                             height: 20,
                           ),
@@ -604,8 +649,8 @@ class _BankOrChequeState extends State<BankOrCheque> {
                             padding: const EdgeInsets.all(8.0),
                             child: isResponse == true
                                 ? LinearProgressIndicator(
-                              backgroundColor: Colors.transparent,
-                            )
+                                    backgroundColor: Colors.transparent,
+                                  )
                                 : Text(''),
                           ),
                         ],
@@ -623,8 +668,9 @@ class _BankOrChequeState extends State<BankOrCheque> {
     );
   }
 
-  Future<UserDetails> fetchUserDetails(id) async {
-    final response = await http.get(Uri.parse(InfixApi.getChildren(id)),
+  Future<UserDetails> fetchUserDetails(id, schoolId) async {
+    final response = await http.get(
+        Uri.parse(InfixApi.getChildren(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {

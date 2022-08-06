@@ -26,9 +26,14 @@ class StudentListAttendance extends StatefulWidget {
   String url;
   String date;
   String token;
-
+  dynamic schoolId;
   StudentListAttendance(
-      {this.classCode, this.sectionCode, this.url, this.date, this.token});
+      {this.classCode,
+      this.sectionCode,
+      this.url,
+      this.date,
+      this.token,
+      this.schoolId});
 
   @override
   _StudentListAttendanceState createState() => _StudentListAttendanceState(
@@ -36,7 +41,8 @@ class StudentListAttendance extends StatefulWidget {
       sectionCode: sectionCode,
       date: date,
       url: url,
-      token: token);
+      token: token,
+      schoolId: schoolId);
 }
 
 class _StudentListAttendanceState extends State<StudentListAttendance> {
@@ -51,20 +57,68 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   GlobalKey _key = GlobalKey();
   String token;
   bool attendanceDone = false;
+  dynamic schoolId;
+  int present = 0;
+  int absentno = 0;
+  int halfDay = 0;
+  int lateno = 0;
+  int total = 0;
+  int marked = 0;
 
   Future<AttendanceList> newStudents;
 
   _StudentListAttendanceState(
-      {this.classCode, this.sectionCode, this.url, this.date, this.token});
+      {this.classCode,
+      this.sectionCode,
+      this.url,
+      this.date,
+      this.token,
+      this.schoolId});
+
+  @override
+  void initState() {
+    super.initState();
+    setState(() {
+      function.setZero();
+      // students = getAllStudent();
+      newStudents = getAttendance(schoolId);
+      newStudents.then((value) {
+        value.attendances.forEach((element) {
+          if (element.attendanceType == "P") {
+            function.addPresent();
+          } else if (element.attendanceType == "A") {
+            function.addAbsent();
+          } else if (element.attendanceType == "L") {
+            function.addLate();
+          } else if (element.attendanceType == "H") {
+            function.addhalfDay();
+          }
+        });
+        setState(() {
+          total = value.attendances.length;
+          present = function.getPresent();
+          absentno = function.getAbsent();
+          lateno = function.getLate();
+          halfDay = function.getHalfDay();
+          marked = present + absentno + lateno + halfDay;
+        });
+      });
+    });
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     print('STUDENT ATTENDANCE ${widget.date}');
+  }
+
+  void changeAttendStatus() {
     setState(() {
-      function.setZero();
-      // students = getAllStudent();
-      newStudents = getAttendance();
+      present = function.getPresent();
+      absentno = function.getAbsent();
+      lateno = function.getLate();
+      halfDay = function.getHalfDay();
+      marked = present + absentno + lateno + halfDay;
     });
   }
 
@@ -73,7 +127,8 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
 
     return Padding(
@@ -88,28 +143,43 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            attendanceDone == true ? Padding(
+            attendanceDone == true
+                ? Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Student attendance not done yet.",
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontSize: ScreenUtil().setSp(15)),
+                        ),
+                      ],
+                    ),
+                  )
+                : Container(),
+            Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Student attendance not done yet.",
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline4
-                        .copyWith(fontSize: ScreenUtil().setSp(15)),
-                  ),
-                  Text(
-                    "Select Present/Late/Absent/Halfday",
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline4
-                        .copyWith(fontSize: ScreenUtil().setSp(14)),
-                  ),
-                ],
+              child: Text(
+                "Total- $total | Marked - $marked",
+                style: Theme.of(context)
+                    .textTheme
+                    .headline4
+                    .copyWith(fontSize: ScreenUtil().setSp(16)),
               ),
-            ) : Container(),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                "Present - $present | Absent - $absentno | Late - $lateno | Halfday - $halfDay ",
+                style: Theme.of(context)
+                    .textTheme
+                    .headline4
+                    .copyWith(fontSize: ScreenUtil().setSp(16)),
+              ),
+            ),
             Expanded(
               child: FutureBuilder<AttendanceList>(
                 future: newStudents,
@@ -117,16 +187,24 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                   if (snapshot.hasData) {
                     totalStudent = snapshot.data.attendances.length;
                     print(totalStudent);
+                    snapshot.data.attendances.sort((a, b) {
+                      return a.name
+                          .toString()
+                          .toLowerCase()
+                          .compareTo(b.name.toString().toLowerCase());
+                    });
                     return ListView.builder(
                       itemCount: snapshot.data.attendances.length,
                       itemBuilder: (context, index) {
                         return StudentAttendanceRow(
-                          snapshot.data.attendances[index],
-                          classCode,
-                          sectionCode,
-                          date,
-                          token,
-                        );
+                            attendanceStudents:
+                                snapshot.data.attendances[index],
+                            mClass: classCode,
+                            mSection: sectionCode,
+                            date: date,
+                            token: token,
+                            schoolId: schoolId,
+                            changeAttenStatus: () => changeAttendStatus());
                       },
                     );
                   } else {
@@ -143,48 +221,51 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                 },
               ),
             ),
-            Center(
-              child: Padding(
-                padding: EdgeInsets.only(
-                    bottom: 15.0, left: 10.0, right: 10.0, top: 10.0),
-                child: GestureDetector(
-                  child: Container(
-                    alignment: Alignment.center,
-                    width: MediaQuery.of(context).size.width * 0.5,
-                    height: 50.0,
-                    decoration: Utils.gradientBtnDecoration,
-                    child: Text(
-                      "Set All Present",
-                      style: Theme.of(context)
-                          .textTheme
-                          .headline4
-                          .copyWith(color: Colors.white, fontSize: ScreenUtil().setSp(14)),
-                    ),
-                  ),
-                  onTap: () {
-                    showAlertDialog(context);
-                  },
-                ),
-              ),
-            )
+            // Center(
+            //   child: Padding(
+            //     padding: EdgeInsets.only(
+            //         bottom: 15.0, left: 10.0, right: 10.0, top: 10.0),
+            //     child: GestureDetector(
+            //       child: Container(
+            //         alignment: Alignment.center,
+            //         width: MediaQuery.of(context).size.width * 0.5,
+            //         height: 50.0,
+            //         decoration: Utils.gradientBtnDecoration,
+            //         child: Text(
+            //           "Set All Present",
+            //           style: Theme.of(context).textTheme.headline4.copyWith(
+            //               color: Colors.white,
+            //               fontSize: ScreenUtil().setSp(14)),
+            //         ),
+            //       ),
+            //       onTap: () {
+            //         showAlertDialog(context);
+            //       },
+            //     ),
+            //   ),
+            // )
           ],
         ),
       ),
     );
   }
 
-  Future<AttendanceList> getAttendance() async {
+  Future<AttendanceList> getAttendance(dynamic schoolId) async {
     // var response = await DefaultAssetBundle.of(context)
     //     .loadString("assets/images/response-attend.json");
 
-    print(InfixApi.attendanceCheck(widget.date, classCode, sectionCode));
-    final response = await http.get(Uri.parse(InfixApi.attendanceCheck(widget.date, classCode, sectionCode)),
+    print(InfixApi.attendanceCheck(
+        widget.date, classCode, sectionCode, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.attendanceCheck(
+            widget.date, classCode, sectionCode, schoolId)),
         headers: Utils.setHeader(token));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
-      print(jsonData['message']);
-      if(jsonData['message'] == 'Student attendance not done yet'){
+      print("Check Attendance");
+      print(jsonData);
+      if (jsonData['message'] == 'Student attendance not done yet') {
         setState(() {
           attendanceDone = true;
         });
@@ -197,14 +278,15 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   }
 
   void sentNotificationToSection() async {
-    final response = await http.get(Uri.parse(InfixApi.sentNotificationToSection(
-        'Attendance', 'Attendance sunmitted', '$classCode', '$sectionCode')));
+    final response = await http.get(Uri.parse(
+        InfixApi.sentNotificationToSection('Attendance', 'Attendance sunmitted',
+            '$classCode', '$sectionCode', '$schoolId')));
     if (response.statusCode == 200) {}
   }
 
   Future<StudentList> getAllStudent() async {
-    final response =
-        await http.get(Uri.parse(url), headers: Utils.setHeader(token.toString()));
+    final response = await http.get(Uri.parse(url),
+        headers: Utils.setHeader(token.toString()));
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
@@ -220,9 +302,9 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
       barrierDismissible: false,
       context: _key.currentContext,
       builder: (BuildContext context) {
-        if (function.getAbsent() == 0) {
-          setDefaultAttendance();
-        }
+        // if (function.getAbsent() == 0) {
+        //   setDefaultAttendance();
+        // }
 
         return Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -326,15 +408,18 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
     );
   }
 
-  void setDefaultAttendance() async {
-    print(InfixApi.attendanceDefaultSent(date, '$classCode', '$sectionCode'));
-    final response = await http.get(
-        Uri.parse(InfixApi.attendanceDefaultSent(date, '$classCode', '$sectionCode')),
-        headers: Utils.setHeader(token));
-    if (response.statusCode == 200) {
-      debugPrint('Attendance default successful');
-    } else {
-      throw Exception('Failed to load');
-    }
-  }
+  // void setDefaultAttendance() async {
+  //   print(InfixApi.attendanceDefaultSent(
+  //       date, '$classCode', '$sectionCode', '$schoolId'));
+  //   final response = await http.get(
+  //       Uri.parse(InfixApi.attendanceDefaultSent(
+  //           date, '$classCode', '$sectionCode', '$schoolId')),
+  //       headers: Utils.setHeader(token));
+  //   print(response.statusCode);
+  //   if (response.statusCode == 200) {
+  //     debugPrint('Attendance default successful');
+  //   } else {
+  //     throw Exception('Failed to load');
+  //   }
+  // }
 }

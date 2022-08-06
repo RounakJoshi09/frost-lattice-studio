@@ -19,29 +19,41 @@ class ProfileService {
   String schoolId;
   String token;
 
-  ProfileService({this.email, this.password, this.id, this.schoolId,this.token});
+  ProfileService(
+      {this.email, this.password, this.id, this.schoolId, this.token});
 
   List<InfixMap> infixMap = [];
 
-  Future<List<InfixMap>> fetchPersonalServices(int index) async {
-
+  Future<List<InfixMap>> fetchPersonalServices(
+      int index, String schoolId) async {
     infixMap.clear();
+    print("SchoolID");
+    print(schoolId);
 
-    final response = await http.get(Uri.parse(id == null
-        ? InfixApi.login(email, password)
-        : InfixApi.getChildren(id)),headers: id == null ? null : Utils.setHeader(token.toString()));
+    print(InfixApi.getChildren(id, schoolId));
+    String uri = null;
 
+    final response = await http.get(
+        Uri.parse(id == null
+            ? InfixApi.login(email, password)
+            : InfixApi.getChildren(id, schoolId)),
+        headers: id == null ? null : Utils.setHeader(token.toString()));
+
+    print("ProfileService");
     print(response.statusCode);
+    print(response.body);
     var jsonData = json.decode(response.body);
-
+    print(jsonData);
     var details = jsonData['data']['userDetails'];
+    print(details);
     var religion = jsonData['data']['religion'];
     var blood = jsonData['data']['blood_group'];
     var transport = jsonData['data']['transport'];
     String dob = details['date_of_birth'];
     String replaced = dob.replaceAll('-', '/');
     var formatted = DateFormat('y/M/d').parse(replaced);
-    DateTime birthday = DateTime(formatted.year,formatted.month,formatted.day);
+    DateTime birthday =
+        DateTime(formatted.year, formatted.month, formatted.day);
     DateTime today = DateTime.now();
     AgeDuration age;
     age = Age.dateDifference(
@@ -49,24 +61,44 @@ class ProfileService {
     // print(age.years);
     switch (index) {
       case 0:
-        infixMap.add(InfixMap('Date of birth', details['date_of_birth']));
-        infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
         infixMap.add(
-            InfixMap('Religion', religion != null ? religion['name'] : null));
-        infixMap.add(InfixMap('Phone number', details['mobile']));
-        infixMap.add(InfixMap('Email address', details['email']));
-        infixMap.add(InfixMap('Present address', details['current_address']));
-        infixMap
-            .add(InfixMap('Permanent address', details['permanent_address']));
-        infixMap
-            .add(InfixMap('Blood group', blood != null ? blood['name'] : null));
+            InfixMap('Date of birth', details['date_of_birth'].toString()));
+        infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
+        infixMap.add(InfixMap(
+            'Date Of Admission',
+            details['admission_date'] != null
+                ? details['admission_date']
+                : null));
+        infixMap.add(InfixMap('Phone number', details['mobile'].toString()));
+        infixMap.add(InfixMap('Email address',
+            details['email'] != null ? details['email'].toString() : "NA"));
+        infixMap.add(
+            InfixMap('Present address', details['current_address'].toString()));
+        infixMap.add(InfixMap(
+            'Permanent address', details['permanent_address'].toString()));
+        infixMap.add(InfixMap('Caste', details['caste']));
+        // infixMap
+        //     .add(InfixMap('Blood group', blood != null ? blood['name'] : null));
+        infixMap.add(InfixMap(
+            'Category',
+            details['student_category_id'] == 1
+                ? "OBC"
+                : details['student_category_id'] == 2
+                    ? "GENERAL"
+                    : details['student_category_id'] == 3
+                        ? "SC"
+                        : details['student_category_id'] == 4
+                            ? "ST"
+                            : details['student_category_id'] == 5
+                                ? "SC"
+                                : "NA"));
         break;
       case 1:
         details['fathers_photo'] != null
             ? infixMap
-            .add(InfixMap('Fathers\'s Photo', details['fathers_photo']))
+                .add(InfixMap('Fathers\'s Photo', details['fathers_photo']))
             : infixMap.add(InfixMap(
-            'Fathers\'s Photo', "https://i.imgur.com/7PqjiH7.jpg"));
+                'Fathers\'s Photo', "https://i.imgur.com/7PqjiH7.jpg"));
         infixMap.add(InfixMap('Father\'s name', details['fathers_name']));
         infixMap.add(InfixMap('Father\'s phone', details['fathers_mobile']));
         infixMap.add(
@@ -82,9 +114,9 @@ class ProfileService {
             InfixMap('Mother\'s occupation', details['mothers_occupation']));
         details['guardians_photo'] != null
             ? infixMap
-            .add(InfixMap('Guardians\'s Photo', details['guardians_photo']))
+                .add(InfixMap('Guardians\'s Photo', details['guardians_photo']))
             : infixMap.add(InfixMap(
-            'Guardians\'s Photo', "https://i.imgur.com/7PqjiH7.jpg"));
+                'Guardians\'s Photo', "https://i.imgur.com/7PqjiH7.jpg"));
         infixMap.add(InfixMap('Guardian\'s name', details['guardians_name']));
         infixMap.add(InfixMap('Guardian\'s email', details['guardians_email']));
         infixMap.add(InfixMap(
@@ -105,7 +137,7 @@ class ProfileService {
       case 3:
         infixMap.add(InfixMap('Height', details['height'] + '(inch)'));
         infixMap.add(InfixMap('Weight', details['weight'] + '(kg)'));
-        infixMap.add(InfixMap('Caste', details['caste']));
+
         infixMap.add(InfixMap('National ID', details['national_id_no']));
         infixMap.add(InfixMap('Local ID', details['local_id_no']));
         infixMap.add(InfixMap('Bank Name', details['bank_name']));
@@ -117,6 +149,16 @@ class ProfileService {
         infixMap.add(InfixMap('class_name', details['class_name']));
         infixMap.add(InfixMap('roll_no', details['roll_no'].toString()));
         infixMap.add(InfixMap('adm', details['admission_no'].toString()));
+        break;
+      case 5:
+        infixMap.add(InfixMap('first_name', details['first_name']));
+        infixMap.add(InfixMap('last_name', details['last_name']));
+        infixMap.add(InfixMap('full_name', details['full_name']));
+        infixMap.add(InfixMap('contact_number', details['mobile'].toString()));
+        infixMap.add(InfixMap('email',
+            details['email'] != null ? details['email'].toString() : "NA"));
+        infixMap
+            .add(InfixMap('address', details['permanent_address'].toString()));
         break;
     }
 

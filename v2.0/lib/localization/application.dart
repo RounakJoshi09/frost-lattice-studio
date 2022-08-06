@@ -2,7 +2,6 @@
 import 'dart:ui';
 
 class Application {
-
   static final Application _application = Application._internal();
 
   factory Application() {
@@ -13,7 +12,7 @@ class Application {
 
   final List<String> supportedLanguages = [
     "English",
-    "Bangla",
+    "Hindi",
   ];
 
   final List<String> supportedLanguagesCodes = [

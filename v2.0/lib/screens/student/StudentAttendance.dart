@@ -22,30 +22,32 @@ import 'package:infixedu/utils/model/StudentAttendance.dart';
 class StudentAttendanceScreen extends StatefulWidget {
   var id;
   var token;
-
-  StudentAttendanceScreen({this.id, this.token});
+  var schoolId;
+  StudentAttendanceScreen({this.id, this.token, this.schoolId});
 
   @override
   _StudentAttendanceScreenState createState() =>
-      _StudentAttendanceScreenState(id: id, token: token);
+      _StudentAttendanceScreenState(id: id, token: token, schoolId: schoolId);
 }
 
 class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   var id;
   String token;
+  String schoolId;
   Future<StudentAttendanceList> attendances;
 
-  _StudentAttendanceScreenState({this.id, this.token});
+  _StudentAttendanceScreenState({this.id, this.token, this.schoolId});
 
   @override
   void initState() {
+    super.initState();
+    print('SchoolId: $schoolId');
     Utils.getStringValue('token').then((value) {
       setState(() {
         token = value;
       });
       print('ATTENDANCE: $token');
     });
-    super.initState();
   }
 
   @override
@@ -53,15 +55,16 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
     super.didChangeDependencies();
     if (id != null) {
       DateTime date = DateTime.now();
-      attendances = getAllStudentAttendance(id, date.month, date.year, token);
+      attendances =
+          getAllStudentAttendance(id, date.month, date.year, token, schoolId);
     } else {
       Utils.getStringValue('id').then((value) {
         print(value);
         setState(() {
           id = int.parse(value);
           DateTime date = DateTime.now();
-          attendances =
-              getAllStudentAttendance(id, date.month, date.year, token);
+          attendances = getAllStudentAttendance(
+              id, date.month, date.year, token, schoolId);
         });
       });
     }
@@ -94,7 +97,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                   onCalendarChanged: (DateTime date) {
                     setState(() {
                       attendances = getAllStudentAttendance(
-                          widget.id, date.month, date.year, token);
+                          widget.id, date.month, date.year, token, schoolId);
                     });
                   },
                   weekendTextStyle: Theme.of(context).textTheme.headline6,
@@ -191,7 +194,8 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                                             .headline4
                                             .copyWith(
                                               color: Color(0xFF727FC8),
-                                              fontSize: ScreenUtil().setSp(14.0),
+                                              fontSize:
+                                                  ScreenUtil().setSp(14.0),
                                             ),
                                       ),
                                       SizedBox(
@@ -222,8 +226,8 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                                             .textTheme
                                             .headline4
                                             .copyWith(
-                                            fontSize:
-                                            ScreenUtil().setSp(14.0),
+                                                fontSize:
+                                                    ScreenUtil().setSp(14.0),
                                                 color: isToday == true
                                                     ? Colors.white
                                                     : Colors.grey)),
@@ -318,12 +322,13 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   }
 
   Future<StudentAttendanceList> getAllStudentAttendance(
-      var id, int month, int year, String token) async {
+      var id, int month, int year, String token, String schoolId) async {
+    print(InfixApi.getStudentAttendence(id, schoolId, month, year));
     final response = await http.get(
-        Uri.parse(InfixApi.getStudentAttendence(id, month, year)),
+        Uri.parse(InfixApi.getStudentAttendence(id, schoolId, month, year)),
         headers: Utils.setHeader(token));
 
-    debugPrint(InfixApi.getStudentAttendence(id, month, year));
+    debugPrint(InfixApi.getStudentAttendence(id, schoolId, month, year));
     print(response.statusCode);
 
     if (response.statusCode == 200) {

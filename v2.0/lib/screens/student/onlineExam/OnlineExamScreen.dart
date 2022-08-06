@@ -12,11 +12,12 @@ class OnlineExaminationHome extends StatefulWidget {
   var _titles;
   var _images;
   var id;
+  var schoolId;
 
-  OnlineExaminationHome(this._titles, this._images, {this.id});
+  OnlineExaminationHome(this._titles, this._images, {this.id, this.schoolId});
 
   @override
-  _HomeState createState() => _HomeState(_titles, _images);
+  _HomeState createState() => _HomeState(_titles, _images, schoolId);
 }
 
 class _HomeState extends State<OnlineExaminationHome> {
@@ -24,8 +25,8 @@ class _HomeState extends State<OnlineExaminationHome> {
   int currentSelectedIndex;
   var _titles;
   var _images;
-
-  _HomeState(this._titles, this._images);
+  String schoolId;
+  _HomeState(this._titles, this._images, this.schoolId);
 
   @override
   void initState() {
@@ -47,7 +48,7 @@ class _HomeState extends State<OnlineExaminationHome> {
         appBar: CustomAppBarWidget(title: 'Online Exam'),
         backgroundColor: Colors.white,
         body: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: GridView.builder(
             itemCount: _titles.length,
             gridDelegate:
@@ -61,7 +62,7 @@ class _HomeState extends State<OnlineExaminationHome> {
                     currentSelectedIndex = index;
                     AppFunction.getOnlineExaminationDashboardPage(
                         context, _titles[index],
-                        id: widget.id);
+                        id: widget.id, schoolId: schoolId);
                   });
                 },
                 headline: _titles[index],

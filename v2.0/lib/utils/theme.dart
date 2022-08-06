@@ -9,14 +9,15 @@ ThemeData basicTheme() {
           fontFamily: 'poppins',
           fontSize: ScreenUtil().setSp(16.0),
           fontWeight: FontWeight.w600,
-          color: Color(0xFF415094),
+          color: Color.fromARGB(255, 255, 190, 0),
         ),
         subtitle1: base.subtitle1.copyWith(
           fontFamily: 'poppins',
           fontSize: ScreenUtil().setSp(16.0),
           fontWeight: FontWeight.w500,
-          color: Color(0xFF415094),
-        ),subtitle2: base.subtitle1.copyWith(
+          color: Colors.black87,
+        ),
+        subtitle2: base.subtitle1.copyWith(
           fontFamily: 'poppins',
           fontSize: ScreenUtil().setSp(14.0),
           fontWeight: FontWeight.w500,
@@ -26,16 +27,17 @@ ThemeData basicTheme() {
           fontFamily: 'poppins',
           fontSize: ScreenUtil().setSp(14.0),
           fontWeight: FontWeight.w500,
-          color: Color(0xFF415094),
+          color: Colors.black87,
         ),
         headline4: base.headline5.copyWith(
-            fontFamily: 'poppins',
-            fontSize: ScreenUtil().setSp(12.0),
-            fontWeight: FontWeight.w300,
-            color: Color(0xFF727FC8)),
+          fontFamily: 'poppins',
+          fontSize: ScreenUtil().setSp(15.0),
+          fontWeight: FontWeight.w400,
+          color: Colors.blueGrey,
+        ),
         headline3: base.headline5.copyWith(
           fontFamily: 'poppins',
-          fontSize: ScreenUtil().setSp(22.0),
+          fontSize: ScreenUtil().setSp(24.0),
           color: Colors.grey,
         ),
         caption: base.caption.copyWith(
@@ -48,11 +50,11 @@ ThemeData basicTheme() {
   return base.copyWith(
       textTheme: _basicTextTheme(base.textTheme),
       //textTheme: Typography().white,
-      primaryColor: Colors.indigo,
+      primaryColor: Color.fromARGB(255, 255, 190, 0),
       //primaryColor: Color(0xff4829b2),
       indicatorColor: Color(0xFF807A6B),
       scaffoldBackgroundColor: Color(0xFFF5F5F5),
-      accentColor: Colors.purpleAccent,
+      accentColor: Color.fromARGB(255, 255, 190, 0),
       iconTheme: IconThemeData(
         color: Colors.white,
         size: ScreenUtil().setSp(30.0),
@@ -60,7 +62,7 @@ ThemeData basicTheme() {
       buttonColor: Colors.white,
       backgroundColor: Colors.white,
       tabBarTheme: base.tabBarTheme.copyWith(
-        labelColor: Color(0xffce107c),
+        labelColor: Color.fromARGB(255, 255, 190, 0),
         unselectedLabelColor: Colors.grey,
       ));
 }

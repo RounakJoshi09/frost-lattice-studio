@@ -1,15 +1,15 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Project imports:
 import 'package:infixedu/utils/model/ClassExamList.dart';
+import 'package:intl/intl.dart';
 import '../FunctinsData.dart';
 
 // ignore: must_be_immutable
 class StudentExamRow extends StatelessWidget {
-
   classExam exam;
-
 
   StudentExamRow(this.exam);
 
@@ -26,123 +26,118 @@ class StudentExamRow extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
-                    'Subject:',
-                    style: Theme.of(context)
-                        .textTheme
-                        .subtitle1
-                        .copyWith(fontWeight: FontWeight.bold),
+                  Container(
+                    child: Text(
+                      exam.date == null
+                          ? 'N/A'
+                          : "${DateFormat.MMMEd().format(DateTime.parse(exam.date))}",
+                      style: Theme.of(context)
+                          .textTheme
+                          .subtitle1
+                          .copyWith(fontWeight: FontWeight.bold, fontSize: 20),
+                    ),
                   ),
                   SizedBox(
-                    width: 5.0,
+                    width: 10,
                   ),
-                  Text(
-                    exam.subjectName == null ? 'N/A':exam.subjectName,
-                    style: Theme.of(context).textTheme.subtitle1,
+                  Container(
+                    width: MediaQuery.of(context).size.width / 1.8,
+                    child: Text(
+                      exam.subjectName == null
+                          ? 'N/A'
+                          : "${exam.subjectName.toUpperCase()}",
+                      style: Theme.of(context)
+                          .textTheme
+                          .headline5
+                          .copyWith(fontWeight: FontWeight.bold, fontSize: 20),
+                    ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 10,),
+            SizedBox(
+              height: 10,
+            ),
             Flexible(
-               fit: FlexFit.loose,
-               child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Room No',
-                            maxLines: 1,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headline4
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                          SizedBox(
-                            height: 10.0,
-                          ),
-                          Text(
-                              exam.roomNo == null ? 'N/A':exam.roomNo,
-                            maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
-                          ),
-                        ],
-                      ),
+              fit: FlexFit.loose,
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Room No',
+                          maxLines: 1,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        Text(
+                          exam.roomNo == null ? 'N/A' : exam.roomNo,
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.headline4,
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Date',
-                            maxLines: 1,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headline4
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                          SizedBox(
-                            height: 10.0,
-                          ),
-                          Text(
-                          exam.date == null ? 'N/A':exam.date,
-                            maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
-                          ),
-                        ],
-                      ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Start',
+                          maxLines: 1,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        Text(
+                          exam.startTime == null
+                              ? 'N/A'
+                              : AppFunction.getAmPm(exam.startTime),
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.headline4,
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Start',
-                            maxLines: 1,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headline4
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                          SizedBox(
-                            height: 10.0,
-                          ),
-                          Text(
-                          exam.startTime == null ? 'N/A': AppFunction.getAmPm(exam.startTime),
-                            maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
-                          ),
-                        ],
-                      ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'End',
+                          maxLines: 1,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        Text(
+                          exam.endTime == null
+                              ? 'N/A'
+                              : AppFunction.getAmPm(exam.endTime),
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.headline4,
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'End',
-                            maxLines: 1,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headline4
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                          SizedBox(
-                            height: 10.0,
-                          ),
-                          Text(
-                          exam.endTime == null ? 'N/A': AppFunction.getAmPm(exam.endTime),
-                            maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-             ),
+                  ),
+                ],
+              ),
+            ),
             // Container(
             //   height: 0.5,
             //   margin: EdgeInsets.only(top: 10.0),

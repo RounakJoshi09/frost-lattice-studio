@@ -45,7 +45,7 @@ class _AddMemberState extends State<AddMember> {
   dynamic selectedStaffId;
   String _id;
   String _token;
-
+  String _schoolId;
   bool available = true;
 
   @override
@@ -74,20 +74,24 @@ class _AddMemberState extends State<AddMember> {
           });
         });
         Utils.getStringValue('id').then((value) {
-          setState(() {
-            _id = value;
-            classes = getAllClass(int.parse(_id));
-            classes.then((value) {
-              selectedClass = value.classes[0].name;
-              selectedClassId = value.classes[0].id;
-              sections = getAllSection(int.parse(_id), selectedClassId);
-              sections.then((sectionValue) {
-                selectedSection = sectionValue.sections[0].name;
-                selectedSectionId = sectionValue.sections[0].id;
-                students = getAllStudent();
-                students.then((value) {
-                  selectedStudent = value.students[0].name;
-                  selectedStudentId = value.students[0].id;
+          _id = value;
+          Utils.getStringValue('schoolId').then((value) {
+            setState(() {
+              _schoolId = value;
+              classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+              classes.then((value) {
+                selectedClass = value.classes[0].className;
+                selectedClassId = value.classes[0].classId;
+                sections = getAllSection(
+                    int.parse(_id), selectedClassId, int.parse(_schoolId));
+                sections.then((sectionValue) {
+                  selectedSection = sectionValue.sections[0].name;
+                  selectedSectionId = sectionValue.sections[0].id;
+                  students = getAllStudent(_schoolId);
+                  students.then((value) {
+                    selectedStudent = value.students[0].name;
+                    selectedStudentId = value.students[0].id;
+                  });
                 });
               });
             });
@@ -253,7 +257,10 @@ class _AddMemberState extends State<AddMember> {
             value: item.name,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(
+                item.name,
+                style: Theme.of(context).textTheme.headline4,
+              ),
             ),
           );
         }).toList(),
@@ -280,7 +287,8 @@ class _AddMemberState extends State<AddMember> {
                       }
                       selectedStaff = staffVal.staffs[0].name;
                       selectedStaffId = staffVal.staffs[0].userId;
-                      print('Staff Name: $selectedStaff Staff ID: $selectedStaffId');
+                      print(
+                          'Staff Name: $selectedStaff Staff ID: $selectedStaffId');
                     });
                   });
                 });
@@ -302,10 +310,13 @@ class _AddMemberState extends State<AddMember> {
         isExpanded: true,
         items: classes.map((item) {
           return DropdownMenuItem<String>(
-            value: item.name,
+            value: item.className,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(
+                item.className,
+                style: Theme.of(context).textTheme.headline4,
+              ),
             ),
           );
         }).toList(),
@@ -315,7 +326,7 @@ class _AddMemberState extends State<AddMember> {
             selectedClass = value;
             selectedClassId = getCode(classes, value);
             debugPrint('User select $selectedClassId');
-            students = getAllStudent();
+            students = getAllStudent(_schoolId);
             students.then((value) {
               if (value.students.length == 0) {
                 Utils.showToast('No student found');
@@ -341,7 +352,10 @@ class _AddMemberState extends State<AddMember> {
             value: item.name,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(
+                item.name,
+                style: Theme.of(context).textTheme.headline4,
+              ),
             ),
           );
         }).toList(),
@@ -350,9 +364,9 @@ class _AddMemberState extends State<AddMember> {
           setState(() {
             selectedSection = value;
             selectedSectionId = getCode(sections, value);
-            students = getAllStudent();
+            students = getAllStudent(_schoolId);
             debugPrint('User select $selectedSectionId');
-            students = getAllStudent();
+            students = getAllStudent(_schoolId);
             students.then((value) {
               if (value.students.length == 0) {
                 Utils.showToast('No student found');
@@ -378,7 +392,10 @@ class _AddMemberState extends State<AddMember> {
             value: item.name,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(
+                item.name,
+                style: Theme.of(context).textTheme.headline4,
+              ),
             ),
           );
         }).toList(),
@@ -420,7 +437,10 @@ class _AddMemberState extends State<AddMember> {
             value: item.name,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(
+                item.name,
+                style: Theme.of(context).textTheme.headline4,
+              ),
             ),
           );
         }).toList(),
@@ -429,7 +449,7 @@ class _AddMemberState extends State<AddMember> {
           setState(() {
             selectedStudent = value;
             selectedStudentId = getCode(student, value);
-            students = getAllStudent();
+            students = getAllStudent(_schoolId);
             debugPrint('User select $selectedStudentId');
           });
         },
@@ -439,7 +459,8 @@ class _AddMemberState extends State<AddMember> {
   }
 
   Future<LibraryMemberList> getAllCategory() async {
-    final response = await http.get(Uri.parse(InfixApi.getLibraryMemberCategory),
+    final response = await http.get(
+        Uri.parse(InfixApi.getLibraryMemberCategory),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
@@ -460,6 +481,7 @@ class _AddMemberState extends State<AddMember> {
     }
     return code;
   }
+
   int getCode2<T>(T t, String title) {
     int code;
     for (var cls in t) {
@@ -471,8 +493,10 @@ class _AddMemberState extends State<AddMember> {
     return code;
   }
 
-  Future<SectionList> getAllSection(dynamic id, dynamic classId) async {
-    final response = await http.get(Uri.parse(InfixApi.getSectionById(id, classId)),
+  Future<SectionList> getAllSection(
+      dynamic id, dynamic classId, dynamic schoolId) async {
+    final response = await http.get(
+        Uri.parse(InfixApi.getSectionById(id, classId, schoolId)),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
@@ -484,8 +508,9 @@ class _AddMemberState extends State<AddMember> {
     }
   }
 
-  Future<ClassList> getAllClass(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getClassById(id)),
+  Future<ClassList> getAllClass(dynamic id, dynamic schoolId) async {
+    final response = await http.get(
+        Uri.parse(InfixApi.getClassById(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
@@ -496,10 +521,10 @@ class _AddMemberState extends State<AddMember> {
     }
   }
 
-  Future<StudentList> getAllStudent() async {
+  Future<StudentList> getAllStudent(String schoolId) async {
     final response = await http.get(
         Uri.parse(InfixApi.getStudentByClassAndSection(
-            selectedClassId, selectedSectionId)),
+            selectedClassId, selectedSectionId, schoolId)),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {

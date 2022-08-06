@@ -50,7 +50,9 @@ import 'package:infixedu/screens/student/studyMaterials/StudentOtherDownloads.da
 import 'package:infixedu/screens/student/studyMaterials/StudentSyllabus.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialScreen.dart';
 import 'package:infixedu/screens/teacher/ClassAttendanceHome.dart';
+import 'package:infixedu/screens/teacher/SubAttendanceHome.dart';
 import 'package:infixedu/screens/teacher/TeacherMyAttendance.dart';
+import 'package:infixedu/screens/teacher/TeacherProfile.dart';
 import 'package:infixedu/screens/teacher/academic/AcademicsScreen.dart';
 import 'package:infixedu/screens/teacher/academic/MySubjectScreen.dart';
 import 'package:infixedu/screens/teacher/academic/SearchClassRoutine.dart';
@@ -59,6 +61,9 @@ import 'package:infixedu/screens/teacher/attendance/AttendanceScreen.dart';
 import 'package:infixedu/screens/teacher/content/AddContentScreen.dart';
 import 'package:infixedu/screens/teacher/content/ContentListScreen.dart';
 import 'package:infixedu/screens/teacher/content/ContentScreen.dart';
+import 'package:infixedu/screens/teacher/examination/ExaminationScreen.dart';
+import 'package:infixedu/screens/teacher/examination/StudentExamAttendanceHome.dart';
+import 'package:infixedu/screens/teacher/examination/StudentExamMarksHome.dart';
 import 'package:infixedu/screens/teacher/homework/AddHomeworkScreen.dart';
 import 'package:infixedu/screens/teacher/homework/HomeworkScreen.dart';
 import 'package:infixedu/screens/teacher/homework/TeacherHomeworkListScreen.dart';
@@ -80,7 +85,7 @@ class AppFunction {
     'Timeline',
     'Attendance',
     'Examination',
-    'Online Exam',
+    // 'Online Exam',
     'Leave',
     'Notice',
     'Subjects',
@@ -100,7 +105,7 @@ class AppFunction {
     'assets/images/timeline.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-    'assets/images/onlineexam.png',
+    // 'assets/images/onlineexam.png',
     'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
@@ -108,7 +113,7 @@ class AppFunction {
     'assets/images/library.png',
     'assets/images/transport.png',
     'assets/images/dormitory.png',
-    'assets/images/addhw.png',
+    'assets/images/zoom.png',
     'assets/images/addhw.png',
   ];
   static var students2 = [
@@ -120,7 +125,7 @@ class AppFunction {
     'Timeline',
     'Attendance',
     'Examination',
-    'Online Exam',
+    //  'Online Exam',
     'Leave',
     'Notice',
     'Subjects',
@@ -139,7 +144,7 @@ class AppFunction {
     'assets/images/timeline.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-    'assets/images/onlineexam.png',
+    //   'assets/images/onlineexam.png',
     'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
@@ -151,9 +156,11 @@ class AppFunction {
   ];
 
   static var teachers = [
+    'Profile',
     'Students',
     'Academic',
     'Attendance',
+    'Examination',
     'Leave',
     'Contents',
     'Notice',
@@ -165,24 +172,28 @@ class AppFunction {
   ];
 
   static var teachersIcons = [
+    'assets/images/profile.png',
     'assets/images/students.png',
     'assets/images/academics.png',
     'assets/images/attendance.png',
+    'assets/images/examination.png',
     'assets/images/leave.png',
     'assets/images/contents.png',
     'assets/images/notice.png',
     'assets/images/library.png',
     'assets/images/homework.png',
-    'assets/images/addhw.png',
+    'assets/images/zoom.png',
     'assets/images/about.png',
     'assets/images/addhw.png',
   ];
 
   static var teachers2 = [
+    'Profile',
     'Students',
     'Academic',
     'Attendance',
-    'Leave',
+    'Examination'
+        'Leave',
     'Contents',
     'Notice',
     'Library',
@@ -192,9 +203,11 @@ class AppFunction {
   ];
 
   static var teachersIcons2 = [
+    'assets/images/profile.png',
     'assets/images/students.png',
     'assets/images/academics.png',
     'assets/images/attendance.png',
+    'assets/images/examination.png',
     'assets/images/leave.png',
     'assets/images/contents.png',
     'assets/images/notice.png',
@@ -227,7 +240,7 @@ class AppFunction {
     'assets/images/contents.png',
     'assets/images/library.png',
     'assets/images/transport.png',
-    'assets/images/addhw.png',
+    'assets/images/zoom.png',
     'assets/images/addhw.png',
   ];
 
@@ -263,9 +276,9 @@ class AppFunction {
     'Settings',
   ];
   static var parentIcons = [
-    'assets/images/mychild.png',
+    'assets/images/child.png',
     'assets/images/about.png',
-    'assets/images/addhw.png',
+    'assets/images/zoom.png',
     'assets/images/addhw.png',
   ];
 
@@ -276,7 +289,7 @@ class AppFunction {
   ];
 
   static var parentIcons2 = [
-    'assets/images/mychild.png',
+    'assets/images/child.png',
     'assets/images/about.png',
     'assets/images/addhw.png',
   ];
@@ -304,32 +317,39 @@ class AppFunction {
     'assets/images/addhw.png',
     'assets/images/dormitory.png',
   ];
-
+  static var teacherExamination = [
+    'Exam Atten',
+    'Marks Register',
+  ];
+  static var teacherExaminationIcons = [
+    'assets/images/classattendance.png',
+    'assets/images/examresult.png',
+  ];
   static var librarys = [
     'Book List',
     'Books Issued',
   ];
   static var libraryIcons = [
-    'assets/images/fees_icon.png',
-    'assets/images/fees_icon.png',
+    'assets/images/list.png',
+    'assets/images/syllabus.png',
   ];
   static var examinations = [
     'Schedule',
     'Result',
   ];
   static var examinationIcons = [
-    'assets/images/fees_icon.png',
-    'assets/images/fees_icon.png',
+    'assets/images/schedule.png',
+    'assets/images/examresult.png',
   ];
 
-  static var onlineExaminations = [
-    'Active Exam',
-    'Exam Result',
-  ];
-  static var onlineExaminationIcons = [
-    'assets/images/fees_icon.png',
-    'assets/images/fees_icon.png',
-  ];
+  // static var onlineExaminations = [
+  //   'Active Exam',
+  //   'Exam Result',
+  // ];
+  // static var onlineExaminationIcons = [
+  //   'assets/images/activeexam.png',
+  //   'assets/images/examresult.png',
+  // ];
 
   static var homework = [
     'Add HW',
@@ -345,7 +365,7 @@ class AppFunction {
     'meeting',
   ];
   static var zoomMeetingIcons = [
-    'assets/images/addhw.png',
+    'assets/images/zoom.png',
     'assets/images/hwlist.png',
   ];
 
@@ -363,8 +383,8 @@ class AppFunction {
     'Leave List',
   ];
   static var leavesIcons = [
-    'assets/images/hwlist.png',
     'assets/images/addhw.png',
+    'assets/images/hwlist.png',
   ];
 
   static var adminFees = [
@@ -373,7 +393,7 @@ class AppFunction {
   ];
   static var adminFeeIcons = [
     'assets/images/fees_icon.png',
-    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
   ];
 
   static var adminLibrary = [
@@ -393,7 +413,7 @@ class AppFunction {
     'Subjects',
   ];
   static var academicsIcons = [
-    'assets/images/myroutine.png',
+    'assets/images/teacherroutine.png',
     'assets/images/classroutine.png',
     'assets/images/subjects.png',
   ];
@@ -401,17 +421,19 @@ class AppFunction {
   static var attendance = [
     'Class Atten',
     'Search Atten',
+    // 'Sub Atten',
   ];
   static var attendanceIcons = [
     'assets/images/classattendance.png',
     'assets/images/searchattendance.png',
+    //'assets/images/classattendance.png',
   ];
 
-  static var downloadLists = ['Assignment', 'Syllabus', 'Other Downloads'];
+  static var downloadLists = ['Assignment', 'Syllabus', 'Notes'];
   static var downloadListIcons = [
-    'assets/images/fees_icon.png',
-    'assets/images/fees_icon.png',
-    'assets/images/fees_icon.png',
+    'assets/images/assignment.png',
+    'assets/images/syllabus.png',
+    'assets/images/downloads.png',
   ];
 
   static var studentLeaves = [
@@ -420,73 +442,86 @@ class AppFunction {
   ];
 
   static var studentLeavesIcons = [
-    'assets/images/hwlist.png',
     'assets/images/addhw.png',
+    'assets/images/hwlist.png',
   ];
 
-  static void getFunctions(BuildContext context, String rule,String zoom) {
+  static void getFunctions(BuildContext context, String rule, String zoom) {
     Route route;
 
     switch (rule) {
       case '1':
-        if(zoom == '1'){
+        if (zoom == '1') {
           route =
               MaterialPageRoute(builder: (context) => Home(admins, adminIcons));
           Navigator.pushReplacement(context, route);
-        }else{
-          route =
-              MaterialPageRoute(builder: (context) => Home(admins2, adminIcons2));
+        } else {
+          route = MaterialPageRoute(
+              builder: (context) => Home(admins2, adminIcons2));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '2':
-        if(zoom == '1'){
+        if (zoom == '1') {
           route = MaterialPageRoute(
               builder: (context) => Home(students, studentIcons));
           Navigator.pushReplacement(context, route);
-        }else{
-          route = MaterialPageRoute(builder: (context) => Home(students2, studentIcons2));
+        } else {
+          route = MaterialPageRoute(
+              builder: (context) => Home(students2, studentIcons2));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '3':
-        if(zoom == '1'){
+        if (zoom == '1') {
           route = MaterialPageRoute(
               builder: (context) => Home(parent, parentIcons));
           Navigator.pushReplacement(context, route);
-        }else{
-          route = MaterialPageRoute(builder: (context) => Home(parent2, parentIcons2));
+        } else {
+          route = MaterialPageRoute(
+              builder: (context) => Home(parent2, parentIcons2));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '4':
-        if(zoom == '1'){
+        if (zoom == '1') {
           route = MaterialPageRoute(
               builder: (context) => Home(teachers, teachersIcons));
           Navigator.pushReplacement(context, route);
-        }else {
+        } else {
           route = MaterialPageRoute(
               builder: (context) => Home(teachers2, teachersIcons2));
           Navigator.pushReplacement(context, route);
         }
         break;
+      case '5':
+        route = MaterialPageRoute(
+            builder: (context) => Home(students, studentIcons));
+        Navigator.pushReplacement(context, route);
+
+        break;
     }
   }
 
   static void getDashboardPage(BuildContext context, String title,
-      {var id, String image,int zoom,String token}) {
+      {var id, String image, int zoom, String token, String schoolId}) {
     switch (title) {
       case 'Profile':
+        print("getDashobored $schoolId");
         Navigator.push(
             context,
             ScaleRoute(
                 page: Profile(
               id: id,
               image: image,
+              schoolId: schoolId,
             )));
         break;
       case 'Fees':
-        Navigator.push(context, ScaleRoute(page: FeeScreen(id: id)));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: FeeScreen(id: id, schoolId: schoolId, token: token)));
         break;
       case 'Routine':
         Navigator.push(context, ScaleRoute(page: Routine(id: id)));
@@ -504,8 +539,12 @@ class AppFunction {
         Navigator.push(
             context,
             ScaleRoute(
-                page: LeaveStudentHome(studentLeaves, studentLeavesIcons,
-                    id: id)));
+                page: LeaveStudentHome(
+              studentLeaves,
+              studentLeavesIcons,
+              id: id,
+              schoolId: schoolId,
+            )));
         break;
       case 'Dormitory':
         Navigator.push(context, ScaleRoute(page: DormitoryScreen()));
@@ -527,7 +566,7 @@ class AppFunction {
             ScaleRoute(
                 page: StudentTeacher(
               id: id,
-                  token:token,
+              token: token,
             )));
         break;
       case 'Library':
@@ -562,21 +601,26 @@ class AppFunction {
               examinations,
               examinationIcons,
               id: id,
+              schoolId: schoolId,
             )));
         break;
-      case 'Online Exam':
+      // case 'Online Exam':
+      //   Navigator.push(
+      //       context,
+      //       ScaleRoute(
+      //           page: OnlineExaminationHome(
+      //               onlineExaminations, onlineExaminationIcons,
+      //               id: id, schoolId: schoolId)));
+      //   break;
+      case 'Attendance':
         Navigator.push(
             context,
             ScaleRoute(
-                page: OnlineExaminationHome(
-              onlineExaminations,
-              onlineExaminationIcons,
+                page: StudentAttendanceScreen(
               id: id,
+              token: token,
+              schoolId: schoolId,
             )));
-        break;
-      case 'Attendance':
-        Navigator.push(
-            context, ScaleRoute(page: StudentAttendanceScreen(id: id,token:token)));
         break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));
@@ -642,7 +686,8 @@ class AppFunction {
     }
   }
 
-  static void getSaasAdminDashboardPage(BuildContext context, String title,String uid) {
+  static void getSaasAdminDashboardPage(
+      BuildContext context, String title, String uid) {
     switch (title) {
       case 'Students':
         Navigator.push(context, ScaleRoute(page: StudentSearch()));
@@ -693,8 +738,8 @@ class AppFunction {
             context,
             ScaleRoute(
                 page: VirtualMeetingScreen(
-                  uid: uid,
-                )));
+              uid: uid,
+            )));
         break;
     }
   }
@@ -756,8 +801,11 @@ class AppFunction {
   }
 
   static void getTeacherDashboardPage(
-      BuildContext context, String title, String uid) {
+      BuildContext context, String title, String uid, String schoolId) {
     switch (title) {
+      case 'Profile':
+        Navigator.push(context, ScaleRoute(page: TeacherProfile()));
+        break;
       case 'Students':
         Navigator.push(context, ScaleRoute(page: StudentSearch()));
         break;
@@ -771,6 +819,14 @@ class AppFunction {
             ScaleRoute(
                 page: AttendanceHomeScreen(attendance, attendanceIcons)));
         break;
+      case 'Examination':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: ExaminationHomeScreen(
+                    teacherExamination, teacherExaminationIcons)));
+
+        break;
       case 'Homework':
         Navigator.push(context,
             ScaleRoute(page: HomeworkHomeScreen(homework, homeworkIcons)));
@@ -780,8 +836,8 @@ class AppFunction {
             ScaleRoute(page: ContentHomeScreen(contents, contentsIcons)));
         break;
       case 'Leave':
-        Navigator.push(
-            context, ScaleRoute(page: LeaveHomeScreen(leaves, leavesIcons)));
+        Navigator.push(context,
+            ScaleRoute(page: LeaveHomeScreen(leaves, leavesIcons, schoolId)));
         break;
       case 'Library':
         Navigator.push(context, ScaleRoute(page: BookListScreen()));
@@ -810,7 +866,7 @@ class AppFunction {
       BuildContext context, String title, String uid) {
     switch (title) {
       case 'Child':
-        Navigator.push(context, ScaleRoute(page: ChildListScreen()));
+        Navigator.push(context, ScaleRoute(page: ChildListScreen(id: uid)));
         break;
       case 'About':
         Navigator.push(context, ScaleRoute(page: AboutScreen()));
@@ -826,6 +882,21 @@ class AppFunction {
               uid: uid,
             )));
         break;
+    }
+  }
+
+  static void getTeacherExaminationDashboardPage(
+      BuildContext context, String title) {
+    switch (title) {
+      case 'Exam Atten':
+        Navigator.push(context, ScaleRoute(page: StudentExamAttendanceHome()));
+        break;
+      case 'Marks Register':
+        Navigator.push(context, ScaleRoute(page: StudentExamMarksHome()));
+        break;
+      // case 'Sub Atten':
+      //   Navigator.push(context, ScaleRoute(page: SubAttendanceHome()));
+      //   break;
     }
   }
 
@@ -845,6 +916,10 @@ class AppFunction {
       case 'My Atten':
         Navigator.push(context, ScaleRoute(page: TeacherAttendanceScreen()));
         break;
+
+      // case 'Sub Atten':
+      //   Navigator.push(context, ScaleRoute(page: SubAttendanceHome()));
+      //   break;
     }
   }
 
@@ -918,19 +993,21 @@ class AppFunction {
     }
   }
 
-  static void getLeaveDashboardPage(BuildContext context, String title) {
+  static void getLeaveDashboardPage(
+      BuildContext context, String title, String schoolId) {
     switch (title) {
       case 'Leave List':
         Navigator.push(context, ScaleRoute(page: LeaveListScreen()));
         break;
       case 'Apply Leave':
-        Navigator.push(context, ScaleRoute(page: ApplyLeaveScreen()));
+        Navigator.push(
+            context, ScaleRoute(page: ApplyLeaveScreen(schoolId: schoolId)));
         break;
     }
   }
 
   static void getExaminationDashboardPage(BuildContext context, String title,
-      {var id}) {
+      {var id, String schoolId}) {
     switch (title) {
       case 'Schedule':
         Navigator.push(
@@ -938,6 +1015,7 @@ class AppFunction {
             ScaleRoute(
                 page: ScheduleScreen(
               id: id,
+              schoolId: schoolId,
             )));
         break;
       case 'Result':
@@ -946,6 +1024,7 @@ class AppFunction {
             ScaleRoute(
                 page: ClassExamResultScreen(
               id: id,
+              schoolId: schoolId,
             )));
         break;
     }
@@ -970,7 +1049,7 @@ class AppFunction {
               id: id,
             )));
         break;
-      case 'Other Downloads':
+      case 'Notes':
         Navigator.push(
             context,
             ScaleRoute(
@@ -982,41 +1061,35 @@ class AppFunction {
   }
 
   static void getStudentLeaveDashboardPage(BuildContext context, String title,
-      {var id}) {
+      {var id, var schoolId}) {
+    print("getStudentLeaveDashboardPage $schoolId");
     switch (title) {
       case 'Apply Leave':
-        Navigator.push(context, ScaleRoute(page: LeaveStudentApply(id)));
+        Navigator.push(
+            context, ScaleRoute(page: LeaveStudentApply(id, schoolId)));
         break;
       case 'Leave List':
-        Navigator.push(
-            context,
-            ScaleRoute(
-                page: LeaveListStudent(
-              id: id,
-            )));
+        Navigator.push(context,
+            ScaleRoute(page: LeaveListStudent(id: id, schoolId: schoolId)));
         break;
     }
   }
 
   static void getOnlineExaminationDashboardPage(
       BuildContext context, String title,
-      {var id}) {
+      {var id, var schoolId}) {
     switch (title) {
       case 'Active Exam':
         Navigator.push(
             context,
             ScaleRoute(
-                page: ActiveOnlineExamScreen(
-              id: id,
-            )));
+                page: ActiveOnlineExamScreen(id: id, schoolId: schoolId)));
         break;
       case 'Exam Result':
         Navigator.push(
             context,
             ScaleRoute(
-                page: OnlineExamResultScreen(
-              id: id,
-            )));
+                page: OnlineExamResultScreen(id: id, schoolId: schoolId)));
         break;
     }
   }
@@ -1036,18 +1109,21 @@ class AppFunction {
       case 'ot':
         type = 'others download';
         break;
+      case 'cn':
+        type = 'class notes';
+        break;
     }
     return type;
   }
 
   static var weeks = [
-    'Saturday',
-    'Sunday',
     'Monday',
     'Tuesday',
     'Wednesday',
     'Thursday',
     'Friday',
+    'Saturday',
+    'Sunday',
   ];
 
   //formet time
@@ -1060,13 +1136,13 @@ class AppFunction {
     int min = int.parse(part2);
 
     if (hr <= 12) {
-      if(hr ==10 || hr == 11 || hr == 12){
-        return "$hr:$min"+"am";
+      if (hr == 10 || hr == 11 || hr == 12) {
+        return "$hr:$min" + "am";
       }
-      return "0$hr:$min"+"am";
+      return "0$hr:$min" + "am";
     } else {
-      hr = hr-12;
-      return "0$hr:$min"+"pm";
+      hr = hr - 12;
+      return "0$hr:$min" + "pm";
     }
   }
 

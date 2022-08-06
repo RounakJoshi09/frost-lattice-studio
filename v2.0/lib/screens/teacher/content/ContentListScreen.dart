@@ -26,14 +26,20 @@ class _ContentListScreenState extends State<ContentListScreen> {
   final GlobalKey<AnimatedListState> _listKey = GlobalKey();
 
   String _token;
+  String _school_id;
 
   @override
   void initState() {
     super.initState();
+    Utils.getStringValue('schoolId').then((value) {
+      _school_id = value;
+    });
     Utils.getStringValue('token').then((value) {
-      setState(() {
-        _token = value;
-        contents = fetchContent();
+      _token = value;
+      Utils.getStringValue('id').then((value) {
+        setState(() {
+          contents = fetchContent(value);
+        });
       });
     });
   }
@@ -55,18 +61,20 @@ class _ContentListScreenState extends State<ContentListScreen> {
         body: FutureBuilder<ContentList>(
           future: contents,
           builder: (context, snapshot) {
+            print(snapshot.data);
             if (snapshot.hasData && snapshot != null) {
               return AnimatedList(
                 key: _listKey,
-                initialItemCount: snapshot.data.contents.length,
+                initialItemCount: snapshot.data.contentLists.length,
                 itemBuilder: (context, index, animation) {
                   return ContentRow(
-                    snapshot.data.contents[index],
+                    snapshot.data.contentLists[index],
                     animation,
-                    onPressed: () async{
+                    onPressed: () async {
 //                     snapshot.data.contents.removeAt(index);
-                      Utils.showToast('${snapshot.data.contents[index].title} deleted');
-                      _removeItem(index, snapshot.data.contents);
+                      Utils.showToast(
+                          '${snapshot.data.contentLists[index].title} deleted');
+                      _removeItem(index, snapshot.data.contentLists);
                     },
                     token: _token,
                   );
@@ -83,24 +91,25 @@ class _ContentListScreenState extends State<ContentListScreen> {
     );
   }
 
-  void _removeItem(int index,List<Content> cList) {
+  void _removeItem(int index, List<Content> cList) {
     int removeIndex = index;
     Content removeItem = cList.removeAt(removeIndex);
     AnimatedListRemovedItemBuilder builder = (context, animation) {
-      return ContentRow(removeItem, animation,index: index);
+      return ContentRow(removeItem, animation, index: index);
     };
     _listKey.currentState.removeItem(removeIndex, builder);
   }
 
-  Future<ContentList> fetchContent() async {
-    final response = await http.get(Uri.parse(InfixApi.getAllContent()),
+  Future<ContentList> fetchContent(String id) async {
+    print(InfixApi.getAllContent(_school_id, id));
+    final response = await http.get(
+        Uri.parse(InfixApi.getAllContent(_school_id, id)),
         headers: Utils.setHeader(_token));
-
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData);
-
-      return ContentList.fromJson(jsonData['data']['uploadContents']);
+      return ContentList.fromJson(jsonData["data"]["uploadContents"]);
     } else {
       throw Exception('failed to load');
     }

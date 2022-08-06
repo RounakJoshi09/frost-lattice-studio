@@ -6,9 +6,7 @@ import 'package:infixedu/utils/model/Subject.dart';
 
 // ignore: must_be_immutable
 class SubjectRowLayout extends StatelessWidget {
-
   Subject subject;
-
 
   SubjectRowLayout(this.subject);
 
@@ -17,23 +15,27 @@ class SubjectRowLayout extends StatelessWidget {
     return Column(
       children: <Widget>[
         Container(
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child:  Text(subject.subjectName,style:Theme.of(context).textTheme.headline6),
-                ),
-                Expanded(
-                  child:  Text(subject.teacherName,style:Theme.of(context).textTheme.headline6),
-                ),
-                Expanded(
-                  child:  Text(subject.subjectType == 'T' ? 'Theory' : 'Lab',style:Theme.of(context).textTheme.headline6),
-                ),
-              ],
-            ),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(subject.subjectName,
+                    style: Theme.of(context).textTheme.headline6),
+              ),
+              Expanded(
+                child: Text(
+                    subject.teacherName != null ? subject.teacherName : "N/A",
+                    style: Theme.of(context).textTheme.headline6),
+              ),
+              Expanded(
+                child: Text(subject.subjectType == 'T' ? 'Theory' : 'Lab',
+                    style: Theme.of(context).textTheme.headline6),
+              ),
+            ],
+          ),
         ),
         Container(
           height: 0.5,
-          margin: EdgeInsets.only(top: 5.0,bottom: 5.0),
+          margin: EdgeInsets.only(top: 5.0, bottom: 5.0),
           decoration: BoxDecoration(
             gradient: LinearGradient(
                 begin: Alignment.centerRight,

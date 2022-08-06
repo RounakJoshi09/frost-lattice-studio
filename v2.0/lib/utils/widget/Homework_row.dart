@@ -28,7 +28,7 @@ class StudentHomeworkRow extends StatefulWidget {
   Homework homework;
   String type;
 
-  StudentHomeworkRow(this.homework,this.type);
+  StudentHomeworkRow(this.homework, this.type);
 
   @override
   _StudentHomeworkRowState createState() => _StudentHomeworkRowState();
@@ -70,26 +70,31 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                   Expanded(
                     child: Text(
                       widget.homework.subjectName,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headline6
-                          .copyWith(),
+                      style: Theme.of(context).textTheme.headline6.copyWith(),
                     ),
                   ),
-                  Container(
-                    child: GestureDetector(
-                      onTap: () {
-                        showAlertDialog(context);
-                      },
-                      child: Text(
-                        'View',
-                        textAlign: TextAlign.end,
-                        style: Theme.of(context).textTheme.headline6.copyWith(
-                            color: Colors.deepPurpleAccent,
-                            decoration: TextDecoration.underline),
-                      ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        getStatus(context, widget.homework.status),
+                      ],
                     ),
                   ),
+                  // Container(
+                  //   child: GestureDetector(
+                  //     onTap: () {
+                  //       showAlertDialog(context);
+                  //     },
+                  //     child: Text(
+                  //       'View',
+                  //       textAlign: TextAlign.end,
+                  //       style: Theme.of(context).textTheme.headline6.copyWith(
+                  //           color: Colors.deepPurpleAccent,
+                  //           decoration: TextDecoration.underline),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
               Padding(
@@ -171,73 +176,63 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                         ],
                       ),
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Status',
-                            maxLines: 1,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headline4
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                          SizedBox(
-                            height: 10.0,
-                          ),
-                          getStatus(context, widget.homework.status),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),
               SizedBox(
                 height: 10.0,
               ),
-              widget.homework.obtainedMarks == "" ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    'Marks',
-                    maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline4
-                        .copyWith(fontWeight: FontWeight.w500),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Total Marks',
+                          maxLines: 1,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        Text(
+                          widget.homework.marks == null
+                              ? 'not assigned'
+                              : widget.homework.marks.toString(),
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.headline4,
+                        ),
+                      ],
+                    ),
                   ),
-                  SizedBox(
-                    height: 10.0,
-                  ),
-                  Text(
-                    widget.homework.marks == null
-                        ? 'not assigned'
-                        : widget.homework.marks.toString(),
-                    maxLines: 1,
-                    style: Theme.of(context).textTheme.headline4,
-                  ),
-                ],
-              ): Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    'Obtained Marks',
-                    maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline4
-                        .copyWith(fontWeight: FontWeight.w500),
-                  ),
-                  SizedBox(
-                    height: 10.0,
-                  ),
-                  Text(
-                    widget.homework.obtainedMarks == null
-                        ? 'not assigned'
-                        : widget.homework.obtainedMarks.toString(),
-                    maxLines: 1,
-                    style: Theme.of(context).textTheme.headline4,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Obtained Marks',
+                          maxLines: 1,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        Text(
+                          widget.homework.obtainedMarks == null
+                              ? 'not assigned'
+                              : widget.homework.obtainedMarks.toString(),
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.headline4,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -287,15 +282,18 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                               style: Theme.of(context).textTheme.headline5,
                             ),
                           ),
-                          widget.homework.obtainedMarks == "" ? Text(
-                            "Marks: " + widget.homework.marks,
-                            style: Theme.of(context).textTheme.headline5,
-                            maxLines: 1,
-                          ) : Text(
-                            "Obtained Marks: " + widget.homework.obtainedMarks,
-                            style: Theme.of(context).textTheme.headline5,
-                            maxLines: 1,
-                          )
+                          widget.homework.obtainedMarks == null
+                              ? Text(
+                                  "Marks: " + widget.homework.marks,
+                                  style: Theme.of(context).textTheme.headline5,
+                                  maxLines: 1,
+                                )
+                              : Text(
+                                  "Obtained Marks: " +
+                                      widget.homework.obtainedMarks,
+                                  style: Theme.of(context).textTheme.headline5,
+                                  maxLines: 1,
+                                )
                         ],
                       ),
                       Padding(
@@ -376,25 +374,30 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                                 ],
                               ),
                             ),
-                            widget.type == 'student' ? Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    'Status',
-                                    maxLines: 1,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline4
-                                        .copyWith(fontWeight: FontWeight.w500),
-                                  ),
-                                  SizedBox(
-                                    height: 10.0,
-                                  ),
-                                  getStatus(context, widget.homework.status),
-                                ],
-                              ),
-                            ): Container()
+                            widget.type == 'student'
+                                ? Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          'Status',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500),
+                                        ),
+                                        SizedBox(
+                                          height: 10.0,
+                                        ),
+                                        getStatus(
+                                            context, widget.homework.status),
+                                      ],
+                                    ),
+                                  )
+                                : Container()
                           ],
                         ),
                       ),
@@ -411,7 +414,10 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                                 widget.homework.description == null
                                     ? ''
                                     : widget.homework.description,
-                                style: Theme.of(context).textTheme.headline4.copyWith(),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headline4
+                                    .copyWith(),
                               ),
                             ],
                           ),
@@ -447,7 +453,7 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                                             width: 10,
                                           ),
                                           Text(
-                                           progress,
+                                            progress,
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .headline5
@@ -462,42 +468,48 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                                           context, widget.homework.subjectName);
                                     },
                                   ),
-                            widget.type == 'student' ? widget.homework.status == "incompleted" ? InkWell(
-                              child: Container(
-                                alignment: Alignment.center,
-                                width: ScreenUtil().setWidth(145),
-                                height: ScreenUtil().setHeight(40),
-                                decoration: Utils.gradientBtnDecoration,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    SizedBox(
-                                      width: 10,
+                            widget.type == 'student'
+                                ? InkWell(
+                                    child: Container(
+                                      alignment: Alignment.center,
+                                      width: ScreenUtil().setWidth(145),
+                                      height: ScreenUtil().setHeight(40),
+                                      decoration: Utils.gradientBtnDecoration,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Icon(Icons.cloud_upload),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Text(
+                                            "Upload",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headline5
+                                                .copyWith(color: Colors.white),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    Icon(Icons.cloud_upload),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                                    Text(
-                                      "Upload",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headline5
-                                          .copyWith(color: Colors.white),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              onTap: () {
-                                showDialog<void>(
-                                  barrierDismissible: true,
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return UploadHomework(homework: widget.homework,userID: _id,);
-                                  },
-                                );
-                              },
-                            ) : Container(): Container()
+                                    onTap: () {
+                                      showDialog<void>(
+                                        barrierDismissible: true,
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return UploadHomework(
+                                            homework: widget.homework,
+                                            userID: _id,
+                                          );
+                                        },
+                                      );
+                                    },
+                                  )
+                                : Container()
                           ],
                         ),
                       ),
@@ -516,7 +528,7 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
   }
 
   Widget getStatus(BuildContext context, String status) {
-    if (status == 'incompleted') {
+    if (status == 'I') {
       return Container(
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(color: Colors.redAccent),
@@ -533,7 +545,7 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
           ),
         ),
       );
-    } else if (status == 'Completed') {
+    } else if (status == 'C') {
       return Container(
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(color: Colors.greenAccent),

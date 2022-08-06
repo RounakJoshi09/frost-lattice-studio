@@ -21,12 +21,17 @@ class _AboutScreenState extends State<AboutScreen> {
   About about = About();
 
   String _token;
-
+  String _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
+      });
+    });
+    Utils.getStringValue('schoolId').then((value) {
+      setState(() {
+        _schoolId = value;
       });
     });
     super.initState();
@@ -53,9 +58,11 @@ class _AboutScreenState extends State<AboutScreen> {
 
   Widget getAboutList(BuildContext context) {
     return FutureBuilder<List<InfixMap>>(
-      future: about.fetchAboutServices(_token),
+      future: about.fetchAboutServices(_token, _schoolId),
       builder: (context, snapshot) {
+        print("XYZ  ${snapshot.data}");
         if (snapshot.hasData) {
+          print("XYZ ${snapshot.data}");
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
@@ -63,11 +70,10 @@ class _AboutScreenState extends State<AboutScreen> {
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    '${snapshot.data[0].value}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline4
-                        .copyWith(fontSize: ScreenUtil().setSp(15), color: Colors.deepPurple),
+                    '${snapshot.data[1].value}',
+                    style: Theme.of(context).textTheme.headline4.copyWith(
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.deepPurple),
                   ),
                 ),
                 Expanded(

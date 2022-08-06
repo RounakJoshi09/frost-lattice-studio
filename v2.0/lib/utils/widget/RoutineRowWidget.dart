@@ -2,32 +2,47 @@
 import 'package:flutter/material.dart';
 
 // ignore: must_be_immutable
-class  RoutineRowDesign extends StatelessWidget {
-
+class RoutineRowDesign extends StatelessWidget {
   String time;
   String subject;
   String room;
+  String className;
+  String sectionName;
 
-
-  RoutineRowDesign(this.time, this.subject, this.room);
+  RoutineRowDesign(
+      this.time, this.className, this.sectionName, this.subject, this.room);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       child: Padding(
-        padding: const EdgeInsets.only(top:5.0),
+        padding: const EdgeInsets.only(top: 10.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Expanded(
-              child:  Text(time,style:Theme.of(context).textTheme.headline4),
+              child: Text(time, style: Theme.of(context).textTheme.headline4),
             ),
             Expanded(
-              child:  Text(subject,style:Theme.of(context).textTheme.headline4),
+              child: Text(
+                className,
+                style: Theme.of(context).textTheme.headline4,
+                textAlign: TextAlign.center,
+              ),
             ),
             Expanded(
-              child:  Text(room,style:Theme.of(context).textTheme.headline4),
+              child: Text(sectionName,
+                  style: Theme.of(context).textTheme.headline4),
+            ),
+            Expanded(
+              child:
+                  Text(subject, style: Theme.of(context).textTheme.headline4),
+            ),
+            Expanded(
+              child: Text(room,
+                  style: Theme.of(context).textTheme.headline4,
+                  textAlign: TextAlign.center),
             ),
           ],
         ),

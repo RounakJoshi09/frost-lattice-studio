@@ -32,7 +32,7 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
   String _selectedClass;
   String _selectedSection;
   Future<ClassList> classes;
-  Future<SectionList> sections;
+  Future<ClassList> sections;
   DateTime date;
   String day, year, month;
   String url;
@@ -43,7 +43,7 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
   String _format;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
   String _token;
-
+  String _schoolId;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -55,20 +55,34 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
         _token = value;
       });
       Utils.getStringValue('id').then((value) {
-        setState(() {
-          _id = value;
-          year = '${date.year}';
-          month = getAbsoluteDate(date.month);
-          day = getAbsoluteDate(date.day);
-          classes = getAllClass(int.parse(_id));
-          classes.then((value) {
-            _selectedClass = value.classes[0].name;
-            classId = value.classes[0].id;
-            sections = getAllSection(int.parse(_id), classId);
-            sections.then((sectionValue) {
-              _selectedSection = sectionValue.sections[0].name;
-              sectionId = sectionValue.sections[0].id;
-              url = InfixApi.getStudentByClassAndSection(classId, sectionId);
+        _id = value;
+        Utils.getStringValue('schoolId').then((value) {
+          setState(() {
+            _schoolId = value;
+            year = '${date.year}';
+            month = getAbsoluteDate(date.month);
+            day = getAbsoluteDate(date.day);
+            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+
+            classes.then((value) {
+              final uniqueClass = Set();
+              value.classes
+                  .retainWhere((element) => uniqueClass.add(element.className));
+              _selectedClass = value.classes[0].className;
+              classId = value.classes[0].classId;
+              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
+              sections.then((sectionValue) {
+                sectionValue.classes = sectionValue.classes
+                    .where((sec) => sec.classId == classId)
+                    .toList();
+                final set = Set();
+                sectionValue.classes
+                    .retainWhere((element) => set.add(element.sectionName));
+                _selectedSection = sectionValue.classes[0].sectionName;
+                sectionId = sectionValue.classes[0].sectionId;
+                url = InfixApi.getStudentByClassAndSection(
+                    classId, sectionId, _schoolId);
+              });
             });
           });
         });
@@ -99,12 +113,13 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
                 if (snapshot.hasData) {
                   return ListView(
                     children: <Widget>[
-                      getClassDropdown(snapshot.data.classes),
-                      FutureBuilder<SectionList>(
+                      getClassDropdown(
+                          snapshot.data.classes, int.parse(_schoolId)),
+                      FutureBuilder<ClassList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.sections);
+                            return getSectionDropdown(secSnap.data.classes);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -135,7 +150,6 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
                       //     ],
                       //   ),
                       // ),
-
                       InkWell(
                         onTap: () {
                           DatePicker.showDatePicker(
@@ -188,7 +202,8 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .headline4
-                                        .copyWith(fontSize: ScreenUtil().setSp(12)),
+                                        .copyWith(
+                                            fontSize: ScreenUtil().setSp(12)),
                                   ),
                                 ),
                               ),
@@ -202,7 +217,6 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
                           ),
                         ),
                       ),
-
                       Padding(
                         padding: EdgeInsets.all(10.0),
                         child: Container(
@@ -231,18 +245,16 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Continue",
-                style: Theme.of(context)
-                    .textTheme
-                    .headline4
-                    .copyWith(color: Colors.white, fontSize: ScreenUtil().setSp(14)),
+                style: Theme.of(context).textTheme.headline4.copyWith(
+                    color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
           ),
           onTap: () {
-            // print('CLASS: $classId');
-            // print('SECTION: $sectionId');
-            // print('URL: $url');
-            // print('DATE: $year-$month-$day');
+            print('CLASS: $classId');
+            print('SECTION: $sectionId');
+            print('URL: $url');
+            print('DATE: $year-$month-$day');
             var passedDate =
                 _selectedDate == null ? "$year-$month-$day" : _selectedDate;
             // print(passedDate);
@@ -254,7 +266,8 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
                   sectionCode: sectionId,
                   url: url,
                   date: passedDate,
-                      token: _token,
+                  token: _token,
+                  schoolId: _schoolId,
                 )));
           },
         ),
@@ -262,7 +275,7 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
     );
   }
 
-  Widget getClassDropdown(List<Classes> classes) {
+  Widget getClassDropdown(List<Classes> classes, int _schoolId) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0),
@@ -271,27 +284,36 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
         isExpanded: true,
         items: classes.map((item) {
           return DropdownMenuItem<String>(
-            value: item.name,
+            value: item.className,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.name,style: Theme.of(context)
-                  .textTheme
-                  .headline4),
+              child: Text(item.className,
+                  style: Theme.of(context).textTheme.headline4),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: ScreenUtil().setSp(15)),
+        style: Theme.of(context)
+            .textTheme
+            .headline4
+            .copyWith(fontSize: ScreenUtil().setSp(15)),
         onChanged: (value) {
           setState(() {
             _selectedClass = value;
 
-            classId = getCode(classes, value);
+            classId = getClassCode(classes, value);
 
-            sections = getAllSection(int.parse(_id), classId);
+            sections = getAllClass(int.parse(_id), _schoolId);
             sections.then((sectionValue) {
-              _selectedSection = sectionValue.sections[0].name;
-              sectionId = sectionValue.sections[0].id;
-              url = InfixApi.getStudentByClassAndSection(classId, sectionId);
+              sectionValue.classes = sectionValue.classes
+                  .where((sec) => sec.classId == classId)
+                  .toList();
+              final set = Set();
+              sectionValue.classes
+                  .retainWhere((element) => set.add(element.sectionName));
+              _selectedSection = sectionValue.classes[0].sectionName;
+              sectionId = sectionValue.classes[0].sectionId;
+              url = InfixApi.getStudentByClassAndSection(
+                  classId, sectionId, _schoolId.toString());
             });
 
             debugPrint('User select class $classId');
@@ -302,7 +324,7 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
     );
   }
 
-  Widget getSectionDropdown(List<Section> sectionlist) {
+  Widget getSectionDropdown(List<Classes> sectionlist) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0),
@@ -311,23 +333,26 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
         isExpanded: true,
         items: sectionlist.map((item) {
           return DropdownMenuItem<String>(
-            value: item.name,
+            value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.name,style: Theme.of(context)
-                  .textTheme
-                  .headline4),
+              child: Text(item.sectionName,
+                  style: Theme.of(context).textTheme.headline4),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: ScreenUtil().setSp(15)),
+        style: Theme.of(context)
+            .textTheme
+            .headline4
+            .copyWith(fontSize: ScreenUtil().setSp(15)),
         onChanged: (value) {
           setState(() {
             _selectedSection = value;
 
-            sectionId = getCode(sectionlist, value);
+            sectionId = getSectionCode(sectionlist, value);
 
-            url = InfixApi.getStudentByClassAndSection(classId, sectionId);
+            url = InfixApi.getStudentByClassAndSection(
+                classId, sectionId, _schoolId);
 
             debugPrint('User select section $sectionId');
           });
@@ -341,34 +366,54 @@ class _StudentAttendanceHomeState extends State<StudentAttendanceHome> {
     return date < 10 ? '0$date' : '$date';
   }
 
-  int getCode<T>(T t, String title) {
+  int getSectionCode<T>(T t, String title) {
     int code;
     for (var cls in t) {
-      if (cls.name == title) {
-        code = cls.id;
+      if (cls.sectionName == title) {
+        code = cls.sectionId;
         break;
       }
     }
     return code;
   }
 
-  Future<ClassList> getAllClass(int id) async {
-    final response = await http.get(Uri.parse(InfixApi.getClassById(id)),headers: Utils.setHeader(_token.toString()));
+  int getClassCode<T>(T t, String title) {
+    int code;
+    for (var cls in t) {
+      if (cls.className == title) {
+        code = cls.classId;
+        break;
+      }
+    }
+    return code;
+  }
 
+  Future<ClassList> getAllClass(int id, int schoolId) async {
+    print(InfixApi.getClassById(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getClassById(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return ClassList.fromJson(jsonData['data']['teacher_classes']);
     } else {
       throw Exception('Failed to load');
     }
   }
 
-  Future<SectionList> getAllSection(int id, int classId) async {
-    final response = await http.get(Uri.parse(InfixApi.getSectionById(id, classId)),headers: Utils.setHeader(_token.toString()));
+  Future<SectionList> getAllSection(int id, int classId, int schoolId) async {
+    print(InfixApi.getSectionById(id, classId, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getSectionById(id, classId, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
+      print(jsonData);
       return SectionList.fromJson(jsonData['data']['teacher_sections']);
     } else {
       throw Exception('Failed to load');

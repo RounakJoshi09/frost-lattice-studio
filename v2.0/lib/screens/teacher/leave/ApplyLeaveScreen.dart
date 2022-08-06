@@ -26,7 +26,9 @@ import 'LeaveListScreen.dart';
 
 class ApplyLeaveScreen extends StatefulWidget {
   @override
-  _ApplyLeaveScreenState createState() => _ApplyLeaveScreenState();
+  var schoolId;
+  ApplyLeaveScreen({this.schoolId});
+  _ApplyLeaveScreenState createState() => _ApplyLeaveScreenState(schoolId);
 }
 
 class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
@@ -35,6 +37,7 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
   String fromDate;
   String toDate;
   String leaveType;
+  String schoolId;
   int leaveId;
   TextEditingController reasonController = TextEditingController();
   DateTime date;
@@ -50,7 +53,7 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
   Future<LeaveList> leaves;
   String _token;
   bool leaveAvailable = true;
-
+  _ApplyLeaveScreenState(schoolId);
   @override
   void initState() {
     super.initState();
@@ -63,16 +66,16 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
           _id = value;
           date = DateTime.now();
           initDateTime =
-          '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+              '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
           _dateTime = DateTime.parse(initDateTime);
-          leaves = getAllLeaveType(_id);
+          leaves = getAllLeaveType(_id, schoolId);
           leaves.then((value) {
             setState(() {
-              if(value.types.length !=0){
+              if (value.types.length != 0) {
                 leaveAvailable = true;
                 leaveId = value.types[0].id;
                 leaveType = value.types[0].type;
-              }else{
+              } else {
                 leaveAvailable = false;
               }
             });
@@ -86,7 +89,6 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     checkPermissions(context);
-
   }
 
   @override
@@ -110,44 +112,44 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
           children: [
-            leaveAvailable ? GestureDetector(
-              child: Padding(
-                padding: EdgeInsets.all(10.0),
-                child: Container(
-                  alignment: Alignment.center,
-                  width: MediaQuery.of(context).size.width,
-                  height: 50.0,
-                  decoration: Utils.gradientBtnDecoration,
-                  child: Text(
-                    "Save",
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline4
-                        .copyWith(color: Colors.white, fontSize: ScreenUtil().setSp(14)),
-                  ),
-                ),
-              ),
-              onTap: () {
-                String reason = reasonController.text;
+            leaveAvailable
+                ? GestureDetector(
+                    child: Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: Container(
+                        alignment: Alignment.center,
+                        width: MediaQuery.of(context).size.width,
+                        height: 50.0,
+                        decoration: Utils.gradientBtnDecoration,
+                        child: Text(
+                          "Save",
+                          style: Theme.of(context).textTheme.headline4.copyWith(
+                              color: Colors.white,
+                              fontSize: ScreenUtil().setSp(14)),
+                        ),
+                      ),
+                    ),
+                    onTap: () {
+                      String reason = reasonController.text;
 
-                if (reason.isNotEmpty && _file.path.isNotEmpty) {
-                  setState(() {
-                    isResponse = true;
-                  });
-             uploadLeave();
-                  // addLeaveData();
-                } else {
-                  Utils.showToast('Check all the field');
-                }
-              },
-            ) : Container(
-              child: Text(
-                "No Leave type Available. Please check back later.",
-                textAlign: TextAlign.center,
-                style:
-                Theme.of(context).textTheme.headline5,
-              ),
-            ),
+                      if (reason.isNotEmpty && _file.path.isNotEmpty) {
+                        setState(() {
+                          isResponse = true;
+                        });
+                        uploadLeave();
+                        // addLeaveData();
+                      } else {
+                        Utils.showToast('Check all the field');
+                      }
+                    },
+                  )
+                : Container(
+                    child: Text(
+                      "No Leave type Available. Please check back later.",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headline5,
+                    ),
+                  ),
             isResponse == true
                 ? LinearProgressIndicator(
                     backgroundColor: Colors.transparent,
@@ -169,9 +171,13 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
               if (snapshot.hasData) {
                 return ListView(
                   children: <Widget>[
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     getLeaveTypeDropdown(snapshot.data.types),
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     InkWell(
                       onTap: () {
                         DatePicker.showDatePicker(
@@ -220,7 +226,8 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .headline4
-                                      .copyWith(fontSize: ScreenUtil().setSp(12.0)),
+                                      .copyWith(
+                                          fontSize: ScreenUtil().setSp(12.0)),
                                 ),
                               ),
                             ),
@@ -293,14 +300,15 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .headline4
-                                      .copyWith(fontSize: ScreenUtil().setSp(12.0)),
+                                      .copyWith(
+                                          fontSize: ScreenUtil().setSp(12.0)),
                                 ),
                               ),
                             ),
                             Icon(
                               Icons.calendar_today,
                               color: Colors.black12,
-                              size:ScreenUtil().setSp(16.0),
+                              size: ScreenUtil().setSp(16.0),
                             ),
                           ],
                         ),
@@ -366,7 +374,8 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .headline4
-                                      .copyWith(fontSize: ScreenUtil().setSp(12.0)),
+                                      .copyWith(
+                                          fontSize: ScreenUtil().setSp(12.0)),
                                 ),
                               ),
                             ),
@@ -403,11 +412,14 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 8.0),
                                 child: Text(
-                                  _file == null ? 'Select file' : _file.path.split('/').last,
+                                  _file == null
+                                      ? 'Select file'
+                                      : _file.path.split('/').last,
                                   style: Theme.of(context)
                                       .textTheme
                                       .headline4
-                                      .copyWith(fontSize: ScreenUtil().setSp(12.0)),
+                                      .copyWith(
+                                          fontSize: ScreenUtil().setSp(12.0)),
                                   maxLines: 2,
                                 ),
                               ),
@@ -461,32 +473,40 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
   }
 
   Widget getLeaveTypeDropdown(List<LeaveType> leaves) {
-    return leaveAvailable ? Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0,vertical: 10),
-      child: DropdownButton(
-        elevation: 0,
-        isExpanded: true,
-        items: leaves.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.type,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0,bottom: 10),
-              child: Text(item.type,style: Theme.of(context).textTheme.headline4,),
+    return leaveAvailable
+        ? Container(
+            width: MediaQuery.of(context).size.width,
+            padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+            child: DropdownButton(
+              elevation: 0,
+              isExpanded: true,
+              items: leaves.map((item) {
+                return DropdownMenuItem<String>(
+                  value: item.type,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0, bottom: 10),
+                    child: Text(
+                      item.type,
+                      style: Theme.of(context).textTheme.headline4,
+                    ),
+                  ),
+                );
+              }).toList(),
+              style: Theme.of(context)
+                  .textTheme
+                  .headline4
+                  .copyWith(fontSize: 15.0),
+              onChanged: (value) {
+                setState(() {
+                  leaveType = value;
+                  leaveId = getLeaveId(leaves, value);
+                  debugPrint('User select $leaveId');
+                });
+              },
+              value: leaveType,
             ),
-          );
-        }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
-          setState(() {
-            leaveType = value;
-            leaveId = getLeaveId(leaves, value);
-            debugPrint('User select $leaveId');
-          });
-        },
-        value: leaveType,
-      ),
-    ): Container();
+          )
+        : Container();
   }
 
   int getLeaveId<T>(T t, String type) {
@@ -499,8 +519,9 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
     return code;
   }
 
-  Future<LeaveList> getAllLeaveType(id) async {
-    final response = await http.get(Uri.parse(InfixApi.userLeaveType(_id)),
+  Future<LeaveList> getAllLeaveType(id, schoolId) async {
+    final response = await http.get(
+        Uri.parse(InfixApi.userLeaveType(_id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);

@@ -24,6 +24,8 @@ class MySubjectScreen extends StatefulWidget {
 class _MySubjectScreenState extends State<MySubjectScreen> {
   Future<TeacherSubjectList> subjects;
   String _token;
+  String _schoolId;
+  String _id;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -32,8 +34,12 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
         _token = value;
       });
       Utils.getStringValue('id').then((value) {
-        setState(() {
-          subjects = getAllSubject(int.parse(value));
+        _id = value;
+        Utils.getStringValue('schoolId').then((value) {
+          _schoolId = value;
+          setState(() {
+            subjects = getAllSubject(int.parse(_id), int.parse(_schoolId));
+          });
         });
       });
     });
@@ -51,8 +57,8 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
       child: Scaffold(
         appBar: CustomAppBarWidget(title: 'Subjects'),
         backgroundColor: Colors.white,
-        body: Container(
-          margin: EdgeInsets.all(15.0),
+        body: Padding(
+          padding: const EdgeInsets.all(8.0),
           child: Column(
             children: <Widget>[
               Padding(
@@ -61,41 +67,56 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
                   children: <Widget>[
                     Expanded(
                       child: Text('Subject',
-                          style: Theme.of(context).textTheme.headline4.copyWith(
-                               fontWeight: FontWeight.w500)),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500)),
                     ),
                     Expanded(
-                      child: Text('Code',
-                          style: Theme.of(context).textTheme.headline4.copyWith(
-                               fontWeight: FontWeight.w500)),
+                      child: Text('Class',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500)),
+                    ),
+                    Expanded(
+                      child: Text('Section',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500)),
                     ),
                     Expanded(
                       child: Text('Type',
-                          style: Theme.of(context).textTheme.headline4.copyWith(
-                               fontWeight: FontWeight.w500)),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline4
+                              .copyWith(fontWeight: FontWeight.w500)),
                     ),
                   ],
                 ),
               ),
-              FutureBuilder<TeacherSubjectList>(
-                future: subjects,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    return ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: snapshot.data.subjects.length,
-                      itemBuilder: (context, index) {
-                        return TeacherSubjectRowLayout(
-                            snapshot.data.subjects[index]);
-                      },
-                    );
-                  } else {
-                    return ShimmerList(
-                      height: 20,
-                      itemCount: 3,
-                    );
-                  }
-                },
+              Expanded(
+                child: FutureBuilder<TeacherSubjectList>(
+                  future: subjects,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: snapshot.data.subjects.length,
+                        itemBuilder: (context, index) {
+                          return TeacherSubjectRowLayout(
+                              snapshot.data.subjects[index]);
+                        },
+                      );
+                    } else {
+                      return ShimmerList(
+                        height: 20,
+                        itemCount: 3,
+                      );
+                    }
+                  },
+                ),
               ),
             ],
           ),
@@ -104,11 +125,15 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
     );
   }
 
-  Future<TeacherSubjectList> getAllSubject(int id) async {
-    final response = await http.get(Uri.parse(InfixApi.getTeacherSubject(id)),headers: Utils.setHeader(_token.toString()));
-
+  Future<TeacherSubjectList> getAllSubject(int id, int schoolId) async {
+    print(InfixApi.getTeacherSubject(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getTeacherSubject(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return TeacherSubjectList.fromJson(jsonData['data']['subjectsName']);
     } else {
       throw Exception('Failed to load');

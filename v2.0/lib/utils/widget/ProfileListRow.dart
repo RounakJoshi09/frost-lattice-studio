@@ -80,7 +80,9 @@ class ProfileRowList extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  _value == null ? 'NA' : _value,
+                                  (_value == null || _value == 'NULL')
+                                      ? 'NA'
+                                      : _value,
                                   style: Theme.of(context)
                                       .textTheme
                                       .subtitle2
@@ -146,9 +148,11 @@ class ProfileRowList extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                _value == null ? 'NA' : _value,
+                                (_value == null || _value == 'NULL')
+                                    ? 'NA'
+                                    : _value,
                                 textAlign: TextAlign.start,
-                                maxLines: 1,
+                                //  maxLines: 1,
                                 style: Theme.of(context)
                                     .textTheme
                                     .subtitle2

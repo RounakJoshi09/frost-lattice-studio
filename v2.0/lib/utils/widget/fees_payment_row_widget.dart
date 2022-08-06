@@ -6,7 +6,6 @@ import 'package:infixedu/utils/model/Fee.dart';
 
 // ignore: must_be_immutable
 class FeePaymentRow extends StatelessWidget {
-
   FeeElement fee;
   FeePaymentRow(this.fee);
 
@@ -38,9 +37,14 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         'Due Date',
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4.copyWith(fontWeight: FontWeight.w500),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headline4
+                            .copyWith(fontWeight: FontWeight.w500),
                       ),
-                      SizedBox(height: 10.0,),
+                      SizedBox(
+                        height: 10.0,
+                      ),
                       Text(
                         fee.dueDate.toString(),
                         maxLines: 1,
@@ -56,11 +60,16 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         'Amount',
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4.copyWith(fontWeight: FontWeight.w500),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headline4
+                            .copyWith(fontWeight: FontWeight.w500),
                       ),
-                      SizedBox(height: 10.0,),
+                      SizedBox(
+                        height: 10.0,
+                      ),
                       Text(
-                        '\$'+fee.amount.toString(),
+                        '₹' + fee.amount.toString(),
                         maxLines: 1,
                         style: Theme.of(context).textTheme.headline4,
                       ),
@@ -74,11 +83,16 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         'Paid',
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4.copyWith(fontWeight: FontWeight.w500),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headline4
+                            .copyWith(fontWeight: FontWeight.w500),
                       ),
-                      SizedBox(height: 10.0,),
+                      SizedBox(
+                        height: 10.0,
+                      ),
                       Text(
-                        '\$'+fee.paid.toString(),
+                        '₹' + fee.paid.toString(),
                         maxLines: 1,
                         style: Theme.of(context).textTheme.headline4,
                       ),
@@ -92,11 +106,16 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         'Balance',
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4.copyWith(fontWeight: FontWeight.w500),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headline4
+                            .copyWith(fontWeight: FontWeight.w500),
                       ),
-                      SizedBox(height: 10.0,),
+                      SizedBox(
+                        height: 10.0,
+                      ),
                       Text(
-                        '\$'+fee.balance.toString(),
+                        '₹' + fee.balance.toString(),
                         maxLines: 1,
                         style: Theme.of(context).textTheme.headline4,
                       ),
@@ -110,5 +129,4 @@ class FeePaymentRow extends StatelessWidget {
       ),
     );
   }
-
 }

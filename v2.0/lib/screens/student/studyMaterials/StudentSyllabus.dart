@@ -30,10 +30,14 @@ class _StudentSyllabusState extends State<StudentSyllabus> {
   Future<UploadedContentList> syllabuses;
 
   String _token;
+  String _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
+    });
+    Utils.getStringValue('schoolId').then((value) {
+      _schoolId = value;
     });
     Utils.getStringValue('id').then((value) {
       setState(() {
@@ -65,7 +69,7 @@ class _StudentSyllabusState extends State<StudentSyllabus> {
           future: syllabuses,
           builder: (context, snapshot) {
             if (snapshot.hasData && snapshot != null) {
-              if(snapshot.data.uploadedContents.length > 0){
+              if (snapshot.data.uploadedContents.length > 0) {
                 return ListView.builder(
                   itemCount: snapshot.data.uploadedContents.length,
                   itemBuilder: (context, index) {
@@ -73,7 +77,7 @@ class _StudentSyllabusState extends State<StudentSyllabus> {
                         snapshot.data.uploadedContents[index]);
                   },
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -86,10 +90,14 @@ class _StudentSyllabusState extends State<StudentSyllabus> {
   }
 
   Future<UploadedContentList> fetchSyllabus(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentSyllabus(id)),headers: Utils.setHeader(_token.toString()));
+    print(InfixApi.getStudentSyllabus(id, _schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentSyllabus(id, _schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
 
       return UploadedContentList.fromJson(jsonData['data']['uploadContents']);
     } else {

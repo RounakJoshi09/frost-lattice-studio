@@ -13,6 +13,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
+import 'package:infixedu/utils/model/SubjectClasses.dart';
+import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
@@ -41,8 +43,8 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
   String _selectedSubmissionDate;
   TextEditingController markController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
-  Future<ClassList> classes;
-  Future<SectionList> sections;
+  Future<SubjectClassList> classes;
+  Future<SubjectSectionList> sections;
   Future<TeacherSubjectList> subjects;
   TeacherSubjectList subjectList;
   DateTime date;
@@ -57,7 +59,7 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
   Dio dio = new Dio();
   String _token;
   final _formKey = GlobalKey<FormState>();
-
+  String _schoolId;
   @override
   void initState() {
     super.initState();
@@ -66,29 +68,67 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
         '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
     _dateTime = DateTime.parse(initDateTime);
     checkPermissions(context);
-
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
       });
       Utils.getStringValue('id').then((value) {
-        setState(() {
-          _id = value;
-          classes = getAllClass(int.parse(_id));
-          classes.then((value) {
-            _selectedClass = value.classes[0].name;
-            classId = value.classes[0].id;
-            sections = getAllSection(int.parse(_id), classId);
-            sections.then((sectionValue) {
-              _selectedSection = sectionValue.sections[0].name;
-              sectionId = sectionValue.sections[0].id;
-              subjects = getAllSubject(int.parse(_id));
-              subjects.then((subVal) {
-                setState(() {
+        _id = value;
+        Utils.getStringValue('schoolId').then((value) {
+          setState(() {
+            _schoolId = value;
+            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+            classes.then((value) {
+              _selectedClass = value.classes[0].name;
+              classId = value.classes[0].id;
+              sections =
+                  getAllSection(int.parse(_id), classId, int.parse(_schoolId));
+              sections.then((sectionValue) {
+                sectionValue.sections = sectionValue.sections
+                    .where((sec) => sec.classId == classId)
+                    .toList();
+
+                final name = Set();
+                sectionValue.sections
+                    .retainWhere((element) => name.add(element.sectionName));
+                _selectedSection = sectionValue.sections[0].sectionName;
+                sectionId = sectionValue.sections[0].sectionId;
+                subjects = getAllSubject(int.parse(_id), int.parse(_schoolId));
+                subjects.then((subVal) {
                   subjectList = subVal;
-                  subjectId = subVal.subjects[0].subjectId;
-                  _selectedSubject = subVal.subjects[0].subjectName;
+                  subVal.subjects = subVal.subjects
+                      .where((sub) =>
+                          sub.classId == classId && sub.sectionId == sectionId)
+                      .toList();
+
+                  print("ClassID $classId");
+                  print("SectionId $sectionId");
+                  if (subVal.subjects.isEmpty == false) {
+                    setState(() {
+                      subjectId = subVal.subjects[0].subjectId;
+                      _selectedSubject = subVal.subjects[0].subjectName;
+                    });
+                    subVal.subjects.forEach((object) {
+                      print("Subject Name: ${object.subjectName}");
+                      print("Subject Id: ${object.subjectId}");
+                      print("Subject Code: ${object.subjectCode}");
+                      print("Subject Type: ${object.subjectType}");
+                    });
+
+                    print("SELECTED SUBJECT $_selectedSubject");
+                  } else {
+                    return Center(child: CupertinoActivityIndicator());
+                  }
+                  print("SELECTED SUBJECT $_selectedSubject");
                 });
+                // subjects.then((subVal) {
+                //   setState(() {
+                //     subjectList = subVal;
+                //     subjectId = subVal.subjects[0].subjectId;
+                //     _selectedSubject = subVal.subjects[0].subjectName;
+                //     print("SELECTED SUBJECT $_selectedSubject");
+                //   });
+                // });
               });
             });
           });
@@ -137,13 +177,11 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
                 String mark = markController.text;
                 String description = descriptionController.text;
 
-                if (mark.isNotEmpty &&
-                    description.isNotEmpty &&
-                    _file != null) {
+                if (mark.isNotEmpty && description.isNotEmpty) {
                   setState(() {
                     isResponse = true;
                   });
-                  uploadHomework();
+                  uploadHomework(_schoolId);
                 } else {
                   Utils.showToast('Check all the field');
                 }
@@ -166,18 +204,30 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
       child: Column(
         children: <Widget>[
           Expanded(
-            child: FutureBuilder<ClassList>(
+            child: FutureBuilder<SubjectClassList>(
               future: classes,
               builder: (context, snapshot) {
                 if (snapshot.hasData) {
                   return ListView(
                     children: <Widget>[
-                      getClassDropdown(snapshot.data.classes),
-                      FutureBuilder<SectionList>(
+                      getClassDropdown(
+                          snapshot.data.classes, int.parse(_schoolId)),
+                      FutureBuilder<SubjectSectionList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.sections);
+                            print("ClassID $classId");
+                            print("SectionId $sectionId");
+                            // if (secSnap.data.sections.isEmpty == false) {
+                            //   sectionId = secSnap.data.sections[0].sectionId;
+                            //   _selectedSection =secSnap.data.sections[0].sectionName;
+                            //   print("SELECTED SUBJECT $_selectedSubject");
+                            // } else {
+                            //   return Center(
+                            //       child: CupertinoActivityIndicator());
+                            // }
+                            return getSectionDropdown(secSnap.data.sections,
+                                int.parse(_schoolId), classId);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -440,7 +490,7 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
     );
   }
 
-  Widget getClassDropdown(List<Classes> classes) {
+  Widget getClassDropdown(List<SubjectClasses> classes, int _schoolId) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
@@ -466,7 +516,51 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
         onChanged: (value) {
           setState(() {
             _selectedClass = value;
-            classId = getCode(classes, value);
+            classId = getClassCode(classes, value);
+            sections = getAllSection(int.parse(_id), classId, _schoolId);
+            sections.then((sectionValue) {
+              sectionValue.sections = sectionValue.sections
+                  .where((sec) => sec.classId == classId)
+                  .toList();
+
+              final name = Set();
+              sectionValue.sections
+                  .retainWhere((element) => name.add(element.sectionName));
+              _selectedSection = sectionValue.sections[0].sectionName;
+              sectionId = sectionValue.sections[0].sectionId;
+              // sectionValue.sections.forEach((element) {
+              //   if (element.classId == classId) {
+
+              //   }
+              // });
+            });
+            subjects = getAllSubject(int.parse(_id), _schoolId);
+
+            subjects.then((subVal) {
+              subjectList = subVal;
+              subVal.subjects = subVal.subjects
+                  .where((sub) =>
+                      sub.classId == classId && sub.sectionId == sectionId)
+                  .toList();
+
+              print("ClassID $classId");
+              print("SectionId $sectionId");
+              if (subVal.subjects.isEmpty == false) {
+                subjectId = subVal.subjects[0].subjectId;
+                _selectedSubject = subVal.subjects[0].subjectName;
+                subVal.subjects.forEach((object) {
+                  print("Subject Name: ${object.subjectName}");
+                  print("Subject Id: ${object.subjectId}");
+                  print("Subject Code: ${object.subjectCode}");
+                  print("Subject Type: ${object.subjectType}");
+                });
+
+                print("SELECTED SUBJECT $_selectedSubject");
+              } else {
+                return Center(child: CupertinoActivityIndicator());
+              }
+              print("SELECTED SUBJECT $_selectedSubject");
+            });
             debugPrint('User select $classId');
           });
         },
@@ -475,7 +569,8 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
     );
   }
 
-  Widget getSectionDropdown(List<Section> sectionlist) {
+  Widget getSectionDropdown(
+      List<SubjectSection> sectionlist, int _schoolId, int classId) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
@@ -484,11 +579,11 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
         isExpanded: true,
         items: sectionlist.map((item) {
           return DropdownMenuItem<String>(
-            value: item.name,
+            value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
-              child:
-                  Text(item.name, style: Theme.of(context).textTheme.headline4),
+              child: Text(item.sectionName,
+                  style: Theme.of(context).textTheme.headline4),
             ),
           );
         }).toList(),
@@ -501,7 +596,33 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
             _selectedSection = value;
 
             sectionId = getCode(sectionlist, value);
+            subjects = getAllSubject(int.parse(_id), _schoolId);
 
+            subjects.then((subVal) {
+              subjectList = subVal;
+              subVal.subjects = subVal.subjects
+                  .where((sub) =>
+                      sub.classId == classId && sub.sectionId == sectionId)
+                  .toList();
+
+              print("ClassID $classId");
+              print("SectionId $sectionId");
+              if (subVal.subjects.isEmpty == false) {
+                subjectId = subVal.subjects[0].subjectId;
+                _selectedSubject = subVal.subjects[0].subjectName;
+                subVal.subjects.forEach((object) {
+                  print("Subject Name: ${object.subjectName}");
+                  print("Subject Id: ${object.subjectId}");
+                  print("Subject Code: ${object.subjectCode}");
+                  print("Subject Type: ${object.subjectType}");
+                });
+
+                print("SELECTED SUBJECT $_selectedSubject");
+              } else {
+                return Center(child: CupertinoActivityIndicator());
+              }
+              print("SELECTED SUBJECT $_selectedSubject");
+            });
             debugPrint('User select $sectionId');
           });
         },
@@ -542,20 +663,33 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
     );
   }
 
-  void uploadHomework() async {
-    FormData formData = FormData.fromMap({
-      "class": '$classId',
-      "section": '$sectionId',
-      "subject": '$subjectId',
-      "assign_date": _selectedaAssignDate,
-      "submission_date": _selectedSubmissionDate,
-      "description": descriptionController.text,
-      "teacher_id": _id,
-      "marks": markController.text,
-      "homework_file": await MultipartFile.fromFile(_file.path),
-    });
+  void uploadHomework(String schoolId) async {
+    FormData formData;
+    formData = _file == null
+        ? FormData.fromMap({
+            "class_id": '$classId',
+            "section_id": '$sectionId',
+            "subject_id": '$subjectId',
+            "homework_date": _selectedaAssignDate,
+            "submission_date": _selectedSubmissionDate,
+            "description": descriptionController.text,
+            "created_by": _id,
+            "marks": markController.text,
+          })
+        : FormData.fromMap({
+            "class_id": '$classId',
+            "section_id": '$sectionId',
+            "subject_id": '$subjectId',
+            "homework_date": _selectedaAssignDate,
+            "submission_date": _selectedSubmissionDate,
+            "description": descriptionController.text,
+            "created_by": _id,
+            "marks": markController.text,
+            "homework_file": await MultipartFile.fromFile(_file.path),
+          });
+    print(InfixApi.uploadHomework(schoolId));
     response = await dio.post(
-      InfixApi.uploadHomework,
+      InfixApi.uploadHomework(schoolId),
       data: formData,
       options: Options(
         headers: {
@@ -569,20 +703,23 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
         }
       },
     ).catchError((e) {
+      print(response.statusCode);
       final errorMessage = DioExceptions.fromDioError(e).toString();
       print(errorMessage);
       Utils.showToast(errorMessage);
       // Navigator.of(context).pop();
       // Navigator.of(context).pop();
     });
+    print(response.statusCode);
     if (response.statusCode == 200) {
+      //print(response.data);
       Utils.showToast('Upload successful');
       sentNotificationToSection(classId, sectionId);
       Navigator.pop(context);
     }
   }
 
-  int getCode<T>(T t, String title) {
+  getClassCode<T>(T t, String title) {
     int code;
     for (var cls in t) {
       if (cls.name == title) {
@@ -593,37 +730,59 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
     return code;
   }
 
-  Future<ClassList> getAllClass(int id) async {
-    final response = await http.get(Uri.parse(InfixApi.getClassById(id)),
-        headers: Utils.setHeader(_token.toString()));
-
-    if (response.statusCode == 200) {
-      var jsonData = jsonDecode(response.body);
-      return ClassList.fromJson(jsonData['data']['teacher_classes']);
-    } else {
-      throw Exception('Failed to load');
+  int getCode<T>(T t, String title) {
+    int code;
+    for (var cls in t) {
+      if (cls.sectionName == title) {
+        code = cls.sectionId;
+        break;
+      }
     }
+    return code;
   }
 
-  Future<SectionList> getAllSection(int id, int classId) async {
+  Future<SubjectClassList> getAllClass(int id, int schoolId) async {
+    print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
-        Uri.parse(InfixApi.getSectionById(id, classId)),
+        Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
-
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
-      return SectionList.fromJson(jsonData['data']['teacher_sections']);
+      print(jsonData);
+      return SubjectClassList.fromJson(
+          jsonData['data']['teacher_subject_classes']);
     } else {
       throw Exception('Failed to load');
     }
   }
 
-  Future<TeacherSubjectList> getAllSubject(int id) async {
-    final response = await http.get(Uri.parse(InfixApi.getTeacherSubject(id)),
+  Future<SubjectSectionList> getAllSection(
+      int id, int classId, int schoolId) async {
+    print(InfixApi.getSubjectClassesById(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
+      return SubjectSectionList.fromJson(
+          jsonData['data']['teacher_subject_classes']);
+    } else {
+      throw Exception('Failed to load');
+    }
+  }
+
+  Future<TeacherSubjectList> getAllSubject(int id, int schoolId) async {
+    print(InfixApi.getTeacherSubject(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getTeacherSubject(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
+    if (response.statusCode == 200) {
+      var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return TeacherSubjectList.fromJson(jsonData['data']['subjectsName']);
     } else {
       throw Exception('Failed to load');
@@ -693,8 +852,12 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
 
   void sentNotificationToSection(int classCode, int sectionCode) async {
     final response = await http.get(Uri.parse(
-        InfixApi.sentNotificationToSection('Homework',
-            'New homework has been uploaded', '$classCode', '$sectionCode')));
+        InfixApi.sentNotificationToSection(
+            'Homework',
+            'New homework has been uploaded',
+            '$classCode',
+            '$sectionCode',
+            '$_schoolId')));
     if (response.statusCode == 200) {}
   }
 

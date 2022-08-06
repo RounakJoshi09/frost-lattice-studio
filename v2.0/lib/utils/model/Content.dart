@@ -2,43 +2,53 @@ class Content {
   dynamic id;
   String title;
   String type;
-  String availableFor;
+  String availableForAdmin;
+  String availableForAllClasses;
   String uploadDate;
   String description;
   String uploadFile;
   String createdBy;
+  String updated_by;
   String sourceUrl;
+  String schoolId;
+  String academicId;
 
   Content(
       {this.id,
       this.title,
       this.type,
-      this.availableFor,
+      this.availableForAdmin,
+      this.availableForAllClasses,
       this.uploadDate,
       this.description,
       this.uploadFile,
+      this.updated_by,
       this.createdBy,
-      this.sourceUrl});
+      this.schoolId,
+      this.sourceUrl,
+      this.academicId});
 
-  factory Content.fromJson(Map<String, dynamic> json) {
-    return Content(
-      id: json['id'],
-      title: json['title'],
-      type: json['type'],
-      availableFor: json['available_for'],
-      uploadDate: json['upload_date'],
-      description: json['description'],
-      uploadFile: json['upload_file'],
-      createdBy: json['created_by'],
-      sourceUrl: json['source_url'],
-    );
-  }
+  factory Content.fromJson(Map<String, dynamic> json) => Content(
+        id: json["id"].toString(),
+        title: json["title"],
+        type: json["type"],
+        // availableForAdmin: json["available_for_admin"].toString(),
+        availableForAllClasses: json["available_for"].toString(),
+        uploadDate: json["upload_date"],
+        description: json["description"],
+        uploadFile: json["upload_file"],
+        //   updated_by: json["updated_by"].toString(),
+        createdBy: json["created_by"].toString(),
+        sourceUrl: json["source_url"],
+        //     schoolId: json["school_id"].toString(),
+        //     academicId: json["academic_id"].toString(),
+      );
 }
 
 class ContentList {
-  List<Content> contents;
+  List<Content> contentLists;
 
-  ContentList(this.contents);
+  ContentList(this.contentLists);
 
   factory ContentList.fromJson(List<dynamic> json) {
     List<Content> contentList = [];

@@ -55,10 +55,11 @@ class Utils {
   }
 
   Future checkService() async {
-    final response = await http.get(Uri.parse(InfixApi.service),
-        headers: {'Accept': 'application/json'});
-    print(response.body);
-    var decode = jsonDecode(response.body);
+    // final response = await http.get(Uri.parse(InfixApi.service),
+    //     headers: {'Accept': 'application/json'});
+    // print("Response Body");
+    // print(response.body);
+    // var decode = jsonDecode(response.body);
     return true;
   }
 
@@ -84,7 +85,7 @@ class Utils {
     Fluttertoast.showToast(
         msg: message,
         textColor: Colors.white,
-        backgroundColor: Colors.purple,
+        backgroundColor: Color.fromARGB(255, 255, 190, 0),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIos: 1);
@@ -94,8 +95,8 @@ class Utils {
       borderRadius: BorderRadius.circular(25.0),
       gradient: LinearGradient(
         colors: [
-          Color(0xff7C32FF),
-          Color(0xffC738D8),
+          Color.fromARGB(255, 71, 62, 151),
+          Color.fromARGB(255, 125, 139, 230),
         ],
       ));
 

@@ -29,9 +29,12 @@ class StudentHomework extends StatefulWidget {
 class _StudentHomeworkState extends State<StudentHomework> {
   Future<HomeworkList> homeworks;
   String _token;
-
+  String _school_Id;
   @override
   void initState() {
+    Utils.getStringValue('schoolId').then((value) {
+      _school_Id = value;
+    });
     Utils.getStringValue('token').then((value) {
       _token = value;
     });
@@ -62,17 +65,22 @@ class _StudentHomeworkState extends State<StudentHomework> {
         appBar: CustomAppBarWidget(title: 'Homework'),
         backgroundColor: Colors.white,
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
           child: FutureBuilder<HomeworkList>(
             future: homeworks,
             builder: (context, snapshot) {
               if (snapshot.hasData && snapshot != null) {
-                return ListView.builder(
-                  itemCount: snapshot.data.homeworks.length,
-                  itemBuilder: (context, index) {
-                    return StudentHomeworkRow(snapshot.data.homeworks[index],'student');
-                  },
-                );
+                if (snapshot.data.homeworks.length != 0) {
+                  return ListView.builder(
+                    itemCount: snapshot.data.homeworks.length,
+                    itemBuilder: (context, index) {
+                      return StudentHomeworkRow(
+                          snapshot.data.homeworks[index], 'student');
+                    },
+                  );
+                } else {
+                  return Utils.noDataWidget();
+                }
               } else {
                 return Center(
                   child: CupertinoActivityIndicator(),
@@ -86,11 +94,15 @@ class _StudentHomeworkState extends State<StudentHomework> {
   }
 
   Future<HomeworkList> fetchHomework(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudenthomeWorksUrl(id)),headers: Utils.setHeader(_token.toString()));
+    print(InfixApi.getStudenthomeWorksUrl(id, _school_Id));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudenthomeWorksUrl(id, _school_Id)),
+        headers: Utils.setHeader(_token.toString()));
 
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
 
       // debugPrint(jsonData);
 

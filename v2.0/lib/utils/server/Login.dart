@@ -1,11 +1,13 @@
 // Dart imports:
 import 'dart:convert';
-
+import 'dart:async';
+import 'dart:developer';
 // Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:dio/dio.dart' as DIO;
+import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/exception/DioException.dart';
+import '../Utils.dart';
 
 class Login {
   final String email;
@@ -41,8 +44,8 @@ class Login {
       isAdministrator = user['data']['user']['is_administrator'];
       token = user['data']['accessToken'];
       print(user['data']['device_token']);
-      // print('Access token: $token');
-      // print("RULE: $rule");
+      print('Access token: $token');
+      print("RULE: $rule");
 
       // print("ZOOM: ${user['data']['system_settings']}");
       zoom = user['data']['system_settings'] == null
@@ -94,6 +97,18 @@ class Login {
     String isAdministrator;
     String zoom;
     String token;
+    String schoolName;
+    String schoolCode;
+    String schoolAddress;
+    String schoolPhone;
+    String schoolEmail;
+    String schoolImage;
+    String sessionYear;
+    String websiteURL;
+    dynamic academicId;
+    bool isSuccessedSchool;
+    var schoolMessage;
+
     var message;
 //    InfixApi api = InfixApi();
 
@@ -106,6 +121,7 @@ class Login {
         message = DioExceptions.fromDioError(e).toString();
         print('DIO ERROR: $message');
       });
+
       if (response.statusCode == 200) {
         print(response.data);
         var user = response.data;
@@ -116,17 +132,52 @@ class Login {
         schoolId = user['data']['user']['school_id'];
         isAdministrator = user['data']['user']['is_administrator'];
         token = user['data']['accessToken'];
-        // print('Access token: $token');
+        dio.options.headers["authorization"] = "Bearer $token";
+        final response2 = await http
+            .get(Uri.parse(InfixApi.generalSetting(schoolId)),
+                headers: Utils.setHeader(token.toString()))
+            .catchError((e) {
+          message = DioExceptions.fromDioError(e).toString();
+          print('DIO ERROR: $message');
+        });
+        if (response2.statusCode == 200) {
+          var user2 = jsonDecode(response2.body);
+          print(user2);
+          isSuccessedSchool = user2['success'];
+          schoolName = user2['data']['school_name'];
+          print(schoolName);
+          schoolCode = user2['data']['school_code'];
+          schoolAddress = user2['data']['address'];
+          schoolPhone = user2['data']['phone'];
+          schoolEmail = user2['data']['email'];
+          schoolImage = isNullOrEmpty(user2['data']['logo'])
+              ? 'public/uploads/staff/demo/staff.jpg'
+              : user2['data']['data'].toString();
+          academicId = user2['data']['academic_id'];
+          websiteURL = user2['data']['website_url'];
+          if (isSuccessedSchool) {
+            saveStringValue('schoolName', schoolName.toString());
+            Utils.getStringValue('schoolName').then((value) => print(value));
+            saveStringValue('schoolAddress', schoolAddress.toString());
+            saveStringValue('schoolCode', schoolCode.toString());
+            saveStringValue('schoolPhone', schoolPhone.toString());
+            saveStringValue('schoolEmail', schoolEmail.toString());
+            saveStringValue('academicId', '$academicId');
+            Utils.getStringValue('academicId').then((value) => print(value));
+            saveStringValue('websiteURL', websiteURL.toString());
+            saveStringValue('schoolImage', schoolImage.toString());
+          }
+        }
+        print('Access token: $token');
         // print("ZOOM: ${user['data']['system_settings']}");
         zoom = user['data']['system_settings'] == null
             ? '1'
-            : user['data']['system_settings'][0]
-        ['Zoom'].toString(); // TODO:: CHANGE LATER WHEN API AVAILABLE
+            : user['data']['system_settings'][0]['Zoom']
+                .toString(); // TODO:: CHANGE LATER WHEN API AVAILABLE
 
         print("STUDENT PHOTO: ${user['data']['userDetails']}");
 
-        if (rule == 1 ||
-            rule == 4 ) {
+        if (rule == 1 || rule == 4) {
           image = isNullOrEmpty(user['data']['userDetails']['staff_photo'])
               ? 'public/uploads/staff/demo/staff.jpg'
               : user['data']['userDetails']['staff_photo'].toString();
@@ -134,7 +185,7 @@ class Login {
           image = isNullOrEmpty(user['data']['userDetails']['student_photo'])
               ? 'public/uploads/staff/demo/staff.jpg'
               : user['data']['userDetails']['student_photo'].toString();
-        } else if (rule == 3 ) {
+        } else if (rule == 3) {
           image = isNullOrEmpty(user['data']['userDetails']['guardian_photo'])
               ? 'public/uploads/staff/demo/staff.jpg'
               : user['data']['userDetails']['guardian_photo'].toString();

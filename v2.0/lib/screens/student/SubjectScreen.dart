@@ -31,7 +31,7 @@ class _SubjectScreenState extends State<SubjectScreen> {
   Future<SubjectList> subjects;
 
   String _token;
-
+  String _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -43,10 +43,14 @@ class _SubjectScreenState extends State<SubjectScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    Utils.getStringValue('id').then((value) {
-      setState(() {
-        subjects = getAllSubject(
-            widget.id != null ? int.parse(widget.id) : int.parse(value));
+    Utils.getStringValue('schoolId').then((value1) {
+      _schoolId = value1;
+      Utils.getStringValue('id').then((value) {
+        setState(() {
+          subjects = getAllSubject(
+              widget.id != null ? int.parse(widget.id) : int.parse(value),
+              _schoolId);
+        });
       });
     });
   }
@@ -74,17 +78,20 @@ class _SubjectScreenState extends State<SubjectScreen> {
                     Expanded(
                       child: Text('Subject',
                           style: Theme.of(context).textTheme.headline4.copyWith(
-                              fontSize: ScreenUtil().setSp(16), fontWeight: FontWeight.bold)),
+                              fontSize: ScreenUtil().setSp(16),
+                              fontWeight: FontWeight.bold)),
                     ),
                     Expanded(
                       child: Text('Teacher',
                           style: Theme.of(context).textTheme.headline4.copyWith(
-                              fontSize: ScreenUtil().setSp(16), fontWeight: FontWeight.bold)),
+                              fontSize: ScreenUtil().setSp(16),
+                              fontWeight: FontWeight.bold)),
                     ),
                     Expanded(
                       child: Text('Type',
                           style: Theme.of(context).textTheme.headline4.copyWith(
-                              fontSize: ScreenUtil().setSp(16), fontWeight: FontWeight.bold)),
+                              fontSize: ScreenUtil().setSp(16),
+                              fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),
@@ -93,15 +100,16 @@ class _SubjectScreenState extends State<SubjectScreen> {
                 future: subjects,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    if(snapshot.data.subjects.length > 0){
+                    if (snapshot.data.subjects.length > 0) {
                       return ListView.builder(
                         shrinkWrap: true,
                         itemCount: snapshot.data.subjects.length,
                         itemBuilder: (context, index) {
-                          return SubjectRowLayout(snapshot.data.subjects[index]);
+                          return SubjectRowLayout(
+                              snapshot.data.subjects[index]);
                         },
                       );
-                    }else{
+                    } else {
                       return Utils.noDataWidget();
                     }
                   } else {
@@ -116,11 +124,15 @@ class _SubjectScreenState extends State<SubjectScreen> {
     );
   }
 
-  Future<SubjectList> getAllSubject(dynamic id) async {
-    final response = await http.get(Uri.parse(InfixApi.getSubjectsUrl(id)),headers: Utils.setHeader(_token.toString()));
-
+  Future<SubjectList> getAllSubject(dynamic id, String _schoolId) async {
+    print(InfixApi.getSubjectsUrl(id, _schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getSubjectsUrl(id, _schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return SubjectList.fromJson(jsonData['data']['student_subjects']);
     } else {
       throw Exception('Failed to load');

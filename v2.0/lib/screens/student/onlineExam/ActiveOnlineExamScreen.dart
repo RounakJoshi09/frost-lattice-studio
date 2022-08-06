@@ -19,22 +19,21 @@ import 'package:infixedu/utils/widget/ActiveOnlineExam.dart';
 // ignore: must_be_immutable
 class ActiveOnlineExamScreen extends StatefulWidget {
   var id;
-
-  ActiveOnlineExamScreen({this.id});
+  var schoolId;
+  ActiveOnlineExamScreen({this.id, this.schoolId});
 
   @override
   _ActiveOnlineExamScreenState createState() =>
-      _ActiveOnlineExamScreenState(id: id);
+      _ActiveOnlineExamScreenState(id: id, schoolId: schoolId);
 }
 
 class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
   Future<ActiveExamList> exams;
   var id;
-
+  String schoolId;
   String _token;
 
-  _ActiveOnlineExamScreenState({this.id});
-
+  _ActiveOnlineExamScreenState({this.id, this.schoolId});
 
   @override
   void initState() {
@@ -43,13 +42,14 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
     });
     super.initState();
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     Utils.getStringValue('id').then((value) {
       setState(() {
         id = id != null ? id : value;
-        exams = getAllActiveExam(id);
+        exams = getAllActiveExam(id, schoolId);
       });
     });
   }
@@ -71,11 +71,11 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.activeExams.length > 0){
+              if (snapshot.data.activeExams.length > 0) {
                 return Column(
                   children: <Widget>[Expanded(child: getExamList())],
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -106,10 +106,15 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
     );
   }
 
-  Future<ActiveExamList> getAllActiveExam(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentOnlineActiveExam(id)),headers: Utils.setHeader(_token.toString()));
+  Future<ActiveExamList> getAllActiveExam(var id, String schoolId) async {
+    print(InfixApi.getStudentOnlineActiveExam(id, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentOnlineActiveExam(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return ActiveExamList.fromJson(jsonData['data']['online_exams']);
     } else {
       throw Exception('Failed to load');

@@ -15,22 +15,40 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Child.dart';
 import 'package:infixedu/utils/widget/ChildRow.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<bool> saveStringValue(String key, String value) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+  return prefs.setString(key, value);
+}
 
 class ChildListScreen extends StatefulWidget {
   @override
-  _ChildListScreenState createState() => _ChildListScreenState();
+  String id;
+  ChildListScreen({this.id});
+  _ChildListScreenState createState() => _ChildListScreenState(id);
 }
 
 class _ChildListScreenState extends State<ChildListScreen> {
   Future<ChildList> childs;
   String _token;
-
+  String _schoolId;
+  String _id;
+  _ChildListScreenState(this._id);
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    Utils.getStringValue('schoolId').then((value) {
+      setState(() {
+        //  print(value);
+        _schoolId = value;
+      });
+    });
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
+
         Utils.getStringValue('id').then((value) {
           setState(() {
             childs = getAllStudent(value);
@@ -51,9 +69,9 @@ class _ChildListScreenState extends State<ChildListScreen> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(
-          title: 'Child List',
-        ),
+        // appBar: CustomAppBarWidget(
+        //   title: 'Child List',
+        // ),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
         body: FutureBuilder<ChildList>(
@@ -63,7 +81,8 @@ class _ChildListScreenState extends State<ChildListScreen> {
               return ListView.builder(
                 itemCount: snapshot.data.students.length,
                 itemBuilder: (context, index) {
-                  return ChildRow(snapshot.data.students[index],_token);
+                  return ChildRow(
+                      _id, snapshot.data.students[index], _token, _schoolId);
                 },
               );
             } else {
@@ -76,11 +95,16 @@ class _ChildListScreenState extends State<ChildListScreen> {
   }
 
   Future<ChildList> getAllStudent(String id) async {
-    final response = await http.get(Uri.parse(InfixApi.getParentChildList(id)),headers: Utils.setHeader(_token.toString()));
-    print(id);
-
+    // print(_schoolId);
+    print(InfixApi.getParentChildList(id, _schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getParentChildList(id, _schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    //print(id);
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
 
       return ChildList.fromJson(jsonData['data']);
     } else {

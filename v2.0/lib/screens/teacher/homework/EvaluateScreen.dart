@@ -29,6 +29,7 @@ class EvaluateScreen extends StatefulWidget {
   final int homeworkId;
   final List<String> files;
   final String totalMarks;
+  final dynamic schoolId;
 
   EvaluateScreen(
       {this.studentName,
@@ -38,7 +39,8 @@ class EvaluateScreen extends StatefulWidget {
       this.studentId,
       this.homeworkId,
       this.files,
-      this.totalMarks});
+      this.totalMarks,
+      this.schoolId});
 
   @override
   _EvaluateScreenState createState() => _EvaluateScreenState();
@@ -392,12 +394,12 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
         isResponse = true;
       });
       final response = await http.post(
-        Uri.parse(InfixApi.evaluateHomework),
+        Uri.parse(InfixApi.evaluateHomework(widget.schoolId)),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           "Authorization": _token.toString(),
         },
-        body: jsonEncode(<String, dynamic>{
+        body: json.encode(<String, dynamic>{
           "homework_id": widget.homeworkId.toString(),
           "student_id": [widget.studentId.toString()],
           "marks": [marksController.text],
@@ -411,6 +413,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
           "evaluation_date": evaluationDate,
         }),
       );
+      print(response.body);
       var jsonString = jsonDecode(response.body);
       if (jsonString['message'] == 'Homework Evaluation successfully') {
         Utils.showToast('Homework Evaluate done for ${widget.studentName}');

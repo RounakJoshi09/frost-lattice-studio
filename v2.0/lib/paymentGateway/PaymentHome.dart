@@ -1,7 +1,7 @@
 // // Flutter imports:
 // import 'package:flutter/material.dart';
 // import 'package:flutter/services.dart';
-//
+
 // // Project imports:
 // import 'package:infixedu/paymentGateway/paypal/PaypalHomeScreen.dart';
 // import 'package:infixedu/paymentGateway/paytm/PaytmHomeScreen.dart';
@@ -12,20 +12,20 @@
 // import 'package:infixedu/utils/widget/fees_payment_row_widget.dart';
 // import 'GooglePayScreen.dart';
 // import 'RazorPay/RazorPayHome.dart';
-//
+
 // class PaymentHome extends StatefulWidget {
 //   final Fee fee;
 //   final String id;
-//
+
 //   PaymentHome(this.fee, this.id);
-//
+
 //   @override
 //   _PaymentHomeState createState() => _PaymentHomeState();
 // }
-//
+
 // class _PaymentHomeState extends State<PaymentHome> {
 //   String _email;
-//
+
 //   @override
 //   void initState() {
 //     Utils.getStringValue('email').then((value) {
@@ -33,14 +33,14 @@
 //     });
 //     super.initState();
 //   }
-//
+
 //   @override
 //   Widget build(BuildContext context) {
 //     final double statusBarHeight = MediaQuery.of(context).padding.top;
 //     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
 //       statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
 //     ));
-//
+
 //     return Padding(
 //       padding: EdgeInsets.only(top: statusBarHeight),
 //       child: Scaffold(
@@ -171,7 +171,7 @@
 //     );
 //   }
 // }
-//
+
 // // ignore: must_be_immutable
 // class AddAmount extends StatelessWidget {
 //   final Fee fee;
@@ -179,19 +179,19 @@
 //   String email;
 //   TextEditingController amountController = TextEditingController();
 //   final _formKey = GlobalKey<FormState>();
-//
+
 //   AddAmount(this.fee, this.email) {
 //     amount = '${absoluteAmount(fee.balance)}';
 //     amountController.text = amount;
 //   }
-//
+
 //   @override
 //   Widget build(BuildContext context) {
 //     final double statusBarHeight = MediaQuery.of(context).padding.top;
 //     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
 //       statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
 //     ));
-//
+
 //     return Padding(
 //       padding: EdgeInsets.only(top: statusBarHeight),
 //       child: Scaffold(
@@ -274,7 +274,7 @@
 //       ),
 //     );
 //   }
-//
+
 //   int absoluteAmount(String am) {
 //     int amount = int.parse(am);
 //     if (amount < 0) {

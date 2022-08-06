@@ -20,11 +20,12 @@ import 'package:infixedu/utils/widget/ClassExamResultRow.dart';
 // ignore: must_be_immutable
 class ClassExamResultScreen extends StatefulWidget {
   var id;
-
-  ClassExamResultScreen({this.id});
+  var schoolId;
+  ClassExamResultScreen({this.id, this.schoolId});
 
   @override
-  _ClassExamResultScreenState createState() => _ClassExamResultScreenState();
+  _ClassExamResultScreenState createState() =>
+      _ClassExamResultScreenState(id: id, schoolId: schoolId);
 }
 
 class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
@@ -32,10 +33,10 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
   var id;
   dynamic code;
   var _selected;
+  String schoolId;
   Future<ClassExamList> exams;
   String _token;
-
-
+  _ClassExamResultScreenState({this.id, this.schoolId});
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -43,6 +44,7 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
     });
     super.initState();
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -51,9 +53,9 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
         id = widget.id != null ? widget.id : value;
         exams = getAllClassExam(id);
         exams.then((val) {
-          _selected = val.exams.length !=0 ? val.exams[0].examName : '';
-          code = val.exams.length !=0 ? val.exams[0].examId: 0;
-          results = getAllClassExamResult(id, code);
+          _selected = val.exams.length != 0 ? val.exams[0].examName : '';
+          code = val.exams.length != 0 ? val.exams[0].examId : 0;
+          results = getAllClassExamResult(id, code, schoolId);
         });
       });
     });
@@ -76,7 +78,7 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(snapshot.data.exams.length > 0){
+              if (snapshot.data.exams.length > 0) {
                 return Column(
                   children: <Widget>[
                     getDropdown(snapshot.data.exams),
@@ -86,7 +88,7 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
                     Expanded(child: getExamResultList())
                   ],
                 );
-              }else{
+              } else {
                 return Utils.noDataWidget();
               }
             } else {
@@ -110,10 +112,10 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
         items: exams.map((item) {
           return DropdownMenuItem<String>(
             value: item.examName,
-            child: Text(item.examName,style: Theme.of(context)
-                .textTheme
-                .subtitle1
-                .copyWith(),),
+            child: Text(
+              item.examName,
+              style: Theme.of(context).textTheme.subtitle1.copyWith(),
+            ),
           );
         }).toList(),
         style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
@@ -125,7 +127,7 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
 
             debugPrint('User select $value');
 
-            results = getAllClassExamResult(id, code);
+            results = getAllClassExamResult(id, code, schoolId);
 
             getExamResultList();
           });
@@ -135,11 +137,16 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
     );
   }
 
-  Future<ClassExamResultList> getAllClassExamResult(var id, dynamic code) async {
-    final response =
-        await http.get(Uri.parse(InfixApi.getStudentClassExamResult(id, code)),headers: Utils.setHeader(_token.toString()));
+  Future<ClassExamResultList> getAllClassExamResult(
+      var id, dynamic code, String schoolId) async {
+    print(InfixApi.getStudentClassExamResult(id, code, schoolId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentClassExamResult(id, code, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return ClassExamResultList.fromJson(jsonData['data']['exam_result']);
     } else {
       throw Exception('Failed to load');
@@ -147,7 +154,9 @@ class _ClassExamResultScreenState extends State<ClassExamResultScreen> {
   }
 
   Future<ClassExamList> getAllClassExam(var id) async {
-    final response = await http.get(Uri.parse(InfixApi.getStudentClassExamName(id)),headers: Utils.setHeader(_token.toString()));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStudentClassExamName(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);

@@ -18,7 +18,7 @@ class StudentRow extends StatefulWidget {
 
   @override
   _StudentRowState createState() =>
-      _StudentRowState(student, status: status, token:token);
+      _StudentRowState(student, status: status, token: token);
 }
 
 class _StudentRowState extends State<StudentRow> {
@@ -31,6 +31,7 @@ class _StudentRowState extends State<StudentRow> {
   @override
   void initState() {
     print(student);
+    print("SchoolId ${student.schoolId}");
     super.initState();
   }
 
@@ -46,17 +47,19 @@ class _StudentRowState extends State<StudentRow> {
               context,
               ScaleRoute(
                   page: StudentAttendanceScreen(
-                    id: student.uid,
-                    token: token,
-                  )));
+                id: student.uid,
+                token: token,
+                schoolId: student.schoolId.toString(),
+              )));
         } else {
           Navigator.push(
               context,
               ScaleRoute(
                   page: Profile(
-                    id: student.uid.toString(),
-                    image: image,
-                  )));
+                id: student.uid.toString(),
+                image: image,
+                schoolId: student.schoolId.toString(),
+              )));
         }
       },
       splashColor: Colors.purple.shade200,
@@ -70,18 +73,14 @@ class _StudentRowState extends State<StudentRow> {
             ),
             title: Text(
               student.name,
-              style: Theme
-                  .of(context)
-                  .textTheme
-                  .headline6,
+              style: Theme.of(context).textTheme.headline6,
             ),
             subtitle: Text(
-                'Class : ${student.className} | Section : ${student
-                    .sectionName}',
-                style: Theme
-                    .of(context)
-                    .textTheme
-                    .headline4),
+                'Class : ${student.className} | Section : ${student.sectionName}',
+                style: TextStyle(
+                    color: Colors.blueGrey,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14)),
           ),
           Container(
             height: 0.5,
