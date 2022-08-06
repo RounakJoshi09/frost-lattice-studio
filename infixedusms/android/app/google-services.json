@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "451842352949",
+    "project_id": "paytmtest-d253d",
+    "storage_bucket": "paytmtest-d253d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:451842352949:android:611de4efc07d2338240e7c",
+        "android_client_info": {
+          "package_name": "com.infixedu.edu.sms.infixedusms"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "451842352949-i22slp1aui47emo8r9sb93levb2fjp0u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCf8n_YVRWfRBfdMRG2SeJYv7ayneAwZOQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "451842352949-i22slp1aui47emo8r9sb93levb2fjp0u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
