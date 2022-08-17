@@ -490,13 +490,16 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     print('Status CODE # ${response.statusCode}');
     if (response.statusCode == 200) {
       Utils.showToast('Upload successful');
+      sentNotificationTo(2);
+
       if (radioStr == 'admin') {
         sentNotificationTo(1);
       } else {
+        sentNotificationToSection(classId, sectionId);
         if (allClasses == 1) {
           sentNotificationTo(2);
         } else {
-          sentNotificationToSection(classId, sectionId);
+          //sentNotificationToSection(classId, sectionId);
         }
       }
       Navigator.pop(context);

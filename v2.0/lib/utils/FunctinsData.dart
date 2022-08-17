@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 // Project imports:
 import 'package:infixedu/screens/AboutScreen.dart';
 import 'package:infixedu/screens/Home.dart';
+import 'package:infixedu/screens/Notifications.dart';
 import 'package:infixedu/screens/SettingsScreen.dart';
 import 'package:infixedu/screens/admin/AdminAttendanceScreen.dart';
 import 'package:infixedu/screens/admin/dormitoryAndRoom/AdminAddDormitory.dart';
@@ -92,8 +93,9 @@ class AppFunction {
     'Teacher',
     'Library',
     'Transport',
-    'Dormitory',
+    // 'Dormitory',
     'Zoom',
+    'Notifications',
     'Settings',
   ];
   static var studentIcons = [
@@ -112,8 +114,9 @@ class AppFunction {
     'assets/images/teacher.png',
     'assets/images/library.png',
     'assets/images/transport.png',
-    'assets/images/dormitory.png',
+    //  'assets/images/dormitory.png',
     'assets/images/zoom.png',
+    'assets/images/classroutine1.png',
     'assets/images/addhw.png',
   ];
   static var students2 = [
@@ -133,6 +136,7 @@ class AppFunction {
     'Library',
     'Transport',
     'Dormitory',
+    'Notifications',
     'Settings',
   ];
   static var studentIcons2 = [
@@ -152,6 +156,7 @@ class AppFunction {
     'assets/images/library.png',
     'assets/images/transport.png',
     'assets/images/dormitory.png',
+    'assets/images/classroutine1.png',
     'assets/images/addhw.png',
   ];
 
@@ -168,6 +173,7 @@ class AppFunction {
     'Homework',
     'Zoom',
     'About',
+    'Notifications',
     'Settings',
   ];
 
@@ -184,6 +190,7 @@ class AppFunction {
     'assets/images/homework.png',
     'assets/images/zoom.png',
     'assets/images/about.png',
+    'assets/images/classroutine1.png',
     'assets/images/addhw.png',
   ];
 
@@ -199,6 +206,7 @@ class AppFunction {
     'Library',
     'Homework',
     'About',
+    'Notifications',
     'Settings',
   ];
 
@@ -214,6 +222,7 @@ class AppFunction {
     'assets/images/library.png',
     'assets/images/homework.png',
     'assets/images/about.png',
+    'assets/images/classroutine1.png',
     'assets/images/addhw.png',
   ];
 
@@ -622,6 +631,14 @@ class AppFunction {
               schoolId: schoolId,
             )));
         break;
+      case 'Notifications':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NotificationsScreen(
+              id: id,
+            )));
+        break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));
         break;
@@ -847,6 +864,9 @@ class AppFunction {
         break;
       case 'About':
         Navigator.push(context, ScaleRoute(page: AboutScreen()));
+        break;
+      case 'Notifications':
+        Navigator.push(context, ScaleRoute(page: SettingScreen()));
         break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));

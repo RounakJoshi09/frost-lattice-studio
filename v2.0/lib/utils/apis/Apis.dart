@@ -424,6 +424,10 @@ class InfixApi {
     return baseApi + "set-fcm-token?id=$id&token=$token";
   }
 
+  static String getNotifiactions(dynamic id) {
+    return baseApi + "userNotification/$id";
+  }
+
   static String sentNotificationForAll(
       dynamic role, String title, String body) {
     return baseApi + "flutter-group-token?id=$role&body=$body&title=$title";
