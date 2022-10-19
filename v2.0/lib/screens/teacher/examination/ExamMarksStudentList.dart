@@ -94,7 +94,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
   final List<dynamic> attendanceId = [];
   final Map<String, dynamic> attendanceStatus = {};
   final List<dynamic> studentids = [];
-  Map<String, Map<String, dynamic>> marksStore = {};
+  Map<String, Map<String, double>> marksStore = {};
   Map<String, Map<String, String>> remarksStore = {};
   Map<String, List<dynamic>> examSids = {};
   Map<String, String> studentRollNo = {};
@@ -154,8 +154,8 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
                     setState(() {
                       mE.marksEntries.forEach((e) {
                         markFormIds.add(e.id);
-                        marksStore.addAll(<String, Map<String, int>>{
-                          element.id.toString(): <String, int>{
+                        marksStore.addAll(<String, Map<String, double>>{
+                          element.id.toString(): <String, double>{
                             e.id.toString(): 0
                           }
                         });
@@ -485,12 +485,13 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
       if (jsonData['message'] ==
           "Exam Attendance not taken yet, please check exam attendance") {
         Utils.showToast("Student Attendance Not Done Yet");
-        Navigator.pop(context);
+        //  Navigator.pop(context);
       } else if (jsonData['message'] == "Please set Marks Time Window") {
         Utils.showToast("Please set Marks Time Window");
-        Navigator.pop(context);
+        //Navigator.pop(context);
       } else
-        throw Exception('Failed to load');
+        Utils.showToast(jsonData['message']);
+      Navigator.pop(context);
     } else {
       throw Exception('Failed to load');
     }

@@ -51,6 +51,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   String url;
   Future<StudentList> students;
   String date;
+  bool isResponse;
   List<String> absent = [];
   int totalStudent = 0;
   var function = GlobalDatae();
@@ -66,7 +67,9 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   int marked = 0;
 
   Future<AttendanceList> newStudents;
-
+  final List<dynamic> attendanceList = [];
+  final Map<String, dynamic> attendances = {};
+  dynamic attendanceJson;
   _StudentListAttendanceState(
       {this.classCode,
       this.sectionCode,
@@ -79,9 +82,18 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   void initState() {
     super.initState();
     setState(() {
+      isResponse = false;
       function.setZero();
       // students = getAllStudent();
       newStudents = getAttendance(schoolId);
+      newStudents.then((value) {
+        value.attendances.forEach((element) {
+          attendances.addAll(<String, dynamic>{
+            element.sId.toString(): element.attendanceType ?? "P"
+          });
+        });
+        setState(() {});
+      });
       newStudents.then((value) {
         value.attendances.forEach((element) {
           if (element.attendanceType == "P") {
@@ -95,6 +107,10 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
           }
         });
         setState(() {
+          function.setPresent(value.attendances.length -
+              function.getAbsent() -
+              function.getLate() -
+              function.getHalfDay());
           total = value.attendances.length;
           present = function.getPresent();
           absentno = function.getAbsent();
@@ -204,7 +220,8 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                             date: date,
                             token: token,
                             schoolId: schoolId,
-                            changeAttenStatus: () => changeAttendStatus());
+                            changeAttenStatus: () => changeAttendStatus(),
+                            attendances: attendances);
                       },
                     );
                   } else {
@@ -220,6 +237,50 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                   }
                 },
               ),
+            ),
+            Center(
+              child: Padding(
+                padding: EdgeInsets.all(2.0),
+                child: GestureDetector(
+                  child: Container(
+                    alignment: Alignment.center,
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    height: 50.0,
+                    decoration: Utils.gradientBtnDecoration,
+                    child: Text(
+                      "Save",
+                      style: Theme.of(context).textTheme.headline4.copyWith(
+                          color: Colors.white,
+                          fontSize: ScreenUtil().setSp(14)),
+                    ),
+                  ),
+                  onTap: () {
+                    print(attendances);
+                    attendances.forEach((key, value) {
+                      attendanceList.add({
+                        "student_id": key.toString(),
+                        "attendance_type": value.toString()
+                      });
+                    });
+                    setState(() {
+                      attendanceJson =
+                          json.encode({"attendance": attendanceList});
+                    });
+
+                    //   print(attendanceList);
+                    saveAttendance();
+                    // showAlertDialog(context);
+                  },
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: isResponse == true
+                  ? LinearProgressIndicator(
+                      backgroundColor: Colors.transparent,
+                    )
+                  : Text(''),
             ),
             // Center(
             //   child: Padding(
@@ -250,14 +311,53 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
     );
   }
 
+  void saveAttendance() async {
+    // attendanceId.forEach((element) {
+    //   print(element);
+    // });
+    // attendanceStatus.forEach((key, value) {
+    //   print("$key -> $value");
+    // });
+    print(attendanceList);
+    setState(() {
+      isResponse = true;
+    });
+    print(InfixApi.attendanceStore(widget.schoolId.toString(), date));
+    print(attendanceJson);
+    print(widget.token.toString());
+    final response = await http.post(
+      Uri.parse(InfixApi.attendanceStore(widget.schoolId.toString(), date)),
+      headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        "Authorization": widget.token.toString(),
+      },
+      body: attendanceJson,
+    );
+    print("XYZ");
+    print(response.body);
+    //var jsonString = jsonDecode(response.body);
+    if (response.statusCode == 200) {
+      Utils.showToast('Attendance Added Successfully');
+      setState(() {
+        isResponse = false;
+      });
+      Navigator.of(context).pop();
+    } else {
+      Utils.showToast('Something went wrong');
+      setState(() {
+        isResponse = false;
+      });
+    }
+  }
+
   Future<AttendanceList> getAttendance(dynamic schoolId) async {
     // var response = await DefaultAssetBundle.of(context)
     //     .loadString("assets/images/response-attend.json");
 
-    print(InfixApi.attendanceCheck(
+    print(InfixApi.studentAttendanceSearch(
         widget.date, classCode, sectionCode, schoolId));
     final response = await http.get(
-        Uri.parse(InfixApi.attendanceCheck(
+        Uri.parse(InfixApi.studentAttendanceSearch(
             widget.date, classCode, sectionCode, schoolId)),
         headers: Utils.setHeader(token));
     print(response.statusCode);
@@ -284,18 +384,18 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
     if (response.statusCode == 200) {}
   }
 
-  Future<StudentList> getAllStudent() async {
-    final response = await http.get(Uri.parse(url),
-        headers: Utils.setHeader(token.toString()));
+  // Future<StudentList> getAllStudent() async {
+  //   final response = await http.get(Uri.parse(url),
+  //       headers: Utils.setHeader(token.toString()));
 
-    if (response.statusCode == 200) {
-      var jsonData = jsonDecode(response.body);
+  //   if (response.statusCode == 200) {
+  //     var jsonData = jsonDecode(response.body);
 
-      return StudentList.fromJson(jsonData['data']['students']);
-    } else {
-      throw Exception('Failed to load');
-    }
-  }
+  //     return StudentList.fromJson(jsonData['data']['students']);
+  //   } else {
+  //     throw Exception('Failed to load');
+  //   }
+  // }
 
   showAlertDialog(BuildContext context) {
     showDialog<void>(

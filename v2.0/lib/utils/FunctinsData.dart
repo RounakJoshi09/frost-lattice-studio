@@ -23,6 +23,16 @@ import 'package:infixedu/screens/admin/transport/AdminAddVehicle.dart';
 import 'package:infixedu/screens/admin/transport/AdminTransportScreen.dart';
 import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
+import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
+import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
+import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryScreen.dart';
+import 'package:infixedu/screens/receptionist/gate_pass/GatePassFormScreen.dart';
+import 'package:infixedu/screens/receptionist/gate_pass/GatePassHome.dart';
+import 'package:infixedu/screens/receptionist/gate_pass/GatePassListScreen.dart';
+import 'package:infixedu/screens/receptionist/gate_pass/SearchStudentScreen.dart';
+import 'package:infixedu/screens/receptionist/visitors_book/AddVisitorScreen.dart';
+import 'package:infixedu/screens/receptionist/visitors_book/VisitorsBookScreen.dart';
+import 'package:infixedu/screens/receptionist/visitors_book/VisitorsListScreen.dart';
 import 'package:infixedu/screens/student/Dormitory.dart';
 import 'package:infixedu/screens/student/Fees.dart';
 import 'package:infixedu/screens/student/Profile.dart';
@@ -224,6 +234,16 @@ class AppFunction {
     'assets/images/about.png',
     'assets/images/classroutine1.png',
     'assets/images/addhw.png',
+  ];
+  static var receptionist = [
+    'Visitors Book',
+    'Admission Enquiry',
+    'Gate Pass',
+  ];
+  static var receptionistIcons = [
+    'assets/images/profile.png',
+    'assets/images/students.png',
+    'assets/images/academics.png',
   ];
 
   static var admins = [
@@ -455,6 +475,24 @@ class AppFunction {
     'assets/images/hwlist.png',
   ];
 
+  static var visitorsBook = ['Add Visitor', 'Visitors List'];
+
+  static var visitorsBookIcons = [
+    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
+  ];
+
+  static var admissionEnquiry = ['Add Enquiry', 'Enquiry List'];
+  static var admissionEnquiryIcons = [
+    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
+  ];
+  static var gatePassHome = ['Add Gate Pass', 'Gate Pass List'];
+  static var gatePassHomeIcons = [
+    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
+  ];
+
   static void getFunctions(BuildContext context, String rule, String zoom) {
     Route route;
 
@@ -506,6 +544,12 @@ class AppFunction {
       case '5':
         route = MaterialPageRoute(
             builder: (context) => Home(students, studentIcons));
+        Navigator.pushReplacement(context, route);
+
+        break;
+      case '7':
+        route = MaterialPageRoute(
+            builder: (context) => Home(receptionist, receptionistIcons));
         Navigator.pushReplacement(context, route);
 
         break;
@@ -641,6 +685,68 @@ class AppFunction {
         break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));
+        break;
+    }
+  }
+
+  static void getReceptionistDashboard(
+      BuildContext context, String title, String uid) {
+    switch (title) {
+      case 'Visitors Book':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: VisitorsBookScreen(visitorsBook, visitorsBookIcons,
+                    id: uid)));
+        break;
+      case 'Admission Enquiry':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: AdmissionEnquiryScreen(
+                    admissionEnquiry, admissionEnquiryIcons,
+                    id: uid)));
+        break;
+      case 'Gate Pass':
+        Navigator.push(context,
+            ScaleRoute(page: GatePassHome(gatePassHome, gatePassHomeIcons)));
+        break;
+    }
+  }
+
+  static void getVisitorsDashboard(BuildContext context, String title,
+      {var id}) {
+    switch (title) {
+      case 'Add Visitor':
+        Navigator.push(context, ScaleRoute(page: AddVisitorsScreen()));
+        break;
+      case 'Visitors List':
+        Navigator.push(context, ScaleRoute(page: VisitorsList()));
+        break;
+    }
+  }
+
+  static void getAdmissionEnquiryDashboard(BuildContext context, String title,
+      {var id}) {
+    switch (title) {
+      case 'Add Enquiry':
+        Navigator.push(context, ScaleRoute(page: AddAdmissionQueryScreen()));
+        break;
+      case 'Enquiry List':
+        Navigator.push(context, ScaleRoute(page: AdmissionEnquiryListScreen()));
+        break;
+    }
+  }
+
+  static void getGatePassDashboard(BuildContext context, String title,
+      {var id}) {
+    switch (title) {
+      case 'Add Gate Pass':
+        Navigator.push(context,
+            ScaleRoute(page: SearchStudentScreen(status: "gate_pass")));
+        break;
+      case 'Gate Pass List':
+        Navigator.push(context, ScaleRoute(page: GatePassListScreen()));
         break;
     }
   }
@@ -866,7 +972,12 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: AboutScreen()));
         break;
       case 'Notifications':
-        Navigator.push(context, ScaleRoute(page: SettingScreen()));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NotificationsScreen(
+              id: uid,
+            )));
         break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));

@@ -1,5 +1,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:infixedu/screens/receptionist/gate_pass/GatePassFormScreen.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/Profile.dart';
@@ -48,6 +49,15 @@ class _StudentRowState extends State<StudentRow> {
               ScaleRoute(
                   page: StudentAttendanceScreen(
                 id: student.uid,
+                token: token,
+                schoolId: student.schoolId.toString(),
+              )));
+        } else if (status == 'gate_pass') {
+          Navigator.push(
+              context,
+              ScaleRoute(
+                  page: GatePassFormScreen(
+                sid: student.uid,
                 token: token,
                 schoolId: student.schoolId.toString(),
               )));

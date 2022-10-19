@@ -209,8 +209,6 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: widget.marksEntryList.length,
                     itemBuilder: ((context, index) => ListTile(
-                          title:
-                              Text('${widget.marksEntryList[index].examTitle}'),
                           subtitle: TextFormField(
                             initialValue: widget.marksStore[
                                                 "${widget.examStudent.id}"][
@@ -229,18 +227,19 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                             onChanged: (String marks) {
                               widget.marksStore["${widget.examStudent.id}"]
                                       ["${widget.marksEntryList[index].id}"] =
-                                  marks != null ? int.parse(marks) : 0;
+                                  marks != null ? double.parse(marks) : 0;
 
                               // widget.marksStore["${widget.examStudent.id}"]
                             },
                             // controller: marksController[index],
                             keyboardType: TextInputType.numberWithOptions(
-                                decimal: false, signed: false),
+                                decimal: true, signed: true),
                             style: Theme.of(context).textTheme.headline6,
                             autovalidateMode:
                                 AutovalidateMode.onUserInteraction,
                             validator: (String value) {
-                              RegExp regExp = new RegExp(r'^[0-9]*$');
+                              RegExp regExp =
+                                  new RegExp(r'^(\d)*(\.)?([0-9]{1})?$');
 
                               if (value.isEmpty) {
                                 return 'Please enter a valid mark';
@@ -248,9 +247,9 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                               if (!regExp.hasMatch(value)) {
                                 return 'Please enter a number';
                               }
-                              if (int.tryParse(value) >
+                              if (double.tryParse(value) >
                                   (widget.marksEntryList[index].examMarks)) {
-                                return 'Marks must not greater than total marks';
+                                return 'Marks must not be greater than total marks';
                               }
                               return null;
                             },

@@ -49,6 +49,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
   String _schoolId;
   bool showExam;
   bool showSection;
+  int examTypeLength;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -78,6 +79,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
               examTypes = getAllExams(classId, _schoolId);
               examSubjectList = getAllExamSubject(classId, _schoolId);
               examTypes.then((value) {
+                examTypeLength = value.examTypes.length;
                 _selectedExamType = value.examTypes[0].exam_title;
                 _selectedExamTypeId = value.examTypes[0].exam_type_id;
                 examSubjectList.then((value) {
@@ -156,6 +158,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                             if (snapshot.hasData && showExam == true) {
                               return getExamTypeDropdown(
                                   snapshot.data.examTypes);
+                            } else if (snapshot.hasData &&
+                                snapshot.data.examTypes.length == 0) {
+                              return Utils.noExamWidget();
                             } else {
                               return Center(
                                   child: CupertinoActivityIndicator());
@@ -164,7 +169,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                       FutureBuilder<ExamSubjectList>(
                           future: examSubjectList,
                           builder: (context, snapshot) {
-                            if (snapshot.hasData && showSubject == 1) {
+                            if (examTypeLength == 0) {
+                              return Container();
+                            } else if (snapshot.hasData && showSubject == 1) {
                               return getExamSubjectDropdown(
                                   snapshot.data.examSubjects);
                             } else {
@@ -280,25 +287,31 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
 
                 showSection = true;
               });
-              examTypes = getAllExams(classId, _schoolId.toString());
-              examSubjectList =
-                  getAllExamSubject(classId, _schoolId.toString());
-              examTypes.then((value) {
-                _selectedExamType = value.examTypes[0].exam_title;
-                _selectedExamTypeId = value.examTypes[0].exam_type_id;
-                examSubjectList.then((value) {
+              setState(() {
+                examTypes = getAllExams(classId, _schoolId.toString());
+                examSubjectList =
+                    getAllExamSubject(classId, _schoolId.toString());
+                examTypes.then((value) {
                   setState(() {
-                    value.examSubjects.retainWhere(
-                        (element) => element.examTypeId == _selectedExamTypeId);
-                    _selectedSubject = value.examSubjects[0].subjectName;
-                    _selectedSubjectId = value.examSubjects[0].subjectId;
+                    examTypeLength = value.examTypes.length;
+                    _selectedExamType = value.examTypes[0].exam_title;
+                    _selectedExamTypeId = value.examTypes[0].exam_type_id;
+                  });
+                  examSubjectList.then((value) {
                     setState(() {
-                      showSubject = 1;
-                      showExam = true;
+                      value.examSubjects.retainWhere((element) =>
+                          element.examTypeId == _selectedExamTypeId);
+                      _selectedSubject = value.examSubjects[0].subjectName;
+                      _selectedSubjectId = value.examSubjects[0].subjectId;
+                      setState(() {
+                        showSubject = 1;
+                        showExam = true;
+                      });
                     });
                   });
                 });
               });
+
               url = InfixApi.getStudentByClassAndSection(
                   classId, sectionId, _schoolId.toString());
             });

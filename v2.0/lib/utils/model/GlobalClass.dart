@@ -7,6 +7,10 @@ class GlobalDatae extends Function {
   static var lte = 0;
   static var halfDay = 0;
   static var medical = 0;
+  setPresent(int p) {
+    present = p;
+  }
+
   addAbsent() {
     absent++;
   }

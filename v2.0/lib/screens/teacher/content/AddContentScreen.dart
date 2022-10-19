@@ -495,11 +495,11 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
       if (radioStr == 'admin') {
         sentNotificationTo(1);
       } else {
-        sentNotificationToSection(classId, sectionId);
+        //sentNotificationToSection(classId, sectionId);
         if (allClasses == 1) {
           sentNotificationTo(2);
         } else {
-          //sentNotificationToSection(classId, sectionId);
+          sentNotificationToSection(classId, sectionId);
         }
       }
       Navigator.pop(context);

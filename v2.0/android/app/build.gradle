@@ -31,7 +31,7 @@ def keyStoreProperties = new Properties()
     keyStoreProperties.load(new FileInputStream(keyStorePropertiesFile))
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 31
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -58,7 +58,12 @@ android {
             storeFile file(keyStoreProperties['storeFile'])
             storePassword keyStoreProperties['storePassword']
         }
-
+    lintOptions {
+        disable 'InvalidPackage'
+        disable "Instantiatable"
+        checkReleaseBuilds false
+        abortOnError false
+    }
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -113,7 +113,7 @@ class Login {
 //    InfixApi api = InfixApi();
 
     bool isNullOrEmpty(Object o) => o == null || o == "";
-
+    print(InfixApi.login(email, password));
     try {
       DIO.Dio dio = DIO.Dio();
       DIO.Response response =
@@ -121,7 +121,7 @@ class Login {
         message = DioExceptions.fromDioError(e).toString();
         print('DIO ERROR: $message');
       });
-
+      print("Response $response");
       if (response.statusCode == 200) {
         print(response.data);
         var user = response.data;
@@ -177,7 +177,7 @@ class Login {
 
         print("STUDENT PHOTO: ${user['data']['userDetails']}");
 
-        if (rule == 1 || rule == 4) {
+        if (rule == 1 || rule == 4 || rule == 5) {
           image = isNullOrEmpty(user['data']['userDetails']['staff_photo'])
               ? 'public/uploads/staff/demo/staff.jpg'
               : user['data']['userDetails']['staff_photo'].toString();

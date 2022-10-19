@@ -481,6 +481,9 @@ class _HomeState extends State<Home> {
                               AppFunction.getAdminDashboardPage(
                                   context, _titles[index], _id);
                             }
+                          } else if (_rule == '7') {
+                            AppFunction.getReceptionistDashboard(
+                                context, _titles[index], _id);
                           }
                         });
                       },

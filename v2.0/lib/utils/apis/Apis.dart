@@ -1,7 +1,9 @@
 import 'package:infixedu/config/app_config.dart';
+import 'package:infixedu/utils/model/environment.dart';
 
 class InfixApi {
-  static String root = AppConfig.domainName + '/';
+  //static String root = "http://192.168.205.92:80" + '/';
+  static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -195,6 +197,12 @@ class InfixApi {
     return baseApi + "delete-content/$id";
   }
 
+  //Working
+  static String attendanceStore(String schoolId, String date) {
+    return baseApi +
+        "school/$schoolId/set-student-attendance?attendance_date=$date";
+  }
+
   static String attendanceDataSend(String id, String atten, String date,
       dynamic mClass, dynamic mSection, dynamic schoolId) {
     return baseApi +
@@ -225,10 +233,15 @@ class InfixApi {
         "school/$schoolId/marksRegisterSearch?exam=$examId&subject=$subjectId&class=$classId&section=$sectionId";
   }
 
-  static String attendanceCheck(
+  // static String attendanceCheck(
+  //     String date, dynamic mClass, dynamic mSection, dynamic schoolId) {
+  //   return baseApi +
+  //       "student-attendance-check?date=$date&class=$mClass&section=$mSection";
+  // }
+  static String studentAttendanceSearch(
       String date, dynamic mClass, dynamic mSection, dynamic schoolId) {
     return baseApi +
-        "student-attendance-check?date=$date&class=$mClass&section=$mSection";
+        "school/$schoolId/student-attendance-search?class_id=$mClass&section_id=$mSection&attendance_date=$date";
   }
 
   static String subAttendanceCheck(String date, dynamic mClass,
@@ -584,4 +597,67 @@ class InfixApi {
   }
 
   static String assignVehicle = baseApi + "assign-vehicle";
+
+/////////////////////Visitors API/////////////////////////
+
+  static String addVisitor() {
+    return baseApi + 'saas-visitor-store';
+  }
+
+  static String getVisitorList(
+      dynamic schoolId, String startDate, String endDate) {
+    return baseApi +
+        "school/$schoolId/visitor-list?start_date=$startDate&end_date=$endDate";
+  }
+
+  static String getAdmissionEnquiryList(dynamic schoolId) {
+    return baseApi + "school/$schoolId/get-admission-query";
+  }
+
+  static String getAdmissionEnquiryListByDate(
+      dynamic schoolId, String startDate, String endDate) {
+    return baseApi +
+        "school/$schoolId/get-admission-query-date?start_date=$startDate&end_date=$endDate";
+  }
+
+  static String getGatePassListByDate(
+      dynamic schoolId, String startDate, String endDate) {
+    return baseApi +
+        "school/$schoolId/gate-pass?start_date=$startDate&end_date=$endDate";
+  }
+
+  static String getGatePass(dynamic schoolId) {
+    return baseApi + "school/$schoolId/gate-pass";
+  }
+
+  static String getFollowup(dynamic schoolId, dynamic admissionQueryId) {
+    return baseApi +
+        "school/$schoolId/get-admission-followups/$admissionQueryId";
+  }
+
+  static String getAdmissionQueryById(
+      dynamic schoolId, dynamic admissionQueryId) {
+    return baseApi + "school/$schoolId/get-admission-query/$admissionQueryId";
+  }
+
+  static String addFollowup() {
+    return baseApi + 'post-admission-followup';
+  }
+
+  static String getAdminSetup(dynamic schoolId) {
+    return baseApi + "school/$schoolId/setup-admin";
+  }
+
+  static String getAllClasses(dynamic schoolId) {
+    return baseApi + "school/$schoolId/class";
+  }
+
+  static String postAdmissionQuery() {
+    return baseApi + "post-admission-query";
+  }
+  // static String getAdmissionEnquiryListByDate(
+  //     dynamic schoolId, String startDate, String endDate) {
+  //   return baseApi +
+  //       "school/$schoolId/get-admission-query-date?start_date=$startDate&end_date=$endDate";
+  // }
 }

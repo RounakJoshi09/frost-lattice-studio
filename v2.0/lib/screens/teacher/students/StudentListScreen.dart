@@ -68,6 +68,11 @@ class _StudentListScreenState extends State<StudentListScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
     setState(() {
       students = getAllStudent();
     });

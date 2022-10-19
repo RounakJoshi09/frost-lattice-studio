@@ -11,6 +11,7 @@ import 'package:file_utils/file_utils.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/utils/model/Notifications.dart';
+import 'package:intl/intl.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permissions_plugin/permissions_plugin.dart';
@@ -65,7 +66,9 @@ class _NotificationsRowState extends State<NotificationsRow> {
                     child: Text(
                       widget.notification.date == null
                           ? ""
-                          : widget.notification.date,
+                          : DateFormat.MMMd()
+                              .format(DateTime.parse(widget.notification.date))
+                              .toString(),
                       style: Theme.of(context).textTheme.headline6.copyWith(),
                     ),
                   ),

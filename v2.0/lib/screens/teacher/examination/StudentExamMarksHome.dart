@@ -159,7 +159,11 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                       FutureBuilder<ExamTypeList>(
                           future: examTypes,
                           builder: (context, snapshot) {
-                            if (snapshot.hasData && showExam == true) {
+                            if(snapshot.hasData  && snapshot.data.examTypes.length==0)
+                            {
+                              return Utils.noExamWidget();
+                            }
+                            else if (snapshot.hasData && showExam == true) {
                               return getExamTypeDropdown(
                                   snapshot.data.examTypes);
                             } else {
@@ -170,7 +174,11 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                       FutureBuilder<ExamSubjectList>(
                           future: examSubjectList,
                           builder: (context, snapshot) {
-                            if (snapshot.hasData && showSubject == 1) {
+                            if(snapshot.hasData  && snapshot.data.examSubjects.length==0)
+                            {
+                              return Container();
+                            }
+                            else if (snapshot.hasData && showSubject == 1) {
                               return getExamSubjectDropdown(
                                   snapshot.data.examSubjects);
                             } else {

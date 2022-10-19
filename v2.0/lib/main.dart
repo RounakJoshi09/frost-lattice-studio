@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,9 +14,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/screens/SplashScreen.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/error.dart';
+import 'package:infixedu/utils/model/environment.dart';
 import 'package:infixedu/utils/theme.dart';
 
-void main() async {
+Future<void> main() async {
+  await dotenv.load(fileName: Environment.fileName);
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);

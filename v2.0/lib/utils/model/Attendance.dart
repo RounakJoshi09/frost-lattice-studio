@@ -1,7 +1,4 @@
-class Attendance{
-
-  dynamic id;
-  dynamic uid;
+class Attendance {
   dynamic sId;
   String photo;
   String name;
@@ -10,38 +7,38 @@ class Attendance{
   String sectionName;
   String attendanceType;
 
-  Attendance({this.id,this.sId, this.photo, this.name, this.roll, this.className,
-    this.sectionName,this.attendanceType,this.uid});
+  Attendance(
+      {this.sId,
+      this.photo,
+      this.name,
+      this.roll,
+      this.className,
+      this.sectionName,
+      this.attendanceType});
 
-
-  factory Attendance.fromJson(Map<String,dynamic> json){
+  factory Attendance.fromJson(Map<String, dynamic> json) {
     return Attendance(
-      id: json['id'],
       sId: json['student_id'],
       photo: json['student_photo'],
       name: json['full_name'],
       roll: json['roll_no'],
       className: json['class_name'],
       sectionName: json['section_name'],
-      attendanceType: json['attendance_type'],
-      uid: json['user_id'],
+      attendanceType: json['attendance'],
     );
   }
 }
-class AttendanceList{
 
+class AttendanceList {
   List<Attendance> attendances;
 
   AttendanceList(this.attendances);
 
-  factory AttendanceList.fromJson(List<dynamic> json){
-
+  factory AttendanceList.fromJson(List<dynamic> json) {
     List<Attendance> attendanceList = [];
 
     attendanceList = json.map((i) => Attendance.fromJson(i)).toList();
 
     return AttendanceList(attendanceList);
-
   }
-
 }

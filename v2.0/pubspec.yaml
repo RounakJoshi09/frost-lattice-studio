@@ -62,10 +62,16 @@ dependencies:
   permission_handler: ^8.1.4+2
   change_app_package_name: ^1.0.0
   encrypt: ^5.0.1
+  flutter_dotenv: ^5.0.2
+  image_picker: ^0.8.3
+  syncfusion_flutter_pdf: ^20.2.36
+  pdf: ^3.6.0
+
 
 dependency_overrides:
   webview_flutter: 2.0.4
   platform: ^3.1.0
+  image_picker_platform_interface: ^2.6.1
 
 dev_dependencies:
   flutter_test:
@@ -92,6 +98,9 @@ flutter:
    - assets/config/
    - assets/images/
    - assets/locale/
+   - .env
+   - .env.production
+   - .env.development
 
 fonts:
   - family: popins

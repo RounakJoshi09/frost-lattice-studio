@@ -1,5 +1,10 @@
 class ChildInfo {
   dynamic id;
+  String admissionNumber;
+  String fatherName;
+  String motherName;
+  String rollNo;
+  String caste;
   String photo;
   String full_name;
   String first_name;
@@ -26,24 +31,33 @@ class ChildInfo {
       this.last_name,
       this.schoolId,
       this.studentEmail,
-      this.studentMobile});
+      this.studentMobile,
+      this.admissionNumber,
+      this.caste,
+      this.fatherName,
+      this.motherName,
+      this.rollNo});
 
   factory ChildInfo.fromJson(Map<String, dynamic> json) {
     return ChildInfo(
-      id: json['id'],
-      full_name: json['full_name'],
-      first_name: json['first_name'],
-      last_name: json['last_name'],
-      studentEmail: json['email'],
-      studentMobile: json['mobile'],
-      gaurdianEmail: json['guardians_email'],
-      gaurdianMobile: json['guardians_mobile'],
-      gaurdianName: json['guardians_name'],
-      schoolId: json['school_id'],
-      photo: json['student_photo'],
-      className: json['class_name'],
-      sectionName: json['section_name'],
-    );
+        id: json['id'],
+        full_name: json['full_name'],
+        first_name: json['first_name'],
+        last_name: json['last_name'],
+        studentEmail: json['email'],
+        studentMobile: json['mobile'],
+        gaurdianEmail: json['guardians_email'],
+        gaurdianMobile: json['guardians_mobile'],
+        gaurdianName: json['guardians_name'],
+        schoolId: json['school_id'],
+        photo: json['student_photo'],
+        className: json['class_name'],
+        sectionName: json['section_name'],
+        admissionNumber: json['admission_no'],
+        caste: json['caste'],
+        fatherName: json['fathers_name'],
+        motherName: json['mothers_name'],
+        rollNo: json['roll_no']);
   }
 }
 
@@ -68,6 +82,11 @@ class ChildInfoList {
     child.photo = json['student_photo'];
     child.className = json['class_name'];
     child.sectionName = json['section_name'];
+    child.admissionNumber = json['admission_no'];
+    child.caste = json['caste'];
+    child.fatherName = json['fathers_name'];
+    child.motherName = json['mothers_name'];
+    child.rollNo = json['roll_no'];
     childlist.add(child);
     print("Children --------->  $child");
     return ChildInfoList(childlist);
