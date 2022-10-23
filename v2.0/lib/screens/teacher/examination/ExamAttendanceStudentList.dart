@@ -172,7 +172,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
       });
       attendances.then((value) {
         value.examStudentAttendance.forEach((element) {
-          print("${element.id} ->  ${element.attendanceType}");
+//print("${element.id} ->  ${element.attendanceType}");
           newStudents.then((students) {
             students.examStudents.forEach((stud) {
               if (stud.id == element.id) {
@@ -192,11 +192,11 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                 }
               }
 
-              print(stud.id);
-              print(stud.fullName);
-              print(stud.admissionNo);
-              print(stud.attendanceType);
-              print(stud.rollNo);
+              // print(stud.id);
+              // print(stud.fullName);
+              // print(stud.admissionNo);
+              // print(stud.attendanceType);
+              // print(stud.rollNo);
             });
             setState(() {
               present = function.getPresent();
@@ -297,7 +297,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData && setAttendance == true) {
                     totalStudent = snapshot.data.examStudents.length;
-                    print(totalStudent);
+                    //    print(totalStudent);
                     snapshot.data.examStudents.sort((a, b) {
                       return a.fullName
                           .toString()
@@ -356,7 +356,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                     ),
                   ),
                   onTap: () {
-                    print(attendanceStatus);
+                    //   print(attendanceStatus);
                     saveAttendance();
                     // showAlertDialog(context);
                   },

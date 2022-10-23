@@ -112,7 +112,7 @@ class _StudentSearchState extends State<StudentSearch> {
             child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
-                if (snapshot.hasData) {
+                if (snapshot.hasData && snapshot.data.classes.length > 0) {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(snapshot.data.classes),
@@ -182,6 +182,9 @@ class _StudentSearchState extends State<StudentSearch> {
                       ),
                     ],
                   );
+                } else if (snapshot.hasData &&
+                    snapshot.data.classes.length == 0) {
+                  return Center(child: Utils.noInfoWidget('Class'));
                 } else {
                   return Center(child: CupertinoActivityIndicator());
                 }
@@ -359,7 +362,7 @@ class _StudentSearchState extends State<StudentSearch> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
-                item.sectionName,
+                item.sectionName ?? "",
                 style: Theme.of(context).textTheme.headline4,
               ),
             ),
@@ -409,10 +412,17 @@ class _StudentSearchState extends State<StudentSearch> {
   }
 
   Future<ClassList> getAllClass(int id, int schoolId) async {
-    print(InfixApi.getClassById(id, schoolId));
-    final response = await http.get(
-        Uri.parse(InfixApi.getClassById(id, schoolId)),
-        headers: Utils.setHeader(_token.toString()));
+    dynamic response;
+    if (widget.status == 'attendance') {
+      print(InfixApi.getClassById(id, schoolId));
+      response = await http.get(Uri.parse(InfixApi.getClassById(id, schoolId)),
+          headers: Utils.setHeader(_token.toString()));
+    } else {
+      print(InfixApi.getClassAndSubjectClassById(id, schoolId));
+      response = await http.get(
+          Uri.parse(InfixApi.getClassAndSubjectClassById(id, schoolId)),
+          headers: Utils.setHeader(_token.toString()));
+    }
 
     print(response.statusCode);
     if (response.statusCode == 200) {

@@ -141,7 +141,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
             child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
-                if (snapshot.hasData) {
+                if (snapshot.hasData && snapshot.data.classes.length > 0) {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
@@ -159,11 +159,10 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                       FutureBuilder<ExamTypeList>(
                           future: examTypes,
                           builder: (context, snapshot) {
-                            if(snapshot.hasData  && snapshot.data.examTypes.length==0)
-                            {
+                            if (snapshot.hasData &&
+                                snapshot.data.examTypes.length == 0) {
                               return Utils.noExamWidget();
-                            }
-                            else if (snapshot.hasData && showExam == true) {
+                            } else if (snapshot.hasData && showExam == true) {
                               return getExamTypeDropdown(
                                   snapshot.data.examTypes);
                             } else {
@@ -174,11 +173,10 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                       FutureBuilder<ExamSubjectList>(
                           future: examSubjectList,
                           builder: (context, snapshot) {
-                            if(snapshot.hasData  && snapshot.data.examSubjects.length==0)
-                            {
+                            if (snapshot.hasData &&
+                                snapshot.data.examSubjects.length == 0) {
                               return Container();
-                            }
-                            else if (snapshot.hasData && showSubject == 1) {
+                            } else if (snapshot.hasData && showSubject == 1) {
                               return getExamSubjectDropdown(
                                   snapshot.data.examSubjects);
                             } else {
@@ -187,6 +185,11 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                             }
                           }),
                     ],
+                  );
+                } else if (snapshot.hasData &&
+                    snapshot.data.classes.length == 0) {
+                  return Center(
+                    child: Utils.noInfoWidget('Classes'),
                   );
                 } else {
                   return Center(child: CupertinoActivityIndicator());
@@ -327,7 +330,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
             value: item.exam_title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.exam_title,
+              child: Text('${item.exam_title}~${item.exam_group}',
                   style: Theme.of(context).textTheme.headline4),
             ),
           );

@@ -96,7 +96,7 @@ class _StudentListScreenState extends State<StudentListScreen> {
           future: students,
           builder: (context, snapshot) {
             print("${snapshot.data}");
-            if (snapshot.hasData) {
+            if (snapshot.hasData && snapshot.data.students.length > 0) {
               print('STATUS::: $status');
               print("Size   ${snapshot.data.students.length}");
               snapshot.data.students.sort((a, b) {
@@ -114,6 +114,10 @@ class _StudentListScreenState extends State<StudentListScreen> {
                     token: token,
                   );
                 },
+              );
+            } else if (snapshot.hasData && snapshot.data.students.length == 0) {
+              return Center(
+                child: Utils.noInfoWidget('Student'),
               );
             } else {
               return ListView.builder(

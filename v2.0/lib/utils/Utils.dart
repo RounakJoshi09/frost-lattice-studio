@@ -117,6 +117,18 @@ class Utils {
               color: Color(0xFF415094),
             )));
   }
+
+  static Widget noInfoWidget(String s) {
+    return Center(
+        child: Text('No ${s} Found',
+            style: TextStyle(
+              fontFamily: 'poppins',
+              fontSize: ScreenUtil().setSp(16.0),
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF415094),
+            )));
+  }
+
   static Widget noExamWidget() {
     return Center(
         child: Text('No Exam Found.',

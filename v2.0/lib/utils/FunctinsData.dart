@@ -450,11 +450,14 @@ class AppFunction {
   static var attendance = [
     'Class Atten',
     'Search Atten',
+    'Working Days'
     // 'Sub Atten',
   ];
   static var attendanceIcons = [
     'assets/images/classattendance.png',
     'assets/images/searchattendance.png',
+    'assets/images/addhw.png',
+
     //'assets/images/classattendance.png',
   ];
 
@@ -1044,6 +1047,15 @@ class AppFunction {
               status: 'attendance',
             )));
         break;
+      case 'Working Days':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: StudentSearch(
+              status: 'attendance',
+            )));
+        break;
+
       case 'My Atten':
         Navigator.push(context, ScaleRoute(page: TeacherAttendanceScreen()));
         break;

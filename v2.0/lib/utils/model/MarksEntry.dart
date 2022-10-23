@@ -1,7 +1,7 @@
 class MarksEntry {
   int id;
   String examTitle;
-  int examMarks;
+  dynamic examMarks;
   MarksEntry({this.examMarks, this.examTitle, this.id});
 
   factory MarksEntry.fromJson(Map<String, dynamic> json) {

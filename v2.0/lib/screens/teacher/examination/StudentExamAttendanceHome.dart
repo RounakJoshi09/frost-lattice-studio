@@ -137,7 +137,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
-                if (snapshot.hasData) {
+                if (snapshot.hasData && snapshot.data.classes.length > 0) {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
@@ -190,6 +190,11 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                       //   ),
                       // ),
                     ],
+                  );
+                } else if (snapshot.hasData &&
+                    snapshot.data.classes.length == 0) {
+                  return Center(
+                    child: Utils.noInfoWidget('Classes'),
                   );
                 } else {
                   return Center(child: CupertinoActivityIndicator());
@@ -336,7 +341,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             value: item.exam_title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.exam_title,
+              child: Text('${item.exam_title} ~ ${item.exam_group}',
                   style: Theme.of(context).textTheme.headline4),
             ),
           );

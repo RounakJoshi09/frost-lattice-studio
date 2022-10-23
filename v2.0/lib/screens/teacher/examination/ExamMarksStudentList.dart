@@ -94,7 +94,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
   final List<dynamic> attendanceId = [];
   final Map<String, dynamic> attendanceStatus = {};
   final List<dynamic> studentids = [];
-  Map<String, Map<String, double>> marksStore = {};
+  Map<String, Map<String, dynamic>> marksStore = {};
   Map<String, Map<String, String>> remarksStore = {};
   Map<String, List<dynamic>> examSids = {};
   Map<String, String> studentRollNo = {};
@@ -131,8 +131,10 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
     super.initState();
     function.setZero();
     setState(() {
-      studentMarks = getStudentMarks(schoolId);
-      studentRemarks = getStudentRemarks(schoolId);
+      studentMarks = getStudentMarks(
+          schoolId); //Storing Students Already Existing Marks [student_id][exam_setup_id] = marks
+      studentRemarks =
+          getStudentRemarks(schoolId); //Storing Students Already Existing Marks
 
       marksEntryForm = getMarksEntryForm(schoolId);
       marksEntryForm != null
@@ -154,8 +156,8 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
                     setState(() {
                       mE.marksEntries.forEach((e) {
                         markFormIds.add(e.id);
-                        marksStore.addAll(<String, Map<String, double>>{
-                          element.id.toString(): <String, double>{
+                        marksStore.addAll(<String, Map<String, dynamic>>{
+                          element.id.toString(): <String, dynamic>{
                             e.id.toString(): 0
                           }
                         });

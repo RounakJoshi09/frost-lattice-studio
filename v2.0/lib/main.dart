@@ -18,7 +18,7 @@ import 'package:infixedu/utils/model/environment.dart';
 import 'package:infixedu/utils/theme.dart';
 
 Future<void> main() async {
-  await dotenv.load(fileName: Environment.fileName);
+//  await dotenv.load(fileName: Environment.fileName);
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);

@@ -173,7 +173,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                                 textStyle: TextStyle(
                                     fontSize: ScreenUtil().setSp(14))),
                             radioButtonValue: (value) {
-                              print(value);
+//print(value);
                               setState(() {
                                 selectedComment = value;
                               });
@@ -235,7 +235,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                                   textStyle: TextStyle(
                                       fontSize: ScreenUtil().setSp(14))),
                               radioButtonValue: (value) {
-                                print(value);
+                                // print(value);
                                 setState(() {
                                   selectedStatus = value;
                                 });
