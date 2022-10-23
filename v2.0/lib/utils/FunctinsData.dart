@@ -69,6 +69,7 @@ import 'package:infixedu/screens/teacher/academic/MySubjectScreen.dart';
 import 'package:infixedu/screens/teacher/academic/SearchClassRoutine.dart';
 import 'package:infixedu/screens/teacher/academic/TeacherRoutineScreen.dart';
 import 'package:infixedu/screens/teacher/attendance/AttendanceScreen.dart';
+import 'package:infixedu/screens/teacher/attendance/WorkingDayHome.dart';
 import 'package:infixedu/screens/teacher/content/AddContentScreen.dart';
 import 'package:infixedu/screens/teacher/content/ContentListScreen.dart';
 import 'package:infixedu/screens/teacher/content/ContentScreen.dart';
@@ -1048,14 +1049,8 @@ class AppFunction {
             )));
         break;
       case 'Working Days':
-        Navigator.push(
-            context,
-            ScaleRoute(
-                page: StudentSearch(
-              status: 'attendance',
-            )));
+        Navigator.push(context, ScaleRoute(page: WorkingDayHome()));
         break;
-
       case 'My Atten':
         Navigator.push(context, ScaleRoute(page: TeacherAttendanceScreen()));
         break;

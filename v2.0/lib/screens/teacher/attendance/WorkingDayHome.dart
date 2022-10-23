@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 // Package imports:
 import 'package:http/http.dart' as http;
 import 'package:infixedu/screens/admin/fees/AdminFeeList.dart';
+import 'package:infixedu/screens/teacher/attendance/WorkingDayListScreen.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -20,19 +21,16 @@ import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/model/SubjectClasses.dart';
 import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
-//import 'StudentListScreen.dart';
 
 // ignore: must_be_immutable
-class WorkingDaysStudentSearch extends StatefulWidget {
-  String status;
-
-  WorkingDaysStudentSearch({this.status});
+class WorkingDayHome extends StatefulWidget {
+  WorkingDayHome();
 
   @override
-  _StudentSearchState createState() => _StudentSearchState(status: status);
+  _WorkingDayHomeState createState() => _WorkingDayHomeState();
 }
 
-class _StudentSearchState extends State<WorkingDaysStudentSearch> {
+class _WorkingDayHomeState extends State<WorkingDayHome> {
   String _id;
   dynamic classId;
   dynamic sectionId;
@@ -41,13 +39,15 @@ class _StudentSearchState extends State<WorkingDaysStudentSearch> {
   TextEditingController admissionController = TextEditingController();
   String _selectedClass;
   String _selectedSection;
+  // dynamic _selectedClassId;
+  // dynamic _selectedSectionId;
   Future<ClassList> classes;
   Future<ClassList> sections;
   String url;
   String status;
   String _token;
   String _schoolId;
-  _StudentSearchState({this.status});
+  _WorkingDayHomeState({this.status});
 
   @override
   void didChangeDependencies() {
@@ -101,9 +101,7 @@ class _StudentSearchState extends State<WorkingDaysStudentSearch> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: status == 'attendance'
-            ? CustomAppBarWidget(title: 'Attendance search')
-            : CustomAppBarWidget(title: 'Student search'),
+        appBar: CustomAppBarWidget(title: 'Working Days'),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
         body: Center(
@@ -157,16 +155,16 @@ class _StudentSearchState extends State<WorkingDaysStudentSearch> {
             ),
           ),
           onTap: () {
-            // Navigator.push(
-            //     context,
-            //     ScaleRoute(
-            //         page: StudentListScreen(
-            //       classCode: classId,
-            //       sectionCode: sectionId,
-            //       url: url,
-            //       status: status,
-            //       token: _token,
-            //     )));
+            url = InfixApi.getStudentByClassAndSection(
+                classId, sectionId, _schoolId);
+            print('URL: $url');
+            Navigator.push(
+                context,
+                ScaleRoute(
+                    page: WorkingDayListScreen(
+                        class_id: classId,
+                        section_id: sectionId,
+                        school_id: _schoolId)));
           },
         ),
       ),
@@ -292,16 +290,9 @@ class _StudentSearchState extends State<WorkingDaysStudentSearch> {
 
   Future<ClassList> getAllClass(int id, int schoolId) async {
     dynamic response;
-    if (widget.status == 'attendance') {
-      print(InfixApi.getClassById(id, schoolId));
-      response = await http.get(Uri.parse(InfixApi.getClassById(id, schoolId)),
-          headers: Utils.setHeader(_token.toString()));
-    } else {
-      print(InfixApi.getClassAndSubjectClassById(id, schoolId));
-      response = await http.get(
-          Uri.parse(InfixApi.getClassAndSubjectClassById(id, schoolId)),
-          headers: Utils.setHeader(_token.toString()));
-    }
+    print(InfixApi.getClassById(id, schoolId));
+    response = await http.get(Uri.parse(InfixApi.getClassById(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
     print(response.statusCode);
     if (response.statusCode == 200) {

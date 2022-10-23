@@ -270,6 +270,10 @@ class InfixApi {
     return baseApi + "staff-apply-list/$id";
   }
 
+  static String getMasterWorkingDayList(dynamic school_id, dynamic class_id) {
+    return baseApi + "school/$school_id/working-days/$class_id";
+  }
+
   static String getParentChildList(String id, dynamic school_id) {
     return baseApi + "school/$school_id/child-list/$id";
   }
