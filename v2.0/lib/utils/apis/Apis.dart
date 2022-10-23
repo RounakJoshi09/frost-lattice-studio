@@ -2,7 +2,7 @@ import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/utils/model/environment.dart';
 
 class InfixApi {
-  static String root = "http://192.168.247.187:80" + '/';
+  static String root = "http://192.168.163.92:80" + '/';
   // static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
@@ -229,6 +229,12 @@ class InfixApi {
       String schoolId, int classId, int sectionId, int examId, int subjectId) {
     return baseApi +
         "school/$schoolId/examAttendanceSearch?exam=$examId&subject=$subjectId&class=$classId&section=$sectionId";
+  }
+
+  static String workingDayStudentSearch(
+      String schoolId, dynamic master_id, dynamic sectionId) {
+    return baseApi +
+        "school/$schoolId/working-days-student-list/$master_id/$sectionId";
   }
 
   static String marksRegisterSearch(
@@ -598,6 +604,10 @@ class InfixApi {
 
   static String examMarksStore(dynamic schoolId) {
     return baseApi + "school/$schoolId/marksRegisterStore";
+  }
+
+  static String workingDayStore(dynamic schoolId, dynamic master_id) {
+    return baseApi + "school/$schoolId/working-day-store/$master_id";
   }
 
   static String evaluateStudentHomework() {

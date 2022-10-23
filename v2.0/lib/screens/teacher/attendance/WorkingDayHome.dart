@@ -50,8 +50,8 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
   _WorkingDayHomeState({this.status});
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void initState() {
+    super.initState();
 
     Utils.getStringValue('token').then((value) {
       setState(() {
@@ -164,7 +164,8 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
                     page: WorkingDayListScreen(
                         class_id: classId,
                         section_id: sectionId,
-                        school_id: _schoolId)));
+                        school_id: _schoolId,
+                        sectionName: _selectedSection)));
           },
         ),
       ),

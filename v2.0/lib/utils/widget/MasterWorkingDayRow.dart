@@ -1,16 +1,19 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:infixedu/screens/teacher/attendance/WorkingDayStudentListScreen.dart';
 
 // Project imports:
 import 'package:infixedu/utils/model/MasterWorkingDay.dart';
+import 'package:infixedu/utils/model/WorkindDayStudent.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
 class MasterWorkingDayRow extends StatelessWidget {
   MasterWorkingDay masterWorkingDay;
   dynamic section_id;
-  MasterWorkingDayRow(this.masterWorkingDay,this.section_id);
+  String sectionName;
+  MasterWorkingDayRow(this.masterWorkingDay, this.section_id, this.sectionName);
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +21,14 @@ class MasterWorkingDayRow extends StatelessWidget {
 //      highlightColor: Colors.blue,
       //     splashColor: Colors.green,
       onTap: () => {
-        Navigator.push(context, ScaleRoute(page:));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: WorkingDayStudentListScreen(
+              masterWorkingDay: masterWorkingDay,
+              sectionCode: section_id,
+              sectionName: sectionName,
+            )))
       },
       child: Container(
         child: Padding(

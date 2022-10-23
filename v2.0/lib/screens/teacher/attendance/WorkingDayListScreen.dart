@@ -13,18 +13,21 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/Leave.dart';
 import 'package:infixedu/utils/model/MasterWorkingDay.dart';
-import 'package:infixedu/utils/widget/Leave_row.dart';
 import 'package:infixedu/utils/widget/MasterWorkingDayRow.dart';
 
 class WorkingDayListScreen extends StatefulWidget {
   dynamic class_id;
   dynamic section_id;
   dynamic school_id;
-  WorkingDayListScreen({this.class_id, this.section_id, this.school_id});
+  String sectionName;
+  WorkingDayListScreen(
+      {this.class_id, this.section_id, this.school_id, this.sectionName});
   _WorkingDayListScreenState createState() => _WorkingDayListScreenState(
-      class_id: class_id, section_id: section_id, school_id: school_id);
+      class_id: class_id,
+      section_id: section_id,
+      school_id: school_id,
+      sectionName: sectionName);
 }
 
 class _WorkingDayListScreenState extends State<WorkingDayListScreen> {
@@ -33,7 +36,9 @@ class _WorkingDayListScreenState extends State<WorkingDayListScreen> {
   dynamic class_id;
   dynamic section_id;
   dynamic school_id;
-  _WorkingDayListScreenState({this.class_id, this.section_id, this.school_id});
+  String sectionName;
+  _WorkingDayListScreenState(
+      {this.class_id, this.section_id, this.school_id, this.sectionName});
   @override
   void initState() {
     super.initState();
@@ -69,7 +74,9 @@ class _WorkingDayListScreenState extends State<WorkingDayListScreen> {
                 itemCount: snapshot.data.masterWorkingDays.length,
                 itemBuilder: (context, index) {
                   return MasterWorkingDayRow(
-                      snapshot.data.masterWorkingDays[index], section_id);
+                      snapshot.data.masterWorkingDays[index],
+                      section_id,
+                      sectionName);
                 },
               );
             } else if (snapshot.hasData &&
