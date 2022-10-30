@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:convert';
+import 'dart:developer';
 
 // Flutter imports:
 import 'package:dio/dio.dart';
@@ -20,6 +21,7 @@ import 'package:infixedu/utils/model/ExamStudent.dart';
 import 'package:infixedu/utils/model/ExamStudentAttendance.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
 import 'package:infixedu/utils/model/MarksEntry.dart';
+import 'package:infixedu/utils/model/MarksGrade.dart';
 import 'package:infixedu/utils/model/Student.dart';
 import 'package:infixedu/utils/model/StudentMarks.dart';
 import 'package:infixedu/utils/model/StudentRemarks.dart';
@@ -41,6 +43,7 @@ class StudentListExamMarks extends StatefulWidget {
   String subjectName;
   String token;
   dynamic schoolId;
+  dynamic coScholasticGrade;
   StudentListExamMarks(
       {this.classCode,
       this.sectionCode,
@@ -51,7 +54,8 @@ class StudentListExamMarks extends StatefulWidget {
       this.className,
       this.sectionName,
       this.examName,
-      this.subjectName});
+      this.subjectName,
+      this.coScholasticGrade});
 
   @override
   _StudentListExamMarksState createState() => _StudentListExamMarksState(
@@ -104,6 +108,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
   Future<MarksEntryList> marksEntryForm;
   Future<StudentMarksList> studentMarks;
   Future<StudentRemarks> studentRemarks;
+  Future<MarksGradeList> marksGradeList;
   bool isShow = false;
   _StudentListExamMarksState({
     this.classCode,
@@ -542,6 +547,21 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
       isResponse = true;
     });
     print(InfixApi.examMarksStore(widget.schoolId));
+    print("The Ultimate Body");
+    debugPrint(
+        json.encode(<String, dynamic>{
+          "exam": widget.examCode.toString(),
+          "subject": widget.subjectCode.toString(),
+          "class": widget.classCode.toString(),
+          "section": widget.sectionCode.toString(),
+          "student_ids": studentids,
+          "student_admissions": admissionNo,
+          "marks": marksStore,
+          "student_rolls": studentRollNo,
+          "teacher_remarks": remarksStore,
+          "exam_Sids": examSids,
+        }),
+        wrapWidth: 1024);
     final response = await http.post(
       Uri.parse(InfixApi.examMarksStore(widget.schoolId)),
       headers: <String, String>{

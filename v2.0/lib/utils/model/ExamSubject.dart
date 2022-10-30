@@ -4,12 +4,14 @@ class ExamSubject {
   int subjectId;
   String subjectName;
   String fullName;
+  String subjectType;
   ExamSubject(
       {this.examTitle,
       this.fullName,
       this.examTypeId,
       this.subjectId,
-      this.subjectName});
+      this.subjectName,
+      this.subjectType});
 
   factory ExamSubject.fromJson(Map<String, dynamic> json) {
     return ExamSubject(
@@ -18,6 +20,7 @@ class ExamSubject {
       subjectId: json['subject_id'],
       subjectName: json['subject_name'],
       fullName: json['full_name'],
+      subjectType: json['subject_type'],
     );
   }
 }

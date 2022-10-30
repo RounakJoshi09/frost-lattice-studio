@@ -3,8 +3,14 @@ class Classes {
   dynamic classId;
   String sectionName;
   dynamic sectionId;
+  dynamic coScholasticGrade;
 
-  Classes({this.className, this.classId, this.sectionName, this.sectionId});
+  Classes(
+      {this.className,
+      this.classId,
+      this.sectionName,
+      this.sectionId,
+      this.coScholasticGrade});
 
   factory Classes.fromJson(Map<String, dynamic> json) {
     return Classes(
@@ -12,6 +18,7 @@ class Classes {
       classId: json['class_id'],
       sectionName: json['section_name'],
       sectionId: json['section_id'],
+      coScholasticGrade: json['co_scholastic_grade'],
     );
   }
 }

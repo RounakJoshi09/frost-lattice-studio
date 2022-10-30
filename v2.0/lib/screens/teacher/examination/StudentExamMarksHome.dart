@@ -11,6 +11,7 @@ import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/screens/teacher/examination/ExamAttendanceStudentList.dart';
+import 'package:infixedu/screens/teacher/examination/ExamGradeStudentList.dart';
 import 'package:infixedu/screens/teacher/examination/ExamMarksStudentList.dart';
 
 // Project imports:
@@ -35,6 +36,8 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
   int sectionId;
   String _selectedClass;
   String _selectedSection;
+  String _selectedSubjectType;
+  dynamic coScholasticGradeId;
   Future<ClassList> classes;
   Future<ClassList> sections;
   Future<ExamTypeList> examTypes;
@@ -89,6 +92,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                         (element) => element.examTypeId == _selectedExamTypeId);
                     _selectedSubject = value.examSubjects[0].subjectName;
                     _selectedSubjectId = value.examSubjects[0].subjectId;
+                    _selectedSubjectType = value.examSubjects[0].subjectType;
                   });
                 });
                 setState(() {
@@ -107,6 +111,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                     .retainWhere((element) => set.add(element.sectionName));
                 _selectedSection = sectionValue.classes[0].sectionName;
                 sectionId = sectionValue.classes[0].sectionId;
+                coScholasticGradeId = sectionValue.classes[0].coScholasticGrade;
                 setState(() {
                   showSection = true;
                 });
@@ -220,21 +225,40 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                 'Subject : $_selectedSubject Subject Id: $_selectedSubjectId');
             print(
                 'Exam Name : $_selectedExamType Exam Id: $_selectedExamTypeId');
-            Navigator.push(
-                context,
-                ScaleRoute(
-                    page: StudentListExamMarks(
-                  classCode: classId,
-                  sectionCode: sectionId,
-                  examCode: _selectedExamTypeId,
-                  subjectCode: _selectedSubjectId,
-                  token: _token,
-                  schoolId: _schoolId,
-                  className: _selectedClass,
-                  sectionName: _selectedSection,
-                  examName: _selectedExamType,
-                  subjectName: _selectedSubject,
-                )));
+            print('Subject_Type : ${_selectedSubjectType} ');
+            _selectedSubjectType == 'C'
+                ? Navigator.push(
+                    context,
+                    ScaleRoute(
+                        page: ExamGradeStudentList(
+                      classCode: classId,
+                      sectionCode: sectionId,
+                      examCode: _selectedExamTypeId,
+                      subjectCode: _selectedSubjectId,
+                      token: _token,
+                      schoolId: _schoolId,
+                      className: _selectedClass,
+                      sectionName: _selectedSection,
+                      examName: _selectedExamType,
+                      subjectName: _selectedSubject,
+                      coScholasticGrade: coScholasticGradeId,
+                    )))
+                : Navigator.push(
+                    context,
+                    ScaleRoute(
+                        page: StudentListExamMarks(
+                      classCode: classId,
+                      sectionCode: sectionId,
+                      examCode: _selectedExamTypeId,
+                      subjectCode: _selectedSubjectId,
+                      token: _token,
+                      schoolId: _schoolId,
+                      className: _selectedClass,
+                      sectionName: _selectedSection,
+                      examName: _selectedExamType,
+                      subjectName: _selectedSubject,
+                      coScholasticGrade: coScholasticGradeId,
+                    )));
           },
         ),
       ),
@@ -273,7 +297,8 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
             _selectedClass = value;
 
             classId = getClassCode(classes, value);
-
+            coScholasticGradeId = getCoscholasticCode(classes, classId);
+            print('Coscholastic Grade - ' + coScholasticGradeId.toString());
             sections = getAllClass(int.parse(_id), _schoolId);
             sections.then((sectionValue) {
               setState(() {
@@ -299,6 +324,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                         (element) => element.examTypeId == _selectedExamTypeId);
                     _selectedSubject = value.examSubjects[0].subjectName;
                     _selectedSubjectId = value.examSubjects[0].subjectId;
+                    _selectedSubjectType = value.examSubjects[0].subjectType;
                     setState(() {
                       showSubject = 1;
                       showExam = true;
@@ -352,6 +378,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
               _selectedSubject = value.examSubjects[0].subjectName;
               _selectedSubjectId =
                   getSubjectExamCode(value.examSubjects, _selectedSubject);
+              _selectedSubjectType = value.examSubjects[0].subjectType;
             });
 
             print("Selected Exam $_selectedExamType");
@@ -389,8 +416,12 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
           setState(() {
             _selectedSubject = value;
             _selectedSubjectId = getSubjectExamCode(examSubjectList, value);
+            _selectedSubjectType =
+                getSubjectType(examSubjectList, _selectedSubjectId);
             print("Selected Exam Subject $_selectedSubject");
             print("Selected Exam Subject Code $_selectedSubjectId");
+            print("Selected Exam Subject Type $_selectedSubjectType");
+
             debugPrint('User select section $sectionId');
           });
         },
@@ -448,6 +479,17 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
     return code;
   }
 
+  String getSubjectType<T>(T t, dynamic id) {
+    String subjectType;
+    for (var sub in t) {
+      if (sub.subjectId == id) {
+        subjectType = sub.subjectType;
+        break;
+      }
+    }
+    return subjectType;
+  }
+
   int getExamTypeCode<T>(T t, String title) {
     int code;
     for (var exam in t) {
@@ -475,6 +517,17 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
     for (var cls in t) {
       if (cls.className == title) {
         code = cls.classId;
+        break;
+      }
+    }
+    return code;
+  }
+
+  int getCoscholasticCode<T>(T t, dynamic class_id) {
+    dynamic code;
+    for (var cls in t) {
+      if (cls.classId == class_id) {
+        code = cls.coScholasticGrade;
         break;
       }
     }
