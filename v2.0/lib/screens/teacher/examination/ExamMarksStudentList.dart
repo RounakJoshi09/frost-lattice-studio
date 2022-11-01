@@ -109,6 +109,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
   Future<StudentMarksList> studentMarks;
   Future<StudentRemarks> studentRemarks;
   Future<MarksGradeList> marksGradeList;
+  Map<String, String> studentGrade = {};
   bool isShow = false;
   _StudentListExamMarksState({
     this.classCode,
@@ -531,18 +532,6 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
     // attendanceStatus.forEach((key, value) {
     //   print("$key -> $value");
     // });
-    print(json.encode(<String, dynamic>{
-      "exam": widget.examCode.toString(),
-      "subject": widget.subjectCode.toString(),
-      "class": widget.classCode.toString(),
-      "section": widget.sectionCode.toString(),
-      "student_ids": studentids,
-      "student_admissions": admissionNo,
-      "marks": marksStore,
-      "student_rolls": studentRollNo,
-      "teacher_remarks": remarksStore,
-      "exam_Sids": examSids,
-    }));
     setState(() {
       isResponse = true;
     });
@@ -550,15 +539,16 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
     print("The Ultimate Body");
     debugPrint(
         json.encode(<String, dynamic>{
+          "marks": marksStore,
+          "teacher_remarks": remarksStore,
           "exam": widget.examCode.toString(),
           "subject": widget.subjectCode.toString(),
           "class": widget.classCode.toString(),
           "section": widget.sectionCode.toString(),
           "student_ids": studentids,
           "student_admissions": admissionNo,
-          "marks": marksStore,
+          "student_grade": studentGrade,
           "student_rolls": studentRollNo,
-          "teacher_remarks": remarksStore,
           "exam_Sids": examSids,
         }),
         wrapWidth: 1024);
@@ -576,6 +566,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
         "student_ids": studentids,
         "student_admissions": admissionNo,
         "marks": marksStore,
+        "student_grade": studentGrade,
         "student_rolls": studentRollNo,
         "teacher_remarks": remarksStore,
         "exam_Sids": examSids,

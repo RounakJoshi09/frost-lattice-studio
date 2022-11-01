@@ -350,10 +350,12 @@ class AppFunction {
   static var teacherExamination = [
     'Exam Atten',
     'Marks Register',
+    'Term Atten'
   ];
   static var teacherExaminationIcons = [
     'assets/images/classattendance.png',
     'assets/images/examresult.png',
+    'assets/images/addhw.png',
   ];
   static var librarys = [
     'Book List',
@@ -451,13 +453,10 @@ class AppFunction {
   static var attendance = [
     'Class Atten',
     'Search Atten',
-    'Working Days'
-    // 'Sub Atten',
   ];
   static var attendanceIcons = [
     'assets/images/classattendance.png',
     'assets/images/searchattendance.png',
-    'assets/images/addhw.png',
 
     //'assets/images/classattendance.png',
   ];
@@ -1029,6 +1028,9 @@ class AppFunction {
       case 'Marks Register':
         Navigator.push(context, ScaleRoute(page: StudentExamMarksHome()));
         break;
+      case 'Term Atten':
+        Navigator.push(context, ScaleRoute(page: WorkingDayHome()));
+        break;
       // case 'Sub Atten':
       //   Navigator.push(context, ScaleRoute(page: SubAttendanceHome()));
       //   break;
@@ -1047,9 +1049,6 @@ class AppFunction {
                 page: StudentSearch(
               status: 'attendance',
             )));
-        break;
-      case 'Working Days':
-        Navigator.push(context, ScaleRoute(page: WorkingDayHome()));
         break;
       case 'My Atten':
         Navigator.push(context, ScaleRoute(page: TeacherAttendanceScreen()));

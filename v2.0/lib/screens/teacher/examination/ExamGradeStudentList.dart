@@ -2,35 +2,27 @@
 import 'dart:convert';
 
 // Flutter imports:
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
-import 'package:infixedu/screens/teacher/examination/AddMarksScreen.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/Attendance.dart';
 import 'package:infixedu/utils/model/ExamStudent.dart';
 import 'package:infixedu/utils/model/ExamStudentAttendance.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
 import 'package:infixedu/utils/model/MarksEntry.dart';
 import 'package:infixedu/utils/model/MarksGrade.dart';
-import 'package:infixedu/utils/model/Student.dart';
+import 'package:infixedu/utils/model/StudentGrades.dart';
 import 'package:infixedu/utils/model/StudentMarks.dart';
 import 'package:infixedu/utils/model/StudentRemarks.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
-import 'package:infixedu/utils/widget/StudentAttendanceRow.dart';
-import 'package:infixedu/utils/widget/StudentExamAttendanceRow.dart';
 import 'package:infixedu/utils/widget/StudentExamCoGradeRow.dart';
-import 'package:infixedu/utils/widget/StudentExamGradeRow.dart';
-import 'package:infixedu/utils/widget/StudentExamMarksRow.dart';
 
 // ignore: must_be_immutable
 class ExamGradeStudentList extends StatefulWidget {
@@ -105,15 +97,16 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
   Map<String, String> studentRollNo = {};
   List<MarksEntry> marksEntry;
   Map<String, String> admissionNo = {};
+  Map<String, String> studentGrade = {};
   Future<ExamStudentList> newStudents;
   Future<MarksEntryList> marksEntryForm;
   Future<StudentMarksList> studentMarks;
   Future<StudentRemarks> studentRemarks;
   Future<MarksGradeList> coGradsList;
+  StudentGradesList studentGrades;
   MarksGradeList marksGradeList;
-  Map<String, dynamic> gradeToMarks = {};
-  Map<dynamic, String> marksToGrade = {};
   bool isShow = false;
+  bool isCoGradList = false;
   _ExamGradeStudentListState({
     this.classCode,
     this.sectionCode,
@@ -145,21 +138,15 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
       studentRemarks =
           getStudentRemarks(schoolId); //Storing Students Already Existing Marks
       coGradsList = getCoGrads(schoolId);
-
       coGradsList.then((value) {
         setState(() {
+          isCoGradList = true;
           marksGradeList = value;
-          value.marksGrades.forEach((element) {
-            gradeToMarks.addAll(
-                <String, dynamic>{element.gradeName: element.percentUpto});
-            marksToGrade.addAll(
-                <dynamic, String>{element.percentUpto: element.gradeName});
-          });
+          print('The Grade List');
+          // marksGradeList.marksGrades.forEach((element) {
+          //   print(element.);
+          // });
         });
-        print('Grade To Marks ');
-        print(gradeToMarks);
-        print('Marks To Grade ');
-        print(marksToGrade);
       });
 
       marksEntryForm = getMarksEntryForm(schoolId);
@@ -239,6 +226,14 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
     });
     setState(() {
       studentMarks.then((valueSM) {
+        setState(() {
+          print('GradeList');
+          print(studentGrades.gradesList);
+          studentGrades.gradesList.forEach((key, value) {
+            studentGrade.addAll(<String, String>{key: value});
+          });
+        });
+
         studentRemarks.then((valueSRM) {
           setState(() {
             isShow = true;
@@ -310,7 +305,9 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData &&
                       marksField == true &&
-                      isShow == true) {
+                      isShow == true &&
+                      isCoGradList == true &&
+                      marksGradeList.marksGrades.isNotEmpty) {
                     totalStudent = snapshot.data.examStudents.length;
 
                     snapshot.data.examStudents.sort((a, b) {
@@ -323,29 +320,31 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                       itemCount: snapshot.data.examStudents.length,
                       itemBuilder: (context, index) {
                         return StudentExamCoGradeRow(
-                          examStudent: snapshot.data.examStudents[index],
-                          mClass: classCode,
-                          mSection: sectionCode,
-                          token: token,
-                          schoolId: schoolId,
-                          className: className,
-                          examName: examName,
-                          mExam: examCode,
-                          mSubject: subjectCode,
-                          sectionName: sectionName,
-                          subjectName: subjectName,
-                          changeAttenStatus: () => changeAttendStatus(),
-                          attendanceId: attendanceId,
-                          attendanceStatus: attendanceStatus,
-                          marksEntryList: marksEntry,
-                          marksStore: marksStore,
-                          remarksStore: remarksStore,
-                          marksToGrade: marksToGrade,
-                          gradeToMarks: gradeToMarks,
-                          marksGradeList: marksGradeList,
-                        );
+                            examStudent: snapshot.data.examStudents[index],
+                            mClass: classCode,
+                            mSection: sectionCode,
+                            token: token,
+                            schoolId: schoolId,
+                            className: className,
+                            examName: examName,
+                            mExam: examCode,
+                            mSubject: subjectCode,
+                            sectionName: sectionName,
+                            subjectName: subjectName,
+                            changeAttenStatus: () => changeAttendStatus(),
+                            attendanceId: attendanceId,
+                            attendanceStatus: attendanceStatus,
+                            marksEntryList: marksEntry,
+                            marksStore: marksStore,
+                            remarksStore: remarksStore,
+                            marksGradeList: marksGradeList,
+                            studentGrade: studentGrade);
                       },
                     );
+                  } else if (snapshot.hasData &&
+                      isCoGradList == true &&
+                      marksGradeList.marksGrades.isEmpty) {
+                    return Utils.noInfoWidget('Exam Grades');
                   } else {
                     return ListView.builder(
                       itemCount: 10,
@@ -508,6 +507,9 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
       var jsonData = jsonDecode(response.body);
 
       print(jsonData);
+      setState(() {
+        studentGrades = StudentGradesList.fromJson(jsonData['data']['marks']);
+      });
       return StudentMarksList.fromJson(jsonData['data']['marks']);
     } else if (response.statusCode == 404) {
       var jsonData = jsonDecode(response.body);
@@ -590,6 +592,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
     //   print("$key -> $value");
     // });
     print(json.encode(<String, dynamic>{
+      "student_grade": studentGrade,
       "exam": widget.examCode.toString(),
       "subject": widget.subjectCode.toString(),
       "class": widget.classCode.toString(),
@@ -612,6 +615,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
         "Authorization": widget.token.toString(),
       },
       body: json.encode(<String, dynamic>{
+        "student_grade": studentGrade,
         "exam": widget.examCode.toString(),
         "subject": widget.subjectCode.toString(),
         "class": widget.classCode.toString(),

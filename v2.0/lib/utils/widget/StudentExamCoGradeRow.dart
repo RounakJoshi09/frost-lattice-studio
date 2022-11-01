@@ -30,10 +30,8 @@ class StudentExamCoGradeRow extends StatefulWidget {
   List<MarksEntry> marksEntryList;
   final marksStore;
   final remarksStore;
-  Map<String, dynamic> gradeToMarks;
-  Map<dynamic, String> marksToGrade;
   MarksGradeList marksGradeList;
-
+  final studentGrade;
   StudentExamCoGradeRow(
       {this.examStudent,
       this.mClass,
@@ -52,9 +50,8 @@ class StudentExamCoGradeRow extends StatefulWidget {
       this.marksEntryList,
       this.marksStore,
       this.remarksStore,
-      this.gradeToMarks,
       this.marksGradeList,
-      this.marksToGrade});
+      this.studentGrade});
 
   @override
   _StudentExamCoGradeRowState createState() => _StudentExamCoGradeRowState(
@@ -110,35 +107,43 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
   void initState() {
     super.initState();
     print('initState');
+    print(widget.studentGrade);
     setState(() {
       marksController = List.generate(
           widget.marksEntryList.length, (i) => TextEditingController());
     });
-    dynamic intitalMarks;
-    if (widget.marksStore["${widget.examStudent.id}"]
-                    ["${widget.marksEntryList[0].id}"]
-                .toString() ==
-            "null" ||
-        widget.marksStore["${widget.examStudent.id}"]
-                    ["${widget.marksEntryList[0].id}"]
-                .toString() ==
-            "0") {
+
+    if (widget.studentGrade["${widget.examStudent.id}"] == null ||
+        widget.studentGrade["${widget.examStudent.id}"] == 'null') {
       widget.marksStore["${widget.examStudent.id}"]
           ["${widget.marksEntryList[0].id}"] = 0;
+      widget.studentGrade.addAll(<String, String>{
+        "${widget.examStudent.id}":
+            widget.marksGradeList.marksGrades[0].id.toString()
+      });
       setState(() {
         _selectedGrade = widget.marksGradeList.marksGrades[0].gradeName;
       });
     } else {
-      intitalMarks = widget.marksStore["${widget.examStudent.id}"]
-          ["${widget.marksEntryList[0].id}"];
-      // dynamic marks =
-      //     getMarks(widget.marksGradeList.marksGrades, _selectedGrade);
-      // widget.marksStore["${widget.examStudent.id}"]
-      //         ["${widget.marksEntryList[0].id}"] =
-      //     marks != null ? double.parse(marks) : 0;
-      setState(() {
-        _selectedGrade = widget.marksToGrade[intitalMarks];
-      });
+      print('In else');
+      String gradeId = widget.studentGrade["${widget.examStudent.id}"];
+      if (gradeId == '0') {
+        widget.marksStore["${widget.examStudent.id}"]
+            ["${widget.marksEntryList[0].id}"] = 0;
+        widget.studentGrade.addAll(<String, String>{
+          "${widget.examStudent.id}":
+              widget.marksGradeList.marksGrades[0].id.toString()
+        });
+        setState(() {
+          _selectedGrade = widget.marksGradeList.marksGrades[0].gradeName;
+        });
+      } else {
+        setState(() {
+          _selectedGrade =
+              getGradeById(widget.marksGradeList.marksGrades, gradeId);
+          print(_selectedGrade);
+        });
+      }
     }
   }
 
@@ -298,10 +303,12 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
             .headline4
             .copyWith(fontSize: ScreenUtil().setSp(15)),
         onChanged: (value) {
-          dynamic marks = getMarks(marksGradeList.marksGrades, value);
+//          dynamic marks = getMarks(marksGradeList.marksGrades, value);
+          dynamic gradeId = getGradeId(marksGradeList.marksGrades, value);
           widget.marksStore["${widget.examStudent.id}"]
-              ["${widget.marksEntryList[0].id}"] = marks != null ? marks : 0;
-
+              ["${widget.marksEntryList[0].id}"] = 0;
+          widget.studentGrade.addAll(
+              <String, String>{"${widget.examStudent.id}": gradeId.toString()});
           print(value);
           setState(() {
             _selectedGrade = value;
@@ -321,5 +328,27 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
       }
     }
     return marks;
+  }
+
+  dynamic getGradeId<T>(T t, String grade) {
+    dynamic id;
+    for (var g in t) {
+      if (g.gradeName == grade) {
+        id = g.id;
+        break;
+      }
+    }
+    return id;
+  }
+
+  String getGradeById<T>(T t, String id) {
+    String grade;
+    for (var g in t) {
+      if (g.id.toString() == id) {
+        grade = g.gradeName;
+        break;
+      }
+    }
+    return grade;
   }
 }

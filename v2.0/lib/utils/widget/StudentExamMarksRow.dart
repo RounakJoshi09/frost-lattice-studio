@@ -209,6 +209,9 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: widget.marksEntryList.length,
                     itemBuilder: ((context, index) => ListTile(
+                          title: Text(
+                              "${widget.marksEntryList[index].examTitle}",
+                              style: Theme.of(context).textTheme.headline4),
                           subtitle: TextFormField(
                             initialValue: widget.marksStore[
                                                 "${widget.examStudent.id}"][

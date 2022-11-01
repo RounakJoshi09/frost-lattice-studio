@@ -19,6 +19,9 @@ class MarksEntryList {
   factory MarksEntryList.fromJson(List<dynamic> json) {
     List<MarksEntry> marksEntryList;
     marksEntryList = json.map((e) => MarksEntry.fromJson(e)).toList();
+    marksEntryList.sort((a, b) {
+      return a.id.compareTo(b.id);
+    });
     return MarksEntryList(marksEntryList);
   }
 }
