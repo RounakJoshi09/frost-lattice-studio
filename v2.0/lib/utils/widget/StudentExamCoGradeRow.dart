@@ -4,6 +4,7 @@ import 'dart:convert';
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:infixedu/utils/Utils.dart';
 
 // Project imports:
 import 'package:infixedu/utils/apis/Apis.dart';
@@ -32,6 +33,7 @@ class StudentExamCoGradeRow extends StatefulWidget {
   final remarksStore;
   MarksGradeList marksGradeList;
   final studentGrade;
+  bool timeWindow;
   StudentExamCoGradeRow(
       {this.examStudent,
       this.mClass,
@@ -51,7 +53,8 @@ class StudentExamCoGradeRow extends StatefulWidget {
       this.marksStore,
       this.remarksStore,
       this.marksGradeList,
-      this.studentGrade});
+      this.studentGrade,
+      this.timeWindow});
 
   @override
   _StudentExamCoGradeRowState createState() => _StudentExamCoGradeRowState(
@@ -107,6 +110,7 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
   void initState() {
     super.initState();
     print('initState');
+    print(widget.timeWindow);
     print(widget.studentGrade);
     setState(() {
       marksController = List.generate(
@@ -302,18 +306,27 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
             .textTheme
             .headline4
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onTap: widget.timeWindow == true
+            ? null
+            : () {
+                print('Clicked');
+                Utils.showToast("Please set Marks Time Window");
+              },
+        onChanged: widget.timeWindow == true
+            ? (value) {
 //          dynamic marks = getMarks(marksGradeList.marksGrades, value);
-          dynamic gradeId = getGradeId(marksGradeList.marksGrades, value);
-          widget.marksStore["${widget.examStudent.id}"]
-              ["${widget.marksEntryList[0].id}"] = 0;
-          widget.studentGrade.addAll(
-              <String, String>{"${widget.examStudent.id}": gradeId.toString()});
-          print(value);
-          setState(() {
-            _selectedGrade = value;
-          });
-        },
+                dynamic gradeId = getGradeId(marksGradeList.marksGrades, value);
+                widget.marksStore["${widget.examStudent.id}"]
+                    ["${widget.marksEntryList[0].id}"] = 0;
+                widget.studentGrade.addAll(<String, String>{
+                  "${widget.examStudent.id}": gradeId.toString()
+                });
+                print(value);
+                setState(() {
+                  _selectedGrade = value;
+                });
+              }
+            : null,
         value: _selectedGrade,
       ),
     );

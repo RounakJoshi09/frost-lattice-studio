@@ -2,8 +2,8 @@ import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/utils/model/environment.dart';
 
 class InfixApi {
-  //static String root = "http://192.168.153.92:80" + '/';
-  static String root = "https://eduwhiz.in" + '/';
+  static String root = "http://192.168.153.92:80" + '/';
+  //static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -39,6 +39,10 @@ class InfixApi {
 
   static String login(String email, String password) {
     return baseApi + 'login?email=' + email + '&password=' + password;
+  }
+
+  static String teacherInfo(dynamic userId) {
+    return baseApi + 'teacher-info/$userId';
   }
 
   static String generalSetting(dynamic schoolId) {

@@ -47,6 +47,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
   String section = 'personal';
   String _email;
   String _password;
+  String userId;
   String id;
   String image;
   String schoolId;
@@ -65,7 +66,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
   void initState() {
     print("Profile $schoolId");
     Utils.getStringValue('token').then((value) {
-      _token = value;
+      setState(() {
+        _token = value;
+      });
     });
     super.initState();
   }
@@ -77,11 +80,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
         _email = value;
       });
     });
-    // Utils.getStringValue('schoolId').then((value) {
-    //   setState(() {
-    //     schoolId = value;
-    //   });
-    // });
+
     super.didChangeDependencies();
   }
 
@@ -296,11 +295,10 @@ class _TeacherProfileState extends State<TeacherProfile> {
       margin: EdgeInsets.symmetric(horizontal: 22),
       color: Colors.white,
       child: FutureBuilder(
-        future: Utils.getStringValue('password'),
+        future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
-          _password = snapshot.data;
-          profileService =
-              ProfileServiceTeacher(email: _email, password: _password);
+          userId = snapshot.data;
+          profileService = ProfileServiceTeacher(userId: userId, token: _token);
 
           return FutureBuilder(
             future: profileService.fetchPersonalServices(index),
@@ -330,11 +328,10 @@ class _TeacherProfileState extends State<TeacherProfile> {
   Widget getProfileHeader(String _schoolId) {
     print("Profile Header $_schoolId");
     return FutureBuilder(
-        future: Utils.getStringValue('password'),
+        future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
-          _password = snapshot.data;
-          profileService =
-              ProfileServiceTeacher(email: _email, password: _password);
+          userId = snapshot.data;
+          profileService = ProfileServiceTeacher(userId: userId, token: _token);
 
           return FutureBuilder(
             future: profileService.fetchPersonalServices(4),
@@ -390,22 +387,6 @@ class _TeacherProfileState extends State<TeacherProfile> {
 
   void navigateToPreviousPage(BuildContext context) {
     Navigator.pop(context);
-  }
-
-  Future<String> getImageUrl(String email, String password, String rule) async {
-    var image = 'https://i.imgur.com/BoN9kdC.png';
-
-    var response = await http.get(Uri.parse(InfixApi.login(email, password)));
-
-    if (response.statusCode == 200) {
-      Map<String, dynamic> user = jsonDecode(response.body) as Map;
-
-      if (rule == '2')
-        image = user['data']['userDetails']['student_photo'];
-      else
-        image = user['data']['userDetails']['staff_photo'];
-    }
-    return InfixApi.root + '$image';
   }
 
   showDownloadAlertDialog(BuildContext context, String title, String fileUrl) {

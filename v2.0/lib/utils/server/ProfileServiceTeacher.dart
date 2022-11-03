@@ -14,10 +14,10 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/InfixMap.dart';
 
 class ProfileServiceTeacher {
-  String email;
-  String password;
+  String userId;
+  String token;
 
-  ProfileServiceTeacher({this.email, this.password});
+  ProfileServiceTeacher({this.userId, this.token});
 
   List<InfixMap> infixMap = [];
 
@@ -25,10 +25,10 @@ class ProfileServiceTeacher {
     infixMap.clear();
 
     String uri = null;
-
-    String token;
+    print(InfixApi.teacherInfo(userId));
     final response = await http.get(
-      Uri.parse(InfixApi.login(email, password)),
+      Uri.parse(InfixApi.teacherInfo(userId)),
+      headers: Utils.setHeader(token),
     );
 
     print("ProfileService");
@@ -37,8 +37,6 @@ class ProfileServiceTeacher {
     var jsonData = json.decode(response.body);
     print(jsonData);
     var details = jsonData['data']['userDetails'];
-    token = jsonData['data']['accessToken'];
-    saveStringValue('token', token.toString());
     print(details);
     String dob = details['date_of_birth'];
     String date_of_joining = details['date_of_joining'];

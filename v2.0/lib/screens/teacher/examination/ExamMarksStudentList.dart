@@ -44,6 +44,7 @@ class StudentListExamMarks extends StatefulWidget {
   String token;
   dynamic schoolId;
   dynamic coScholasticGrade;
+
   StudentListExamMarks(
       {this.classCode,
       this.sectionCode,
@@ -80,6 +81,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
   String sectionName;
   String examName;
   String subjectName;
+  bool timeWindow = true;
   Future<ExamStudentAttendanceList> attendances;
   List<String> absent = [];
   int totalStudent = 0;
@@ -320,6 +322,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
                           marksEntryList: marksEntry,
                           marksStore: marksStore,
                           remarksStore: remarksStore,
+                          timeWindow: timeWindow,
                         );
                       },
                     );
@@ -449,13 +452,19 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-
       print(jsonData);
+      // debugPrint(jsonData, wrapWidth: 1026);
+      print('Marks Time Window');
+      print(jsonData['data']['marks_time_window']);
+      if (jsonData['data']['marks_time_window'] == false) {
+        setState(() {
+          timeWindow = false;
+        });
+      }
       return StudentMarksList.fromJson(jsonData['data']['marks']);
     } else if (response.statusCode == 404) {
       var jsonData = jsonDecode(response.body);
 
-      print(jsonData);
       if (jsonData['message'] ==
           "Exam Attendance not taken yet, please check exam attendance") {
         Utils.showToast("Student Attendance Not Done Yet");
@@ -519,6 +528,10 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
       var jsonData = jsonDecode(response.body);
       print("Check Attendance");
       print(jsonData);
+      if (jsonData['data'] == 'Student Not found') {
+        Utils.showToast('Students Not Assigned To This Subject');
+        Navigator.pop(context);
+      }
       return ExamStudentList.fromJson(jsonData['data']['students']);
     } else {
       throw Exception('Failed to load');

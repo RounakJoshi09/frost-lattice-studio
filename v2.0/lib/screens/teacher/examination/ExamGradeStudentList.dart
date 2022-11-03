@@ -107,6 +107,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
   MarksGradeList marksGradeList;
   bool isShow = false;
   bool isCoGradList = false;
+  bool timeWindow = true;
   _ExamGradeStudentListState({
     this.classCode,
     this.sectionCode,
@@ -338,7 +339,8 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                             marksStore: marksStore,
                             remarksStore: remarksStore,
                             marksGradeList: marksGradeList,
-                            studentGrade: studentGrade);
+                            studentGrade: studentGrade,
+                            timeWindow: timeWindow);
                       },
                     );
                   } else if (snapshot.hasData &&
@@ -508,6 +510,11 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
 
       print(jsonData);
       setState(() {
+        if (jsonData['data']['marks_time_window'] == false) {
+          setState(() {
+            timeWindow = false;
+          });
+        }
         studentGrades = StudentGradesList.fromJson(jsonData['data']['marks']);
       });
       return StudentMarksList.fromJson(jsonData['data']['marks']);

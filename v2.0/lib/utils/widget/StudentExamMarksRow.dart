@@ -39,6 +39,7 @@ class StudentExamMarksRow extends StatefulWidget {
   List<MarksEntry> marksEntryList;
   final marksStore;
   final remarksStore;
+  bool timeWindow;
 
   StudentExamMarksRow(
       {this.examStudent,
@@ -57,7 +58,8 @@ class StudentExamMarksRow extends StatefulWidget {
       this.attendanceStatus,
       this.marksEntryList,
       this.marksStore,
-      this.remarksStore});
+      this.remarksStore,
+      this.timeWindow});
 
   @override
   _StudentExamMarksRowState createState() => _StudentExamMarksRowState(
@@ -213,6 +215,7 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                               "${widget.marksEntryList[index].examTitle}",
                               style: Theme.of(context).textTheme.headline4),
                           subtitle: TextFormField(
+                            readOnly: widget.timeWindow == false ? true : false,
                             initialValue: widget.marksStore[
                                                 "${widget.examStudent.id}"][
                                                 "${widget.marksEntryList[index].id}"]
