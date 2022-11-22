@@ -6,24 +6,11 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:dio/dio.dart';
-import 'package:file_utils/file_utils.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/utils/model/Notifications.dart';
 import 'package:intl/intl.dart';
-import 'package:open_file/open_file.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/homework/UploadHomework.dart';
-import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
-import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
-import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/StudentHomework.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
 class NotificationsRow extends StatefulWidget {

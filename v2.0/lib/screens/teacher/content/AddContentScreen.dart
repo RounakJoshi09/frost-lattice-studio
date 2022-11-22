@@ -15,7 +15,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/model/SubjectClasses.dart';
 import 'package:infixedu/utils/model/SubjectSection.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -25,6 +24,7 @@ import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/model/TeacherSubject.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class AddContentScreeen extends StatefulWidget {
   @override
@@ -772,39 +772,26 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   Future<void> checkPermissions(BuildContext context) async {
-//
-//    final PermissionState aks = await PermissionsPlugin.isIgnoreBatteryOptimization;
-//
-//    PermissionState resBattery;
-//    if(aks != PermissionState.GRANTED)
-//      resBattery = await PermissionsPlugin.requestIgnoreBatteryOptimization;
-
-//    print(resBattery);
-
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.READ_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.READ_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.READ_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.READ_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
-        print(" permission ok");
+      if (permissionStatus == PermissionStatus.granted)
+        print("write  permission ok");
       else
         permissionsDenied(context);
     } else {
-      print("permission ok");
+      print("write permission ok");
     }
   }
+
 
   void permissionsDenied(BuildContext context) {
     showDialog(

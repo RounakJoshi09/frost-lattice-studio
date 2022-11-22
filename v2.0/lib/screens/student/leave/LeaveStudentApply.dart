@@ -13,7 +13,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -21,6 +20,7 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/LeaveType.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 // ignore: must_be_immutable
 class LeaveStudentApply extends StatefulWidget {
@@ -559,31 +559,27 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
     }
   }
 
-  Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.READ_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.READ_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+   Future<void> checkPermissions(BuildContext context) async {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.READ_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.READ_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
-        print(" permission ok");
+      if (permissionStatus == PermissionStatus.granted)
+        print("write  permission ok");
       else
         permissionsDenied(context);
     } else {
-      print("permission ok");
+      print("write permission ok");
     }
   }
+
 
   void permissionsDenied(BuildContext context) {
     showDialog(

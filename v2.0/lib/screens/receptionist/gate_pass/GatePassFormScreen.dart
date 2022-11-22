@@ -580,7 +580,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                           SizedBox(
                             height: 10.0,
                           ),
-                          RaisedButton(
+                          ElevatedButton(
                               onPressed: () {
                                 _settingModalBottomSheet(context);
                               },

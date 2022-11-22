@@ -1,30 +1,18 @@
 // Dart imports:
-import 'dart:io';
 import 'dart:math';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:dio/dio.dart';
-import 'package:file_utils/file_utils.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/FollowupListScreen.dart';
 import 'package:infixedu/utils/model/AdmissionEnquiry.dart';
-import 'package:infixedu/utils/model/Visitor.dart';
-import 'package:intl/intl.dart';
-import 'package:open_file/open_file.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
-import 'package:infixedu/utils/FunctinsData.dart';
-import 'package:infixedu/utils/Utils.dart';
-import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/UploadedContent.dart';
+
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
+import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 // ignore: must_be_immutable
 class AdmissionEnquiryListRow extends StatelessWidget {
@@ -399,24 +387,19 @@ class AdmissionEnquiryListRow extends StatelessWidget {
     }
   }
 
-  Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+   Future<void> checkPermissions(BuildContext context) async {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);
@@ -424,6 +407,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
       print("write permission ok");
     }
   }
+
 
   void permissionsDenied(BuildContext context) {
     showDialog(

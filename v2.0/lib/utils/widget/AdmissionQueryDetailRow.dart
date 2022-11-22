@@ -5,25 +5,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:dio/dio.dart';
-import 'package:file_utils/file_utils.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:infixedu/utils/model/AdmissionEnquiry.dart';
-import 'package:intl/intl.dart';
-import 'package:open_file/open_file.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
-import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/HomeworkEvaluation.dart';
-import '../FunctinsData.dart';
-import '../Utils.dart';
-import 'ScaleRoute.dart';
-
 class AdmissionQueryDetailRow extends StatefulWidget {
   AdmissionQueryDetailRow(this.admissionEnquiry);
 

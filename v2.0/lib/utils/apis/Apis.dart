@@ -2,8 +2,8 @@ import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/utils/model/environment.dart';
 
 class InfixApi {
-  static String root = "http://192.168.153.92:80" + '/';
-  //static String root = "https://eduwhiz.in" + '/';
+  // static String root = "http://192.168.153.92:80" + '/';
+  static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 

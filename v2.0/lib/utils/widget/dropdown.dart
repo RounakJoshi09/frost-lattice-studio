@@ -6,37 +6,18 @@ import 'package:infixedu/utils/server/AcademicYearService.dart';
 import 'dart:async';
 import 'dart:convert';
 // import 'dart:developer';
-import 'dart:io';
 // Dart imports:
-import 'dart:async';
-import 'dart:convert';
-import 'dart:developer';
 
 // Package imports:
-import 'package:flutter/src/material/dropdown.dart';
 import 'package:http/http.dart' as http;
 
 // Project imports:
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/Fee.dart';
 import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
-import '../Utils.dart';
-import '../model/AcademicYear.dart';
 
 // Flutter imports:
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:dio/dio.dart';
-import 'package:file_utils/file_utils.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
-import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class DropDownDemo extends StatefulWidget {
   String _schoolId;

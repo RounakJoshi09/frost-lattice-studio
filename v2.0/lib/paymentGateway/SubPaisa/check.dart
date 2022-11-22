@@ -349,9 +349,10 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
             SizedBox(
               height: 15.0,
             ),
-            RaisedButton(
+            ElevatedButton(
+              style: ButtonStyle(elevation: MaterialStateProperty.all(9.0)),
               child: Text("return to home"),
-              elevation: 9.0,
+              // /elevation: 9.0,
               onPressed: () {
                 debugPrint("go to home");
                 //Navigator.push(context, MaterialPageRoute(builder: (context) => homescreen()));
@@ -396,9 +397,10 @@ class _PaymentFailurePageState extends State<PaymentFailurePage> {
             SizedBox(
               height: 15.0,
             ),
-            RaisedButton(
+            ElevatedButton(
+              style: ButtonStyle(elevation: MaterialStateProperty.all(9.0)),
               child: Text("Retry Payment"),
-              elevation: 9.0,
+              //  elevation: 9.0,
               onPressed: () {
                 debugPrint("go to home");
                 //Navigator.push(context, MaterialPageRoute(builder: (context) => MyApp()));

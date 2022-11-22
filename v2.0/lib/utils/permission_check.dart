@@ -2,28 +2,22 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:permissions_plugin/permissions_plugin.dart';
+import 'package:permission_handler/permission_handler.dart';
 
-class PermissionCheck{
-
+class PermissionCheck {
   Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-    await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);
@@ -41,7 +35,7 @@ class PermissionCheck{
             children: <Widget>[
               Container(
                 padding:
-                EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
+                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
                 child: const Text(
                   "You must grant all permission to use this application",
                   style: TextStyle(fontSize: 18, color: Colors.black54),

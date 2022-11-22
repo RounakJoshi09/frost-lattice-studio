@@ -14,7 +14,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
@@ -23,6 +22,7 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Content.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 // ignore: must_be_immutable
 class ContentRow extends StatefulWidget {
@@ -427,58 +427,45 @@ class _ContentRowState extends State<ContentRow> {
     // progress = "Download Completed.Go to the download folder to find the file";
   }
 
-  Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-      Permission.READ_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-            PermissionState.GRANTED &&
-        permission[Permission.READ_EXTERNAL_STORAGE] !=
-            PermissionState.GRANTED) {
+ Future<void> checkPermissions(BuildContext context) async {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-          Permission.READ_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);
     } else {
       print("write permission ok");
     }
-
-    if (permission[Permission.READ_EXTERNAL_STORAGE] == PermissionState.GRANTED)
-      print("Read  permission ok");
-    else
-      permissionsDenied(context);
   }
-}
 
-void permissionsDenied(BuildContext context) {
-  showDialog(
-      context: context,
-      builder: (BuildContext _context) {
-        return SimpleDialog(
-          title: const Text("Permission denied"),
-          children: <Widget>[
-            Container(
-              padding:
-                  EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
-              child: const Text(
-                "You must grant all permission to use this application",
-                style: TextStyle(fontSize: 18, color: Colors.black54),
-              ),
-            )
-          ],
-        );
-      });
+
+  void permissionsDenied(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext _context) {
+          return SimpleDialog(
+            title: const Text("Permission denied"),
+            children: <Widget>[
+              Container(
+                padding:
+                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
+                child: const Text(
+                  "You must grant all permission to use this application",
+                  style: TextStyle(fontSize: 18, color: Colors.black54),
+                ),
+              )
+            ],
+          );
+        });
+  }
 }

@@ -13,7 +13,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/screens/teacher/homework/UpdateHomeworkScreen.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
@@ -23,6 +22,7 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/StudentHomework.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 // ignore: must_be_immutable
 class TeacherHomeworkRow extends StatefulWidget {
@@ -626,24 +626,19 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
     // progress = "Download Completed.Go to the download folder to find the file";
   }
 
-  Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+ Future<void> checkPermissions(BuildContext context) async {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);
@@ -651,6 +646,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
       print("write permission ok");
     }
   }
+
 
   void permissionsDenied(BuildContext context) {
     showDialog(

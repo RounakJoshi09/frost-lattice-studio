@@ -17,7 +17,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/server/ProfileServiceTeacher.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // Project imports:
@@ -474,24 +474,19 @@ class _TeacherProfileState extends State<TeacherProfile> {
     progress = "Download Completed.Go to the download folder to find the file";
   }
 
-  Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+ Future<void> checkPermissions(BuildContext context) async {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);
@@ -499,6 +494,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
       print("write permission ok");
     }
   }
+
 
   void permissionsDenied(BuildContext context) {
     showDialog(

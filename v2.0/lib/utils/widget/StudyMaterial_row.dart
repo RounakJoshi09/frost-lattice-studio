@@ -12,7 +12,6 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
@@ -21,6 +20,7 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/UploadedContent.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 // ignore: must_be_immutable
 class StudyMaterialListRow extends StatelessWidget {
@@ -54,12 +54,13 @@ class StudyMaterialListRow extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     uploadedContent.contentTitle,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline6
-                        .copyWith(fontSize: ScreenUtil().setSp(16.5),),
+                    style: Theme.of(context).textTheme.headline6.copyWith(
+                          fontSize: ScreenUtil().setSp(16.5),
+                        ),
                   ),
-                  Expanded(child: Container(),),
+                  Expanded(
+                    child: Container(),
+                  ),
                   uploadedContent.uploadFile == null ||
                           uploadedContent.uploadFile == ''
                       ? Container()
@@ -215,13 +216,16 @@ class StudyMaterialListRow extends StatelessWidget {
   showDownloadAlertDialog(BuildContext context, String title) {
     // set up the buttons
     Widget cancelButton = TextButton(
-      child: Text("No",style: Theme.of(context).textTheme.headline4,),
+      child: Text(
+        "No",
+        style: Theme.of(context).textTheme.headline4,
+      ),
       onPressed: () {
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
     );
     Widget yesButton = TextButton(
-      child: Text("Download",style: Theme.of(context).textTheme.headline4),
+      child: Text("Download", style: Theme.of(context).textTheme.headline4),
       onPressed: () {
         uploadedContent.uploadFile != null
             ? downloadFile(uploadedContent.uploadFile, context, title)
@@ -305,23 +309,18 @@ class StudyMaterialListRow extends StatelessWidget {
   }
 
   Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);

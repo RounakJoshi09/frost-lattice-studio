@@ -12,12 +12,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/HomeworkEvaluation.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../FunctinsData.dart';
 import '../Utils.dart';
 import 'ScaleRoute.dart';
@@ -128,23 +128,18 @@ class _HomeWorkEvaluationDetailsRowState
   }
 
   Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions([
-      Permission.WRITE_EXTERNAL_STORAGE,
-    ]);
-
-    if (permission[Permission.WRITE_EXTERNAL_STORAGE] !=
-        PermissionState.GRANTED) {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.WRITE_EXTERNAL_STORAGE,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.WRITE_EXTERNAL_STORAGE] ==
-          PermissionState.GRANTED)
+      if (permissionStatus == PermissionStatus.granted)
         print("write  permission ok");
       else
         permissionsDenied(context);
@@ -186,10 +181,9 @@ class _HomeWorkEvaluationDetailsRowState
               Text(
                 widget.studentHomeworkEvaluation.subjectName,
                 maxLines: 1,
-                style: Theme.of(context)
-                    .textTheme
-                    .headline4
-                    .copyWith(fontWeight: FontWeight.w500, fontSize: ScreenUtil().setSp(14)),
+                style: Theme.of(context).textTheme.headline4.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: ScreenUtil().setSp(14)),
               ),
               Container(
                 child: InkWell(

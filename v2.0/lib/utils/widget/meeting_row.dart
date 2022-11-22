@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:intl/intl.dart';
-import 'package:permissions_plugin/permissions_plugin.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // Project imports:
@@ -36,24 +36,19 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
   }
 
   Future<void> checkPermissions(BuildContext context) async {
-    Map<Permission, PermissionState> permission =
-        await PermissionsPlugin.checkPermissions(
-            [Permission.CAMERA, Permission.RECORD_AUDIO]);
-
-    if (permission[Permission.CAMERA] != PermissionState.GRANTED ||
-        permission[Permission.RECORD_AUDIO] != PermissionState.GRANTED) {
+    // await Permission.manageExternalStorage.request();
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
       try {
-        permission = await PermissionsPlugin.requestPermissions([
-          Permission.CAMERA,
-          Permission.RECORD_AUDIO,
-        ]);
+        openAppSettings();
+        await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
       } on Exception {
         debugPrint("Error");
       }
 
-      if (permission[Permission.CAMERA] != PermissionState.GRANTED ||
-          permission[Permission.RECORD_AUDIO] != PermissionState.GRANTED)
-        print("camera permission ok");
+      if (permissionStatus == PermissionStatus.granted)
+        print("write  permission ok");
       else
         permissionsDenied(context);
     } else {
@@ -183,8 +178,10 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                           final _url = InfixApi.getJoinMeetingUrlApp(
                               mid: zoomMeeting.meetingId);
 
-                          print('App URL: ${InfixApi.getJoinMeetingUrlApp(mid: zoomMeeting.meetingId)}');
-                          print('Web URL: ${InfixApi.getJoinMeetingUrlWeb(mid: zoomMeeting.meetingId)}');
+                          print(
+                              'App URL: ${InfixApi.getJoinMeetingUrlApp(mid: zoomMeeting.meetingId)}');
+                          print(
+                              'Web URL: ${InfixApi.getJoinMeetingUrlWeb(mid: zoomMeeting.meetingId)}');
                           if (await canLaunch(_url)) {
                             await launch(_url);
                           } else {
@@ -192,8 +189,10 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                                 context,
                                 ScaleRoute(
                                     page: ZoomLaunchMeeting(
-                                        meetingUrl: InfixApi.getJoinMeetingUrlWeb(
-                                            mid: zoomMeeting.meetingId),meetingName: zoomMeeting.topic,)));
+                                  meetingUrl: InfixApi.getJoinMeetingUrlWeb(
+                                      mid: zoomMeeting.meetingId),
+                                  meetingName: zoomMeeting.topic,
+                                )));
                           }
                         }),
                   ),
