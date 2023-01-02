@@ -23,6 +23,7 @@ import 'package:infixedu/screens/admin/transport/AdminAddVehicle.dart';
 import 'package:infixedu/screens/admin/transport/AdminTransportScreen.dart';
 import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
+import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryScreen.dart';
@@ -245,6 +246,16 @@ class AppFunction {
     'assets/images/profile.png',
     'assets/images/students.png',
     'assets/images/academics.png',
+  ];
+  static var principal = [
+    'Attendance Report',
+    'Notice Board',
+    'Notifications',
+  ];
+  static var principalIcons = [
+    'assets/images/attendance.png',
+    'assets/images/notice.png',
+    'assets/images/classroutine1.png',
   ];
 
   static var admins = [
@@ -495,7 +506,14 @@ class AppFunction {
     'assets/images/addhw.png',
     'assets/images/hwlist.png',
   ];
-
+  static var attendanceReport = [
+    'Student',
+    'Staff',
+  ];
+  static var attendanceReportIcons = [
+    'assets/images/students.png',
+    'assets/images/classattendance.png',
+  ];
   static void getFunctions(BuildContext context, String rule, String zoom) {
     Route route;
 
@@ -553,6 +571,12 @@ class AppFunction {
       case '7':
         route = MaterialPageRoute(
             builder: (context) => Home(receptionist, receptionistIcons));
+        Navigator.pushReplacement(context, route);
+
+        break;
+      case '9':
+        route = MaterialPageRoute(
+            builder: (context) => Home(principal, principalIcons));
         Navigator.pushReplacement(context, route);
 
         break;
@@ -1019,6 +1043,33 @@ class AppFunction {
     }
   }
 
+  static void getPrincipalDashboardPage(
+      BuildContext context, String title, String uid, String schoolId) {
+    switch (title) {
+      case 'Attendance Report':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: AttendanceReportHome(
+                    attendanceReport, attendanceReportIcons)));
+        break;
+      case 'Notice Board':
+        Navigator.push(context, ScaleRoute(page: StudentSearch()));
+        break;
+      case 'Notifications':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NotificationsScreen(
+              id: uid,
+            )));
+        break;
+      case 'Settings':
+        Navigator.push(context, ScaleRoute(page: SettingScreen()));
+        break;
+    }
+  }
+
   static void getTeacherExaminationDashboardPage(
       BuildContext context, String title) {
     switch (title) {
@@ -1034,6 +1085,22 @@ class AppFunction {
       // case 'Sub Atten':
       //   Navigator.push(context, ScaleRoute(page: SubAttendanceHome()));
       //   break;
+    }
+  }
+
+  static void getAttendanceReportDashboard(BuildContext context, String title) {
+    switch (title) {
+      case 'Student':
+        Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
+        break;
+      case 'Staff':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: StudentSearch(
+              status: 'attendance',
+            )));
+        break;
     }
   }
 

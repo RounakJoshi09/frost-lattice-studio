@@ -315,7 +315,7 @@ class _HomeState extends State<Home> {
                         future: notificationCount,
                         builder: (context, countSnap) {
                           if (countSnap.hasData) {
-                            print("count:  ${countSnap.data}");
+                            //  print("count:  ${countSnap.data}");
                             return InkWell(
                               onTap: () {
                                 setState(() {
@@ -484,6 +484,9 @@ class _HomeState extends State<Home> {
                           } else if (_rule == '7') {
                             AppFunction.getReceptionistDashboard(
                                 context, _titles[index], _id);
+                          } else if (_rule == '9') {
+                            AppFunction.getPrincipalDashboardPage(
+                                context, _titles[index], _id, _schoolId);
                           }
                         });
                       },
@@ -1134,6 +1137,7 @@ class _HomeState extends State<Home> {
 
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
+      print(jsonData);
       return UserNotificationList.fromJson(jsonData['data']['notifications']);
     } else {
       throw Exception('failed to load');

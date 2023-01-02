@@ -177,7 +177,7 @@ class Login {
 
         print("STUDENT PHOTO: ${user['data']['userDetails']}");
 
-        if (rule == 1 || rule == 4 || rule == 5) {
+        if (rule == 1 || rule == 4 || rule == 5 || rule == 9) {
           image = isNullOrEmpty(user['data']['userDetails']['staff_photo'])
               ? 'public/uploads/staff/demo/staff.jpg'
               : user['data']['userDetails']['staff_photo'].toString();

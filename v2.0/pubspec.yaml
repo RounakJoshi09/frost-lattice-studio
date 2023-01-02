@@ -98,10 +98,7 @@ flutter:
    - assets/config/
    - assets/images/
    - assets/locale/
-   - .env
-   - .env.production
-   - .env.development
-
+   
 fonts:
   - family: popins
     fonts:
