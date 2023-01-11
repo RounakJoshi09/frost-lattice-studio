@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 
 import 'apis/Apis.dart';
 
@@ -139,4 +140,28 @@ class Utils {
               color: Color(0xFF415094),
             )));
   }
+
+//   static void openDialer(BuildContext context, String mobileNo) async {
+//     String dialerURlAndroid = "tel://$mobileNo";
+
+//     if (await canLaunchUrl(Uri.parse(dialerURlAndroid))) {
+//       await launchUrl(Uri.parse(dialerURlAndroid));
+//     } else {
+//       Utils.showToast("Something Went Wrong");
+//     }
+
+// // if (Platform.isIOS) {
+// //   if (await canLaunchUrl(Uri.parse(whatsappURLIos))) {
+// //     await launchUrl(Uri.parse(whatsappURLIos));
+// //   } else {
+// //     _showToast(text: "whatsapp no installed");
+// //   }
+// // } else {
+// //   if (await canLaunchUrl(Uri.parse(whatsappURlAndroid))) {
+// //     await launchUrl(Uri.parse(whatsappURlAndroid));
+// //   } else {
+// //     _showToast(text: "whatsapp no installed");
+// //   }
+// // }
+//   }
 }

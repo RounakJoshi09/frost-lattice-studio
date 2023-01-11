@@ -688,4 +688,8 @@ class InfixApi {
     return baseApi +
         'school/$schoolId/staff-daily-attendance-report?attendance_date=$attendanceDate';
   }
+
+  static String getStaffInfoApi(dynamic schoolId, String userId) {
+    return baseApi + 'school/$schoolId/staff-info/$userId';
+  }
 }

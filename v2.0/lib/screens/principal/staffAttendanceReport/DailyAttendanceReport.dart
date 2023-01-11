@@ -263,7 +263,9 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                                 ? DailyStaffAttendanceReportRow(
                                                     snapshot.data
                                                             .dailyAttendanceReportList[
-                                                        index])
+                                                        index],
+                                                    _token,
+                                                    _schoolId)
                                                 : Container()
                                             : Container();
                                       } else {
@@ -278,7 +280,9 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                             ? DailyStaffAttendanceReportRow(
                                                 snapshot.data
                                                         .dailyAttendanceReportList[
-                                                    index])
+                                                    index],
+                                                _token,
+                                                _schoolId)
                                             : Container();
                                       }
                                     },
@@ -316,7 +320,10 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
       var jsonData = jsonDecode(response.body);
       print(jsonData);
       showLoader = false;
-      // messageToaster = jsonData['message'];
+      messageToaster = jsonData['message'];
+      if (messageToaster != null) {
+        Utils.showToast(messageToaster);
+      }
       return DailyAttendanceReportModelList.fromJson(jsonData['data']);
     } else {
       Utils.showToast('Something Went Wrong');

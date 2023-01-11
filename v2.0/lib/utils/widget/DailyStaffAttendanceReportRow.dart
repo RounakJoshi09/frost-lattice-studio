@@ -2,19 +2,28 @@
 import 'dart:convert';
 
 // Flutter imports:
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 // Package imports:
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
+import 'package:infixedu/utils/Utils.dart';
 
 // Project imports:
 import 'package:infixedu/utils/apis/Apis.dart';
+
 import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
+
+import '../model/StaffInfo.dart';
 
 // ignore: must_be_immutable
 class DailyStaffAttendanceReportRow extends StatefulWidget {
   DailyAttendanceReportModel dailyAttendanceReport;
-  DailyStaffAttendanceReportRow(this.dailyAttendanceReport);
+  String token;
+  String schoolId;
+  DailyStaffAttendanceReportRow(
+      this.dailyAttendanceReport, this.token, this.schoolId);
 
   @override
   _DailyStaffAttendanceReportRowState createState() =>
@@ -23,6 +32,8 @@ class DailyStaffAttendanceReportRow extends StatefulWidget {
 
 class _DailyStaffAttendanceReportRowState
     extends State<DailyStaffAttendanceReportRow> {
+  Future<StaffInfo> _staffInfo;
+  bool loadingDialog = false;
   @override
   void initState() {}
 
@@ -38,11 +49,13 @@ class _DailyStaffAttendanceReportRowState
         : InfixApi.root + widget.dailyAttendanceReport.staffPhoto;
     return InkWell(
       onTap: () {
-        setState(() {
-          // isSelected = !isSelected;
-          // atten = isSelected ? 'P' : 'A';
-          // isSelected ? function.sub() : function.add();
-          // setAttendance();
+        _staffInfo = getStaffInfo(
+            widget.schoolId, widget.dailyAttendanceReport.user_id.toString());
+
+        showAlertDialog(context, null);
+        _staffInfo.then((value) {
+          Navigator.pop(context);
+          showAlertDialog(context, value);
         });
       },
       splashColor: Colors.purple.shade200,
@@ -101,6 +114,228 @@ class _DailyStaffAttendanceReportRowState
           )
         ],
       ),
+    );
+  }
+
+  Future<StaffInfo> getStaffInfo(dynamic schoolId, String userId) async {
+    print(InfixApi.getStaffInfoApi(schoolId, userId));
+    final response = await http.get(
+        Uri.parse(InfixApi.getStaffInfoApi(schoolId, userId)),
+        headers: Utils.setHeader(widget.token.toString()));
+
+    print(response.statusCode);
+    if (response.statusCode == 200) {
+      var jsonData = jsonDecode(response.body);
+      print(jsonData);
+      if (jsonData['data'] == null) {
+        Navigator.pop(context);
+        Utils.showToast(jsonData['message']);
+      }
+      return StaffInfo.fromJson(jsonData['data'][0]);
+    } else {
+      Navigator.pop(context);
+      Utils.showToast('Something Went Wrong');
+    }
+  }
+
+  showAlertDialog(BuildContext context, StaffInfo staffInfo) {
+    showDialog<void>(
+      barrierDismissible: true,
+      context: context,
+      builder: (BuildContext context) {
+        return staffInfo != null
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.all(0),
+                    child: Container(
+                      height: MediaQuery.of(context).size.height / 2,
+                      width: MediaQuery.of(context).size.width,
+                      color: Colors.white,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            left: 10.0, top: 20.0, right: 10.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    staffInfo.fullName ?? 'N/A',
+                                    style:
+                                        Theme.of(context).textTheme.headline5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10.0),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          'Class',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black),
+                                        ),
+                                        SizedBox(
+                                          height: 10.0,
+                                        ),
+                                        Text(
+                                          staffInfo.className ?? 'N/A',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          'Section',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black),
+                                        ),
+                                        SizedBox(
+                                          height: 10.0,
+                                        ),
+                                        Text(
+                                          staffInfo.sectionName ?? 'N/A',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          'Role',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black),
+                                        ),
+                                        SizedBox(
+                                          height: 10.0,
+                                        ),
+                                        Text(
+                                          staffInfo.roleName ?? 'N/A',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10.0),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          'Mobile',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black),
+                                        ),
+                                        SizedBox(
+                                          height: 10.0,
+                                        ),
+                                        Text(
+                                          staffInfo.mobile ?? 'N/A',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          'Email',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black),
+                                        ),
+                                        SizedBox(
+                                          height: 10.0,
+                                        ),
+                                        Text(
+                                          staffInfo.email ?? 'N/A',
+                                          maxLines: 1,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headline4,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Center(
+                child: CupertinoActivityIndicator(),
+              );
+      },
     );
   }
 }
