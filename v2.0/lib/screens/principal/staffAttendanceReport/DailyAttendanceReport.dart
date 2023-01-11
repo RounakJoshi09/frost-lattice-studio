@@ -90,7 +90,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
         ),
         backgroundColor: Colors.white,
         body: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(5.0),
           child: InkWell(
             onTap: () {
               DatePicker.showDatePicker(

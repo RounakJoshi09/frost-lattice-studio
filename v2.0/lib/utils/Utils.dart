@@ -141,27 +141,27 @@ class Utils {
             )));
   }
 
-//   static void openDialer(BuildContext context, String mobileNo) async {
-//     String dialerURlAndroid = "tel://$mobileNo";
+  static void openDialer(BuildContext context, String mobileNo) async {
+    String dialerURlAndroid = "tel://$mobileNo";
 
-//     if (await canLaunchUrl(Uri.parse(dialerURlAndroid))) {
-//       await launchUrl(Uri.parse(dialerURlAndroid));
-//     } else {
-//       Utils.showToast("Something Went Wrong");
-//     }
+    if (await canLaunchUrl(Uri.parse(dialerURlAndroid))) {
+      await launchUrl(Uri.parse(dialerURlAndroid));
+    } else {
+      Utils.showToast("Something Went Wrong");
+    }
 
-// // if (Platform.isIOS) {
-// //   if (await canLaunchUrl(Uri.parse(whatsappURLIos))) {
-// //     await launchUrl(Uri.parse(whatsappURLIos));
-// //   } else {
-// //     _showToast(text: "whatsapp no installed");
-// //   }
-// // } else {
-// //   if (await canLaunchUrl(Uri.parse(whatsappURlAndroid))) {
-// //     await launchUrl(Uri.parse(whatsappURlAndroid));
-// //   } else {
-// //     _showToast(text: "whatsapp no installed");
-// //   }
-// // }
+// if (Platform.isIOS) {
+//   if (await canLaunchUrl(Uri.parse(whatsappURLIos))) {
+//     await launchUrl(Uri.parse(whatsappURLIos));
+//   } else {
+//     _showToast(text: "whatsapp no installed");
 //   }
+// } else {
+//   if (await canLaunchUrl(Uri.parse(whatsappURlAndroid))) {
+//     await launchUrl(Uri.parse(whatsappURlAndroid));
+//   } else {
+//     _showToast(text: "whatsapp no installed");
+//   }
+// }
+  }
 }
