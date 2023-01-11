@@ -24,6 +24,8 @@ import 'package:infixedu/screens/admin/transport/AdminTransportScreen.dart';
 import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
+import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
+import 'package:infixedu/screens/principal/staffAttendanceReport/StaffAttendanceReportHome.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryScreen.dart';
@@ -513,6 +515,15 @@ class AppFunction {
   static var attendanceReportIcons = [
     'assets/images/students.png',
     'assets/images/classattendance.png',
+  ];
+
+  static var staffAttendanceReport = [
+    'Daily',
+    'Monthly',
+  ];
+  static var staffAttendanceReportIcons = [
+    'assets/images/schedule.png',
+    'assets/images/assignment.png',
   ];
   static void getFunctions(BuildContext context, String rule, String zoom) {
     Route route;
@@ -1097,9 +1108,19 @@ class AppFunction {
         Navigator.push(
             context,
             ScaleRoute(
-                page: StudentSearch(
-              status: 'attendance',
-            )));
+                page: StaffAttendanceReportHome(
+                    staffAttendanceReport, staffAttendanceReportIcons)));
+        break;
+    }
+  }
+
+  static void getStaffAttendanceDashboard(BuildContext context, String title) {
+    switch (title) {
+      case 'Daily':
+        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
+        break;
+      case 'Monthly':
+        Navigator.push(context, ScaleRoute(page: StudentExamMarksHome()));
         break;
     }
   }
