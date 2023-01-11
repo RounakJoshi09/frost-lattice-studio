@@ -2,8 +2,8 @@ import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/utils/model/environment.dart';
 
 class InfixApi {
-   static String root = "http://192.168.29.50:8000" + '/';
- // static String root = "https://eduwhiz.in" + '/';
+  static String root = "http://192.168.29.50:8000" + '/';
+  // static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -682,4 +682,10 @@ class InfixApi {
   //   return baseApi +
   //       "school/$schoolId/get-admission-query-date?start_date=$startDate&end_date=$endDate";
   // }
+
+  static String getDailyAttendanceReport(
+      dynamic schoolId, String attendanceDate) {
+    return baseApi +
+        'school/$schoolId/staff-daily-attendance-report?attendance_date=$attendanceDate';
+  }
 }
