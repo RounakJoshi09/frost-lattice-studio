@@ -8,12 +8,14 @@ import 'package:http/http.dart' as http;
 
 // Package imports:
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
+import 'package:infixedu/screens/principal/staffAttendanceReport/MonthlyAttendanceReport.dart';
 import 'package:infixedu/utils/Utils.dart';
 
 // Project imports:
 import 'package:infixedu/utils/apis/Apis.dart';
 
 import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
+import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 import '../model/StaffInfo.dart';
 
@@ -49,14 +51,7 @@ class _DailyStaffAttendanceReportRowState
         : InfixApi.root + widget.dailyAttendanceReport.staffPhoto;
     return InkWell(
       onTap: () {
-        _staffInfo = getStaffInfo(
-            widget.schoolId, widget.dailyAttendanceReport.user_id.toString());
-
-        showAlertDialog(context, null);
-        _staffInfo.then((value) {
-          Navigator.pop(context);
-          showAlertDialog(context, value);
-        });
+        showMonthlyReportDialog(context);
       },
       splashColor: Colors.purple.shade200,
       child: Column(
@@ -128,7 +123,7 @@ class _DailyStaffAttendanceReportRowState
       var jsonData = jsonDecode(response.body);
       print(jsonData);
       if (jsonData['data'] == null) {
-        Navigator.pop(context);
+        //Navigator.pop(context);
         Utils.showToast(jsonData['message']);
       }
       return StaffInfo.fromJson(jsonData['data'][0]);
@@ -136,6 +131,61 @@ class _DailyStaffAttendanceReportRowState
       Navigator.pop(context);
       Utils.showToast('Something Went Wrong');
     }
+  }
+
+  showMonthlyReportDialog(BuildContext context) {
+    // set up the buttons
+    Widget monthlyReportButton = TextButton(
+      child: Text("Show Monthly Report"),
+      onPressed: () {
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: MonthlyAttendanceReport(
+              id: widget.dailyAttendanceReport.staffId,
+              schoolId: widget.schoolId,
+              token: widget.token,
+            )));
+      },
+    );
+    Widget detailsButton = TextButton(
+      child: Text("Show Details"),
+      onPressed: () {
+        _staffInfo = getStaffInfo(
+            widget.schoolId, widget.dailyAttendanceReport.user_id.toString());
+        _staffInfo.then((value) {
+          showAlertDialog(context, value);
+        });
+        //Navigator.of(context, rootNavigator: true).pop('dialog');
+      },
+    );
+
+    AlertDialog alert = AlertDialog(
+      title: Text(
+        "Attendance Report",
+        style: Theme.of(context)
+            .textTheme
+            .headline4
+            .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+      content: Text("What Would you like to view ?",
+          style: Theme.of(context)
+              .textTheme
+              .headline4
+              .copyWith(color: Colors.black, fontWeight: FontWeight.normal)),
+      actions: [
+        monthlyReportButton,
+        detailsButton,
+      ],
+    );
+
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
   }
 
   showAlertDialog(BuildContext context, StaffInfo staffInfo) {

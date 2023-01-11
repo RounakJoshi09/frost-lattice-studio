@@ -38,10 +38,8 @@ class DailyAttendanceReportModelList {
 
   factory DailyAttendanceReportModelList.fromJson(List<dynamic> json) {
     List<DailyAttendanceReportModel> dailyAttendanceReport = [];
-    print('Here');
     dailyAttendanceReport =
         json.map((i) => DailyAttendanceReportModel.fromJson(i)).toList();
-    print('Here');
     return DailyAttendanceReportModelList(dailyAttendanceReport);
   }
 }

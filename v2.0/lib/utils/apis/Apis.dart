@@ -692,4 +692,10 @@ class InfixApi {
   static String getStaffInfoApi(dynamic schoolId, String userId) {
     return baseApi + 'school/$schoolId/staff-info/$userId';
   }
+
+  static String getMonthlyStaffAttendance(
+      var id, dynamic schoolId, dynamic month, dynamic year) {
+    return baseApi +
+        "school/$schoolId/staff-monthly-attendance/$id?month=$month&year=$year";
+  }
 }
