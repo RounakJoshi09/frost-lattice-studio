@@ -51,7 +51,7 @@ class _DailyStaffAttendanceReportRowState
         : InfixApi.root + widget.dailyAttendanceReport.staffPhoto;
     return InkWell(
       onTap: () {
-        showMonthlyReportDialog(context);
+        showMonthlyReportDialog(context, widget.dailyAttendanceReport.fullName);
       },
       splashColor: Colors.purple.shade200,
       child: Column(
@@ -73,8 +73,11 @@ class _DailyStaffAttendanceReportRowState
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                    'Start Time : ${widget.dailyAttendanceReport.startTime ?? 'N/A'} | End Time : ${widget.dailyAttendanceReport.endTime ?? 'N/A'}',
+                    'Start Time : ${widget.dailyAttendanceReport.startTime ?? 'N/A'}',
                     style: Theme.of(context).textTheme.headline4),
+                Text(
+                    'End Time : ${widget.dailyAttendanceReport.endTime ?? 'N/A'}',
+                    style: Theme.of(context).textTheme.headline4)
               ],
             ),
             trailing: Container(
@@ -133,7 +136,7 @@ class _DailyStaffAttendanceReportRowState
     }
   }
 
-  showMonthlyReportDialog(BuildContext context) {
+  showMonthlyReportDialog(BuildContext context, String staffName) {
     // set up the buttons
     Widget monthlyReportButton = TextButton(
       child: Text("Show Monthly Report"),
@@ -142,6 +145,7 @@ class _DailyStaffAttendanceReportRowState
             context,
             ScaleRoute(
                 page: MonthlyAttendanceReport(
+              staffName,
               id: widget.dailyAttendanceReport.staffId,
               schoolId: widget.schoolId,
               token: widget.token,

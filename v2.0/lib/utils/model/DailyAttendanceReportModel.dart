@@ -7,6 +7,7 @@ class DailyAttendanceReportModel {
   String attendenceType;
   String startTime;
   String endTime;
+  String roleId;
 
   DailyAttendanceReportModel(
       {this.attendenceDate,
@@ -16,7 +17,8 @@ class DailyAttendanceReportModel {
       this.staffId,
       this.staffPhoto,
       this.startTime,
-      this.user_id});
+      this.user_id,
+      this.roleId});
 
   factory DailyAttendanceReportModel.fromJson(Map<String, dynamic> json) {
     return DailyAttendanceReportModel(
@@ -27,7 +29,8 @@ class DailyAttendanceReportModel {
         staffId: json['id'],
         staffPhoto: json['staff_photo'],
         startTime: json['start_time'],
-        user_id: json['user_id']);
+        user_id: json['user_id'],
+        roleId: json['role_id'].toString());
   }
 }
 

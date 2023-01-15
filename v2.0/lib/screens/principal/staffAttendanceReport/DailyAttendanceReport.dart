@@ -42,7 +42,8 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
   String _selectedDate;
   TextEditingController searchController = new TextEditingController(text: '');
   String _searchString = '';
-
+  List<String> staffType = ['Teaching', 'Non-Teaching'];
+  String _selectedStaffType = 'Teaching';
   @override
   void initState() {
     super.initState();
@@ -164,6 +165,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                     ],
                   ),
                 ),
+                getStaffTypeDropDown(staffType),
                 Container(
                   height: 60,
                   child: Row(
@@ -193,36 +195,36 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                           ),
                         ),
                       ),
-                      Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: InkWell(
-                            onTap: () {
-                              setState(() {
-                                _onlyAbsent = !_onlyAbsent;
-                              });
-                            },
-                            child: Container(
-                              width: 80,
-                              height: 30,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8.0),
-                                  border: Border.all(
-                                      color: AllColors.mainColor, width: 2.0),
-                                  color: _onlyAbsent
-                                      ? AllColors.mainColor
-                                      : Colors.white),
-                              child: Center(
-                                  child: Text('Absent',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headline4
-                                          .copyWith(
-                                              fontSize: 18.sp,
-                                              color: _onlyAbsent
-                                                  ? Colors.white
-                                                  : Colors.black))),
-                            ),
-                          )),
+                      // Padding(
+                      //     padding: EdgeInsets.all(8.0),
+                      //     child: InkWell(
+                      //       onTap: () {
+                      //         setState(() {
+                      //           _onlyAbsent = !_onlyAbsent;
+                      //         });
+                      //       },
+                      //       child: Container(
+                      //         width: 80,
+                      //         height: 30,
+                      //         decoration: BoxDecoration(
+                      //             borderRadius: BorderRadius.circular(8.0),
+                      //             border: Border.all(
+                      //                 color: AllColors.mainColor, width: 2.0),
+                      //             color: _onlyAbsent
+                      //                 ? AllColors.mainColor
+                      //                 : Colors.white),
+                      //         child: Center(
+                      //             child: Text('Absent',
+                      //                 style: Theme.of(context)
+                      //                     .textTheme
+                      //                     .headline4
+                      //                     .copyWith(
+                      //                         fontSize: 18.sp,
+                      //                         color: _onlyAbsent
+                      //                             ? Colors.white
+                      //                             : Colors.black))),
+                      //       ),
+                      //     )),
                     ],
                   ),
                 ),
@@ -239,19 +241,19 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                     itemCount: snapshot
                                         .data.dailyAttendanceReportList.length,
                                     itemBuilder: (context, index) {
-                                      if (_onlyAbsent == true) {
+                                      if (_selectedStaffType == 'Teaching') {
                                         return snapshot
                                                         .data
                                                         .dailyAttendanceReportList[
                                                             index]
-                                                        .attendenceType ==
-                                                    null ||
+                                                        .roleId ==
+                                                    '4' ||
                                                 snapshot
                                                         .data
                                                         .dailyAttendanceReportList[
                                                             index]
-                                                        .attendenceType ==
-                                                    'A'
+                                                        .roleId ==
+                                                    '9'
                                             ? snapshot
                                                     .data
                                                     .dailyAttendanceReportList[
@@ -270,19 +272,32 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                             : Container();
                                       } else {
                                         return snapshot
-                                                .data
-                                                .dailyAttendanceReportList[
-                                                    index]
-                                                .fullName
-                                                .toLowerCase()
-                                                .contains(
-                                                    _searchString.toLowerCase())
-                                            ? DailyStaffAttendanceReportRow(
-                                                snapshot.data
+                                                        .data
                                                         .dailyAttendanceReportList[
-                                                    index],
-                                                _token,
-                                                _schoolId)
+                                                            index]
+                                                        .roleId !=
+                                                    '4' &&
+                                                snapshot
+                                                        .data
+                                                        .dailyAttendanceReportList[
+                                                            index]
+                                                        .roleId !=
+                                                    '9'
+                                            ? snapshot
+                                                    .data
+                                                    .dailyAttendanceReportList[
+                                                        index]
+                                                    .fullName
+                                                    .toLowerCase()
+                                                    .contains(_searchString
+                                                        .toLowerCase())
+                                                ? DailyStaffAttendanceReportRow(
+                                                    snapshot.data
+                                                            .dailyAttendanceReportList[
+                                                        index],
+                                                    _token,
+                                                    _schoolId)
+                                                : Container()
                                             : Container();
                                       }
                                     },
@@ -302,6 +317,41 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
         ),
       ),
     );
+  }
+
+  Widget getStaffTypeDropDown(List<String> staffType) {
+    return Builder(builder: (context) {
+      return Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 10.0),
+        child: DropdownButton(
+          elevation: 0,
+          isExpanded: true,
+          items: staffType.map((item) {
+            return DropdownMenuItem<String>(
+              value: item,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8.0),
+                child: Text(
+                  item,
+                  style: Theme.of(context).textTheme.headline4,
+                ),
+              ),
+            );
+          }).toList(),
+          style: Theme.of(context)
+              .textTheme
+              .headline4
+              .copyWith(fontSize: ScreenUtil().setSp(15)),
+          onChanged: (value) {
+            setState(() {
+              _selectedStaffType = value;
+            });
+          },
+          value: _selectedStaffType,
+        ),
+      );
+    });
   }
 
   String getAbsoluteDate(int date) {

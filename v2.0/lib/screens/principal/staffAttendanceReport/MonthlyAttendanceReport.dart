@@ -26,7 +26,8 @@ class MonthlyAttendanceReport extends StatefulWidget {
   var id;
   var token;
   var schoolId;
-  MonthlyAttendanceReport({this.id, this.token, this.schoolId});
+  String staffName;
+  MonthlyAttendanceReport(this.staffName, {this.id, this.token, this.schoolId});
 
   @override
   _MonthlyAttendanceReportState createState() =>
@@ -69,7 +70,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Attendance'),
+        appBar: CustomAppBarWidget(title: widget.staffName),
         backgroundColor: Colors.white,
         body: Column(
           children: <Widget>[

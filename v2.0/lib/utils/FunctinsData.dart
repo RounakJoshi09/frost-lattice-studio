@@ -509,7 +509,7 @@ class AppFunction {
     'assets/images/hwlist.png',
   ];
   static var attendanceReport = [
-    'Student',
+    'Class',
     'Staff',
   ];
   static var attendanceReportIcons = [
@@ -519,11 +519,9 @@ class AppFunction {
 
   static var staffAttendanceReport = [
     'Daily',
-    'Monthly',
   ];
   static var staffAttendanceReportIcons = [
     'assets/images/schedule.png',
-    'assets/images/assignment.png',
   ];
   static void getFunctions(BuildContext context, String rule, String zoom) {
     Route route;
@@ -1105,11 +1103,7 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
         break;
       case 'Staff':
-        Navigator.push(
-            context,
-            ScaleRoute(
-                page: StaffAttendanceReportHome(
-                    staffAttendanceReport, staffAttendanceReportIcons)));
+        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
         break;
     }
   }
