@@ -24,6 +24,8 @@ import 'package:infixedu/screens/admin/transport/AdminTransportScreen.dart';
 import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
+import 'package:infixedu/screens/principal/noticeBoard/AddNoticeScreen.dart';
+import 'package:infixedu/screens/principal/noticeBoard/NoticeBoardHomePrincipal.dart';
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
@@ -486,6 +488,14 @@ class AppFunction {
   static var studentLeavesIcons = [
     'assets/images/addhw.png',
     'assets/images/hwlist.png',
+  ];
+
+  static var noticeBoardPrincipal = ['Add Notice', 'My Notice', 'View Notice'];
+
+  static var noticeBoardPrincipalIcons = [
+    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
+    'assets/images/downloads.png',
   ];
 
   static var visitorsBook = ['Add Visitor', 'Visitors List'];
@@ -1060,7 +1070,11 @@ class AppFunction {
                     attendanceReport, attendanceReportIcons)));
         break;
       case 'Notice Board':
-        Navigator.push(context, ScaleRoute(page: Wyswyg()));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NoticeBoardHomePrincipal(
+                    noticeBoardPrincipal, noticeBoardPrincipalIcons)));
         break;
       case 'Notifications':
         Navigator.push(
@@ -1100,6 +1114,21 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
         break;
       case 'Staff':
+        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
+        break;
+    }
+  }
+
+  static void getPrincipalNoticeBoardDashboard(
+      BuildContext context, String title) {
+    switch (title) {
+      case 'Add Notice':
+        Navigator.push(context, ScaleRoute(page: AddNoticeScreen()));
+        break;
+      case 'My Notice':
+        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
+        break;
+      case 'View Notice':
         Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
         break;
     }

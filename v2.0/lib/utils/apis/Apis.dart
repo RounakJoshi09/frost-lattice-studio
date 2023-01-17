@@ -1,4 +1,3 @@
-
 class InfixApi {
   static String root = "http://192.168.29.50:8000" + '/';
   // static String root = "https://eduwhiz.in" + '/';
@@ -695,5 +694,9 @@ class InfixApi {
       var id, dynamic schoolId, dynamic month, dynamic year) {
     return baseApi +
         "school/$schoolId/staff-monthly-attendance/$id?month=$month&year=$year";
+  }
+
+  static String uploadNotice(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/add-notice/$id";
   }
 }
