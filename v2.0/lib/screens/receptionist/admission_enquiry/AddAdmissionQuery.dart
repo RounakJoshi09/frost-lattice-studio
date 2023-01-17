@@ -1,6 +1,5 @@
 // Dart imports:
 import 'dart:convert';
-import 'dart:io';
 
 // Flutter imports:
 
@@ -24,7 +23,6 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AllClass.dart';
 import 'package:infixedu/utils/model/SetupAdmin.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 class AddAdmissionQueryScreen extends StatefulWidget {
   @override

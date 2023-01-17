@@ -1,6 +1,5 @@
 // Dart imports:
 import 'dart:async';
-import 'dart:convert';
 // import 'dart:developer';
 import 'dart:io';
 
@@ -14,7 +13,6 @@ import 'package:flutter/services.dart';
 import 'package:dio/dio.dart';
 import 'package:file_utils/file_utils.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/server/ProfileServiceTeacher.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -28,7 +26,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/InfixMap.dart';
 import 'package:infixedu/utils/model/UserDetails.dart';
-import 'package:infixedu/utils/server/ProfileService.dart';
 import 'package:infixedu/utils/widget/ProfileListRow.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:infixedu/utils/widget/ShimmerListWidget.dart';

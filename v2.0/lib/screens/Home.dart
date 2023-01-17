@@ -5,7 +5,6 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 
 // Package imports:
 import 'package:cached_network_image/cached_network_image.dart';
@@ -59,7 +58,7 @@ class ReceivedNotification {
 const AndroidNotificationChannel channel = AndroidNotificationChannel(
   'high_importance_channel', // id
   'High Importance Notifications', // title
-  'This channel is used for important notifications.', // description
+  description: 'This channel is used for important notifications.',
   importance: Importance.high,
 );
 
@@ -134,23 +133,25 @@ class _HomeState extends State<Home> {
     });
 
     //init settings for android
-    var initializationSettingsAndroid =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
-    var initializationSettingsIOS = IOSInitializationSettings(
-        onDidReceiveLocalNotification:
-            (int id, String title, String body, String payload) async {
-      didReceiveLocalNotificationSubject.add(ReceivedNotification(
-          id: id, title: title, body: body, payload: payload));
-    });
-    var initializationSettings = InitializationSettings(
-        android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings,
-        onSelectNotification: (String payload) async {
-      if (payload != null) {
-        debugPrint('notification payload: ' + payload);
-      }
-      selectNotificationSubject.add(payload);
-    });
+    // var initializationSettingsAndroid =
+    //     AndroidInitializationSettings('@mipmap/ic_launcher');
+    // var initializationSettingsIOS = IOSInitializationSettings(
+    //     onDidReceiveLocalNotification:
+    //         (int id, String title, String body, String payload) async {
+    //   didReceiveLocalNotificationSubject.add(ReceivedNotification(
+    //       id: id, title: title, body: body, payload: payload));
+    // });
+    // var initializationSettings = InitializationSettings(
+    //     android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
+    // flutterLocalNotificationsPlugin.initialize(initializationSettings,
+    // //     onSelectNotificatio: (String payload) async {
+    // //   if (payload != null) {
+    // //     debugPrint('notification payload: ' + payload);
+    // //   }
+    // //   selectNotificationSubject.add(payload);
+    // // }
+
+    // );
 
     didReceiveLocalNotificationSubject.stream
         .listen((ReceivedNotification receivedNotification) async {
@@ -234,7 +235,6 @@ class _HomeState extends State<Home> {
                 android: AndroidNotificationDetails(
                   channel.id,
                   channel.name,
-                  channel.description,
                   icon: '@mipmap/ic_launcher',
                 ),
               ));
@@ -770,7 +770,8 @@ class _HomeState extends State<Home> {
                                             ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        primary: Color.fromARGB(255, 179, 7, 7),
+                                        backgroundColor:
+                                            Color.fromARGB(255, 179, 7, 7),
                                       ),
                                     ),
                                   ],

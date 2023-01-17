@@ -1,5 +1,3 @@
-import 'package:infixedu/config/app_config.dart';
-import 'package:infixedu/utils/model/environment.dart';
 
 class InfixApi {
   static String root = "http://192.168.29.50:8000" + '/';
@@ -61,19 +59,19 @@ class InfixApi {
     return baseApi + 'school/$schoolId/child-fees/$id';
   }
 
-  static String getRoutineUrl(dynamic id, dynamic school_id) {
+  static String getRoutineUrl(dynamic id, dynamic schoolId) {
     return baseApi + "student-routine-view/$id";
   }
 
-  static String getStudenthomeWorksUrl(dynamic id, dynamic school_Id) {
-    return baseApi + "school/$school_Id/student-homework/$id";
+  static String getStudenthomeWorksUrl(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/student-homework/$id";
   }
 
   static String driverList = baseApi + "driver-list";
   static String studentTransportList = baseApi + "student-transport-report";
 
-  static String getSubjectsUrl(dynamic id, dynamic school_Id) {
-    return baseApi + "school/$school_Id/studentSubject/$id";
+  static String getSubjectsUrl(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/studentSubject/$id";
   }
 
   static String getStudentTeacherUrl(dynamic id, String schoolId) {
@@ -84,8 +82,8 @@ class InfixApi {
     return baseApi + "privacy-permission/$mPerm";
   }
 
-  static String getStudentIssuedBook(dynamic id, dynamic school_id) {
-    return baseApi + "school/$school_id/student-library/$id";
+  static String getStudentIssuedBook(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/student-library/$id";
   }
 
   static String getNoticeUrl(dynamic id, String schoolId) {
@@ -197,7 +195,7 @@ class InfixApi {
     return baseApi + "school/$schoolId/section-routine/$id/$mClass/$mSection";
   }
 
-  static String getAllContent(dynamic school_id, String id) {
+  static String getAllContent(dynamic schoolId, String id) {
     return baseApi + "content-list/$id";
   }
 
@@ -236,9 +234,9 @@ class InfixApi {
   }
 
   static String workingDayStudentSearch(
-      String schoolId, dynamic master_id, dynamic sectionId) {
+      String schoolId, dynamic masterId, dynamic sectionId) {
     return baseApi +
-        "school/$schoolId/working-days-student-list/$master_id/$sectionId";
+        "school/$schoolId/working-days-student-list/$masterId/$sectionId";
   }
 
   static String marksRegisterSearch(
@@ -280,12 +278,12 @@ class InfixApi {
     return baseApi + "staff-apply-list/$id";
   }
 
-  static String getMasterWorkingDayList(dynamic school_id, dynamic class_id) {
-    return baseApi + "school/$school_id/working-days/$class_id";
+  static String getMasterWorkingDayList(dynamic schoolId, dynamic classId) {
+    return baseApi + "school/$schoolId/working-days/$classId";
   }
 
-  static String getParentChildList(String id, dynamic school_id) {
-    return baseApi + "school/$school_id/child-list/$id";
+  static String getParentChildList(String id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/child-list/$id";
   }
 
   static String getStudentOnlineActiveExam(var id, String schoolId) {
@@ -610,8 +608,8 @@ class InfixApi {
     return baseApi + "school/$schoolId/marksRegisterStore";
   }
 
-  static String workingDayStore(dynamic schoolId, dynamic master_id) {
-    return baseApi + "school/$schoolId/working-day-store/$master_id";
+  static String workingDayStore(dynamic schoolId, dynamic masterId) {
+    return baseApi + "school/$schoolId/working-day-store/$masterId";
   }
 
   static String evaluateStudentHomework() {

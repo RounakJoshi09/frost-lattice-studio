@@ -192,7 +192,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                 selectedComment = value;
                               });
                             },
-                            selectedColor: Theme.of(context).accentColor,
+                            selectedColor: Theme.of(context).colorScheme.secondary,
                             enableShape: true,
                             customShape: OutlineInputBorder(
                               borderSide: BorderSide(
@@ -254,7 +254,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                   selectedStatus = value;
                                 });
                               },
-                              selectedColor: Theme.of(context).accentColor,
+                              selectedColor: Theme.of(context).colorScheme.secondary,
                               enableShape: true,
                               customShape: OutlineInputBorder(
                                 borderSide: BorderSide(

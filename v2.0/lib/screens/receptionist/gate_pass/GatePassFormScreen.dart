@@ -1,7 +1,6 @@
 // Dart imports:
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 // Flutter imports:
 
@@ -12,22 +11,18 @@ import 'package:flutter/services.dart';
 // Package imports:
 import 'package:dio/dio.dart';
 
-import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/model/AdmissionEnquiry.dart';
-import 'package:infixedu/utils/model/AdmissionQueryStatus.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AllClass.dart';
 import 'package:infixedu/utils/model/ChildInfo.dart';
 import 'package:infixedu/utils/model/GeneralSettings.dart';
 import 'package:infixedu/utils/model/SetupAdmin.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
@@ -61,7 +56,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
   DateTime date;
   final _formKey = GlobalKey<FormState>();
   String _schoolId;
-  XFile imageFile = null;
+  XFile imageFile;
   Future<GeneralSettings> generalSettings;
   String logo;
   String schoolName;

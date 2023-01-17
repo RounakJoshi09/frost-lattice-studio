@@ -2,7 +2,6 @@
 import 'dart:convert';
 
 // Flutter imports:
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,13 +13,10 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/Attendance.dart';
 import 'package:infixedu/utils/model/ExamStudent.dart';
 import 'package:infixedu/utils/model/ExamStudentAttendance.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
-import 'package:infixedu/utils/model/Student.dart';
 import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
-import 'package:infixedu/utils/widget/StudentAttendanceRow.dart';
 import 'package:infixedu/utils/widget/StudentExamAttendanceRow.dart';
 
 // ignore: must_be_immutable

@@ -1,7 +1,6 @@
 // Dart imports:
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui';
 
 // Flutter imports:
 import 'package:flutter/material.dart';

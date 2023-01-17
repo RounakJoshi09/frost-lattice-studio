@@ -73,7 +73,7 @@ class _MyAppState extends State<MyApp> {
                   ? isRTL
                       ? ScreenUtilInit(
                           designSize: Size(360, 690),
-                          builder: () => MaterialApp(
+                          builder: (context, child) => MaterialApp(
                                 title: "Eduwhiz",
                                 debugShowCheckedModeBanner: false,
                                 theme: basicTheme(),
@@ -87,7 +87,6 @@ class _MyAppState extends State<MyApp> {
                                               body: Splash(),
                                             );
                                           }
-                                          return CircularProgressIndicator();
                                         }),
                                   ],
                                 ),
@@ -103,7 +102,7 @@ class _MyAppState extends State<MyApp> {
                               ))
                       : ScreenUtilInit(
                           designSize: Size(360, 690),
-                          builder: () => MaterialApp(
+                          builder: (context, child) => MaterialApp(
                             title: "Eduwhiz",
                             debugShowCheckedModeBanner: false,
                             theme: basicTheme(),
@@ -114,7 +113,7 @@ class _MyAppState extends State<MyApp> {
                         )
                   : ScreenUtilInit(
                       designSize: Size(360, 690),
-                      builder: () => Material(
+                      builder: (context, child) => Material(
                           child: Directionality(
                               textDirection: TextDirection.ltr,
                               child: Center(

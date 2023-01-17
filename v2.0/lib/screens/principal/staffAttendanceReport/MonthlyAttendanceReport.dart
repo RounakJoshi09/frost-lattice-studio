@@ -19,7 +19,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/model/StaffMonthlyAttendanceReport.dart';
-import 'package:infixedu/utils/model/StudentAttendance.dart';
 
 // ignore: must_be_immutable
 class MonthlyAttendanceReport extends StatefulWidget {

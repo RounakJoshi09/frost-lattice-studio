@@ -299,7 +299,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                             ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        primary: Color.fromARGB(255, 179, 7, 7),
+                                        backgroundColor: Color.fromARGB(255, 179, 7, 7),
                                       ),
                                     ),
                                   ],

@@ -9,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
-import 'package:infixedu/screens/admin/fees/AdminFeeList.dart';
 import 'package:infixedu/screens/teacher/attendance/WorkingDayListScreen.dart';
 
 // Project imports:
@@ -18,8 +17,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/Section.dart';
-import 'package:infixedu/utils/model/SubjectClasses.dart';
-import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
@@ -47,7 +44,7 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
   String status;
   String _token;
   String _schoolId;
-  _WorkingDayHomeState({this.status});
+  _WorkingDayHomeState();
 
   @override
   void initState() {

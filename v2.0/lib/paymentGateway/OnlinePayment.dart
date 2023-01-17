@@ -97,7 +97,7 @@ class _OnlinePaymentState extends State<OnlinePayment> {
             }
           });
         });
-        print("GET CHILD ${childInfoList}");
+        print("GET CHILD $childInfoList");
       });
     });
 

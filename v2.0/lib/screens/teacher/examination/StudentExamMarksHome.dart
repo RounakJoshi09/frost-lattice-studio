@@ -7,10 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
-import 'package:infixedu/screens/teacher/examination/ExamAttendanceStudentList.dart';
 import 'package:infixedu/screens/teacher/examination/ExamGradeStudentList.dart';
 import 'package:infixedu/screens/teacher/examination/ExamMarksStudentList.dart';
 
@@ -23,7 +21,6 @@ import 'package:infixedu/utils/model/ExamSubject.dart';
 import 'package:infixedu/utils/model/ExamType.dart';
 import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
-import '../attendance/AttendanceStudentList.dart';
 
 class StudentExamMarksHome extends StatefulWidget {
   @override
@@ -225,7 +222,7 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
                 'Subject : $_selectedSubject Subject Id: $_selectedSubjectId');
             print(
                 'Exam Name : $_selectedExamType Exam Id: $_selectedExamTypeId');
-            print('Subject_Type : ${_selectedSubjectType} ');
+            print('Subject_Type : $_selectedSubjectType ');
             _selectedSubjectType == 'C'
                 ? Navigator.push(
                     context,
@@ -523,10 +520,10 @@ class _StudentExamMarksHomeState extends State<StudentExamMarksHome> {
     return code;
   }
 
-  int getCoscholasticCode<T>(T t, dynamic class_id) {
+  int getCoscholasticCode<T>(T t, dynamic classId) {
     dynamic code;
     for (var cls in t) {
-      if (cls.classId == class_id) {
+      if (cls.classId == classId) {
         code = cls.coScholasticGrade;
         break;
       }

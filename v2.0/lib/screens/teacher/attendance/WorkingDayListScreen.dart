@@ -94,10 +94,10 @@ class _WorkingDayListScreenState extends State<WorkingDayListScreen> {
   }
 
   Future<MasterWorkingDayList> fetchMasterWorkingDayList(
-      dynamic school_id, dynamic class_id) async {
-    print(InfixApi.getMasterWorkingDayList(school_id, class_id));
+      dynamic schoolId, dynamic classId) async {
+    print(InfixApi.getMasterWorkingDayList(schoolId, classId));
     final response = await http.get(
-        Uri.parse(InfixApi.getMasterWorkingDayList(school_id, class_id)),
+        Uri.parse(InfixApi.getMasterWorkingDayList(schoolId, classId)),
         headers: Utils.setHeader(_token.toString()));
     print(response.body);
     if (response.statusCode == 200) {

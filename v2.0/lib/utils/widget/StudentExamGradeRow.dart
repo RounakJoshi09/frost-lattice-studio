@@ -1,26 +1,17 @@
 // Dart imports:
-import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
-import 'package:http/http.dart' as http;
-import 'package:infixedu/screens/teacher/examination/AddMarksScreen.dart';
 
 // Project imports:
-import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/custom_widgets/CustomRadioButton/CustomButton/ButtonTextStyle.dart';
-import 'package:infixedu/utils/custom_widgets/CustomRadioButton/custom_radio_button.dart';
-import 'package:infixedu/utils/model/Attendance.dart';
 import 'package:infixedu/utils/model/ExamStudent.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
 import 'package:infixedu/utils/model/MarksEntry.dart';
 import 'package:infixedu/utils/model/MarksGrade.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
 class StudentExamGradeRow extends StatefulWidget {
@@ -181,25 +172,25 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
                     ? ElevatedButton(
                         onPressed: () => {},
                         child: Text("Present"),
-                        style: ElevatedButton.styleFrom(primary: Colors.green),
+                        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                       )
                     : examStudent.attendanceType == "A"
                         ? ElevatedButton(
                             onPressed: () => {},
                             child: Text("Absent"),
                             style:
-                                ElevatedButton.styleFrom(primary: Colors.red))
+                                ElevatedButton.styleFrom(backgroundColor: Colors.red))
                         : examStudent.attendanceType == "M"
                             ? ElevatedButton(
                                 onPressed: () => {},
                                 child: Text("Medical"),
                                 style: ElevatedButton.styleFrom(
-                                    primary: Colors.yellow[700]))
+                                    backgroundColor: Colors.yellow[700]))
                             : ElevatedButton(
                                 onPressed: () => {},
                                 child: Text("N/A"),
                                 style: ElevatedButton.styleFrom(
-                                    primary: Colors.blue))
+                                    backgroundColor: Colors.blue))
               ],
             ),
             subtitle: Column(
@@ -207,7 +198,7 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Class : ${className} | Section : ${sectionName}',
+                Text('Class : $className | Section : $sectionName',
                     style: Theme.of(context).textTheme.headline4),
                 Text(
                     'Admission No: ${examStudent.admissionNo} | Roll No :${examStudent.rollNo}',

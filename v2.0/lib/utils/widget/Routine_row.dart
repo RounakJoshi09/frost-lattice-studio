@@ -9,13 +9,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 
 // Project imports:
-import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/ScheduleList.dart';
 import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
 import 'package:infixedu/utils/widget/StudentRoutineRowWidget.dart';
 import '../Utils.dart';
-import 'RoutineRowWidget.dart';
 
 // ignore: must_be_immutable
 class RoutineRow extends StatefulWidget {

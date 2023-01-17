@@ -219,7 +219,7 @@ class _AddRouteState extends State<AddRoute> {
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                primary: Colors.deepPurpleAccent,
+                backgroundColor: Colors.deepPurpleAccent,
               ),
               onPressed: () {
                 addFeeData(titleController.text, fareController.text, id)

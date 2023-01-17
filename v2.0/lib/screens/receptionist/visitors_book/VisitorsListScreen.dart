@@ -15,9 +15,7 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/UploadedContent.dart';
 import 'package:infixedu/utils/model/Visitor.dart';
-import 'package:infixedu/utils/widget/StudyMaterial_row.dart';
 import 'package:infixedu/utils/widget/VisitorListRow.dart';
 import 'package:intl/intl.dart';
 
@@ -272,7 +270,7 @@ class _VisitorsListState extends State<VisitorsList> {
   }
 
   Future<VisitorList> fetchVisitorList(
-      dynamic school_id, String startDate, String endDate) async {
+      dynamic schoolId, String startDate, String endDate) async {
     print(InfixApi.getVisitorList(_schoolId, startDate, endDate));
     final response = await http.get(
         Uri.parse(InfixApi.getVisitorList(_schoolId, startDate, endDate)),

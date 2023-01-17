@@ -16,11 +16,7 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/AdmissionEnquiry.dart';
-import 'package:infixedu/utils/model/UploadedContent.dart';
-import 'package:infixedu/utils/model/Visitor.dart';
 import 'package:infixedu/utils/widget/AdmissionEnquiryListRow.dart';
-import 'package:infixedu/utils/widget/StudyMaterial_row.dart';
-import 'package:infixedu/utils/widget/VisitorListRow.dart';
 import 'package:intl/intl.dart';
 
 // ignore: must_be_immutable
@@ -308,7 +304,7 @@ class _AdmissionEnquiryListScreenState
   }
 
   Future<AdmissionEnquiryList> fetchAdmissionEnquiryListByDate(
-      dynamic school_id, String startDate, String endDate) async {
+      dynamic schoolId, String startDate, String endDate) async {
     print(
         InfixApi.getAdmissionEnquiryListByDate(_schoolId, startDate, endDate));
     final response = await http.get(
@@ -329,7 +325,7 @@ class _AdmissionEnquiryListScreenState
   }
 
   Future<AdmissionEnquiryList> fetchAdmissionEnquiryList(
-      dynamic school_id) async {
+      dynamic schoolId) async {
     print(InfixApi.getAdmissionEnquiryList(_schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getAdmissionEnquiryList(_schoolId)),

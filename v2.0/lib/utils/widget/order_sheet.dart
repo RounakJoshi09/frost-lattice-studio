@@ -104,7 +104,7 @@ class OrderSheet extends StatelessWidget {
                       ? AssetImage("assets/images/applePayLogo.png")
                       : AssetImage("assets/images/googlePayLogo.png")),
               style: ElevatedButton.styleFrom(
-                primary: Colors.deepPurpleAccent,
+                backgroundColor: Colors.deepPurpleAccent,
               ),
             ),
           ),

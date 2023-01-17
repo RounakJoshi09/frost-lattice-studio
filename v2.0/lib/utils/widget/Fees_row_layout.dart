@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
-import 'package:infixedu/paymentGateway/FeePaymentMain.dart';
 import 'package:infixedu/paymentGateway/OnlinePayment.dart';
 import 'package:infixedu/utils/model/Fee.dart';
 import 'ScaleRoute.dart';

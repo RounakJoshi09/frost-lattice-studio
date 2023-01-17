@@ -285,7 +285,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                     width: double.infinity,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        primary: Colors.deepPurpleAccent,
+                        backgroundColor: Colors.deepPurpleAccent,
                       ),
                       onPressed: () {
                         String title = titleController.text;

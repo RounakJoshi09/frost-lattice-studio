@@ -1,16 +1,12 @@
 // Dart imports:
-import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
-import 'package:http/http.dart' as http;
 
 // Project imports:
-import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/CustomButton/ButtonTextStyle.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/custom_radio_button.dart';
@@ -206,7 +202,7 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
                       widget.changeAttenStatus();
                     });
                   },
-                  selectedColor: Theme.of(context).accentColor,
+                  selectedColor: Theme.of(context).colorScheme.secondary,
                   enableShape: true,
                   customShape: OutlineInputBorder(
                     borderSide: BorderSide(color: Colors.transparent, width: 1),

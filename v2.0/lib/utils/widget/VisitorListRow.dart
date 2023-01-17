@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:file_utils/file_utils.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/utils/model/Visitor.dart';
 import 'package:intl/intl.dart';
 import 'package:open_file/open_file.dart';
@@ -20,7 +19,6 @@ import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart
 import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/UploadedContent.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:permission_handler/permission_handler.dart';
 

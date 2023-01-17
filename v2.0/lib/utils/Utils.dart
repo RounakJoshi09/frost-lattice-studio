@@ -9,10 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 // Package imports:
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
-
-import 'apis/Apis.dart';
 
 class Utils {
   static Future<bool> saveBooleanValue(String key, bool value) async {
@@ -89,7 +86,7 @@ class Utils {
         backgroundColor: Color.fromARGB(255, 255, 190, 0),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
-        timeInSecForIos: 1);
+        timeInSecForIosWeb: 1);
   }
 
   static BoxDecoration gradientBtnDecoration = BoxDecoration(
@@ -121,7 +118,7 @@ class Utils {
 
   static Widget noInfoWidget(String s) {
     return Center(
-        child: Text('No ${s} Found',
+        child: Text('No $s Found',
             style: TextStyle(
               fontFamily: 'poppins',
               fontSize: ScreenUtil().setSp(16.0),

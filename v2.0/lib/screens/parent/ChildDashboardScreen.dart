@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:infixedu/config/app_config.dart';
 // Package imports:
 import 'package:http/http.dart' as http;
@@ -15,7 +14,6 @@ import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/model/Child.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 // ignore: must_be_immutable
 class ChildHome extends StatefulWidget {

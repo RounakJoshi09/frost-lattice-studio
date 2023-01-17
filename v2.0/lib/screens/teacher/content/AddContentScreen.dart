@@ -21,8 +21,6 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/exception/DioException.dart';
-import 'package:infixedu/utils/model/Classes.dart';
-import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/model/TeacherSubject.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -447,7 +445,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     print("all_classes $allClasses");
     print("content_title $titleController.text");
     print("content_file $_file.path");
-    String content_type =
+    String contentType =
         _selectedContentType.toLowerCase().substring(0, 2) == "cl"
             ? "cn"
             : _selectedContentType.toLowerCase().substring(0, 2);
@@ -461,7 +459,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
       // "created_by": '$_id',
       "all_classes": '$allClasses',
       "content_title": titleController.text,
-      "content_type": content_type,
+      "content_type": contentType,
       "content_file":
           await MultipartFile.fromFile(_file.path, filename: _file.path),
     });

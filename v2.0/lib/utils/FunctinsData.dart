@@ -25,11 +25,9 @@ import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
-import 'package:infixedu/screens/principal/staffAttendanceReport/StaffAttendanceReportHome.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryScreen.dart';
-import 'package:infixedu/screens/receptionist/gate_pass/GatePassFormScreen.dart';
 import 'package:infixedu/screens/receptionist/gate_pass/GatePassHome.dart';
 import 'package:infixedu/screens/receptionist/gate_pass/GatePassListScreen.dart';
 import 'package:infixedu/screens/receptionist/gate_pass/SearchStudentScreen.dart';
@@ -58,13 +56,11 @@ import 'package:infixedu/screens/student/library/LibraryScreen.dart';
 import 'package:infixedu/screens/student/notice/NoticeScreen.dart';
 import 'package:infixedu/screens/student/onlineExam/ActiveOnlineExamScreen.dart';
 import 'package:infixedu/screens/student/onlineExam/OnlineExamResultScreen.dart';
-import 'package:infixedu/screens/student/onlineExam/OnlineExamScreen.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudentAssignment.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudentOtherDownloads.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudentSyllabus.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialScreen.dart';
 import 'package:infixedu/screens/teacher/ClassAttendanceHome.dart';
-import 'package:infixedu/screens/teacher/SubAttendanceHome.dart';
 import 'package:infixedu/screens/teacher/TeacherMyAttendance.dart';
 import 'package:infixedu/screens/teacher/TeacherProfile.dart';
 import 'package:infixedu/screens/teacher/academic/AcademicsScreen.dart';
@@ -88,6 +84,7 @@ import 'package:infixedu/screens/teacher/leave/LeaveScreen.dart';
 import 'package:infixedu/screens/teacher/students/StudentSearch.dart';
 import 'package:infixedu/screens/zoom/virtual_class.dart';
 import 'package:infixedu/screens/zoom/virtual_meeting.dart';
+import 'package:infixedu/utils/Wyswyg.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 class AppFunction {
@@ -1063,7 +1060,7 @@ class AppFunction {
                     attendanceReport, attendanceReportIcons)));
         break;
       case 'Notice Board':
-        Navigator.push(context, ScaleRoute(page: StudentSearch()));
+        Navigator.push(context, ScaleRoute(page: Wyswyg()));
         break;
       case 'Notifications':
         Navigator.push(

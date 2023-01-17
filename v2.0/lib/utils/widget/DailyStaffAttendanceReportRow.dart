@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 // Package imports:
-import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
 import 'package:infixedu/screens/principal/staffAttendanceReport/MonthlyAttendanceReport.dart';
 import 'package:infixedu/utils/Utils.dart';
 

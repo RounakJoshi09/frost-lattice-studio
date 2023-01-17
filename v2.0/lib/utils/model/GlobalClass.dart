@@ -1,5 +1,4 @@
 // ignore: deprecated_extends_function
-import 'package:infixedu/screens/teacher/SubAttendanceHome.dart';
 
 class GlobalDatae extends Function {
   static var absent = 0;

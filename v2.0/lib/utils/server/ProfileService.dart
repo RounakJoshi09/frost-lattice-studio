@@ -31,7 +31,7 @@ class ProfileService {
     print(schoolId);
 
     print(InfixApi.getChildren(id, schoolId));
-    String uri = null;
+    String uri;
 
     final response = await http.get(
         Uri.parse(id == null

@@ -1,26 +1,19 @@
 // Flutter imports:
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:dio/dio.dart';
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
-import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/CustomButton/ButtonTextStyle.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/custom_radio_button.dart';
 import 'package:infixedu/utils/model/ExamStudent.dart';
 import 'package:infixedu/utils/model/MarksEntry.dart';
-import 'package:infixedu/utils/widget/Line.dart';
 
-import 'package:pdf_flutter/pdf_flutter.dart';
-import 'package:http/http.dart' as http;
 
 class AddMarksScreen extends StatefulWidget {
   List<MarksEntry> marksEntry;
@@ -178,7 +171,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                                 selectedComment = value;
                               });
                             },
-                            selectedColor: Theme.of(context).accentColor,
+                            selectedColor: Theme.of(context).colorScheme.secondary,
                             enableShape: true,
                             customShape: OutlineInputBorder(
                               borderSide: BorderSide(
@@ -240,7 +233,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                                   selectedStatus = value;
                                 });
                               },
-                              selectedColor: Theme.of(context).accentColor,
+                              selectedColor: Theme.of(context).colorScheme.secondary,
                               enableShape: true,
                               customShape: OutlineInputBorder(
                                 borderSide: BorderSide(

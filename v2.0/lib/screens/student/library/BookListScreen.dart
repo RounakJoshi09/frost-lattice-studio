@@ -4,7 +4,6 @@ import 'dart:convert';
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +16,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Book.dart';
 import 'package:infixedu/utils/widget/BookRowLayout.dart';
-import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
 
 class BookListScreen extends StatefulWidget {
   @override
