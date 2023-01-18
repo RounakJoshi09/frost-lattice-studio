@@ -26,6 +26,7 @@ import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
 import 'package:infixedu/screens/principal/noticeBoard/AddNoticeScreen.dart';
 import 'package:infixedu/screens/principal/noticeBoard/NoticeBoardHomePrincipal.dart';
+import 'package:infixedu/screens/principal/noticeBoard/MyNoticeScreen.dart';
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
@@ -1126,7 +1127,7 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: AddNoticeScreen()));
         break;
       case 'My Notice':
-        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
+        Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
         break;
       case 'View Notice':
         Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));

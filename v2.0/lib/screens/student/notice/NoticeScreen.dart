@@ -69,7 +69,11 @@ class _NoticeScreenState extends State<NoticeScreen> {
                   child: ListView.separated(
                     itemCount: snapshot.data.notices.length,
                     itemBuilder: (context, index) {
-                      return NoticRowLayout(snapshot.data.notices[index]);
+                      return NoticRowLayout(
+                        notice: snapshot.data.notices[index],
+                        schoolId: _schoolId,
+                        token: _token,
+                      );
                     },
                     separatorBuilder: (context, index) {
                       return Padding(

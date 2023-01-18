@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -113,6 +114,17 @@ class Utils {
               fontSize: ScreenUtil().setSp(16.0),
               fontWeight: FontWeight.bold,
               color: Color(0xFF415094),
+            )));
+  }
+
+  static Widget noNoticeWidget() {
+    return Center(
+        child: Text('No data available.',
+            style: TextStyle(
+              fontFamily: 'poppins',
+              fontSize: ScreenUtil().setSp(18.0),
+              fontWeight: FontWeight.bold,
+              color: AllColors.mainColor,
             )));
   }
 

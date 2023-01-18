@@ -57,6 +57,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
   String _messageToType = 'Student';
   Set<String> checkedRole = new Set();
   HtmlEditorController controller = HtmlEditorController();
+  FileUpload _imageFile;
   @override
   void initState() {
     super.initState();
@@ -317,7 +318,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                   ? Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Container(
-                        height: 250,
+                        height: 200,
                         child: GridView.builder(
                           physics: NeverScrollableScrollPhysics(),
                           gridDelegate:
@@ -325,7 +326,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                                   crossAxisCount: 2,
                                   mainAxisSpacing: 0,
                                   mainAxisExtent: 50),
-                          itemCount: 9,
+                          itemCount: Role.rolesList.length,
                           itemBuilder: (context, index) {
                             return Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -336,9 +337,10 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                                       .textTheme
                                       .headline4
                                       .copyWith(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: Colors.black),
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w400,
+                                        color: Colors.black,
+                                      ),
                                 ),
                                 Checkbox(
                                   value: checkedRole
@@ -379,6 +381,17 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 reverse: false,
                 primary: true,
                 child: HtmlEditor(
+                  callbacks: Callbacks(
+                      onInit: () {},
+                      onImageUpload: (FileUpload file) {
+                        print('File');
+
+                        setState(() {
+                          _imageFile = file;
+                        });
+                        print('Hello');
+                        print(_imageFile.name);
+                      }),
                   controller: controller, //required
                   htmlEditorOptions: HtmlEditorOptions(
                     mobileLongPressDuration: Duration(milliseconds: 200),
@@ -387,8 +400,25 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                     hint: "Type you Text here",
                   ),
                   htmlToolbarOptions: HtmlToolbarOptions(
-                    toolbarType: ToolbarType.nativeGrid,
-                  ),
+                      toolbarType: ToolbarType.nativeGrid,
+                      defaultToolbarButtons: [
+                        FontSettingButtons(fontSizeUnit: false),
+                        StyleButtons(),
+                        ColorButtons(),
+                        InsertButtons(
+                            video: false,
+                            audio: false,
+                            table: false,
+                            hr: false,
+                            otherFile: false,
+                            picture: false),
+                        ListButtons(),
+                        FontButtons(
+                            clearAll: false,
+                            strikethrough: false,
+                            subscript: false,
+                            superscript: false),
+                      ]),
                   otherOptions: OtherOptions(
                     height: 700,
                   ),
@@ -453,7 +483,13 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       //controller.toggleCodeView();
                       //debugPrint(data, wrapWidth: 1024);
                     },
-                    child: Text('Add Notice')),
+                    child: Text(
+                      'Add Notice',
+                      style: Theme.of(context).textTheme.headline4.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.white),
+                    )),
               )
             ],
           ),

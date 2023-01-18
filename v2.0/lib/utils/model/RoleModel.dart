@@ -4,7 +4,7 @@ class Role {
   Role({this.name, this.id});
 
   static List<Role> rolesList = [
-    Role(name: 'Super admin', id: '1'),
+    //Role(name: 'Super admin', id: '1'),
     Role(name: 'Student', id: '2'),
     Role(name: 'Parents', id: '3'),
     Role(name: 'Teacher', id: '4'),

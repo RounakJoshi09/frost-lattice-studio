@@ -42,7 +42,7 @@ class _NoticDetailsLayoutState extends State<NoticDetailsLayout> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  notice.title,
+                  notice.noticeTitle,
                   maxLines: 1,
                   style: Theme.of(context).textTheme.subtitle1.copyWith(
                         fontWeight: FontWeight.w500,
@@ -53,7 +53,7 @@ class _NoticDetailsLayoutState extends State<NoticDetailsLayout> {
                   height: 5.0,
                 ),
                 Text(
-                  notice.date,
+                  notice.noticeDate,
                   maxLines: 1,
                   style: Theme.of(context).textTheme.subtitle1.copyWith(
                         fontWeight: FontWeight.w300,
@@ -65,7 +65,7 @@ class _NoticDetailsLayoutState extends State<NoticDetailsLayout> {
                 ),
                 HtmlWidget(
                   '''
-                ${notice.destails ?? ""}
+                ${notice.noticeMessage ?? ""}
                 ''',
                   textStyle: Theme.of(context).textTheme.headline4.copyWith(
                         fontWeight: FontWeight.w300,

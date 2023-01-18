@@ -699,4 +699,12 @@ class InfixApi {
   static String uploadNotice(dynamic id, dynamic schoolId) {
     return baseApi + "school/$schoolId/add-notice/$id";
   }
+
+  static String myNotice(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/my-notice/$id";
+  }
+
+  static String deleteNotice(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/delete-my-notice/$id";
+  }
 }
