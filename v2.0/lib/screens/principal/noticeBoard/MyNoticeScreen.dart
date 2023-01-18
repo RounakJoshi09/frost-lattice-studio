@@ -28,19 +28,12 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
   String _token;
   String _schoolId;
   String _id;
-  bool showLoader;
+  bool showLoader = false;
   @override
-  void initState() {
-    showLoader = false;
+  initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
     });
-    super.initState();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
     Utils.getStringValue('schoolId').then((value1) {
       _schoolId = value1;
       Utils.getStringValue('id').then((value) {
@@ -50,6 +43,21 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
         });
       });
     });
+    super.initState();
+  }
+
+  Future<void> _onRefresh() {
+    setState(() {
+      notices = getNotices(_id, _schoolId);
+    });
+    return Future.delayed(Duration(seconds: 4), () {
+      setState(() {});
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
   }
 
   void refresh(String noticeId) {
@@ -57,12 +65,6 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
       notices.then((value) {
         value.notices.removeWhere((element) => element.id == noticeId);
       });
-    });
-  }
-
-  void changeLoader() {
-    setState(() {
-      showLoader = !showLoader;
     });
   }
 
@@ -90,47 +92,52 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
                 ),
               ),
             ),
-            FutureBuilder<NoticeList>(
-              future: notices,
-              builder: (context, snapshot) {
-                if (snapshot.hasData) {
-                  if (snapshot.data.notices.length > 0) {
-                    return Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: ListView.builder(
-                        itemCount: snapshot.data.notices.length,
-                        itemBuilder: (context, index) {
-                          return NoticRowLayout(
-                            notice: snapshot.data.notices[index],
-                            schoolId: _schoolId,
-                            token: _token,
-                            refresh: refresh,
-                            changeLoader: changeLoader,
-                          );
-                        },
+            RefreshIndicator(
+              color: AllColors.mainColor,
+              backgroundColor: Colors.white,
+              onRefresh: _onRefresh,
+              child: FutureBuilder<NoticeList>(
+                future: notices,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    if (snapshot.data.notices.length > 0) {
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: ListView.builder(
+                          itemCount: snapshot.data.notices.length,
+                          itemBuilder: (context, index) {
+                            return NoticRowLayout(
+                              notice: snapshot.data.notices[index],
+                              schoolId: _schoolId,
+                              token: _token,
+                              refresh: refresh,
+                              refreshNotice: initState,
+                            );
+                          },
+                        ),
+                      );
+                    } else {
+                      return Container();
+                    }
+                  } else {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        strokeWidth: 5,
+                        color: AllColors.mainColor,
                       ),
                     );
-                  } else {
-                    return Utils.noDataWidget();
                   }
-                } else {
-                  return Center(
+                },
+              ),
+            ),
+            showLoader == true
+                ? Center(
                     child: CircularProgressIndicator(
                       strokeWidth: 5,
                       color: AllColors.mainColor,
                     ),
-                  );
-                }
-              },
-            ),
-            // showLoader == true
-            //     ? Center(
-            //         child: CircularProgressIndicator(
-            //           strokeWidth: 5,
-            //           color: AllColors.mainColor,
-            //         ),
-            //       )
-            //     : Container(),
+                  )
+                : Container(),
           ],
         ),
       ),

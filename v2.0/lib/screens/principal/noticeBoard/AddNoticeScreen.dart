@@ -89,6 +89,13 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
   }
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    controller.clear();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
@@ -100,7 +107,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: CustomAppBarWidget(
-          title: 'Daily Attendance',
+          title: 'Add Notice',
         ),
         backgroundColor: Colors.white,
         body: GestureDetector(
@@ -380,47 +387,51 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               SingleChildScrollView(
                 reverse: false,
                 primary: true,
-                child: HtmlEditor(
-                  callbacks: Callbacks(
-                      onInit: () {},
-                      onImageUpload: (FileUpload file) {
-                        print('File');
+                child: Container(
+                  margin: MediaQuery.of(context).viewInsets,
+                  child: HtmlEditor(
+                    callbacks: Callbacks(
+                        onInit: () {},
+                        onImageUpload: (FileUpload file) {
+                          print('File');
 
-                        setState(() {
-                          _imageFile = file;
-                        });
-                        print('Hello');
-                        print(_imageFile.name);
-                      }),
-                  controller: controller, //required
-                  htmlEditorOptions: HtmlEditorOptions(
-                    mobileLongPressDuration: Duration(milliseconds: 200),
-                    autoAdjustHeight: true,
-                    adjustHeightForKeyboard: false,
-                    hint: "Type you Text here",
-                  ),
-                  htmlToolbarOptions: HtmlToolbarOptions(
-                      toolbarType: ToolbarType.nativeGrid,
-                      defaultToolbarButtons: [
-                        FontSettingButtons(fontSizeUnit: false),
-                        StyleButtons(),
-                        ColorButtons(),
-                        InsertButtons(
-                            video: false,
-                            audio: false,
-                            table: false,
-                            hr: false,
-                            otherFile: false,
-                            picture: false),
-                        ListButtons(),
-                        FontButtons(
-                            clearAll: false,
-                            strikethrough: false,
-                            subscript: false,
-                            superscript: false),
-                      ]),
-                  otherOptions: OtherOptions(
-                    height: 700,
+                          setState(() {
+                            _imageFile = file;
+                          });
+                          print('Hello');
+                          print(_imageFile.name);
+                        }),
+                    controller: controller, //required
+                    htmlEditorOptions: HtmlEditorOptions(
+                      mobileLongPressDuration: Duration(milliseconds: 200),
+                      autoAdjustHeight: true,
+                      adjustHeightForKeyboard: false,
+                      hint: "Type you Text here",
+                    ),
+                    htmlToolbarOptions: HtmlToolbarOptions(
+                        toolbarType: ToolbarType.nativeGrid,
+                        defaultToolbarButtons: [
+                          FontSettingButtons(fontSizeUnit: false),
+                          StyleButtons(),
+                          ColorButtons(),
+                          InsertButtons(
+                              video: false,
+                              audio: false,
+                              table: false,
+                              hr: false,
+                              otherFile: false,
+                              picture: false),
+                          ListButtons(),
+                          FontButtons(
+                              clearAll: false,
+                              strikethrough: false,
+                              subscript: false,
+                              superscript: false),
+                          OtherButtons()
+                        ]),
+                    otherOptions: OtherOptions(
+                      height: 700,
+                    ),
                   ),
                 ),
               ),

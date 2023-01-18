@@ -700,11 +700,19 @@ class InfixApi {
     return baseApi + "school/$schoolId/add-notice/$id";
   }
 
-  static String myNotice(dynamic id, dynamic schoolId) {
-    return baseApi + "school/$schoolId/my-notice/$id";
+  static String updateNotice(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/update-my-notice/$noticeId";
   }
 
-  static String deleteNotice(dynamic id, dynamic schoolId) {
-    return baseApi + "school/$schoolId/delete-my-notice/$id";
+  static String myNotice(dynamic userId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/my-notice/$userId";
+  }
+
+  static String deleteNotice(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/delete-my-notice/$noticeId";
+  }
+
+  static String noticeById(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/notice-by-id/$noticeId";
   }
 }

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:infixedu/screens/principal/noticeBoard/UpdateNotice.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/notice/NoticeDetails.dart';
@@ -14,6 +15,7 @@ import 'package:infixedu/utils/model/Notice.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class NoticRowLayout extends StatefulWidget {
@@ -21,13 +23,13 @@ class NoticRowLayout extends StatefulWidget {
   String token;
   String schoolId;
   Function refresh;
-  Function changeLoader;
+  Function refreshNotice;
   NoticRowLayout(
       {this.notice,
       this.token,
       this.schoolId,
       this.refresh,
-      this.changeLoader});
+      this.refreshNotice});
 
   @override
   _NoticRowLayoutState createState() => _NoticRowLayoutState(notice);
@@ -37,14 +39,14 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
   Notice notice;
 
   _NoticRowLayoutState(this.notice);
-  DateTime noticeDate;
+  List<String> noticeDate;
   DateTime noticeTime;
   String time;
   @override
   void initState() {
     // TODO: implement initState
 
-    noticeDate = new DateFormat("dd-MM-yyyy").parse(notice.noticeDate);
+    noticeDate = notice.noticeDate.split('-');
     noticeTime = new DateFormat("yyyy-MM-dd hh:mm:ss").parse(notice.createdAt);
     time = DateFormat('hh:mm a').format(noticeTime);
     super.initState();
@@ -98,7 +100,12 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 4.0, horizontal: 4.0),
                         child: InkWell(
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                ScaleRoute(
+                                    page: UpdateNoticeScreen(notice.id)));
+                          },
                           child: Icon(
                             Icons.edit,
                             color: Colors.blue,
@@ -114,7 +121,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                   Row(
                     children: [
                       Text(
-                          "${getProperDate(noticeDate.day)}-${getProperDate(noticeDate.month)}-${noticeDate.year}",
+                          "${getProperDate(int.parse(noticeDate[2]))}-${getProperDate(int.parse(noticeDate[1]))}-${int.parse(noticeDate[0])}",
                           style: Theme.of(context).textTheme.headline4.copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
