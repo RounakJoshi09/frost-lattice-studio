@@ -8,6 +8,7 @@ import 'package:infixedu/screens/principal/noticeBoard/UpdateNotice.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/notice/NoticeDetails.dart';
+import 'package:infixedu/screens/teacher/notice_board/UpdateTeacherNoticeScreen.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
@@ -24,12 +25,14 @@ class NoticRowLayout extends StatefulWidget {
   String schoolId;
   Function refresh;
   Function refreshNotice;
+  String noticeFrom;
   NoticRowLayout(
       {this.notice,
       this.token,
       this.schoolId,
       this.refresh,
-      this.refreshNotice});
+      this.refreshNotice,
+      this.noticeFrom});
 
   @override
   _NoticRowLayoutState createState() => _NoticRowLayoutState(notice);
@@ -101,10 +104,18 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                             vertical: 4.0, horizontal: 4.0),
                         child: InkWell(
                           onTap: () {
-                            Navigator.push(
-                                context,
-                                ScaleRoute(
-                                    page: UpdateNoticeScreen(notice.id)));
+                            widget.noticeFrom == 'principal'
+                                ? Navigator.push(
+                                    context,
+                                    ScaleRoute(
+                                        page: UpdateNoticeScreen(notice.id)))
+                                : widget.noticeFrom == 'teacher'
+                                    ? Navigator.push(
+                                        context,
+                                        ScaleRoute(
+                                            page: UpdateTeacherNoticeScreen(
+                                                notice.id)))
+                                    : {};
                           },
                           child: Icon(
                             Icons.edit,

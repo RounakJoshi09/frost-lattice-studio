@@ -78,7 +78,7 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Notice'),
+        appBar: CustomAppBarWidget(title: 'My Notice'),
         backgroundColor: Colors.white,
         body: Stack(
           children: [
@@ -112,6 +112,7 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
                               token: _token,
                               refresh: refresh,
                               refreshNotice: initState,
+                              noticeFrom: 'teacher',
                             );
                           },
                         ),

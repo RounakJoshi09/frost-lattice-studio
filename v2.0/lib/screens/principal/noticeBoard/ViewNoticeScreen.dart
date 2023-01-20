@@ -29,7 +29,7 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
 
   String _token;
   String _schoolId;
-  String _id;
+  String _role_id;
   bool showLoader = false;
   @override
   initState() {
@@ -38,10 +38,10 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
     });
     Utils.getStringValue('schoolId').then((value1) {
       _schoolId = value1;
-      Utils.getStringValue('id').then((value) {
+      Utils.getStringValue('rule').then((value) {
         setState(() {
-          _id = value;
-          notices = getNotices(_schoolId);
+          _role_id = value;
+          notices = getNotices(_schoolId, _role_id);
         });
       });
     });
@@ -50,7 +50,7 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
 
   Future<void> _onRefresh() {
     setState(() {
-      notices = getNotices(_schoolId);
+      notices = getNotices(_schoolId, _role_id);
     });
     return Future.delayed(Duration(seconds: 4), () {
       setState(() {});
@@ -80,7 +80,7 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Notice'),
+        appBar: CustomAppBarWidget(title: 'Notices'),
         backgroundColor: Colors.white,
         body: Stack(
           children: [
@@ -146,9 +146,10 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
     );
   }
 
-  Future<ViewNoticeList> getNotices(dynamic id) async {
-    print(InfixApi.principalNotice(id));
-    final response = await http.get(Uri.parse(InfixApi.principalNotice(id)),
+  Future<ViewNoticeList> getNotices(dynamic schoolId, dynamic roleId) async {
+    print(InfixApi.noticeByRoleId(schoolId, roleId));
+    final response = await http.get(
+        Uri.parse(InfixApi.noticeByRoleId(schoolId, roleId)),
         headers: Utils.setHeader(_token.toString()));
     print(response.statusCode);
     if (response.statusCode == 200) {

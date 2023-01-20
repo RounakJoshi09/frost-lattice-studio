@@ -62,6 +62,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
   HtmlEditorController controller = HtmlEditorController();
   Future<Notice> notice;
   FileUpload _imageFile;
+  bool loadPage = false;
   @override
   void initState() {
     super.initState();
@@ -78,11 +79,41 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
             allClassList = fetchClassList(_schoolId);
             notice = getNoticeById(widget.noticeId, _schoolId);
 
-            notice.then((value) {
-              _selectedNoticeDate = value.noticeDate;
-              _selectedPublishDate = value.publishDate;
-              noticeTitleController =
-                  new TextEditingController(text: value.noticeTitle);
+            allClassList.then((classes) {
+              notice.then((value) {
+                _selectedNoticeDate = value.noticeDate;
+                _selectedPublishDate = value.publishDate;
+                noticeTitleController =
+                    new TextEditingController(text: value.noticeTitle);
+
+                if (value.classId != 'null') {
+                  setState(() {
+                    _selectedClassId = value.classId;
+                    _selectedClass =
+                        getClassName(_selectedClassId, classes.allClasses);
+                    print(_selectedClassId);
+                    print(_selectedClass);
+                    allClasses = false;
+                    _messageToType = 'Student';
+                  });
+                } else {
+                  List<String> roleId = value.informTo.split(',');
+                  roleId.forEach((element) {
+                    checkedRole.add(element);
+                  });
+                  if (roleId.length == 1 && roleId[0] == '2') {
+                    setState(() {
+                      allClasses = true;
+                      _messageToType = 'Student';
+                    });
+                  } else {
+                    setState(() {
+                      _messageToType = 'Other Staff';
+                    });
+                  }
+                }
+                loadPage = true;
+              });
             });
 
             // dailyAttendanceReportList =
@@ -122,7 +153,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
           child: FutureBuilder<Notice>(
               future: notice,
               builder: (context, snapshot) {
-                if (snapshot.hasData) {
+                if (snapshot.hasData && loadPage == true) {
                   return ListView(
                     primary: false,
                     children: [
@@ -493,6 +524,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                                 },
                               ).catchError((e) {
                                 print(e);
+
                                 print(response.statusCode);
 
                                 final errorMessage =
@@ -599,6 +631,18 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
     }
 
     return id.toString();
+  }
+
+  String getClassName<T>(String classId, T t) {
+    String className;
+    for (var classes in t) {
+      if (classes.classId.toString() == classId) {
+        className = classes.className;
+        break;
+      }
+    }
+
+    return className.toString();
   }
 
   Widget getMessageToDropDown(List<String> messageToType) {

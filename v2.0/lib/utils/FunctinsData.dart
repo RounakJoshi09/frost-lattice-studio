@@ -85,6 +85,8 @@ import 'package:infixedu/screens/teacher/homework/TeacherHomeworkListScreen.dart
 import 'package:infixedu/screens/teacher/leave/ApplyLeaveScreen.dart';
 import 'package:infixedu/screens/teacher/leave/LeaveListScreen.dart';
 import 'package:infixedu/screens/teacher/leave/LeaveScreen.dart';
+import 'package:infixedu/screens/teacher/notice_board/AddTeacherNoticeScreen.dart';
+import 'package:infixedu/screens/teacher/notice_board/NoticeBoardHomeTeacher.dart';
 import 'package:infixedu/screens/teacher/students/StudentSearch.dart';
 import 'package:infixedu/screens/zoom/virtual_class.dart';
 import 'package:infixedu/screens/zoom/virtual_meeting.dart';
@@ -1011,7 +1013,11 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: BookListScreen()));
         break;
       case 'Notice':
-        Navigator.push(context, ScaleRoute(page: NoticeScreen()));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NoticeBoardHomeTeacher(
+                    noticeBoardPrincipal, noticeBoardPrincipalIcons)));
         break;
       case 'About':
         Navigator.push(context, ScaleRoute(page: AboutScreen()));
@@ -1088,6 +1094,21 @@ class AppFunction {
         break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));
+        break;
+    }
+  }
+
+  static void getTeacherNoticeBoardDashboard(
+      BuildContext context, String title) {
+    switch (title) {
+      case 'Add Notice':
+        Navigator.push(context, ScaleRoute(page: AddTeacherNoticeScreen()));
+        break;
+      case 'My Notice':
+        Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
+        break;
+      case 'View Notice':
+        Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
         break;
     }
   }

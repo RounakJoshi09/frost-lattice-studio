@@ -700,6 +700,10 @@ class InfixApi {
     return baseApi + "school/$schoolId/add-notice/$id";
   }
 
+  static String uploadTeacherNotice(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/add-teacher-notice/$id";
+  }
+
   static String updateNotice(dynamic noticeId, dynamic schoolId) {
     return baseApi + "school/$schoolId/update-my-notice/$noticeId";
   }
@@ -718,5 +722,13 @@ class InfixApi {
 
   static String principalNotice(dynamic schoolId) {
     return baseApi + "school/$schoolId/principal-notice";
+  }
+
+  static String noticeByRoleId(dynamic schoolId, dynamic roleId) {
+    return baseApi + "school/$schoolId/notice-by-roleid/$roleId";
+  }
+
+  static String updateTeacherNotice(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/update-teacher-notice/$noticeId";
   }
 }

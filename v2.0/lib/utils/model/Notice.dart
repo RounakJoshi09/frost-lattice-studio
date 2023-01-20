@@ -6,6 +6,9 @@ class Notice {
   String publishDate;
   String createdBy;
   String createdAt;
+  String informTo;
+  String classId;
+  String sectionId;
   Notice(
       {this.createdBy,
       this.id,
@@ -13,7 +16,10 @@ class Notice {
       this.noticeMessage,
       this.noticeTitle,
       this.publishDate,
-      this.createdAt});
+      this.createdAt,
+      this.informTo,
+      this.classId,
+      this.sectionId});
 
   factory Notice.fromJson(Map<String, dynamic> json) {
     return Notice(
@@ -23,7 +29,10 @@ class Notice {
         noticeMessage: json['notice_message'],
         noticeTitle: json['notice_title'],
         publishDate: json['publish_on'],
-        createdAt: json['created_at']);
+        createdAt: json['created_at'],
+        classId: json['class_id'].toString(),
+        informTo: json['inform_to'] ?? '',
+        sectionId: json['section_id'].toString());
   }
 }
 

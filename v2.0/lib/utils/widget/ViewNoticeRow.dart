@@ -82,38 +82,6 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                                       color: Colors.lightBlue,
                                     )),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 2.0),
-                        child: InkWell(
-                          onTap: () {
-                            //  widget.changeLoader();
-                            deleteNotice(notice.id);
-                            //  widget.changeLoader();
-                          },
-                          child: Icon(
-                            Icons.delete_forever,
-                            color: Colors.red,
-                            size: 25,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 4.0, horizontal: 4.0),
-                        child: InkWell(
-                          onTap: () {
-                            Navigator.push(
-                                context,
-                                ScaleRoute(
-                                    page: UpdateNoticeScreen(notice.id)));
-                          },
-                          child: Icon(
-                            Icons.edit,
-                            color: Colors.blue,
-                            size: 25,
-                          ),
-                        ),
-                      )
                     ],
                   ),
                   Text(":-${notice.fullName}",

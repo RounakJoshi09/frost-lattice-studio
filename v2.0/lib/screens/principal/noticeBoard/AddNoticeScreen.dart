@@ -623,26 +623,4 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
       throw Exception('failed to load');
     }
   }
-
-  Future<DailyAttendanceReportModelList> getDailyAttendanceReport(
-      dynamic schoolId, String date) async {
-    print(InfixApi.getDailyAttendanceReport(schoolId, date));
-    final response = await http.get(
-        Uri.parse(InfixApi.getDailyAttendanceReport(schoolId, date)),
-        headers: Utils.setHeader(_token.toString()));
-
-    print(response.statusCode);
-    if (response.statusCode == 200) {
-      var jsonData = jsonDecode(response.body);
-      print(jsonData);
-      showLoader = false;
-      messageToaster = jsonData['message'];
-      if (messageToaster != null) {
-        Utils.showToast(messageToaster);
-      }
-      return DailyAttendanceReportModelList.fromJson(jsonData['data']);
-    } else {
-      Utils.showToast('Something Went Wrong');
-    }
-  }
 }
