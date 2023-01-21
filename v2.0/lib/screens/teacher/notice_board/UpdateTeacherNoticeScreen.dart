@@ -109,9 +109,17 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                   _selectedPublishDate = Notice.publishDate;
                   classId = Notice.classId;
                   _selectedClass = getClassName(classId, value.classes);
+                  if (_selectedClass == '') {
+                    _selectedClass = value.classes[0].className;
+                    classId = value.classes[0].classId;
+                  }
                   sectionId = Notice.sectionId;
                   _selectedSection =
                       getSectionName(sectionId, sectionValue.classes);
+                  if (_selectedSection == '') {
+                    _selectedSection = value.classes[0].sectionName;
+                    sectionId = value.classes[0].sectionId;
+                  }
                   noticeTitleController =
                       new TextEditingController(text: Notice.noticeTitle);
                   setState(() {
@@ -148,7 +156,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: CustomAppBarWidget(
-          title: 'Add Notice',
+          title: 'Update Notice',
         ),
         backgroundColor: Colors.white,
         body: FutureBuilder<Notice>(
@@ -463,12 +471,14 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                                 "notice_message": data,
                                 "class_id": classId,
                                 "section_id": sectionId,
+                                "user_id": _id
                               });
                               print(InfixApi.updateTeacherNotice(
                                   widget.noticeId, _schoolId));
-                              print(formData);
+                              print(formData.fields);
                               response = await dio.post(
-                                InfixApi.updateNotice(_id, _schoolId),
+                                InfixApi.updateTeacherNotice(
+                                    widget.noticeId, _schoolId),
                                 data: formData,
                                 options: Options(
                                   headers: {
@@ -566,7 +576,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
       }
     }
 
-    return className.toString();
+    return className ?? '';
   }
 
   String getAbsoluteDate(int date) {
@@ -686,7 +696,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
       }
     }
 
-    return sectionName;
+    return sectionName ?? '';
   }
 
   int getClassCode<T>(T t, String title) {

@@ -84,7 +84,7 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                       ),
                     ],
                   ),
-                  Text(":-${notice.fullName}",
+                  Text(notice.fullName == null ? "N/A" : ":-${notice.fullName}",
                       style: Theme.of(context).textTheme.headline4.copyWith(
                             fontSize: ScreenUtil().setSp(14),
                             fontWeight: FontWeight.w600,
