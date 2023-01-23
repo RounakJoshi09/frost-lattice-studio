@@ -731,4 +731,8 @@ class InfixApi {
   static String updateTeacherNotice(dynamic noticeId, dynamic schoolId) {
     return baseApi + "school/$schoolId/update-teacher-notice/$noticeId";
   }
+
+  static String noticeofStudent(dynamic schoolId, dynamic id) {
+    return baseApi + "school/$schoolId/student-noticeboard/$id";
+  }
 }

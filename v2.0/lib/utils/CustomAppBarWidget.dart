@@ -11,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
+import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 // Project imports:
@@ -299,7 +300,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                             ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: Color.fromARGB(255, 179, 7, 7),
+                                        backgroundColor:
+                                            Color.fromARGB(255, 179, 7, 7),
                                       ),
                                     ),
                                   ],
@@ -792,6 +794,31 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                         style: Theme.of(context).textTheme.subtitle1.copyWith(
                             fontSize: ScreenUtil().setSp(20),
                             color: Colors.black),
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: ScreenUtil().setWidth(50),
+                    height: ScreenUtil().setHeight(50),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.of(context)
+                            .push(MaterialPageRoute(builder: ((context) {
+                          return ViewNoticeScreen();
+                        })));
+                      },
+                      customBorder: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: Stack(
+                        children: [
+                          Align(
+                              alignment: Alignment.center,
+                              child: Icon(
+                                FontAwesomeIcons.solidMessage,
+                                size: ScreenUtil().setSp(30),
+                              )),
+                        ],
                       ),
                     ),
                   ),

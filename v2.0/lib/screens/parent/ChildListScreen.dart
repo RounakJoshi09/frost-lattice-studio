@@ -12,6 +12,7 @@ import 'package:http/http.dart' as http;
 // Project imports:
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
+import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/model/Child.dart';
 import 'package:infixedu/utils/widget/ChildRow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,7 +73,16 @@ class _ChildListScreenState extends State<ChildListScreen> {
         //   title: 'Child List',
         // ),
         backgroundColor: Colors.white,
-        resizeToAvoidBottomInset: true,
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            height: 60,
+            width: 60,
+            decoration: BoxDecoration(
+                shape: BoxShape.circle, color: AllColors.mainColor),
+            child: Icon(Icons.document_scanner),
+          ),
+        ),
         body: FutureBuilder<ChildList>(
           future: childs,
           builder: (context, snapshot) {

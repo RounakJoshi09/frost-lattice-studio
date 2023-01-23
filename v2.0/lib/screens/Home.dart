@@ -16,6 +16,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
+import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
 import 'package:infixedu/utils/model/ReceivedSms.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -308,6 +309,31 @@ class _HomeState extends State<Home> {
                     ),
                   ),
                   Expanded(child: Container()),
+                  Container(
+                    width: ScreenUtil().setWidth(50),
+                    height: ScreenUtil().setHeight(50),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.of(context)
+                            .push(MaterialPageRoute(builder: ((context) {
+                          return ViewNoticeScreen();
+                        })));
+                      },
+                      customBorder: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: Stack(
+                        children: [
+                          Align(
+                              alignment: Alignment.center,
+                              child: Icon(
+                                FontAwesomeIcons.solidMessage,
+                                size: ScreenUtil().setSp(30),
+                              )),
+                        ],
+                      ),
+                    ),
+                  ),
                   Container(
                     width: ScreenUtil().setWidth(50),
                     height: ScreenUtil().setHeight(50),

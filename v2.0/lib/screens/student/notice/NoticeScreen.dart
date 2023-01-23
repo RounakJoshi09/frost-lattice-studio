@@ -13,23 +13,36 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
+import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/model/Notice.dart';
+import 'package:infixedu/utils/model/ViewNotice.dart';
 import 'package:infixedu/utils/widget/NoticeRow.dart';
+import 'package:infixedu/utils/widget/ViewNoticeRow.dart';
 
-class NoticeScreen extends StatefulWidget {
+class StudentViewNoticeScreen extends StatefulWidget {
+  String id;
+  StudentViewNoticeScreen(this.id);
   @override
-  _NoticeScreenState createState() => _NoticeScreenState();
+  _StudentViewNoticeScreenState createState() =>
+      _StudentViewNoticeScreenState();
 }
 
-class _NoticeScreenState extends State<NoticeScreen> {
-  Future<NoticeList> notices;
+class _StudentViewNoticeScreenState extends State<StudentViewNoticeScreen> {
+  Future<ViewNoticeList> notices;
 
   String _token;
   String _schoolId;
+  bool showLoader = false;
   @override
-  void initState() {
+  initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
+    });
+    Utils.getStringValue('schoolId').then((value1) {
+      _schoolId = value1;
+      setState(() {
+        notices = getStudentNotices(_schoolId, widget.id);
+      });
     });
     super.initState();
   }
@@ -37,14 +50,6 @@ class _NoticeScreenState extends State<NoticeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    Utils.getStringValue('schoolId').then((value1) {
-      _schoolId = value1;
-      Utils.getStringValue('id').then((value) {
-        setState(() {
-          notices = getNotices(int.parse(value), _schoolId);
-        });
-      });
-    });
   }
 
   @override
@@ -57,59 +62,67 @@ class _NoticeScreenState extends State<NoticeScreen> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Notice'),
+        appBar: CustomAppBarWidget(title: 'Notices'),
         backgroundColor: Colors.white,
-        body: FutureBuilder<NoticeList>(
-          future: notices,
-          builder: (context, snapshot) {
-            if (snapshot.hasData) {
-              if (snapshot.data.notices.length > 0) {
-                return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: ListView.separated(
-                    itemCount: snapshot.data.notices.length,
-                    itemBuilder: (context, index) {
-                      return NoticRowLayout(
-                        notice: snapshot.data.notices[index],
-                        schoolId: _schoolId,
-                        token: _token,
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-                        child: Divider(
-                          color: Colors.deepPurple,
-                          thickness: 0.5,
-                        ),
-                      );
-                    },
-                  ),
-                );
-              } else {
-                return Utils.noDataWidget();
-              }
-            } else {
-              return Center(
-                child: CupertinoActivityIndicator(),
-              );
-            }
-          },
+        body: Stack(
+          children: [
+            Container(
+              alignment: Alignment.topCenter,
+              height: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/images/background.png'),
+                  fit: BoxFit.fitWidth,
+                ),
+              ),
+            ),
+            FutureBuilder<ViewNoticeList>(
+              future: notices,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  if (snapshot.data.notices.length > 0) {
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ListView.builder(
+                        itemCount: snapshot.data.notices.length,
+                        itemBuilder: (context, index) {
+                          return ViewNoticRowLayout(
+                            notice: snapshot.data.notices[index],
+                            schoolId: _schoolId,
+                            token: _token,
+                          );
+                        },
+                      ),
+                    );
+                  } else {
+                    return Container();
+                  }
+                } else {
+                  return Center(
+                    child: CircularProgressIndicator(
+                      strokeWidth: 5,
+                      color: AllColors.mainColor,
+                    ),
+                  );
+                }
+              },
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Future<NoticeList> getNotices(dynamic id, String schoolId) async {
-    print(InfixApi.getNoticeUrl(id, schoolId));
+  Future<ViewNoticeList> getStudentNotices(dynamic schoolId, dynamic id) async {
+    print(InfixApi.noticeofStudent(schoolId, id));
     final response = await http.get(
-        Uri.parse(InfixApi.getNoticeUrl(id, schoolId)),
+        Uri.parse(InfixApi.noticeofStudent(schoolId, id)),
         headers: Utils.setHeader(_token.toString()));
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData);
-      return NoticeList.fromJson(jsonData['data']['allNotices']);
+      return ViewNoticeList.fromJson(jsonData['data']);
     } else {
       throw Exception('Failed to load');
     }

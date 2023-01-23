@@ -688,7 +688,7 @@ class AppFunction {
             )));
         break;
       case 'Notice':
-        Navigator.push(context, ScaleRoute(page: NoticeScreen()));
+        Navigator.push(context, ScaleRoute(page: StudentViewNoticeScreen(id)));
         break;
       case 'Timeline':
         Navigator.push(context, ScaleRoute(page: TimelineScreen(id: id)));

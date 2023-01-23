@@ -23,14 +23,12 @@ class ViewNoticRowLayout extends StatefulWidget {
   ViewNotice notice;
   String token;
   String schoolId;
-  Function refresh;
-  Function refreshNotice;
-  ViewNoticRowLayout(
-      {this.notice,
-      this.token,
-      this.schoolId,
-      this.refresh,
-      this.refreshNotice});
+
+  ViewNoticRowLayout({
+    this.notice,
+    this.token,
+    this.schoolId,
+  });
 
   @override
   _ViewNoticRowLayoutState createState() => _ViewNoticRowLayoutState(notice);
@@ -48,7 +46,7 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
     // TODO: implement initState
 
     noticeDate = notice.noticeDate.split('-');
-    noticeTime = new DateFormat("yyyy-MM-dd hh:mm:ss").parse(notice.createdAt);
+    noticeTime = DateTime.parse(notice.createdAt);
     time = DateFormat('hh:mm a').format(noticeTime);
     super.initState();
   }
@@ -125,22 +123,6 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                 ],
               )),
         ));
-  }
-
-  void deleteNotice(String noticeId) async {
-    print(InfixApi.deleteNotice(noticeId, widget.schoolId));
-    final response = await http.get(
-        Uri.parse(InfixApi.deleteNotice(noticeId, widget.schoolId)),
-        headers: Utils.setHeader(widget.token.toString()));
-    print(response.statusCode);
-    if (response.statusCode == 200) {
-      var jsonData = jsonDecode(response.body);
-      widget.refresh(noticeId);
-      print(jsonData);
-      Utils.showToast(jsonData['message']);
-    } else {
-      Utils.showToast('Something Went Wrong');
-    }
   }
 
   String getProperDate(int date) {

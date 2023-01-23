@@ -21,6 +21,8 @@ import 'package:infixedu/utils/widget/ViewNoticeRow.dart';
 
 class ViewNoticeScreen extends StatefulWidget {
   @override
+  String roleId;
+  ViewNoticeScreen({this.roleId});
   _ViewNoticeScreenState createState() => _ViewNoticeScreenState();
 }
 
@@ -38,12 +40,18 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
     });
     Utils.getStringValue('schoolId').then((value1) {
       _schoolId = value1;
-      Utils.getStringValue('rule').then((value) {
-        setState(() {
-          _role_id = value;
-          notices = getNotices(_schoolId, _role_id);
+      if (widget.roleId == null) {
+        Utils.getStringValue('rule').then((value) {
+          setState(() {
+            _role_id = value;
+            notices = getNotices(_schoolId, _role_id);
+          });
         });
-      });
+      } else {
+        setState(() {
+          _role_id = widget.roleId;
+        });
+      }
     });
     super.initState();
   }
@@ -112,8 +120,6 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
                               notice: snapshot.data.notices[index],
                               schoolId: _schoolId,
                               token: _token,
-                              refresh: refresh,
-                              refreshNotice: initState,
                             );
                           },
                         ),

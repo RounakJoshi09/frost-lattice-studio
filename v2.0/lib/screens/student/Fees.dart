@@ -41,7 +41,7 @@ class _FeeScreenState extends State<FeeScreen> {
   _FeeScreenState(_token, schoolId);
   @override
   void initState() {
-    print("Init State");
+    // print("Init State");
     Utils.getStringValue('academicId').then((value) {
       acadId = int.parse(value);
       currentAcadId = acadId;
@@ -76,8 +76,8 @@ class _FeeScreenState extends State<FeeScreen> {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
     ));
-    print("SchoolIdxxx");
-    print(_schoolId);
+    // print("SchoolIdxxx");
+    // print(_schoolId);
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -520,7 +520,7 @@ class _FeeScreenState extends State<FeeScreen> {
                     if (snapId.hasData) {
                       return Container(
                         child: StreamBuilder<List<FeeElement>>(
-                            stream: Stream.periodic(Duration(seconds: 5))
+                            stream: Stream.periodic(Duration(seconds: 300))
                                 .asyncMap((i) => FeeService(
                                         int.parse(widget.id != null
                                             ? widget.id
@@ -597,11 +597,11 @@ class _FeeScreenState extends State<FeeScreen> {
         onChanged: (value) {
           setState(() {
             // leaveType = value;
-            print(value);
+            //     print(value);
             acadValue = value;
             acadId = getAcadId(acad, value);
             //acadId = int.parse(value);
-            debugPrint('User select $acadId');
+            //       debugPrint('User select $acadId');
           });
         },
         value: acadValue,
