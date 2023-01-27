@@ -73,16 +73,7 @@ class _ChildListScreenState extends State<ChildListScreen> {
         //   title: 'Child List',
         // ),
         backgroundColor: Colors.white,
-        floatingActionButton: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            height: 60,
-            width: 60,
-            decoration: BoxDecoration(
-                shape: BoxShape.circle, color: AllColors.mainColor),
-            child: Icon(Icons.document_scanner),
-          ),
-        ),
+
         body: FutureBuilder<ChildList>(
           future: childs,
           builder: (context, snapshot) {

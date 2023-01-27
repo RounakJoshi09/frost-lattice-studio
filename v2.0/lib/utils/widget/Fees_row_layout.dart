@@ -357,40 +357,40 @@ class FeesRow extends StatelessWidget {
                           ],
                         ),
                       ),
-                      fee.balance > 0
-                          ? GestureDetector(
-                              onTap: () {
-                                Navigator.push(
-                                        context,
-                                        ScaleRoute(
-                                            page: OnlinePayment(fee, id)))
-                                    .then((result) {
-                                  Navigator.of(context).pop();
-                                });
-                              },
-                              child: Container(
-                                margin: EdgeInsets.only(top: 16.0, right: 16.0),
-                                decoration: BoxDecoration(
-                                  color: Colors.blueAccent,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                alignment: Alignment.bottomRight,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: Center(
-                                      child: Text(
-                                    'Payment',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline6
-                                        .copyWith(
-                                            color: Colors.white,
-                                            fontSize: 16.0),
-                                  )),
-                                ),
-                              ),
-                            )
-                          : Text(''),
+                      // fee.balance > 0
+                      //     ? GestureDetector(
+                      //         onTap: () {
+                      //           Navigator.push(
+                      //                   context,
+                      //                   ScaleRoute(
+                      //                       page: OnlinePayment(fee, id)))
+                      //               .then((result) {
+                      //             Navigator.of(context).pop();
+                      //           });
+                      //         },
+                      //         child: Container(
+                      //           margin: EdgeInsets.only(top: 16.0, right: 16.0),
+                      //           decoration: BoxDecoration(
+                      //             color: Colors.blueAccent,
+                      //             borderRadius: BorderRadius.circular(10),
+                      //           ),
+                      //           alignment: Alignment.bottomRight,
+                      //           child: Padding(
+                      //             padding: const EdgeInsets.all(16.0),
+                      //             child: Center(
+                      //                 child: Text(
+                      //               'Payment',
+                      //               style: Theme.of(context)
+                      //                   .textTheme
+                      //                   .headline6
+                      //                   .copyWith(
+                      //                       color: Colors.white,
+                      //                       fontSize: 16.0),
+                      //             )),
+                      //           ),
+                      //         ),
+                      //       )
+                      //     : Text(''),
                     ],
                   ),
                 ),

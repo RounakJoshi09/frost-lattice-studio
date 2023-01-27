@@ -29,6 +29,7 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
   String _schoolId;
   String _id;
   bool showLoader = false;
+  String role_id;
   @override
   initState() {
     Utils.getStringValue('token').then((value) {
@@ -37,9 +38,14 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
     Utils.getStringValue('schoolId').then((value1) {
       _schoolId = value1;
       Utils.getStringValue('id').then((value) {
-        setState(() {
-          _id = value;
-          notices = getNotices(int.parse(value), _schoolId);
+        Utils.getStringValue('rule').then((role) {
+          setState(() {
+            _id = value;
+            notices = getNotices(int.parse(value), _schoolId);
+            role_id = role;
+            print('Role Id');
+            print(role);
+          });
         });
       });
     });
@@ -112,7 +118,8 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
                               token: _token,
                               refresh: refresh,
                               refreshNotice: initState,
-                              noticeFrom: 'teacher',
+                              noticeFrom:
+                                  role_id == '9' ? 'principal' : 'teacher',
                             );
                           },
                         ),

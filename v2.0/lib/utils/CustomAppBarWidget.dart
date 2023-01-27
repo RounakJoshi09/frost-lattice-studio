@@ -12,6 +12,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
+import 'package:infixedu/screens/student/notice/NoticeScreen.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 // Project imports:
@@ -802,10 +803,15 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                     height: ScreenUtil().setHeight(50),
                     child: InkWell(
                       onTap: () {
-                        Navigator.of(context)
-                            .push(MaterialPageRoute(builder: ((context) {
-                          return ViewNoticeScreen();
-                        })));
+                        _rule != '2'
+                            ? Navigator.of(context)
+                                .push(MaterialPageRoute(builder: ((context) {
+                                return ViewNoticeScreen();
+                              })))
+                            : Navigator.of(context)
+                                .push(MaterialPageRoute(builder: ((context) {
+                                return StudentViewNoticeScreen(_id);
+                              })));
                       },
                       customBorder: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(50),

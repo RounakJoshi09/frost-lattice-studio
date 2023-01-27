@@ -735,4 +735,8 @@ class InfixApi {
   static String noticeofStudent(dynamic schoolId, dynamic id) {
     return baseApi + "school/$schoolId/student-noticeboard/$id";
   }
+
+  static String uploadImage() {
+    return baseApi + "upload-notice-image";
+  }
 }

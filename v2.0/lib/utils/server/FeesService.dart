@@ -164,7 +164,6 @@ class FeeService {
       } else {
         Utils.showToast('try again later');
       }
-
       return previousDueMap;
     } catch (e) {
       print(e);
