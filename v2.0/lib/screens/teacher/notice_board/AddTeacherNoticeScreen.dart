@@ -459,7 +459,7 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                     }
                   },
                   child: Text(
-                    'Insert network image',
+                    'Add Image',
                     style: TextStyle(color: Colors.white),
                   ),
                 ),

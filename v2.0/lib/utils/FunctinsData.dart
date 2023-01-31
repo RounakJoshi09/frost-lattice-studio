@@ -29,6 +29,7 @@ import 'package:infixedu/screens/principal/noticeBoard/NoticeBoardHomePrincipal.
 import 'package:infixedu/screens/principal/noticeBoard/MyNoticeScreen.dart';
 import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
+import 'package:infixedu/screens/principal/studentAttendanceReport/StudentAttendanceReport.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryScreen.dart';
@@ -1133,8 +1134,8 @@ class AppFunction {
 
   static void getAttendanceReportDashboard(BuildContext context, String title) {
     switch (title) {
-      case 'Student':
-        Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
+      case 'Class':
+        Navigator.push(context, ScaleRoute(page: StudentAttendanceReport()));
         break;
       case 'Staff':
         Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));

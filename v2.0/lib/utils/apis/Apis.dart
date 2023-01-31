@@ -739,4 +739,18 @@ class InfixApi {
   static String uploadImage() {
     return baseApi + "upload-notice-image";
   }
+
+  static String getClasses(dynamic schoolId, String className) {
+    return baseApi + "school/$schoolId/class";
+  }
+
+  static String getClassDetailsReport(
+      String attendancedate, dynamic schoolId, dynamic classId) {
+    if (classId == "All Classes") {
+      return baseApi +
+          "school/$schoolId/student-attendance-report?attendance_date=$attendancedate";
+    }
+    return baseApi +
+        "school/$schoolId/student-attendance-report?attendance_date=$attendancedate/class=$classId";
+  }
 }
