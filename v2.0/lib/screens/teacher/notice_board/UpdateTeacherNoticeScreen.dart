@@ -12,6 +12,7 @@ import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:html_editor_enhanced/html_editor.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -457,6 +458,68 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.secondary),
+                          onPressed: () async {
+                            ImagePicker imagePicker = ImagePicker();
+                            PickedFile compressedImage =
+                                await imagePicker.getImage(
+                              source: ImageSource.gallery,
+                              imageQuality: 50,
+                            );
+
+                            String serverImageUrl;
+                            Response response;
+                            response = await dio.post(
+                              InfixApi.uploadImage(),
+                              data: FormData.fromMap({
+                                "image": await MultipartFile.fromFile(
+                                    compressedImage.path),
+                              }),
+                              options: Options(
+                                headers: {
+                                  "Accept": "application/json",
+                                  "Authorization": _token.toString(),
+                                },
+                              ),
+                              onSendProgress: (received, total) {
+                                if (total != -1) {
+                                  print((received / total * 100)
+                                          .toStringAsFixed(0) +
+                                      '%');
+                                }
+                              },
+                            ).catchError((e) {
+                              print(response.statusCode);
+                              final errorMessage =
+                                  DioExceptions.fromDioError(e).toString();
+                              print(errorMessage);
+                              Utils.showToast(errorMessage);
+                            });
+                            print(response.statusCode);
+                            if (response.statusCode == 200) {
+                              print(response.data);
+                              Map<String, dynamic> data =
+                                  new Map<String, dynamic>.from(response.data);
+                              serverImageUrl = data['data'];
+                              print(serverImageUrl);
+                              controller.insertNetworkImage(
+                                  InfixApi.root + serverImageUrl,
+                                  filename: 'Notice Image');
+                            } else {
+                              Utils.showToast('Something Went Wrong');
+                            }
+                          },
+                          child: Text(
+                            'Add Image',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
                         child: ElevatedButton(
                             onPressed: () async {
                               String data = await controller.getText();
@@ -515,7 +578,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                               //debugPrint(data, wrapWidth: 1024);
                             },
                             child: Text(
-                              'Add Notice',
+                              'Update Notice',
                               style: Theme.of(context)
                                   .textTheme
                                   .headline4

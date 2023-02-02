@@ -65,7 +65,7 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
               final uniqueClass = Set();
               value.classat
                   .retainWhere((element) => uniqueClass.add(element.Id));
-              className = value.classat[0].Id;
+              className = value.classat[0].Id.toString();
             });
           });
         });

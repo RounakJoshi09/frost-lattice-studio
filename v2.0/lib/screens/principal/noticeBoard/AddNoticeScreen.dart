@@ -52,11 +52,12 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
   DateTime date = DateTime.now();
   String _selectedNoticeDate;
   String _selectedPublishDate;
-  bool allClasses = true;
+  bool allClasses = false;
   List<String> messageToType = ['Student', 'Other Staff'];
   Role role = new Role();
   String _messageToType = 'Student';
   Set<String> checkedRole = new Set();
+  Set<int> checkedClassId = new Set();
   HtmlEditorController controller = HtmlEditorController();
   FileUpload _imageFile;
   @override
@@ -323,64 +324,13 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               ),
               getMessageToDropDown(messageToType),
               _messageToType == 'Other Staff'
-                  ? Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(
-                        height: 200,
-                        child: GridView.builder(
-                          physics: NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  mainAxisSpacing: 0,
-                                  mainAxisExtent: 50),
-                          itemCount: Role.rolesList.length,
-                          itemBuilder: (context, index) {
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  Role.rolesList[index].name,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headline4
-                                      .copyWith(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w400,
-                                        color: Colors.black,
-                                      ),
-                                ),
-                                Checkbox(
-                                  value: checkedRole
-                                      .contains(Role.rolesList[index].id),
-                                  onChanged: (bool value) {
-                                    // checkedRole.forEach((value) {
-                                    //   print(value);
-                                    // });
-                                    setState(() {
-                                      if (checkedRole.contains(
-                                              Role.rolesList[index].id) ==
-                                          false) {
-                                        checkedRole
-                                            .add(Role.rolesList[index].id);
-                                      } else {
-                                        checkedRole
-                                            .remove(Role.rolesList[index].id);
-                                      }
-                                    });
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                    )
+                  ? otherStaffOptions()
                   : FutureBuilder<AllClassesList>(
                       future: allClassList,
                       builder: (context, snapshot) {
                         if (snapshot.hasData) {
-                          return getClassDropdown(snapshot.data.allClasses);
+                          //return getClassDropdown(snapshot.data.allClasses);
+                          return allClassesOption(snapshot.data.allClasses);
                         } else {
                           return Center(child: CupertinoActivityIndicator());
                         }
@@ -392,16 +342,11 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                   margin: MediaQuery.of(context).viewInsets,
                   child: HtmlEditor(
                     callbacks: Callbacks(
-                        onInit: () {},
-                        onImageUpload: (FileUpload file) => {
-                              print('File'),
-                              print('Hello'),
-                              print(_imageFile.name)
-                            }),
+                        onInit: () {}, onImageUpload: (FileUpload file) => {}),
                     controller: controller, //required
                     htmlEditorOptions: HtmlEditorOptions(
                       mobileLongPressDuration: Duration(milliseconds: 200),
-                      autoAdjustHeight: true,
+                      autoAdjustHeight: false,
                       adjustHeightForKeyboard: false,
                       hint: "Type you Text here",
                     ),
@@ -486,7 +431,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                     }
                   },
                   child: Text(
-                    'Insert network image',
+                    'Insert Image',
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
@@ -494,61 +439,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: ElevatedButton(
-                    onPressed: () async {
-                      String data = await controller.getText();
-                      print(data);
-                      FormData formData;
-                      Response response;
-                      String roleIds = '';
-                      checkedRole.forEach((element) {
-                        roleIds += element.toString() + ',';
-                      });
-                      formData = FormData.fromMap({
-                        "notice_title": noticeTitleController.text.toString(),
-                        "notice_date": _selectedNoticeDate,
-                        "publish_date": _selectedPublishDate,
-                        "message_to": _messageToType == 'Student' ? 1 : 0,
-                        "role_id": roleIds,
-                        "all_classes": _selectedClass == 'All Classes' ? 1 : 0,
-                        "notice_message": data,
-                        "class_id": _selectedClassId,
-                        "section_id": '',
-                      });
-                      print(InfixApi.uploadNotice(_id, _schoolId));
-                      print(formData);
-                      response = await dio.post(
-                        InfixApi.uploadNotice(_id, _schoolId),
-                        data: formData,
-                        options: Options(
-                          headers: {
-                            "Accept": "application/json",
-                            "Authorization": _token.toString(),
-                          },
-                        ),
-                        onSendProgress: (received, total) {
-                          if (total != -1) {
-                            print((received / total * 100).toStringAsFixed(0) +
-                                '%');
-                          }
-                        },
-                      ).catchError((e) {
-                        final errorMessage =
-                            DioExceptions.fromDioError(e).toString();
-                        print(errorMessage);
-                        Utils.showToast(errorMessage);
-                        Navigator.of(context).pop();
-                      });
-                      print(response.statusCode);
-                      if (response.statusCode == 200) {
-                        print(response.data);
-                        Utils.showToast('Notice added Successful');
-                        Navigator.pop(context);
-                      } else {
-                        Utils.showToast('Something Went Wrong');
-                      }
-                      //controller.toggleCodeView();
-                      //debugPrint(data, wrapWidth: 1024);
-                    },
+                    onPressed: sendNotice,
                     child: Text(
                       'Add Notice',
                       style: Theme.of(context).textTheme.headline4.copyWith(
@@ -562,6 +453,69 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
         ),
       ),
     );
+  }
+
+  sendNotice() async {
+    if (noticeTitleController.text.isEmpty == true) {
+      Utils.showToast('Please Add Notice Title');
+      return;
+    }
+    String data = await controller.getText();
+    print(data);
+    FormData formData;
+    Response response;
+    String roleIds = '';
+    String classIds = ',';
+    checkedRole.forEach((element) {
+      roleIds += element.toString() + ',';
+    });
+    checkedClassId.forEach((element) {
+      classIds += element.toString() + ',';
+    });
+
+    formData = FormData.fromMap({
+      "notice_title": noticeTitleController.text.toString(),
+      "notice_date": _selectedNoticeDate,
+      "publish_date": _selectedPublishDate,
+      "message_to": _messageToType == 'Student' ? 1 : 0,
+      "role_id": roleIds,
+      "all_classes": allClasses == true ? 1 : 0,
+      "notice_message": data,
+      "class_id": classIds,
+      "section_id": '',
+    });
+    print(InfixApi.uploadNotice(_id, _schoolId));
+    print(formData);
+    response = await dio.post(
+      InfixApi.uploadNotice(_id, _schoolId),
+      data: formData,
+      options: Options(
+        headers: {
+          "Accept": "application/json",
+          "Authorization": _token.toString(),
+        },
+      ),
+      onSendProgress: (received, total) {
+        if (total != -1) {
+          print((received / total * 100).toStringAsFixed(0) + '%');
+        }
+      },
+    ).catchError((e) {
+      final errorMessage = DioExceptions.fromDioError(e).toString();
+      print(errorMessage);
+      Utils.showToast(errorMessage);
+      Navigator.of(context).pop();
+    });
+    print(response.statusCode);
+    if (response.statusCode == 200) {
+      print(response.data);
+      Utils.showToast('Notice added Successful');
+      Navigator.pop(context);
+    } else {
+      Utils.showToast('Something Went Wrong');
+    }
+    //controller.toggleCodeView();
+    //debugPrint(data, wrapWidth: 1024);
   }
 
   Widget getClassDropdown(List<AllClasses> classes) {
@@ -623,6 +577,141 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
     }
 
     return id.toString();
+  }
+
+  Widget otherStaffOptions() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        height: 200,
+        child: GridView.builder(
+          physics: NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2, mainAxisSpacing: 0, mainAxisExtent: 50),
+          itemCount: Role.rolesList.length,
+          itemBuilder: (context, index) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  Role.rolesList[index].name,
+                  style: Theme.of(context).textTheme.headline4.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
+                ),
+                Checkbox(
+                  value: checkedRole.contains(Role.rolesList[index].id),
+                  onChanged: (bool value) {
+                    // checkedRole.forEach((value) {
+                    //   print(value);
+                    // });
+                    setState(() {
+                      if (checkedRole.contains(Role.rolesList[index].id) ==
+                          false) {
+                        checkedRole.add(Role.rolesList[index].id);
+                      } else {
+                        checkedRole.remove(Role.rolesList[index].id);
+                      }
+                    });
+                  },
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget allClassesOption(List<AllClasses> classes) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  'All Classes',
+                  style: Theme.of(context).textTheme.headline4.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
+                ),
+              ),
+              Expanded(
+                child: Checkbox(
+                  value: allClasses,
+                  onChanged: (bool value) {
+                    setState(() {
+                      allClasses = !allClasses;
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+          allClasses == false
+              ? Container(
+                  height: classes.length / 3 * 60,
+                  child: GridView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        mainAxisSpacing: 0,
+                        mainAxisExtent: 50),
+                    itemCount: classes.length,
+                    itemBuilder: (context, index) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              classes[index].className,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headline4
+                                  .copyWith(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.black,
+                                  ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Checkbox(
+                              value: checkedClassId
+                                  .contains(classes[index].classId),
+                              onChanged: (bool value) {
+                                // checkedRole.forEach((value) {
+                                //   print(value);
+                                // });
+                                setState(() {
+                                  if (checkedClassId
+                                          .contains(classes[index].classId) ==
+                                      false) {
+                                    checkedClassId.add(classes[index].classId);
+                                  } else {
+                                    checkedClassId
+                                        .remove(classes[index].classId);
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                )
+              : Container(),
+        ],
+      ),
+    );
   }
 
   Widget getMessageToDropDown(List<String> messageToType) {

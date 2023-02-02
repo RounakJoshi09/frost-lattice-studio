@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:html_editor_enhanced/html_editor.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 
 // Project imports:
@@ -62,6 +63,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
   HtmlEditorController controller = HtmlEditorController();
   Future<Notice> notice;
   FileUpload _imageFile;
+  Set<int> checkedClassId = new Set();
   bool loadPage = false;
   @override
   void initState() {
@@ -87,6 +89,11 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                     new TextEditingController(text: value.noticeTitle);
 
                 if (value.classId != 'null') {
+                  var classIdList = value.classId.split(',');
+                  classIdList.forEach((element) {
+                    if (element.isEmpty == false && element != null)
+                      checkedClassId.add(int.parse(element));
+                  });
                   setState(() {
                     _selectedClassId = value.classId;
                     _selectedClass =
@@ -425,7 +432,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                               future: allClassList,
                               builder: (context, snapshot) {
                                 if (snapshot.hasData) {
-                                  return getClassDropdown(
+                                  return allClassesOption(
                                       snapshot.data.allClasses);
                                 } else {
                                   return Center(
@@ -478,6 +485,68 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.secondary),
+                          onPressed: () async {
+                            ImagePicker imagePicker = ImagePicker();
+                            PickedFile compressedImage =
+                                await imagePicker.getImage(
+                              source: ImageSource.gallery,
+                              imageQuality: 50,
+                            );
+
+                            String serverImageUrl;
+                            Response response;
+                            response = await dio.post(
+                              InfixApi.uploadImage(),
+                              data: FormData.fromMap({
+                                "image": await MultipartFile.fromFile(
+                                    compressedImage.path),
+                              }),
+                              options: Options(
+                                headers: {
+                                  "Accept": "application/json",
+                                  "Authorization": _token.toString(),
+                                },
+                              ),
+                              onSendProgress: (received, total) {
+                                if (total != -1) {
+                                  print((received / total * 100)
+                                          .toStringAsFixed(0) +
+                                      '%');
+                                }
+                              },
+                            ).catchError((e) {
+                              print(response.statusCode);
+                              final errorMessage =
+                                  DioExceptions.fromDioError(e).toString();
+                              print(errorMessage);
+                              Utils.showToast(errorMessage);
+                            });
+                            print(response.statusCode);
+                            if (response.statusCode == 200) {
+                              print(response.data);
+                              Map<String, dynamic> data =
+                                  new Map<String, dynamic>.from(response.data);
+                              serverImageUrl = data['data'];
+                              print(serverImageUrl);
+                              controller.insertNetworkImage(
+                                  InfixApi.root + serverImageUrl,
+                                  filename: 'Notice Image');
+                            } else {
+                              Utils.showToast('Something Went Wrong');
+                            }
+                          },
+                          child: Text(
+                            'Insert network image',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
                         child: ElevatedButton(
                             onPressed: () async {
                               String data = await controller.getText();
@@ -487,6 +556,10 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                               checkedRole.forEach((element) {
                                 roleIds += element.toString() + ',';
                               });
+                              String classIds = ',';
+                              checkedClassId.forEach((element) {
+                                classIds += element.toString() + ',';
+                              });
                               formData = FormData.fromMap({
                                 "notice_title":
                                     noticeTitleController.text.toString(),
@@ -495,10 +568,9 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                                 "message_to":
                                     _messageToType == 'Student' ? 1 : 0,
                                 "role_id": roleIds,
-                                "all_classes":
-                                    _selectedClass == 'All Classes' ? 1 : 0,
+                                "all_classes": allClasses == true ? 1 : 0,
                                 "notice_message": data,
-                                "class_id": _selectedClassId,
+                                "class_id": classIds,
                                 "section_id": '',
                                 "user_id": _id
                               });
@@ -568,6 +640,95 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                 }
               }),
         ),
+      ),
+    );
+  }
+
+  Widget allClassesOption(List<AllClasses> classes) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  'All Classes',
+                  style: Theme.of(context).textTheme.headline4.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
+                ),
+              ),
+              Expanded(
+                child: Checkbox(
+                  value: allClasses,
+                  onChanged: (bool value) {
+                    setState(() {
+                      allClasses = !allClasses;
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+          allClasses == false
+              ? Container(
+                  height: classes.length / 3 * 60,
+                  child: GridView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        mainAxisSpacing: 0,
+                        mainAxisExtent: 50),
+                    itemCount: classes.length,
+                    itemBuilder: (context, index) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              classes[index].className,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headline4
+                                  .copyWith(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.black,
+                                  ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Checkbox(
+                              value: checkedClassId
+                                  .contains(classes[index].classId),
+                              onChanged: (bool value) {
+                                // checkedRole.forEach((value) {
+                                //   print(value);
+                                // });
+                                setState(() {
+                                  if (checkedClassId
+                                          .contains(classes[index].classId) ==
+                                      false) {
+                                    checkedClassId.add(classes[index].classId);
+                                  } else {
+                                    checkedClassId
+                                        .remove(classes[index].classId);
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                )
+              : Container(),
+        ],
       ),
     );
   }

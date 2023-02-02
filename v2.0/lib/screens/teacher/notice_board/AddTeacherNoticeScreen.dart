@@ -468,6 +468,10 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                 padding: const EdgeInsets.all(8.0),
                 child: ElevatedButton(
                     onPressed: () async {
+                      if (noticeTitleController.text.isEmpty == true) {
+                        Utils.showToast('Please Add Notice Title');
+                        return;
+                      }
                       String data = await controller.getText();
                       FormData formData;
                       Response response;
