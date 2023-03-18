@@ -1,6 +1,6 @@
 class InfixApi {
-  static String root = "http://192.168.29.50:8000" + '/';
-  // static String root = "https://eduwhiz.in" + '/';
+  // static String root = "http://192.168.29.50:8000" + '/';
+  static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -529,6 +529,15 @@ class InfixApi {
 
   static String getNoticeCount(dynamic id, dynamic schoolId) {
     return baseApi + "school/$schoolId/read-notice-count/$id";
+  }
+
+  static String readNotice(
+    dynamic userId,
+    dynamic noticeId,
+    dynamic schoolId,
+  ) {
+    return baseApi +
+        "school/$schoolId/read-notice?user_id=$userId&notice_id=$noticeId";
   }
 
   static String changePassword(String currentPassword, String newPassword,

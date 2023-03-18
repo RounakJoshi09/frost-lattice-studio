@@ -309,6 +309,9 @@ class _HomeState extends State<Home> {
                       fit: BoxFit.fitWidth,
                     ),
                   ),
+                  Expanded(
+                    child: Container(),
+                  ),
                   Container(
                     width: ScreenUtil().setWidth(50),
                     height: ScreenUtil().setHeight(50),

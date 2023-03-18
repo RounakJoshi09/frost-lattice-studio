@@ -39,12 +39,18 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
 
   _ViewNoticRowLayoutState(this.notice);
   List<String> noticeDate;
+  String userId;
+
+  getUserId() async {
+    userId = await Utils.getStringValue('id');
+  }
+
   DateTime noticeTime;
   String time;
   @override
   void initState() {
     // TODO: implement initState
-
+    getUserId();
     noticeDate = notice.noticeDate.split('-');
     noticeTime = DateTime.parse(notice.createdAt);
     time = DateFormat('hh:mm a').format(noticeTime);
@@ -119,10 +125,46 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                         notice.noticeMessage,
                       ),
                     ),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      String res = await markAsRead();
+                      Utils.showToast(res);
+                    },
+                    child: Text(
+                      "Mark as Readed",
+                      style: TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.w700),
+                    ),
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all<Color>(
+                          Color.fromARGB(255, 255, 190, 0)),
+                    ),
                   )
                 ],
               )),
         ));
+  }
+
+  Future<dynamic> markAsRead() async {
+    try {
+      var response = await http.get(
+          Uri.parse(InfixApi.readNotice(userId, notice.id, widget.schoolId)),
+          headers: Utils.setHeader(widget.token.toString()));
+      print(InfixApi.readNotice(userId, notice.id, widget.schoolId));
+
+      if (response.statusCode == 200) {
+        print(response.body);
+        var data = jsonDecode(response.body);
+        return data['message'];
+      } else {
+        print('Error retrieving from api');
+        return "Something Went Wrong";
+      }
+    } catch (e) {
+      print(e);
+      return "Something Went Wrong";
+    }
   }
 
   String getProperDate(int date) {
