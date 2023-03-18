@@ -391,6 +391,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
 
                     String serverImageUrl;
                     Response response;
+                    print(InfixApi.uploadImage());
                     response = await dio.post(
                       InfixApi.uploadImage(),
                       data: FormData.fromMap({

@@ -98,45 +98,40 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
                 ),
               ),
             ),
-            RefreshIndicator(
-              color: AllColors.mainColor,
-              backgroundColor: Colors.white,
-              onRefresh: _onRefresh,
-              child: FutureBuilder<NoticeList>(
-                future: notices,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    if (snapshot.data.notices.length > 0) {
-                      return Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: ListView.builder(
-                          itemCount: snapshot.data.notices.length,
-                          itemBuilder: (context, index) {
-                            return NoticRowLayout(
-                              notice: snapshot.data.notices[index],
-                              schoolId: _schoolId,
-                              token: _token,
-                              refresh: refresh,
-                              refreshNotice: initState,
-                              noticeFrom:
-                                  role_id == '9' ? 'principal' : 'teacher',
-                            );
-                          },
-                        ),
-                      );
-                    } else {
-                      return Container();
-                    }
-                  } else {
-                    return Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 5,
-                        color: AllColors.mainColor,
+            FutureBuilder<NoticeList>(
+              future: notices,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  if (snapshot.data.notices.length > 0) {
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ListView.builder(
+                        itemCount: snapshot.data.notices.length,
+                        itemBuilder: (context, index) {
+                          return NoticRowLayout(
+                            notice: snapshot.data.notices[index],
+                            schoolId: _schoolId,
+                            token: _token,
+                            refresh: refresh,
+                            refreshNotice: initState,
+                            noticeFrom:
+                                role_id == '9' ? 'principal' : 'teacher',
+                          );
+                        },
                       ),
                     );
+                  } else {
+                    return Container();
                   }
-                },
-              ),
+                } else {
+                  return Center(
+                    child: CircularProgressIndicator(
+                      strokeWidth: 5,
+                      color: AllColors.mainColor,
+                    ),
+                  );
+                }
+              },
             ),
             showLoader == true
                 ? Center(

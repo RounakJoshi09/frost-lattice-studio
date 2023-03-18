@@ -527,6 +527,10 @@ class InfixApi {
     return baseApi + "viewAllNotification/$userID";
   }
 
+  static String getNoticeCount(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/read-notice-count/$id";
+  }
+
   static String changePassword(String currentPassword, String newPassword,
       String confirmPassword, String userID) {
     return baseApi +

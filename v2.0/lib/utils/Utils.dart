@@ -99,6 +99,11 @@ class Utils {
         ],
       ));
 
+  static BoxDecoration gradientBtnDisable = BoxDecoration(
+    borderRadius: BorderRadius.circular(25.0),
+    color: Colors.grey,
+  );
+
   static Text checkTextValue(text, value) {
     return Text(
       "$text:: " + value.toString(),

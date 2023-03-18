@@ -102,41 +102,36 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
                 ),
               ),
             ),
-            RefreshIndicator(
-              color: AllColors.mainColor,
-              backgroundColor: Colors.white,
-              onRefresh: _onRefresh,
-              child: FutureBuilder<ViewNoticeList>(
-                future: notices,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    if (snapshot.data.notices.length > 0) {
-                      return Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: ListView.builder(
-                          itemCount: snapshot.data.notices.length,
-                          itemBuilder: (context, index) {
-                            return ViewNoticRowLayout(
-                              notice: snapshot.data.notices[index],
-                              schoolId: _schoolId,
-                              token: _token,
-                            );
-                          },
-                        ),
-                      );
-                    } else {
-                      return Container();
-                    }
-                  } else {
-                    return Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 5,
-                        color: AllColors.mainColor,
+            FutureBuilder<ViewNoticeList>(
+              future: notices,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  if (snapshot.data.notices.length > 0) {
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ListView.builder(
+                        itemCount: snapshot.data.notices.length,
+                        itemBuilder: (context, index) {
+                          return ViewNoticRowLayout(
+                            notice: snapshot.data.notices[index],
+                            schoolId: _schoolId,
+                            token: _token,
+                          );
+                        },
                       ),
                     );
+                  } else {
+                    return Container();
                   }
-                },
-              ),
+                } else {
+                  return Center(
+                    child: CircularProgressIndicator(
+                      strokeWidth: 5,
+                      color: AllColors.mainColor,
+                    ),
+                  );
+                }
+              },
             ),
             showLoader == true
                 ? Center(

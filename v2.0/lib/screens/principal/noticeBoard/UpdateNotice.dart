@@ -55,7 +55,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
   DateTime date = DateTime.now();
   String _selectedNoticeDate;
   String _selectedPublishDate;
-  bool allClasses = true;
+  bool allClasses = false;
   List<String> messageToType = ['Student', 'Other Staff'];
   Role role = new Role();
   String _messageToType = 'Student';
@@ -88,7 +88,8 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                 noticeTitleController =
                     new TextEditingController(text: value.noticeTitle);
 
-                if (value.classId != 'null') {
+                if (value.classId != null && value.classId.isEmpty == false) {
+                  print('Here');
                   var classIdList = value.classId.split(',');
                   classIdList.forEach((element) {
                     if (element.isEmpty == false && element != null)

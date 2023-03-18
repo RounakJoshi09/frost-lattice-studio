@@ -30,7 +30,7 @@ class Notice {
         noticeTitle: json['notice_title'],
         publishDate: json['publish_on'],
         createdAt: json['created_at'],
-        classId: json['class_id'].toString(),
+        classId: json['class_id'],
         informTo: json['inform_to'] ?? '',
         sectionId: json['section_id'].toString());
   }

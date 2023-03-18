@@ -340,7 +340,9 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.5,
                     height: 50.0,
-                    decoration: Utils.gradientBtnDecoration,
+                    decoration: isResponse == true
+                        ? Utils.gradientBtnDisable
+                        : Utils.gradientBtnDecoration,
                     child: Text(
                       "Save",
                       style: Theme.of(context).textTheme.headline4.copyWith(
@@ -355,7 +357,10 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
                     // print(studentids);
                     // print(examSids);
                     // print(remarksStore);
-                    saveMarks();
+                    if (isResponse == true) {
+                    } else {
+                      saveMarks();
+                    }
                     // showAlertDialog(context);
                   },
                 ),
@@ -710,5 +715,4 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
   //     },
   //   );
   // }
-
 }
