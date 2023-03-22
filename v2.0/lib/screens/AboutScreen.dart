@@ -80,8 +80,14 @@ class _AboutScreenState extends State<AboutScreen> {
                   child: ListView.builder(
                     itemCount: snapshot.data.length - 1,
                     itemBuilder: (context, index) {
-                      return ProfileRowList(snapshot.data[index + 1].key,
-                          snapshot.data[index + 1].value);
+                      if (snapshot.data[index + 1].key != "SchoolId" &&
+                          snapshot.data[index + 1].key != "SessionId" &&
+                          snapshot.data[index + 1].key != "Logo" &&
+                          snapshot.data[index + 1].key != "CopyrightText") {
+                        return ProfileRowList(snapshot.data[index + 1].key,
+                            snapshot.data[index + 1].value);
+                      }
+                      return Container();
                     },
                   ),
                 ),

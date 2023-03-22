@@ -43,187 +43,189 @@ class _ChangePasswordState extends State<ChangePassword> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBarWidget(
-        title: 'Change Password',
-      ),
-      body: Center(
-        child: Container(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 20,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: TextFormField(
-                    keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.headline6,
-                    controller: _currentPasswordController,
-                    obscureText: true,
-                    validator: (String value) {
-                      // RegExp regExp = new RegExp(r'^[0-9]*$');
-                      if (value.isEmpty) {
-                        return 'Please enter your current password';
-                      }
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 digit';
-                      }
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Current Password",
-                      labelText: "Current Password",
-                      labelStyle: Theme.of(context).textTheme.headline4,
-                      errorStyle:
-                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                      ),
-                    ),
+    return SafeArea(
+      child: Scaffold(
+        appBar: CustomAppBarWidget(
+          title: 'Change Password',
+        ),
+        body: Center(
+          child: Container(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 20,
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: TextFormField(
-                    keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.headline6,
-                    controller: _newPasswordController,
-                    obscureText: true,
-                    validator: (String value) {
-                      // RegExp regExp = new RegExp(r'^[0-9]*$');
-                      if (value.isEmpty) {
-                        return 'Please enter a new password';
-                      }
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 digit';
-                      }
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "New Password",
-                      labelText: "New Password",
-                      labelStyle: Theme.of(context).textTheme.headline4,
-                      errorStyle:
-                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: TextFormField(
-                    keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.headline6,
-                    controller: _confirmPasswordController,
-                    obscureText: true,
-                    validator: (String value) {
-                      // RegExp regExp = new RegExp(r'^[0-9]*$');
-                      if (value.isEmpty) {
-                        return 'Please confirm your password';
-                      }
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 digit';
-                      }
-                      if (value != _newPasswordController.text) {
-                        return 'New password and confirm password must be same.';
-                      }
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Confirm Password",
-                      labelText: "Confirm Password",
-                      labelStyle: Theme.of(context).textTheme.headline4,
-                      errorStyle:
-                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                      ),
-                      errorMaxLines: 2,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: GestureDetector(
-                    child: Container(
-                      alignment: Alignment.center,
-                      width: MediaQuery.of(context).size.width,
-                      height: 50.0,
-                      decoration: Utils.gradientBtnDecoration,
-                      child: Text(
-                        "Change",
-                        style: Theme.of(context)
-                            .textTheme
-                            .headline5
-                            .copyWith(color: Colors.white),
-                      ),
-                    ),
-                    onTap: () async {
-                      if (_formKey.currentState.validate()) {
-                        setState(() {
-                          isResponse = true;
-                        });
-
-                        var response = await http.post(Uri.parse(InfixApi.changePassword(
-                            _currentPasswordController.text,
-                            _newPasswordController.text,
-                            _confirmPasswordController.text,
-                            id)),headers: Utils.setHeader(_token.toString()));
-
-                        if (response.statusCode == 200) {
-                          Map<String, dynamic> data =
-                              jsonDecode(response.body) as Map;
-
-                          if (data['success'] == true) {
-                            Utils.showToast('Password changed successfully');
-                            Navigator.of(context).pop();
-                          } else {
-                            Utils.showToast(
-                                'You Entered Wrong Current Password');
-                          }
-
-                          setState(() {
-                            _currentPasswordController.clear();
-                            _newPasswordController.clear();
-                            _confirmPasswordController.clear();
-                            isResponse = false;
-                          });
-                        } else if (response.statusCode == 404) {
-                          Map<String, dynamic> data =
-                              jsonDecode(response.body) as Map;
-
-                          if (data['success'] == false) {
-                            Utils.showToast(
-                                'You Entered Wrong Current Password');
-                          }
-
-                          setState(() {
-                            _currentPasswordController.clear();
-                            _newPasswordController.clear();
-                            _confirmPasswordController.clear();
-                            isResponse = false;
-                          });
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: TextFormField(
+                      keyboardType: TextInputType.text,
+                      style: Theme.of(context).textTheme.headline6,
+                      controller: _currentPasswordController,
+                      obscureText: true,
+                      validator: (String value) {
+                        // RegExp regExp = new RegExp(r'^[0-9]*$');
+                        if (value.isEmpty) {
+                          return 'Please enter your current password';
                         }
-                      } else {
-                        Utils.showToast('Please correct the errors');
-                      }
-                    },
+                        if (value.length < 6) {
+                          return 'Password must be at least 6 digit';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        hintText: "Current Password",
+                        labelText: "Current Password",
+                        labelStyle: Theme.of(context).textTheme.headline4,
+                        errorStyle:
+                            TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.0),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: isResponse == true
-                      ? LinearProgressIndicator(
-                          backgroundColor: Colors.transparent,
-                        )
-                      : Text(''),
-                ),
-              ],
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: TextFormField(
+                      keyboardType: TextInputType.text,
+                      style: Theme.of(context).textTheme.headline6,
+                      controller: _newPasswordController,
+                      obscureText: true,
+                      validator: (String value) {
+                        // RegExp regExp = new RegExp(r'^[0-9]*$');
+                        if (value.isEmpty) {
+                          return 'Please enter a new password';
+                        }
+                        if (value.length < 6) {
+                          return 'Password must be at least 6 digit';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        hintText: "New Password",
+                        labelText: "New Password",
+                        labelStyle: Theme.of(context).textTheme.headline4,
+                        errorStyle:
+                            TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.0),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: TextFormField(
+                      keyboardType: TextInputType.text,
+                      style: Theme.of(context).textTheme.headline6,
+                      controller: _confirmPasswordController,
+                      obscureText: true,
+                      validator: (String value) {
+                        // RegExp regExp = new RegExp(r'^[0-9]*$');
+                        if (value.isEmpty) {
+                          return 'Please confirm your password';
+                        }
+                        if (value.length < 6) {
+                          return 'Password must be at least 6 digit';
+                        }
+                        if (value != _newPasswordController.text) {
+                          return 'New password and confirm password must be same.';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        hintText: "Confirm Password",
+                        labelText: "Confirm Password",
+                        labelStyle: Theme.of(context).textTheme.headline4,
+                        errorStyle:
+                            TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.0),
+                        ),
+                        errorMaxLines: 2,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: GestureDetector(
+                      child: Container(
+                        alignment: Alignment.center,
+                        width: MediaQuery.of(context).size.width,
+                        height: 50.0,
+                        decoration: Utils.gradientBtnDecoration,
+                        child: Text(
+                          "Change",
+                          style: Theme.of(context)
+                              .textTheme
+                              .headline5
+                              .copyWith(color: Colors.white),
+                        ),
+                      ),
+                      onTap: () async {
+                        if (_formKey.currentState.validate()) {
+                          setState(() {
+                            isResponse = true;
+                          });
+    
+                          var response = await http.post(Uri.parse(InfixApi.changePassword(
+                              _currentPasswordController.text,
+                              _newPasswordController.text,
+                              _confirmPasswordController.text,
+                              id)),headers: Utils.setHeader(_token.toString()));
+    
+                          if (response.statusCode == 200) {
+                            Map<String, dynamic> data =
+                                jsonDecode(response.body) as Map;
+    
+                            if (data['success'] == true) {
+                              Utils.showToast('Password changed successfully');
+                              Navigator.of(context).pop();
+                            } else {
+                              Utils.showToast(
+                                  'You Entered Wrong Current Password');
+                            }
+    
+                            setState(() {
+                              _currentPasswordController.clear();
+                              _newPasswordController.clear();
+                              _confirmPasswordController.clear();
+                              isResponse = false;
+                            });
+                          } else if (response.statusCode == 404) {
+                            Map<String, dynamic> data =
+                                jsonDecode(response.body) as Map;
+    
+                            if (data['success'] == false) {
+                              Utils.showToast(
+                                  'You Entered Wrong Current Password');
+                            }
+    
+                            setState(() {
+                              _currentPasswordController.clear();
+                              _newPasswordController.clear();
+                              _confirmPasswordController.clear();
+                              isResponse = false;
+                            });
+                          }
+                        } else {
+                          Utils.showToast('Please correct the errors');
+                        }
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: isResponse == true
+                        ? LinearProgressIndicator(
+                            backgroundColor: Colors.transparent,
+                          )
+                        : Text(''),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

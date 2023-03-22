@@ -22,8 +22,12 @@ class TeacherSubjectRowLayout extends StatelessWidget {
                     style: Theme.of(context).textTheme.headline4),
               ),
               Expanded(
-                child: Text(subject.className != null ? subject.className : "",
-                    style: Theme.of(context).textTheme.headline4),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 2.0, right: 2.0),
+                  child: Text(
+                      subject.className != null ? subject.className : "",
+                      style: Theme.of(context).textTheme.headline4),
+                ),
               ),
               Expanded(
                 child: Text(

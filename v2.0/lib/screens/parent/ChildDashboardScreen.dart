@@ -69,7 +69,7 @@ class _ChildHomeState extends State<ChildHome> {
         //  appBar: AppBar(title: Text('Navreet Sharma')),
         drawer: childListDrawer(),
         appBar: CustomAppBarWidget(
-            title: _name + ' Dashboard', scaffoldKey: scaffoldKey,homeIndicator:0),
+            title: _name, scaffoldKey: scaffoldKey, homeIndicator: 0),
 
         body: Container(
           padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),

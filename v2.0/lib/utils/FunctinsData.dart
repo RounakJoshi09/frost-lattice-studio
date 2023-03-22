@@ -384,11 +384,11 @@ class AppFunction {
   ];
   static var examinations = [
     'Schedule',
-    'Result',
+    //'Result',
   ];
   static var examinationIcons = [
     'assets/images/schedule.png',
-    'assets/images/examresult.png',
+    //'assets/images/examresult.png',
   ];
 
   // static var onlineExaminations = [
@@ -458,12 +458,12 @@ class AppFunction {
 
   static var academics = [
     'My Routine',
-    'Class Routine',
+    // 'Class Routine',
     'Subjects',
   ];
   static var academicsIcons = [
     'assets/images/teacherroutine.png',
-    'assets/images/classroutine.png',
+    // 'assets/images/classroutine.png',
     'assets/images/subjects.png',
   ];
 
