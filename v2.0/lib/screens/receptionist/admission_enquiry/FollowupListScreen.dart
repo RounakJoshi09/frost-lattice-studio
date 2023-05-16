@@ -13,17 +13,12 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddFollowupScreen.dart';
 
 // Project imports:
-import 'package:infixedu/screens/teacher/homework/EvaluateScreen.dart';
-import 'package:infixedu/screens/teacher/homework/UploadedFilesView.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/AdmissionEnquiry.dart';
 import 'package:infixedu/utils/model/FollowupList.dart';
-import 'package:infixedu/utils/model/HomeworkEvaluation.dart';
 import 'package:infixedu/utils/widget/AdmissionQueryDetailRow.dart';
-import 'package:infixedu/utils/widget/HomeWorkEvaluationDetailsRow.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:intl/intl.dart';
 
 class FollowupListScreen extends StatefulWidget {
@@ -48,9 +43,9 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
-        Utils.getStringValue('schoolId').then((school_id) {
+        Utils.getStringValue('schoolId').then((schoolId) {
           setState(() {
-            schoolId = school_id;
+            schoolId = schoolId;
           });
           followupList = fetchFollowupList(schoolId, widget.admissionQueryId);
           admissionEnquery =
@@ -301,7 +296,6 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                                     widget.admissionQueryId,
                                                   ))).then(onGoBack);
 
-                                      ;
                                     },
                                   ),
                                 ),

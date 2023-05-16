@@ -185,7 +185,7 @@ class AddPaypalAmount extends StatelessWidget {
                                 id)));
                   },
                   style: ElevatedButton.styleFrom(
-                    primary: Colors.purpleAccent,
+                    backgroundColor: Colors.purpleAccent,
                   ),
                   child: Text(
                     "Enter amount",

@@ -24,10 +24,15 @@ import 'package:infixedu/screens/admin/transport/AdminTransportScreen.dart';
 import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
+import 'package:infixedu/screens/principal/noticeBoard/AddNoticeScreen.dart';
+import 'package:infixedu/screens/principal/noticeBoard/NoticeBoardHomePrincipal.dart';
+import 'package:infixedu/screens/principal/noticeBoard/MyNoticeScreen.dart';
+import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
+import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
+import 'package:infixedu/screens/principal/studentAttendanceReport/StudentAttendanceReport.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AddAdmissionQuery.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryList.dart';
 import 'package:infixedu/screens/receptionist/admission_enquiry/AdmissionEnquiryScreen.dart';
-import 'package:infixedu/screens/receptionist/gate_pass/GatePassFormScreen.dart';
 import 'package:infixedu/screens/receptionist/gate_pass/GatePassHome.dart';
 import 'package:infixedu/screens/receptionist/gate_pass/GatePassListScreen.dart';
 import 'package:infixedu/screens/receptionist/gate_pass/SearchStudentScreen.dart';
@@ -56,13 +61,11 @@ import 'package:infixedu/screens/student/library/LibraryScreen.dart';
 import 'package:infixedu/screens/student/notice/NoticeScreen.dart';
 import 'package:infixedu/screens/student/onlineExam/ActiveOnlineExamScreen.dart';
 import 'package:infixedu/screens/student/onlineExam/OnlineExamResultScreen.dart';
-import 'package:infixedu/screens/student/onlineExam/OnlineExamScreen.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudentAssignment.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudentOtherDownloads.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudentSyllabus.dart';
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialScreen.dart';
 import 'package:infixedu/screens/teacher/ClassAttendanceHome.dart';
-import 'package:infixedu/screens/teacher/SubAttendanceHome.dart';
 import 'package:infixedu/screens/teacher/TeacherMyAttendance.dart';
 import 'package:infixedu/screens/teacher/TeacherProfile.dart';
 import 'package:infixedu/screens/teacher/academic/AcademicsScreen.dart';
@@ -83,9 +86,12 @@ import 'package:infixedu/screens/teacher/homework/TeacherHomeworkListScreen.dart
 import 'package:infixedu/screens/teacher/leave/ApplyLeaveScreen.dart';
 import 'package:infixedu/screens/teacher/leave/LeaveListScreen.dart';
 import 'package:infixedu/screens/teacher/leave/LeaveScreen.dart';
+import 'package:infixedu/screens/teacher/notice_board/AddTeacherNoticeScreen.dart';
+import 'package:infixedu/screens/teacher/notice_board/NoticeBoardHomeTeacher.dart';
 import 'package:infixedu/screens/teacher/students/StudentSearch.dart';
 import 'package:infixedu/screens/zoom/virtual_class.dart';
 import 'package:infixedu/screens/zoom/virtual_meeting.dart';
+import 'package:infixedu/utils/Wyswyg.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 class AppFunction {
@@ -378,11 +384,11 @@ class AppFunction {
   ];
   static var examinations = [
     'Schedule',
-    'Result',
+    //'Result',
   ];
   static var examinationIcons = [
     'assets/images/schedule.png',
-    'assets/images/examresult.png',
+    //'assets/images/examresult.png',
   ];
 
   // static var onlineExaminations = [
@@ -452,12 +458,12 @@ class AppFunction {
 
   static var academics = [
     'My Routine',
-    'Class Routine',
+    // 'Class Routine',
     'Subjects',
   ];
   static var academicsIcons = [
     'assets/images/teacherroutine.png',
-    'assets/images/classroutine.png',
+    // 'assets/images/classroutine.png',
     'assets/images/subjects.png',
   ];
 
@@ -489,6 +495,14 @@ class AppFunction {
     'assets/images/hwlist.png',
   ];
 
+  static var noticeBoardPrincipal = ['Add Notice', 'My Notice', 'View Notice'];
+
+  static var noticeBoardPrincipalIcons = [
+    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
+    'assets/images/downloads.png',
+  ];
+
   static var visitorsBook = ['Add Visitor', 'Visitors List'];
 
   static var visitorsBookIcons = [
@@ -507,12 +521,19 @@ class AppFunction {
     'assets/images/hwlist.png',
   ];
   static var attendanceReport = [
-    'Student',
+    'Class',
     'Staff',
   ];
   static var attendanceReportIcons = [
     'assets/images/students.png',
     'assets/images/classattendance.png',
+  ];
+
+  static var staffAttendanceReport = [
+    'Daily',
+  ];
+  static var staffAttendanceReportIcons = [
+    'assets/images/schedule.png',
   ];
   static void getFunctions(BuildContext context, String rule, String zoom) {
     Route route;
@@ -668,7 +689,7 @@ class AppFunction {
             )));
         break;
       case 'Notice':
-        Navigator.push(context, ScaleRoute(page: NoticeScreen()));
+        Navigator.push(context, ScaleRoute(page: StudentViewNoticeScreen(id)));
         break;
       case 'Timeline':
         Navigator.push(context, ScaleRoute(page: TimelineScreen(id: id)));
@@ -993,7 +1014,11 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: BookListScreen()));
         break;
       case 'Notice':
-        Navigator.push(context, ScaleRoute(page: NoticeScreen()));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NoticeBoardHomeTeacher(
+                    noticeBoardPrincipal, noticeBoardPrincipalIcons)));
         break;
       case 'About':
         Navigator.push(context, ScaleRoute(page: AboutScreen()));
@@ -1054,7 +1079,11 @@ class AppFunction {
                     attendanceReport, attendanceReportIcons)));
         break;
       case 'Notice Board':
-        Navigator.push(context, ScaleRoute(page: StudentSearch()));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NoticeBoardHomePrincipal(
+                    noticeBoardPrincipal, noticeBoardPrincipalIcons)));
         break;
       case 'Notifications':
         Navigator.push(
@@ -1066,6 +1095,21 @@ class AppFunction {
         break;
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));
+        break;
+    }
+  }
+
+  static void getTeacherNoticeBoardDashboard(
+      BuildContext context, String title) {
+    switch (title) {
+      case 'Add Notice':
+        Navigator.push(context, ScaleRoute(page: AddTeacherNoticeScreen()));
+        break;
+      case 'My Notice':
+        Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
+        break;
+      case 'View Notice':
+        Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
         break;
     }
   }
@@ -1090,16 +1134,37 @@ class AppFunction {
 
   static void getAttendanceReportDashboard(BuildContext context, String title) {
     switch (title) {
-      case 'Student':
-        Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
+      case 'Class':
+        Navigator.push(context, ScaleRoute(page: StudentAttendanceReport()));
         break;
       case 'Staff':
-        Navigator.push(
-            context,
-            ScaleRoute(
-                page: StudentSearch(
-              status: 'attendance',
-            )));
+        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
+        break;
+    }
+  }
+
+  static void getPrincipalNoticeBoardDashboard(
+      BuildContext context, String title) {
+    switch (title) {
+      case 'Add Notice':
+        Navigator.push(context, ScaleRoute(page: AddNoticeScreen()));
+        break;
+      case 'My Notice':
+        Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
+        break;
+      case 'View Notice':
+        Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
+        break;
+    }
+  }
+
+  static void getStaffAttendanceDashboard(BuildContext context, String title) {
+    switch (title) {
+      case 'Daily':
+        Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
+        break;
+      case 'Monthly':
+        Navigator.push(context, ScaleRoute(page: StudentExamMarksHome()));
         break;
     }
   }

@@ -1,5 +1,4 @@
 // Dart imports:
-import 'dart:convert';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
@@ -195,25 +194,25 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
                     ? ElevatedButton(
                         onPressed: () => {},
                         child: Text("Present"),
-                        style: ElevatedButton.styleFrom(primary: Colors.green),
+                        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                       )
                     : examStudent.attendanceType == "A"
                         ? ElevatedButton(
                             onPressed: () => {},
                             child: Text("Absent"),
                             style:
-                                ElevatedButton.styleFrom(primary: Colors.red))
+                                ElevatedButton.styleFrom(backgroundColor: Colors.red))
                         : examStudent.attendanceType == "M"
                             ? ElevatedButton(
                                 onPressed: () => {},
                                 child: Text("Medical"),
                                 style: ElevatedButton.styleFrom(
-                                    primary: Colors.yellow[700]))
+                                    backgroundColor: Colors.yellow[700]))
                             : ElevatedButton(
                                 onPressed: () => {},
                                 child: Text("N/A"),
                                 style: ElevatedButton.styleFrom(
-                                    primary: Colors.blue))
+                                    backgroundColor: Colors.blue))
               ],
             ),
             subtitle: Column(
@@ -221,7 +220,7 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Class : ${className} | Section : ${sectionName}',
+                Text('Class : $className | Section : $sectionName',
                     style: Theme.of(context).textTheme.headline4),
                 Text(
                     'Admission No: ${examStudent.admissionNo} | Roll No :${examStudent.rollNo}',

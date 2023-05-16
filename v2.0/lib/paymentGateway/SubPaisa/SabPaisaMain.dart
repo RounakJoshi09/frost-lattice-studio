@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dart:math';
 
 import 'package:infixedu/paymentGateway/SubPaisa/check.dart';
 import 'package:infixedu/utils/model/Fee.dart';
-import 'package:infixedu/utils/server/ProfileService.dart';
 
 // void main() {
 //   runApp(const MyApp());

@@ -106,7 +106,7 @@ class _AddDormitoryState extends State<AddDormitory> {
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    primary: Colors.deepPurpleAccent,
+                    backgroundColor: Colors.deepPurpleAccent,
                   ),
                   onPressed: () {
                     addDormitoryData(

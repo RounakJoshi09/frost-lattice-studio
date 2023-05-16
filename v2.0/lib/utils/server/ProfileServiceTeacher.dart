@@ -5,7 +5,6 @@ import 'dart:convert';
 // Package imports:
 import 'package:age/age.dart';
 import 'package:http/http.dart' as http;
-import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:intl/intl.dart';
 
 // Project imports:
@@ -24,7 +23,7 @@ class ProfileServiceTeacher {
   Future<List<InfixMap>> fetchPersonalServices(int index) async {
     infixMap.clear();
 
-    String uri = null;
+    String uri;
     print(InfixApi.teacherInfo(userId));
     final response = await http.get(
       Uri.parse(InfixApi.teacherInfo(userId)),
@@ -39,7 +38,7 @@ class ProfileServiceTeacher {
     var details = jsonData['data']['userDetails'];
     print(details);
     String dob = details['date_of_birth'];
-    String date_of_joining = details['date_of_joining'];
+    String dateOfJoining = details['date_of_joining'];
     String replaced = dob.replaceAll('-', '/');
     var formatted = DateFormat('y/M/d').parse(replaced);
     DateTime birthday =

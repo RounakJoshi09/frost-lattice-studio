@@ -73,7 +73,7 @@ class _AddFeeTypeState extends State<AddFeeType> {
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    primary: Colors.deepPurpleAccent,
+                    backgroundColor: Colors.deepPurpleAccent,
                   ),
                   onPressed: () {
                     addFeeData(titleController.text, descripController.text)

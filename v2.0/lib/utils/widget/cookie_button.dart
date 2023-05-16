@@ -16,7 +16,7 @@ class CookieButton extends StatelessWidget {
             child: Text(text,
                 style: TextStyle(color: Colors.white, fontSize: 18))),
         style: ElevatedButton.styleFrom(
-          primary: Colors.deepPurpleAccent,
+          backgroundColor: Colors.deepPurpleAccent,
         ),
         onPressed: onPressed,
       ));

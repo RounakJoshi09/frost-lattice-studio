@@ -11,6 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
+import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
+import 'package:infixedu/screens/student/notice/NoticeScreen.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 // Project imports:
@@ -26,6 +28,7 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 class CustomAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
   final GlobalKey<ScaffoldState> scaffoldKey;
   int homeIndicator = 1;
+
   CustomAppBarWidget({this.title, this.scaffoldKey, this.homeIndicator});
 
   String title;
@@ -41,6 +44,7 @@ class CustomAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
 class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
   int i = 0;
   Future notificationCount;
+  Future noticeCount;
 
   int rtlValue;
   String _email;
@@ -50,6 +54,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
   String schoolId;
   String isAdministrator;
   String _token;
+  String schoolName = "";
   int _homeIndicator = 1;
   final GlobalKey<ScaffoldState> scaffoldKey;
   _CustomAppBarWidgetState(this.scaffoldKey, this._homeIndicator);
@@ -299,7 +304,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                             ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        primary: Color.fromARGB(255, 179, 7, 7),
+                                        backgroundColor:
+                                            Color.fromARGB(255, 179, 7, 7),
                                       ),
                                     ),
                                   ],
@@ -417,25 +423,25 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                             left: 10.0, top: 20.0, right: 15.0),
                         child: ListView(
                           children: <Widget>[
-                            InkWell(
-                              child: SizedBox(
-                                child: Text(
-                                  "Profile",
-                                  textAlign: TextAlign.end,
-                                  style: Theme.of(context).textTheme.headline5,
-                                ),
-                              ),
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  ScaleRoute(
-                                    page: Profile(
-                                      id: _id,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                            // InkWell(
+                            //   child: SizedBox(
+                            //     child: Text(
+                            //       "Profile",
+                            //       textAlign: TextAlign.end,
+                            //       style: Theme.of(context).textTheme.headline5,
+                            //     ),
+                            //   ),
+                            //   onTap: () {
+                            //     Navigator.push(
+                            //       context,
+                            //       ScaleRoute(
+                            //         page: Profile(
+                            //           id: _id,
+                            //         ),
+                            //       ),
+                            //     );
+                            //   },
+                            // ),
                             InkWell(
                               onTap: () {
                                 Navigator.of(context)
@@ -666,6 +672,26 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     return count;
   }
 
+  Future<int> getNoticeCount(int id, int schoolId) async {
+    var count = 0;
+
+    var response = await http.get(
+        Uri.parse(InfixApi.getNoticeCount(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
+    print(InfixApi.getNoticeCount(id, schoolId));
+    if (response.statusCode == 200) {
+      print(response.body);
+      Map<String, dynamic> notifications = jsonDecode(response.body) as Map;
+      count = notifications['data'];
+
+      // count = 120;
+    } else {
+      print('Error retrieving from api');
+      count = 0;
+    }
+    return count;
+  }
+
   Future<UserNotificationList> getNotifications(int id) async {
     final response = await http.get(Uri.parse(InfixApi.getMyNotifications(id)),
         headers: Utils.setHeader(_token.toString()));
@@ -689,16 +715,21 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     Utils.getStringValue('password').then((value) {
       _password = value;
     });
-    Utils.getStringValue('schoolId').then((value) {
-      schoolId = value;
+    Utils.getStringValue('schoolName').then((value) {
+      schoolName = value;
+    });
+    Utils.getStringValue('schoolId').then((school_id) {
+      schoolId = school_id;
+      Utils.getStringValue('id').then((value) {
+        _id = value;
+        notificationCount = getNotificationCount(int.parse(_id));
+        noticeCount = getNoticeCount(int.parse(_id), int.parse(schoolId));
+      });
     });
     Utils.getStringValue('rule').then((value) {
       _rule = value;
     });
-    Utils.getStringValue('id').then((value) {
-      _id = value;
-      notificationCount = getNotificationCount(int.parse(_id));
-    });
+
     Utils.getStringValue('isAdministrator').then((value) {
       isAdministrator = value;
     });
@@ -711,9 +742,15 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
   }
 
   @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    super.didChangeDependencies();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
-      height: 70.h,
+      height: 75.h,
       child: StatefulBuilder(
         builder: (BuildContext context, StateSetter setState) {
           if (i < 1) {
@@ -734,205 +771,374 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
               }
             });
           }
-          return AppBar(
-            centerTitle: false,
-            automaticallyImplyLeading: false,
-            flexibleSpace: Container(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(AppConfig.appToolbarBackground),
-                  //fit: BoxFit.fill,
-                  opacity: 0.05,
+          return PreferredSize(
+            preferredSize: Size.fromHeight(72.h),
+            child: AppBar(
+              centerTitle: false,
+              automaticallyImplyLeading: false,
+              flexibleSpace: Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(AppConfig.appToolbarBackground),
+                    //fit: BoxFit.fill,
+                    opacity: 0.05,
+                  ),
+                  color: Color.fromARGB(255, 255, 190, 0),
                 ),
-                color: Color.fromARGB(255, 255, 190, 0),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                //mainAxisSize: MainAxisSize.max,
-                children: <Widget>[
-                  _homeIndicator == 0
-                      ? Material(
-                          color: Colors.transparent,
-                          child: Container(
-                            height: 30.h,
-                            width: 50.w,
-                            child: IconButton(
-                                tooltip: 'Drawer',
-                                icon: Icon(
-                                  Icons.list,
-                                  size: ScreenUtil().setSp(30),
-                                ),
-                                onPressed: () {
-                                  scaffoldKey.currentState.openDrawer();
-                                }),
-                          ),
-                        )
-                      : Material(
-                          color: Colors.transparent,
-                          child: Container(
-                            height: 70.h,
-                            width: 70.w,
-                            child: IconButton(
-                                tooltip: 'Back',
-                                icon: Icon(
-                                  Icons.arrow_back,
-                                  size: ScreenUtil().setSp(20),
-                                ),
-                                onPressed: () {
-                                  navigateToPreviousPage(context);
-                                }),
-                          ),
-                        ),
-                  Expanded(
-                    child: Padding(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Padding(
                       padding: const EdgeInsets.only(left: 0.0),
                       child: Text(
-                        widget.title,
+                        schoolName,
                         style: Theme.of(context).textTheme.subtitle1.copyWith(
                             fontSize: ScreenUtil().setSp(20),
                             color: Colors.black),
                       ),
                     ),
-                  ),
-                  Container(
-                    width: ScreenUtil().setWidth(50),
-                    height: ScreenUtil().setHeight(50),
-                    child: FutureBuilder(
-                        future: notificationCount,
-                        builder: (context, countSnap) {
-                          if (countSnap.hasData) {
-                            // print("count:  ${countSnap.data}");
-                            return InkWell(
-                              onTap: () {
-                                setState(() {
-                                  notificationCount =
-                                      getNotificationCount(int.parse(_id));
-                                });
-                                buildNotificationDialog(context, _id);
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        //mainAxisSize: MainAxisSize.max,
+                        children: <Widget>[
+                          _homeIndicator == 0
+                              ? Material(
+                                  color: Colors.transparent,
+                                  child: Container(
+                                    height: 30.h,
+                                    width: 50.w,
+                                    child: IconButton(
+                                        tooltip: 'Drawer',
+                                        icon: Icon(
+                                          Icons.list,
+                                          size: ScreenUtil().setSp(30),
+                                        ),
+                                        onPressed: () {
+                                          scaffoldKey.currentState.openDrawer();
+                                        }),
+                                  ),
+                                )
+                              : Material(
+                                  color: Colors.transparent,
+                                  child: Container(
+                                    height: 70.h,
+                                    width: 70.w,
+                                    child: IconButton(
+                                        tooltip: 'Back',
+                                        icon: Icon(
+                                          Icons.arrow_back,
+                                          size: ScreenUtil().setSp(20),
+                                        ),
+                                        onPressed: () {
+                                          navigateToPreviousPage(context);
+                                        }),
+                                  ),
+                                ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 0.0),
+                              child: Text(
+                                widget.title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .subtitle1
+                                    .copyWith(
+                                        fontSize: ScreenUtil().setSp(20),
+                                        color: Colors.black),
+                              ),
+                            ),
+                          ),
+                          Container(
+                            width: ScreenUtil().setWidth(50),
+                            height: ScreenUtil().setHeight(50),
+                            child: FutureBuilder<dynamic>(
+                                future: noticeCount,
+                                builder: (context, snapshot) {
+                                  if (snapshot.hasData) {
+                                    return InkWell(
+                                      onTap: () {
+                                        _rule != '2'
+                                            ? Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                    builder: ((context) {
+                                                return ViewNoticeScreen();
+                                              })))
+                                            : Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                    builder: ((context) {
+                                                return StudentViewNoticeScreen(
+                                                    _id);
+                                              })));
+                                      },
+                                      customBorder: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          Align(
+                                            alignment: Alignment.center,
+                                            child: Icon(
+                                              FontAwesomeIcons.solidMessage,
+                                              size: ScreenUtil().setSp(30),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            top: 5,
+                                            right: 5,
+                                            child: Container(
+                                              width: ScreenUtil().setWidth(20),
+                                              height: ScreenUtil().setWidth(20),
+                                              decoration: BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Color.fromARGB(
+                                                        255, 255, 249, 161),
+                                                    Colors.white
+                                                  ],
+                                                ),
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(50)),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  snapshot.data >= 99
+                                                      ? "99+"
+                                                      : snapshot.data
+                                                          .toString(),
+                                                  // countSnap.data.toString(),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headline3
+                                                      .copyWith(
+                                                        color: Colors.black,
+                                                        fontSize: ScreenUtil()
+                                                            .setSp(12),
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  } else {
+                                    return InkWell(
+                                      onTap: () {
+                                        _rule != '2'
+                                            ? Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                    builder: ((context) {
+                                                return ViewNoticeScreen();
+                                              })))
+                                            : Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                    builder: ((context) {
+                                                return StudentViewNoticeScreen(
+                                                    _id);
+                                              })));
+                                      },
+                                      customBorder: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          Align(
+                                              alignment: Alignment.center,
+                                              child: Icon(
+                                                FontAwesomeIcons.solidMessage,
+                                                size: ScreenUtil().setSp(30),
+                                              )),
+                                          Positioned(
+                                            top: 5,
+                                            right: 5,
+                                            child: Container(
+                                              width: ScreenUtil().setWidth(20),
+                                              height: ScreenUtil().setWidth(20),
+                                              decoration: BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Color.fromARGB(
+                                                        255, 255, 249, 161),
+                                                    Colors.white
+                                                  ],
+                                                ),
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(50)),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  "0",
+                                                  // countSnap.data.toString(),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headline3
+                                                      .copyWith(
+                                                        color: Colors.black,
+                                                        fontSize: ScreenUtil()
+                                                            .setSp(12),
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }
+                                }),
+                          ),
+                          Container(
+                            width: ScreenUtil().setWidth(50),
+                            height: ScreenUtil().setHeight(50),
+                            child: FutureBuilder(
+                                future: notificationCount,
+                                builder: (context, countSnap) {
+                                  if (countSnap.hasData) {
+                                    // print("count:  ${countSnap.data}");
+                                    return InkWell(
+                                      onTap: () {
+                                        setState(() {
+                                          notificationCount =
+                                              getNotificationCount(
+                                                  int.parse(_id));
+                                        });
+                                        buildNotificationDialog(context, _id);
+                                      },
+                                      customBorder: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          Align(
+                                              alignment: Alignment.center,
+                                              child: Icon(
+                                                FontAwesomeIcons.solidBell,
+                                                size: ScreenUtil().setSp(30),
+                                              )),
+                                          Positioned(
+                                            top: 5,
+                                            right: 5,
+                                            child: Container(
+                                              width: ScreenUtil().setWidth(20),
+                                              height: ScreenUtil().setWidth(20),
+                                              decoration: BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Color.fromARGB(
+                                                        255, 255, 249, 161),
+                                                    Colors.white
+                                                  ],
+                                                ),
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(50)),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  countSnap.data >= 99
+                                                      ? "99+"
+                                                      : countSnap.data
+                                                          .toString(),
+                                                  // countSnap.data.toString(),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headline3
+                                                      .copyWith(
+                                                        color: Colors.black,
+                                                        fontSize: ScreenUtil()
+                                                            .setSp(12),
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  } else {
+                                    return InkWell(
+                                      onTap: () {},
+                                      customBorder: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          Align(
+                                              alignment: Alignment.center,
+                                              child: Icon(
+                                                FontAwesomeIcons.solidBell,
+                                                size: ScreenUtil().setSp(30),
+                                              )),
+                                          Positioned(
+                                            top: 5,
+                                            right: 5,
+                                            child: Container(
+                                              width: ScreenUtil().setWidth(20),
+                                              height: ScreenUtil().setWidth(20),
+                                              decoration: BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Color.fromARGB(
+                                                        255, 255, 249, 161),
+                                                    Colors.white
+                                                  ],
+                                                ),
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(50)),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  "0",
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headline3
+                                                      .copyWith(
+                                                        color: Colors.white,
+                                                        fontSize: ScreenUtil()
+                                                            .setSp(12),
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }
+                                }),
+                          ),
+                          SizedBox(
+                            width: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 10.0),
+                            child: FutureBuilder(
+                              future: Utils.getStringValue('email'),
+                              builder: (BuildContext context,
+                                  AsyncSnapshot<String> snapshot) {
+                                return getProfileImage(
+                                    context, _email, _password, _rule);
                               },
-                              customBorder: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(50),
-                              ),
-                              child: Stack(
-                                children: [
-                                  Align(
-                                      alignment: Alignment.center,
-                                      child: Icon(
-                                        FontAwesomeIcons.solidBell,
-                                        size: ScreenUtil().setSp(30),
-                                      )),
-                                  Positioned(
-                                    top: 5,
-                                    right: 5,
-                                    child: Container(
-                                      width: ScreenUtil().setWidth(20),
-                                      height: ScreenUtil().setWidth(20),
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            Color.fromARGB(255, 255, 249, 161),
-                                            Colors.white
-                                          ],
-                                        ),
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(50)),
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          countSnap.data >= 99
-                                              ? "99+"
-                                              : countSnap.data.toString(),
-                                          // countSnap.data.toString(),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline3
-                                              .copyWith(
-                                                color: Colors.black,
-                                                fontSize:
-                                                    ScreenUtil().setSp(12),
-                                              ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          } else {
-                            return InkWell(
-                              onTap: () {},
-                              customBorder: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(50),
-                              ),
-                              child: Stack(
-                                children: [
-                                  Align(
-                                      alignment: Alignment.center,
-                                      child: Icon(
-                                        FontAwesomeIcons.solidBell,
-                                        size: ScreenUtil().setSp(30),
-                                      )),
-                                  Positioned(
-                                    top: 5,
-                                    right: 5,
-                                    child: Container(
-                                      width: ScreenUtil().setWidth(20),
-                                      height: ScreenUtil().setWidth(20),
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            Color.fromARGB(255, 255, 249, 161),
-                                            Colors.white
-                                          ],
-                                        ),
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(50)),
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          "0",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headline3
-                                              .copyWith(
-                                                color: Colors.white,
-                                                fontSize:
-                                                    ScreenUtil().setSp(12),
-                                              ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }
-                        }),
-                  ),
-                  SizedBox(
-                    width: 5,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 10.0),
-                    child: FutureBuilder(
-                      future: Utils.getStringValue('email'),
-                      builder: (BuildContext context,
-                          AsyncSnapshot<String> snapshot) {
-                        return getProfileImage(
-                            context, _email, _password, _rule);
-                      },
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              backgroundColor: Colors.transparent,
+              elevation: 0.0,
             ),
-            backgroundColor: Colors.transparent,
-            elevation: 0.0,
           );
         },
       ),

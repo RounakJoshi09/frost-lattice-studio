@@ -1,20 +1,42 @@
 class Notice {
-  String title;
-  String date;
-  String destails;
-
-  Notice({this.title, this.date, this.destails});
+  String id;
+  String noticeTitle;
+  String noticeMessage;
+  String noticeDate;
+  String publishDate;
+  String createdBy;
+  String createdAt;
+  String informTo;
+  String classId;
+  String sectionId;
+  Notice(
+      {this.createdBy,
+      this.id,
+      this.noticeDate,
+      this.noticeMessage,
+      this.noticeTitle,
+      this.publishDate,
+      this.createdAt,
+      this.informTo,
+      this.classId,
+      this.sectionId});
 
   factory Notice.fromJson(Map<String, dynamic> json) {
     return Notice(
-        title: json['notice_title'],
-        date: json['notice_date'],
-        destails: json['notice_message']);
+        createdBy: json['created_by'].toString(),
+        id: json['id'].toString(),
+        noticeDate: json['notice_date'],
+        noticeMessage: json['notice_message'],
+        noticeTitle: json['notice_title'],
+        publishDate: json['publish_on'],
+        createdAt: json['created_at'],
+        classId: json['class_id'],
+        informTo: json['inform_to'] ?? '',
+        sectionId: json['section_id'].toString());
   }
 }
 
 class NoticeList {
-
   List<Notice> notices;
 
   NoticeList(this.notices);

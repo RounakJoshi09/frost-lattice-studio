@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 // Project imports:
-import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
+import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/model/Child.dart';
 import 'package:infixedu/utils/widget/ChildRow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -73,7 +73,7 @@ class _ChildListScreenState extends State<ChildListScreen> {
         //   title: 'Child List',
         // ),
         backgroundColor: Colors.white,
-        resizeToAvoidBottomInset: true,
+
         body: FutureBuilder<ChildList>(
           future: childs,
           builder: (context, snapshot) {

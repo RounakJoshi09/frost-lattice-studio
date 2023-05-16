@@ -1,9 +1,6 @@
-import 'package:infixedu/config/app_config.dart';
-import 'package:infixedu/utils/model/environment.dart';
-
 class InfixApi {
-  static String root = "http://192.168.29.50:8000" + '/';
-  // static String root = "https://eduwhiz.in" + '/';
+ // static String root = "http://192.168.29.50:8000" + '/';
+  static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -61,19 +58,19 @@ class InfixApi {
     return baseApi + 'school/$schoolId/child-fees/$id';
   }
 
-  static String getRoutineUrl(dynamic id, dynamic school_id) {
+  static String getRoutineUrl(dynamic id, dynamic schoolId) {
     return baseApi + "student-routine-view/$id";
   }
 
-  static String getStudenthomeWorksUrl(dynamic id, dynamic school_Id) {
-    return baseApi + "school/$school_Id/student-homework/$id";
+  static String getStudenthomeWorksUrl(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/student-homework/$id";
   }
 
   static String driverList = baseApi + "driver-list";
   static String studentTransportList = baseApi + "student-transport-report";
 
-  static String getSubjectsUrl(dynamic id, dynamic school_Id) {
-    return baseApi + "school/$school_Id/studentSubject/$id";
+  static String getSubjectsUrl(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/studentSubject/$id";
   }
 
   static String getStudentTeacherUrl(dynamic id, String schoolId) {
@@ -84,8 +81,8 @@ class InfixApi {
     return baseApi + "privacy-permission/$mPerm";
   }
 
-  static String getStudentIssuedBook(dynamic id, dynamic school_id) {
-    return baseApi + "school/$school_id/student-library/$id";
+  static String getStudentIssuedBook(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/student-library/$id";
   }
 
   static String getNoticeUrl(dynamic id, String schoolId) {
@@ -197,7 +194,7 @@ class InfixApi {
     return baseApi + "school/$schoolId/section-routine/$id/$mClass/$mSection";
   }
 
-  static String getAllContent(dynamic school_id, String id) {
+  static String getAllContent(dynamic schoolId, String id) {
     return baseApi + "content-list/$id";
   }
 
@@ -236,9 +233,9 @@ class InfixApi {
   }
 
   static String workingDayStudentSearch(
-      String schoolId, dynamic master_id, dynamic sectionId) {
+      String schoolId, dynamic masterId, dynamic sectionId) {
     return baseApi +
-        "school/$schoolId/working-days-student-list/$master_id/$sectionId";
+        "school/$schoolId/working-days-student-list/$masterId/$sectionId";
   }
 
   static String marksRegisterSearch(
@@ -280,12 +277,12 @@ class InfixApi {
     return baseApi + "staff-apply-list/$id";
   }
 
-  static String getMasterWorkingDayList(dynamic school_id, dynamic class_id) {
-    return baseApi + "school/$school_id/working-days/$class_id";
+  static String getMasterWorkingDayList(dynamic schoolId, dynamic classId) {
+    return baseApi + "school/$schoolId/working-days/$classId";
   }
 
-  static String getParentChildList(String id, dynamic school_id) {
-    return baseApi + "school/$school_id/child-list/$id";
+  static String getParentChildList(String id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/child-list/$id";
   }
 
   static String getStudentOnlineActiveExam(var id, String schoolId) {
@@ -530,6 +527,19 @@ class InfixApi {
     return baseApi + "viewAllNotification/$userID";
   }
 
+  static String getNoticeCount(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/read-notice-count/$id";
+  }
+
+  static String readNotice(
+    dynamic userId,
+    dynamic noticeId,
+    dynamic schoolId,
+  ) {
+    return baseApi +
+        "school/$schoolId/read-notice?user_id=$userId&notice_id=$noticeId";
+  }
+
   static String changePassword(String currentPassword, String newPassword,
       String confirmPassword, String userID) {
     return baseApi +
@@ -610,8 +620,8 @@ class InfixApi {
     return baseApi + "school/$schoolId/marksRegisterStore";
   }
 
-  static String workingDayStore(dynamic schoolId, dynamic master_id) {
-    return baseApi + "school/$schoolId/working-day-store/$master_id";
+  static String workingDayStore(dynamic schoolId, dynamic masterId) {
+    return baseApi + "school/$schoolId/working-day-store/$masterId";
   }
 
   static String evaluateStudentHomework() {
@@ -682,4 +692,78 @@ class InfixApi {
   //   return baseApi +
   //       "school/$schoolId/get-admission-query-date?start_date=$startDate&end_date=$endDate";
   // }
+
+  static String getDailyAttendanceReport(
+      dynamic schoolId, String attendanceDate) {
+    return baseApi +
+        'school/$schoolId/staff-daily-attendance-report?attendance_date=$attendanceDate';
+  }
+
+  static String getStaffInfoApi(dynamic schoolId, String userId) {
+    return baseApi + 'school/$schoolId/staff-info/$userId';
+  }
+
+  static String getMonthlyStaffAttendance(
+      var id, dynamic schoolId, dynamic month, dynamic year) {
+    return baseApi +
+        "school/$schoolId/staff-monthly-attendance/$id?month=$month&year=$year";
+  }
+
+  static String uploadNotice(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/add-notice/$id";
+  }
+
+  static String uploadTeacherNotice(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/add-teacher-notice/$id";
+  }
+
+  static String updateNotice(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/update-my-notice/$noticeId";
+  }
+
+  static String myNotice(dynamic userId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/my-notice/$userId";
+  }
+
+  static String deleteNotice(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/delete-my-notice/$noticeId";
+  }
+
+  static String noticeById(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/notice-by-id/$noticeId";
+  }
+
+  static String principalNotice(dynamic schoolId) {
+    return baseApi + "school/$schoolId/principal-notice";
+  }
+
+  static String noticeByRoleId(dynamic schoolId, dynamic roleId) {
+    return baseApi + "school/$schoolId/notice-by-roleid/$roleId";
+  }
+
+  static String updateTeacherNotice(dynamic noticeId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/update-teacher-notice/$noticeId";
+  }
+
+  static String noticeofStudent(dynamic schoolId, dynamic id) {
+    return baseApi + "school/$schoolId/student-noticeboard/$id";
+  }
+
+  static String uploadImage() {
+    return baseApi + "upload-notice-image";
+  }
+
+  static String getClasses(dynamic schoolId, String className) {
+    return baseApi + "school/$schoolId/class";
+  }
+
+  static String getClassDetailsReport(
+      String attendancedate, dynamic schoolId, dynamic classId) {
+    if (classId == "All Classes") {
+      return baseApi +
+          "school/$schoolId/student-attendance-report?attendance_date=$attendancedate";
+    }
+    return baseApi +
+        "school/$schoolId/student-attendance-report?attendance_date=$attendancedate/class=$classId";
+  }
 }

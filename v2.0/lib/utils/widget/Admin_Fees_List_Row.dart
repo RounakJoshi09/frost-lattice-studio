@@ -117,7 +117,7 @@ class _AdminFeesListRowState extends State<AdminFeesListRow> {
                               width: double.infinity,
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  primary: Colors.deepPurpleAccent,
+                                  backgroundColor: Colors.deepPurpleAccent,
                                 ),
                                 onPressed: () {
                                   updateFeeData(

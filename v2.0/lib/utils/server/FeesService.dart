@@ -1,7 +1,6 @@
 // Dart imports:
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 
 // Package imports:
 import 'package:http/http.dart' as http;
@@ -165,7 +164,6 @@ class FeeService {
       } else {
         Utils.showToast('try again later');
       }
-
       return previousDueMap;
     } catch (e) {
       print(e);

@@ -8,10 +8,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
-
-import 'apis/Apis.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class Utils {
   static Future<bool> saveBooleanValue(String key, bool value) async {
@@ -88,7 +87,7 @@ class Utils {
         backgroundColor: Color.fromARGB(255, 255, 190, 0),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
-        timeInSecForIos: 1);
+        timeInSecForIosWeb: 1);
   }
 
   static BoxDecoration gradientBtnDecoration = BoxDecoration(
@@ -99,6 +98,11 @@ class Utils {
           Color.fromARGB(255, 125, 139, 230),
         ],
       ));
+
+  static BoxDecoration gradientBtnDisable = BoxDecoration(
+    borderRadius: BorderRadius.circular(25.0),
+    color: Colors.grey,
+  );
 
   static Text checkTextValue(text, value) {
     return Text(
@@ -118,9 +122,20 @@ class Utils {
             )));
   }
 
+  static Widget noNoticeWidget() {
+    return Center(
+        child: Text('No data available.',
+            style: TextStyle(
+              fontFamily: 'poppins',
+              fontSize: ScreenUtil().setSp(18.0),
+              fontWeight: FontWeight.bold,
+              color: AllColors.mainColor,
+            )));
+  }
+
   static Widget noInfoWidget(String s) {
     return Center(
-        child: Text('No ${s} Found',
+        child: Text('No $s Found',
             style: TextStyle(
               fontFamily: 'poppins',
               fontSize: ScreenUtil().setSp(16.0),
@@ -138,5 +153,29 @@ class Utils {
               fontWeight: FontWeight.bold,
               color: Color(0xFF415094),
             )));
+  }
+
+  static void openDialer(BuildContext context, String mobileNo) async {
+    String dialerURlAndroid = "tel://$mobileNo";
+
+    if (await canLaunchUrl(Uri.parse(dialerURlAndroid))) {
+      await launchUrl(Uri.parse(dialerURlAndroid));
+    } else {
+      Utils.showToast("Something Went Wrong");
+    }
+
+// if (Platform.isIOS) {
+//   if (await canLaunchUrl(Uri.parse(whatsappURLIos))) {
+//     await launchUrl(Uri.parse(whatsappURLIos));
+//   } else {
+//     _showToast(text: "whatsapp no installed");
+//   }
+// } else {
+//   if (await canLaunchUrl(Uri.parse(whatsappURlAndroid))) {
+//     await launchUrl(Uri.parse(whatsappURlAndroid));
+//   } else {
+//     _showToast(text: "whatsapp no installed");
+//   }
+// }
   }
 }

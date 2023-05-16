@@ -17,7 +17,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/Section.dart';
-import 'package:infixedu/utils/model/Subject.dart';
 import 'package:infixedu/utils/model/TeacherSubject.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'attendance/AttendanceStudentList.dart';

@@ -54,15 +54,13 @@ ThemeData basicTheme() {
       //primaryColor: Color(0xff4829b2),
       indicatorColor: Color(0xFF807A6B),
       scaffoldBackgroundColor: Color(0xFFF5F5F5),
-      accentColor: Color.fromARGB(255, 255, 190, 0),
       iconTheme: IconThemeData(
         color: Colors.white,
         size: ScreenUtil().setSp(30.0),
       ),
-      buttonColor: Colors.white,
       backgroundColor: Colors.white,
       tabBarTheme: base.tabBarTheme.copyWith(
         labelColor: Color.fromARGB(255, 255, 190, 0),
         unselectedLabelColor: Colors.grey,
-      ));
+      ), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color.fromARGB(255, 255, 190, 0)));
 }

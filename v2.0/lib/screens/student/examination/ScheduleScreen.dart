@@ -16,7 +16,6 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/ClassExamList.dart';
 import 'package:infixedu/utils/model/ClassExamSchedule.dart';
 import 'package:infixedu/utils/widget/ExamRow.dart';
-import 'package:intl/intl.dart';
 
 // ignore: must_be_immutable
 class ScheduleScreen extends StatefulWidget {

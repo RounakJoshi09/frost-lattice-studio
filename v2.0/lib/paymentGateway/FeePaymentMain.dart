@@ -14,8 +14,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/paymentGateway/OnlinePayment.dart';
-import 'package:infixedu/paymentGateway/RazorPay/RazorPayHome.dart';
-import 'package:infixedu/paymentGateway/paytm/PaytmHomeScreen.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';

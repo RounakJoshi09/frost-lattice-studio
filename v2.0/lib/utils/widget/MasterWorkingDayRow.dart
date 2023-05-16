@@ -5,7 +5,6 @@ import 'package:infixedu/screens/teacher/attendance/WorkingDayStudentListScreen.
 
 // Project imports:
 import 'package:infixedu/utils/model/MasterWorkingDay.dart';
-import 'package:infixedu/utils/model/WorkindDayStudent.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable

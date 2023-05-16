@@ -64,10 +64,10 @@ class _DropDownDemoState extends State<DropDownDemo> {
         builder: (context, _token) {
           return FutureBuilder(
               future: Utils.getStringValue('schoolId'),
-              builder: (context, school_Id) {
+              builder: (context, schoolId) {
                 return FutureBuilder<List<AcademicYearElement>>(
                     future: academicService.fetchAcademicYear(
-                        school_Id.data, _token.data, cnt),
+                        schoolId.data, _token.data, cnt),
                     builder: (context, snapshot) {
                       if (snapshot.data != null) {
                         itemCount:

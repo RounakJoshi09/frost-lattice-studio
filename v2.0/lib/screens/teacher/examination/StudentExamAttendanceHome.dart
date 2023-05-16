@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/screens/teacher/examination/ExamAttendanceStudentList.dart';
@@ -21,7 +20,6 @@ import 'package:infixedu/utils/model/ExamSubject.dart';
 import 'package:infixedu/utils/model/ExamType.dart';
 import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
-import '../attendance/AttendanceStudentList.dart';
 
 class StudentExamAttendanceHome extends StatefulWidget {
   @override

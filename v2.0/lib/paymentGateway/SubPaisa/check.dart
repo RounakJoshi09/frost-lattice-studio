@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:http/http.dart' as http;
-import 'package:crypto/crypto.dart';
 import 'package:encrypt/encrypt.dart' as en;
 
 //Testing Credentionals
@@ -103,7 +103,7 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
   @override
   void initState() {
     super.initState();
-    if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView();
+    //if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView();
     getUrlString(rechargevalues);
   }
 
@@ -204,73 +204,75 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
           builder: (context, snapshot) {
             if ('$_webViewURL' != null && !_loader) {
               print(_webViewURL);
-              return WebView(
-                initialUrl: '$_webViewURL',
-                javascriptMode: JavascriptMode.unrestricted,
-                onWebViewCreated: (WebViewController webViewController) async {
-                  _controller.complete(webViewController);
-                },
-                navigationDelegate: (NavigationRequest request) {
-                  return NavigationDecision.navigate;
-                },
-                onPageStarted: (String url) {
-                  var SabPaisaTxId = "";
-                  var amount = "";
-                  var clientTxnId = "";
-                  var payMode = "";
-                  var transDate = "";
-                  var reMsg = "";
-                  if (url.startsWith(Constants.RETURN_BASE_URL)) {
-                    var urlData = Uri.dataFromString(url).queryParameters;
-                    setState(() {
-                      _loader = true;
-                      _webViewURL = "";
-                    });
-                    urlData.forEach((key, value) {
-                      if (key == 'SabPaisaTxId') {
-                        SabPaisaTxId = value;
-                      }
-                      if (key == 'amount') {
-                        amount = value;
-                      }
-                      if (key == 'clientTxnId') {
-                        clientTxnId = value;
-                      }
-                      if (key == 'payMode') {
-                        payMode = value;
-                      }
-                      if (key == 'transDate') {
-                        transDate = value;
-                      }
-                      if (key == 'reMsg') {
-                        reMsg = value;
-                      }
-                      if (key == 'spRespStatus' && value == 'SUCCESS') {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => PaymentSuccessPage(
-                                    processcomplete: new ProcessComplete(
-                                        SabPaisaTxId: SabPaisaTxId,
-                                        amount: amount,
-                                        clientTxnId: clientTxnId,
-                                        payMode: payMode,
-                                        transDate: transDate,
-                                        reMsg: reMsg))));
-                      } else if (key == 'spRespStatus' && value == 'FAILED') {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => PaymentFailurePage(
-                                    processcomplete: new ProcessComplete(
-                                        reMsg: reMsg,
-                                        SabPaisaTxId: SabPaisaTxId))));
-                      }
-                    });
-                  }
-                },
-                gestureNavigationEnabled: true,
-              );
+
+              return Container();
+              // return WebView(
+              //   initialUrl: '$_webViewURL',
+              //   javascriptMode: JavascriptMode.unrestricted,
+              //   onWebViewCreated: (WebViewController webViewController) async {
+              //     _controller.complete(webViewController);
+              //   },
+              //   navigationDelegate: (NavigationRequest request) {
+              //     return NavigationDecision.navigate;
+              //   },
+              //   onPageStarted: (String url) {
+              //     var SabPaisaTxId = "";
+              //     var amount = "";
+              //     var clientTxnId = "";
+              //     var payMode = "";
+              //     var transDate = "";
+              //     var reMsg = "";
+              //     if (url.startsWith(Constants.RETURN_BASE_URL)) {
+              //       var urlData = Uri.dataFromString(url).queryParameters;
+              //       setState(() {
+              //         _loader = true;
+              //         _webViewURL = "";
+              //       });
+              //       urlData.forEach((key, value) {
+              //         if (key == 'SabPaisaTxId') {
+              //           SabPaisaTxId = value;
+              //         }
+              //         if (key == 'amount') {
+              //           amount = value;
+              //         }
+              //         if (key == 'clientTxnId') {
+              //           clientTxnId = value;
+              //         }
+              //         if (key == 'payMode') {
+              //           payMode = value;
+              //         }
+              //         if (key == 'transDate') {
+              //           transDate = value;
+              //         }
+              //         if (key == 'reMsg') {
+              //           reMsg = value;
+              //         }
+              //         if (key == 'spRespStatus' && value == 'SUCCESS') {
+              //           Navigator.push(
+              //               context,
+              //               MaterialPageRoute(
+              //                   builder: (context) => PaymentSuccessPage(
+              //                       processcomplete: new ProcessComplete(
+              //                           SabPaisaTxId: SabPaisaTxId,
+              //                           amount: amount,
+              //                           clientTxnId: clientTxnId,
+              //                           payMode: payMode,
+              //                           transDate: transDate,
+              //                           reMsg: reMsg))));
+              //         } else if (key == 'spRespStatus' && value == 'FAILED') {
+              //           Navigator.push(
+              //               context,
+              //               MaterialPageRoute(
+              //                   builder: (context) => PaymentFailurePage(
+              //                       processcomplete: new ProcessComplete(
+              //                           reMsg: reMsg,
+              //                           SabPaisaTxId: SabPaisaTxId))));
+              //         }
+              //       });
+              //     }
+              //   },
+              //   gestureNavigationEnabled: true,
+              // );
             }
             // By default, show a loading spinner.
             return CircularProgressIndicator();

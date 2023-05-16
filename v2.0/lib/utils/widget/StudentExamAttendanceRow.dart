@@ -1,20 +1,15 @@
 // Dart imports:
-import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
-import 'package:http/http.dart' as http;
 
 // Project imports:
-import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/CustomButton/ButtonTextStyle.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/custom_radio_button.dart';
-import 'package:infixedu/utils/model/Attendance.dart';
 import 'package:infixedu/utils/model/ExamStudent.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
 
@@ -168,7 +163,7 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Class : ${className} | Section : ${sectionName}',
+                Text('Class : $className | Section : $sectionName',
                     style: Theme.of(context).textTheme.headline4),
                 Text(
                     'Admission No: ${examStudent.admissionNo} | Roll No :${examStudent.rollNo}',
@@ -231,7 +226,7 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
                       changeAttenStatus();
                     });
                   },
-                  selectedColor: Theme.of(context).accentColor,
+                  selectedColor: Theme.of(context).colorScheme.secondary,
                   enableShape: true,
                   customShape: OutlineInputBorder(
                     borderSide: BorderSide(color: Colors.transparent, width: 1),
