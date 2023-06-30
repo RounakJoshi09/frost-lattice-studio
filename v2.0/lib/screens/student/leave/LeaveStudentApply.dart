@@ -24,8 +24,8 @@ import 'package:permission_handler/permission_handler.dart';
 
 // ignore: must_be_immutable
 class LeaveStudentApply extends StatefulWidget {
-  String id;
-  String schoolId;
+  String? id;
+  String? schoolId;
   LeaveStudentApply(this.id, this.schoolId);
 
   @override
@@ -35,26 +35,26 @@ class LeaveStudentApply extends StatefulWidget {
 class _LeaveStudentApplyState extends State<LeaveStudentApply> {
   var _id;
   var _schoolId;
-  String applyDate;
-  String fromDate;
-  String toDate;
-  String leaveType;
+  String? applyDate;
+  String? fromDate;
+  String? toDate;
+  String? leaveType;
   dynamic leaveId;
   TextEditingController reasonController = TextEditingController();
-  DateTime date;
+  late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String _format = 'yyyy-MMMM-dd';
-  DateTime _dateTime;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  File _file;
+  File? _file;
   bool isResponse = false;
-  Response response;
+  late Response response;
   Dio dio = new Dio();
-  Future<LeaveList> leaves;
+  Future<LeaveList>? leaves;
   bool leaveAvailable = false;
 
-  String _token;
+  String? _token;
   _LeaveStudentApplyState(_schoolId);
   @override
   void initState() {
@@ -66,13 +66,13 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
           _token = value;
           Utils.getStringValue('id').then((value) {
             setState(() {
-              _id = widget.id != null ? int.parse(widget.id) : int.parse(value);
+              _id = widget.id != null ? int.parse(widget.id!) : int.parse(value!);
               date = DateTime.now();
               initDateTime =
                   '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
               _dateTime = DateTime.parse(initDateTime);
               leaves = getAllLeaveType(_id, _schoolId);
-              leaves.then((value) {
+              leaves!.then((value) {
                 setState(() {
                   if (value.types.length > 0) {
                     leaveAvailable = true;
@@ -124,7 +124,7 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                 return ListView(
                   children: <Widget>[
                     leaveAvailable
-                        ? getLeaveTypeDropdown(snapshot.data.types)
+                        ? getLeaveTypeDropdown(snapshot.data!.types)
                         : Container(),
                     InkWell(
                       onTap: () {
@@ -157,9 +157,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                               setState(() {
                                 _dateTime = dateTime;
                                 print(
-                                    '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                    '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                 applyDate =
-                                    '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                    '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                               });
                             });
                           },
@@ -174,8 +174,8 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                 padding:
                                     const EdgeInsets.only(left: 8.0, top: 8.0),
                                 child: Text(
-                                  applyDate == null ? 'Apply Date' : applyDate,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  applyDate == null ? 'Apply Date' : applyDate!,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ),
                             ),
@@ -227,9 +227,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                               setState(() {
                                 _dateTime = dateTime;
                                 print(
-                                    '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                    '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                 fromDate =
-                                    '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                    '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                               });
                             });
                           },
@@ -244,8 +244,8 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                 padding:
                                     const EdgeInsets.only(left: 8.0, top: 8.0),
                                 child: Text(
-                                  fromDate == null ? 'From Date' : fromDate,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  fromDate == null ? 'From Date' : fromDate!,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ),
                             ),
@@ -297,9 +297,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                               setState(() {
                                 _dateTime = dateTime;
                                 print(
-                                    '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                    '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                 toDate =
-                                    '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                    '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                               });
                             });
                           },
@@ -314,8 +314,8 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                 padding:
                                     const EdgeInsets.only(left: 8.0, top: 8.0),
                                 child: Text(
-                                  toDate == null ? 'To Date' : toDate,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  toDate == null ? 'To Date' : toDate!,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ),
                             ),
@@ -354,8 +354,8 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                 child: Text(
                                   _file == null
                                       ? 'Select file'
-                                      : _file.path.split('/').last,
-                                  style: Theme.of(context).textTheme.headline4,
+                                      : _file!.path.split('/').last,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                   maxLines: 2,
                                 ),
                               ),
@@ -363,7 +363,7 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                             Text('Browse',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(
                                         decoration: TextDecoration.underline)),
                           ],
@@ -383,12 +383,12 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                       padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
                         keyboardType: TextInputType.text,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                         controller: reasonController,
                         decoration: InputDecoration(
                             hintText: "Reason",
                             labelText: "Reason",
-                            labelStyle: Theme.of(context).textTheme.headline4,
+                            labelStyle: Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent, fontSize: 15.0),
                             border: OutlineInputBorder(
@@ -416,7 +416,7 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                 "Apply",
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(color: Colors.white, fontSize: 16.0),
               ),
             ),
@@ -424,7 +424,7 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
           onTap: () {
             String reason = reasonController.text;
 
-            if (reason.isNotEmpty && _file.path.isNotEmpty) {
+            if (reason.isNotEmpty && _file!.path.isNotEmpty) {
               setState(() {
                 isResponse = true;
               });
@@ -456,17 +456,17 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
-                item.type,
-                style: Theme.of(context).textTheme.headline4,
+                item.type!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(14)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             leaveType = value;
             leaveId = getLeaveId(leaves, value);
@@ -478,9 +478,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
     );
   }
 
-  int getLeaveId<T>(T t, String type) {
-    int code;
-    for (var s in t) {
+  int? getLeaveId<T>(T t, String? type) {
+    int? code;
+    for (var s in t as Iterable<LeaveType>) {
       if (s.type == type) {
         code = s.id;
       }
@@ -511,7 +511,7 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
       "login_id": _id,
       "leave_type": '$leaveId',
       "reason": reasonController.text,
-      "attach_file": await MultipartFile.fromFile(_file.path),
+      "attach_file": await MultipartFile.fromFile(_file!.path),
     });
     response = await dio.post(
       InfixApi.userApplyLeaveStore,
@@ -529,9 +529,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
         }
       },
     ).catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
       Navigator.of(context).pop();
     });
 
@@ -549,10 +549,10 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
   }
 
   Future pickDocument() async {
-    FilePickerResult result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
     if (result != null) {
       setState(() {
-        _file = File(result.files.single.path);
+        _file = File(result.files.single.path!);
       });
     } else {
       Utils.showToast('Cancelled');

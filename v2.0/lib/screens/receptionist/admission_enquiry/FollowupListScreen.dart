@@ -30,10 +30,10 @@ class FollowupListScreen extends StatefulWidget {
 }
 
 class _FollowupListScreenState extends State<FollowupListScreen> {
-  Future<FollowupList> followupList;
-  Future<AdmissionEnquiry> admissionEnquery;
-  String schoolId;
-  String _token;
+  Future<FollowupList>? followupList;
+  Future<AdmissionEnquiry>? admissionEnquery;
+  String? schoolId;
+  String? _token;
   var totalMarks;
   bool isExpand = false;
   @override
@@ -82,7 +82,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                 child: FutureBuilder<AdmissionEnquiry>(
                   future: admissionEnquery,
                   builder: (context, snapshot) {
-                    if (snapshot.hasData && snapshot != null) {
+                    if (snapshot.hasData) {
                       return ExpansionPanelList(
                         elevation: 0,
                         expansionCallback: (panelIndex, isExpanded) {
@@ -97,11 +97,11 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                               return Column(
                                 children: [
                                   Text(
-                                    snapshot.data.name,
+                                    snapshot.data!.name!,
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline5
+                                        .headlineSmall!
                                         .copyWith(
                                             fontWeight: FontWeight.w500,
                                             fontSize: ScreenUtil().setSp(18)),
@@ -122,7 +122,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               maxLines: 1,
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontSize: 17,
                                                       fontWeight:
@@ -132,15 +132,15 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               height: 3.0,
                                             ),
                                             Text(
-                                              snapshot.data.date == null
+                                              snapshot.data!.date == null
                                                   ? 'N/A'
                                                   : DateFormat('dd-MM-yyyy')
                                                       .format(DateTime.parse(
-                                                          snapshot.data.date))
+                                                          snapshot.data!.date!))
                                                       .toString(),
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline6
+                                                  .titleLarge!
                                                   .copyWith(fontSize: 15),
                                             ),
                                           ],
@@ -156,7 +156,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               //  maxLines: 1,
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontSize: 17,
                                                       fontWeight:
@@ -166,17 +166,17 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               height: 3.0,
                                             ),
                                             Text(
-                                              snapshot.data.follow_up_date ==
+                                              snapshot.data!.follow_up_date ==
                                                       null
                                                   ? 'N/A'
                                                   : DateFormat('dd-MM-yyyy')
                                                       .format(DateTime.parse(
-                                                          snapshot.data
-                                                              .follow_up_date))
+                                                          snapshot.data!
+                                                              .follow_up_date!))
                                                       .toString(),
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline6
+                                                  .titleLarge!
                                                   .copyWith(fontSize: 15),
                                             ),
                                           ],
@@ -192,7 +192,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               //  maxLines: 1,
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontSize: 17,
                                                       fontWeight:
@@ -202,18 +202,18 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               height: 3.0,
                                             ),
                                             Text(
-                                              snapshot.data
+                                              snapshot.data!
                                                           .next_follow_up_date ==
                                                       null
                                                   ? 'N/A'
                                                   : DateFormat('dd-MM-yyyy')
                                                       .format(DateTime.parse(
-                                                          snapshot.data
-                                                              .next_follow_up_date))
+                                                          snapshot.data!
+                                                              .next_follow_up_date!))
                                                       .toString(),
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline6
+                                                  .titleLarge!
                                                   .copyWith(fontSize: 15),
                                             ),
                                           ],
@@ -252,7 +252,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                   future: followupList,
                   builder: (context, snapshot) {
                     print("Snapshot ${snapshot.data}");
-                    if (snapshot.hasData && snapshot != null) {
+                    if (snapshot.hasData) {
                       // print(snapshot.data.studentEvaluation.length);
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +266,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                 'Follow Up',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline3
+                                    .displaySmall!
                                     .copyWith(
                                         color: Colors.blue,
                                         fontWeight: FontWeight.w500,
@@ -307,7 +307,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                           ),
                           Expanded(
                             child: ListView.builder(
-                              itemCount: snapshot.data.followup.length,
+                              itemCount: snapshot.data!.followup.length,
                               itemBuilder: (context, index) {
                                 return Column(
                                     crossAxisAlignment:
@@ -325,7 +325,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                                   maxLines: 1,
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline4
+                                                      .headlineMedium!
                                                       .copyWith(
                                                           fontSize: 17,
                                                           fontWeight:
@@ -335,17 +335,17 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                                   height: 3.0,
                                                 ),
                                                 Text(
-                                                  snapshot.data.followup[index]
+                                                  snapshot.data!.followup[index]
                                                               .created_by_name ==
                                                           null
                                                       ? 'N/A'
                                                       : snapshot
-                                                          .data
+                                                          .data!
                                                           .followup[index]
-                                                          .created_by_name,
+                                                          .created_by_name!,
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline6
+                                                      .titleLarge!
                                                       .copyWith(fontSize: 15),
                                                 ),
                                               ],
@@ -361,7 +361,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                                   maxLines: 1,
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline4
+                                                      .headlineMedium!
                                                       .copyWith(
                                                           fontSize: 17,
                                                           fontWeight:
@@ -371,7 +371,7 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                                   height: 3.0,
                                                 ),
                                                 Text(
-                                                  snapshot.data.followup[index]
+                                                  snapshot.data!.followup[index]
                                                               .date ==
                                                           null
                                                       ? 'N/A'
@@ -379,14 +379,14 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                                           .format(
                                                               DateTime.parse(
                                                                   snapshot
-                                                                      .data
+                                                                      .data!
                                                                       .followup[
                                                                           index]
-                                                                      .date))
+                                                                      .date!))
                                                           .toString(),
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline6
+                                                      .titleLarge!
                                                       .copyWith(fontSize: 15),
                                                 ),
                                               ],
@@ -405,26 +405,23 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               'Response',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontSize: 17,
                                                       fontWeight:
                                                           FontWeight.w500),
                                             ),
                                             Text(
-                                              snapshot.data.followup[index]
-                                                              .response ==
-                                                          null ||
-                                                      snapshot
-                                                              .data
+                                              snapshot
+                                                              .data!
                                                               .followup[index]
                                                               .response ==
                                                           ''
                                                   ? 'N/A'
-                                                  : "${snapshot.data.followup[index].response}",
+                                                  : "${snapshot.data!.followup[index].response}",
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline6
+                                                  .titleLarge!
                                                   .copyWith(fontSize: 15),
                                               softWrap: true,
                                             ),
@@ -445,26 +442,23 @@ class _FollowupListScreenState extends State<FollowupListScreen> {
                                               'Note',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontSize: 17,
                                                       fontWeight:
                                                           FontWeight.w500),
                                             ),
                                             Text(
-                                              snapshot.data.followup[index]
-                                                              .note ==
-                                                          null ||
-                                                      snapshot
-                                                              .data
+                                              snapshot
+                                                              .data!
                                                               .followup[index]
                                                               .note ==
                                                           ''
                                                   ? 'N/A'
-                                                  : "${snapshot.data.followup[index].note}",
+                                                  : "${snapshot.data!.followup[index].note}",
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline6
+                                                  .titleLarge!
                                                   .copyWith(fontSize: 15),
                                               softWrap: true,
                                             ),

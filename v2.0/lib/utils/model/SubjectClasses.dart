@@ -1,5 +1,5 @@
 class SubjectClasses {
-  String name;
+  String? name;
   dynamic id;
 
   SubjectClasses({this.name, this.id});

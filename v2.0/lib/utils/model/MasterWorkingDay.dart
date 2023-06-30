@@ -1,11 +1,11 @@
 class MasterWorkingDay {
-  int masterId;
+  int? masterId;
   dynamic totalWorkingDays;
-  int classId;
-  String className;
-  int examGroupId;
-  String examGroupName;
-  int schoolId;
+  int? classId;
+  String? className;
+  int? examGroupId;
+  String? examGroupName;
+  int? schoolId;
   MasterWorkingDay(
       {this.classId,
       this.className,

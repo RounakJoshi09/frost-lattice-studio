@@ -17,8 +17,8 @@ class BookListRow extends StatefulWidget {
 
 class _BookListRowState extends State<BookListRow>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation parentAnimation, childAnimation;
+  late AnimationController controller;
+  late Animation parentAnimation, childAnimation;
   Book book;
 
   _BookListRowState(this.book);
@@ -68,50 +68,50 @@ class _BookListRowState extends State<BookListRow>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             Text(
-                              book.title,
-                              style: Theme.of(context).textTheme.headline5,
+                              book.title!,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             Text(
                               book.price == null
                                   ? " "
                                   : "\₹" + book.price.toString(),
-                              style: Theme.of(context).textTheme.headline5,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ],
                         ),
-                        book.categoryName == null || book.categoryName == ''
+                        book.categoryName == ''
                             ? Container()
                             : Text(
                                 '${book.categoryName}',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(
                                         fontSize: ScreenUtil().setSp(15.0)),
                               ),
                         SizedBox(
                           height: 10.0,
                         ),
-                        book.postDate == null || book.postDate == ''
+                        book.postDate == ''
                             ? Container()
                             : Text(
                                 'Added ${book.postDate}',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(fontWeight: FontWeight.w500),
                               ),
                         SizedBox(
                           height: 10.0,
                         ),
-                        book.author == null || book.author == ""
+                        book.author == ""
                             ? Container()
                             : Text.rich(
                                 TextSpan(
                                   text: 'Author:',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           fontSize: ScreenUtil().setSp(14.0),
                                           decoration: TextDecoration.underline),
@@ -120,7 +120,7 @@ class _BookListRowState extends State<BookListRow>
                                       text: "  ${book.author}",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontSize:
                                                   ScreenUtil().setSp(14.0)),
@@ -131,14 +131,14 @@ class _BookListRowState extends State<BookListRow>
                         SizedBox(
                           height: 10.0,
                         ),
-                        book.publication == null || book.publication == ""
+                        book.publication == ""
                             ? Container()
                             : Text.rich(
                                 TextSpan(
                                   text: 'Published by:',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           fontSize: ScreenUtil().setSp(14.0),
                                           decoration: TextDecoration.underline),
@@ -147,7 +147,7 @@ class _BookListRowState extends State<BookListRow>
                                       text: "  ${book.publication}",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontSize:
                                                   ScreenUtil().setSp(14.0)),
@@ -159,8 +159,8 @@ class _BookListRowState extends State<BookListRow>
                           height: 10.0,
                         ),
                         Text(
-                          book.details == null ? '' : book.details,
-                          style: Theme.of(context).textTheme.headline4,
+                          book.details == null ? '' : book.details!,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -195,10 +195,10 @@ class _BookListRowState extends State<BookListRow>
                 transform: Matrix4.translationValues(
                     parentAnimation.value * width, 0.0, 0.0),
                 child: Text(
-                  book.title,
+                  book.title!,
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: ScreenUtil().setSp(15.0)),
                   maxLines: 1,
                 ),
@@ -213,29 +213,29 @@ class _BookListRowState extends State<BookListRow>
                     parentAnimation.value * width, 0.0, 0.0),
                 child: Text.rich(
                   TextSpan(
-                    text: book.author == null || book.author == ""
+                    text: book.author == ""
                         ? ''
                         : '${book.author}',
-                    style: Theme.of(context).textTheme.headline4.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           fontSize: ScreenUtil().setSp(13.0),
                         ),
                     children: <TextSpan>[
                       TextSpan(
-                        text: book.publication == null || book.publication == ""
+                        text: book.publication == ""
                             ? ''
                             : ' | ',
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(13.0)),
                       ),
                       TextSpan(
-                        text: book.publication == null || book.publication == ""
+                        text: book.publication == ""
                             ? ''
                             : '${book.publication}',
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(13.0)),
                       ),
                     ],
@@ -276,18 +276,17 @@ class _BookListRowState extends State<BookListRow>
                                 'Subject',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(fontWeight: FontWeight.w500),
                               ),
                               SizedBox(
                                 height: 10.0,
                               ),
                               Text(
-                                book.subjectName == null ||
-                                        book.subjectName == ""
+                                book.subjectName == ""
                                     ? 'N/A'
-                                    : book.subjectName,
-                                style: Theme.of(context).textTheme.headline4,
+                                    : book.subjectName!,
+                                style: Theme.of(context).textTheme.headlineMedium,
                               ),
                             ],
                           ),
@@ -302,18 +301,18 @@ class _BookListRowState extends State<BookListRow>
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
                               height: 10.0,
                             ),
                             Text(
-                              book.bookNo == null || book.bookNo == ""
+                              book.bookNo == ""
                                   ? 'N/A'
-                                  : book.bookNo,
+                                  : book.bookNo!,
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -327,7 +326,7 @@ class _BookListRowState extends State<BookListRow>
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
@@ -338,7 +337,7 @@ class _BookListRowState extends State<BookListRow>
                                   ? 'N/A'
                                   : book.quantity.toString(),
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -352,7 +351,7 @@ class _BookListRowState extends State<BookListRow>
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
@@ -363,7 +362,7 @@ class _BookListRowState extends State<BookListRow>
                                   ? 'N/A'
                                   : "₹${book.price.toString()}",
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -377,7 +376,7 @@ class _BookListRowState extends State<BookListRow>
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
@@ -386,9 +385,9 @@ class _BookListRowState extends State<BookListRow>
                             Text(
                               book.reckNo == null
                                   ? 'not assigned'
-                                  : book.reckNo,
+                                  : book.reckNo!,
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),

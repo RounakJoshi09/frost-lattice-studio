@@ -1,6 +1,6 @@
 class MarksEntry {
-  int id;
-  String examTitle;
+  int? id;
+  String? examTitle;
   dynamic examMarks;
   MarksEntry({this.examMarks, this.examTitle, this.id});
 
@@ -20,7 +20,7 @@ class MarksEntryList {
     List<MarksEntry> marksEntryList;
     marksEntryList = json.map((e) => MarksEntry.fromJson(e)).toList();
     marksEntryList.sort((a, b) {
-      return a.id.compareTo(b.id);
+      return a.id!.compareTo(b.id!);
     });
     return MarksEntryList(marksEntryList);
   }

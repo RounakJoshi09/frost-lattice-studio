@@ -1,21 +1,21 @@
 class AdmissionEnquiry {
   dynamic id;
-  String name;
-  String phone;
-  String email;
-  String address;
-  String description;
-  String date;
-  String follow_up_date;
-  String next_follow_up_date;
-  String assigned;
-  String reference;
-  String source;
+  String? name;
+  String? phone;
+  String? email;
+  String? address;
+  String? description;
+  String? date;
+  String? follow_up_date;
+  String? next_follow_up_date;
+  String? assigned;
+  String? reference;
+  String? source;
   dynamic no_of_child;
   dynamic created_by;
   dynamic school_id;
-  String created_by_name;
-  String class_name;
+  String? created_by_name;
+  String? class_name;
   dynamic active_status;
 
   AdmissionEnquiry(

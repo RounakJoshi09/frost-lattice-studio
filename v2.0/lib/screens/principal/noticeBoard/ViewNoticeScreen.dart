@@ -2,7 +2,6 @@
 import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -14,24 +13,22 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
-import 'package:infixedu/utils/model/Notice.dart';
 import 'package:infixedu/utils/model/ViewNotice.dart';
-import 'package:infixedu/utils/widget/NoticeRow.dart';
 import 'package:infixedu/utils/widget/ViewNoticeRow.dart';
 
 class ViewNoticeScreen extends StatefulWidget {
   @override
-  String roleId;
+  String? roleId;
   ViewNoticeScreen({this.roleId});
   _ViewNoticeScreenState createState() => _ViewNoticeScreenState();
 }
 
 class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
-  Future<ViewNoticeList> notices;
+  Future<ViewNoticeList>? notices;
 
-  String _token;
-  String _schoolId;
-  String _role_id;
+  String? _token;
+  String? _schoolId;
+  String? _role_id;
   bool showLoader = false;
   @override
   initState() {
@@ -72,7 +69,7 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
 
   void refresh(String noticeId) {
     setState(() {
-      notices.then((value) {
+      notices!.then((value) {
         value.notices.removeWhere((element) => element.id == noticeId);
       });
     });
@@ -106,14 +103,14 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
               future: notices,
               builder: (context, snapshot) {
                 if (snapshot.hasData) {
-                  if (snapshot.data.notices.length > 0) {
+                  if (snapshot.data!.notices.length > 0) {
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ListView.builder(
-                        itemCount: snapshot.data.notices.length,
+                        itemCount: snapshot.data!.notices.length,
                         itemBuilder: (context, index) {
                           return ViewNoticRowLayout(
-                            notice: snapshot.data.notices[index],
+                            notice: snapshot.data!.notices[index],
                             schoolId: _schoolId,
                             token: _token,
                           );

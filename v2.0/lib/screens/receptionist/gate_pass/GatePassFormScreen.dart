@@ -32,37 +32,37 @@ import 'package:pdf/widgets.dart' as pw;
 
 class GatePassFormScreen extends StatefulWidget {
   @override
-  String schoolId;
+  String? schoolId;
   dynamic sid;
-  String token;
+  String? token;
   GatePassFormScreen({this.schoolId, this.sid, this.token});
   _GatePassFormScreenState createState() => _GatePassFormScreenState();
 }
 
 class _GatePassFormScreenState extends State<GatePassFormScreen> {
-  String _id;
+  String? _id;
   TextEditingController recieverNameController = TextEditingController();
   TextEditingController reasonToLeaveController = TextEditingController();
   TextEditingController recieverContactNumber = TextEditingController();
   TextEditingController gaurdianRelationController = TextEditingController();
   TextEditingController leaveTypeController = TextEditingController();
   ImagePicker picker = ImagePicker();
-  Future<ChildInfo> childInfo;
-  ChildInfo child;
+  Future<ChildInfo>? childInfo;
+  late ChildInfo child;
   bool isResponse = false;
-  Response response;
+  Response? response;
   Dio dio = new Dio();
-  String _token;
-  DateTime date;
+  String? _token;
+  late DateTime date;
   final _formKey = GlobalKey<FormState>();
-  String _schoolId;
-  XFile imageFile;
-  Future<GeneralSettings> generalSettings;
-  String logo;
-  String schoolName;
-  String schoolAddress;
-  String schoolEmail;
-  String schoolWeb;
+  String? _schoolId;
+  XFile? imageFile;
+  Future<GeneralSettings>? generalSettings;
+  String? logo;
+  String? schoolName;
+  String? schoolAddress;
+  String? schoolEmail;
+  String? schoolWeb;
   @override
   void initState() {
     super.initState();
@@ -82,13 +82,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
             //   print(value.full_name);
 
             // });
-            childInfo.then((value) {
+            childInfo!.then((value) {
               setState(() {
                 child = value;
               });
             });
             generalSettings = fetchGeneralSettings(widget.schoolId);
-            generalSettings.then((value) {
+            generalSettings!.then((value) {
               logo = value.logo;
               schoolAddress = value.address;
               schoolEmail = value.email;
@@ -137,7 +137,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                     decoration: Utils.gradientBtnDecoration,
                     child: Text(
                       "Proceed",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           color: Colors.white,
                           fontSize: ScreenUtil().setSp(14)),
                     ),
@@ -179,7 +179,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Admission Number",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -189,12 +189,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               keyboardType: TextInputType.text,
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.admissionNumber,
-                                  labelText: snapshot.data.admissionNumber,
+                                  hintText: snapshot.data!.admissionNumber,
+                                  labelText: snapshot.data!.admissionNumber,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -208,7 +208,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Student Name",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -218,12 +218,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.phone,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.full_name,
-                                  labelText: snapshot.data.full_name,
+                                  hintText: snapshot.data!.full_name,
+                                  labelText: snapshot.data!.full_name,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -237,7 +237,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Class",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -247,12 +247,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.emailAddress,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.className,
-                                  labelText: snapshot.data.className,
+                                  hintText: snapshot.data!.className,
+                                  labelText: snapshot.data!.className,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -266,7 +266,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Father's Name",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -276,12 +276,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.streetAddress,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.fatherName,
-                                  labelText: snapshot.data.fatherName,
+                                  hintText: snapshot.data!.fatherName,
+                                  labelText: snapshot.data!.fatherName,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -295,7 +295,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Mother's Name",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -305,12 +305,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.motherName,
-                                  labelText: snapshot.data.motherName,
+                                  hintText: snapshot.data!.motherName,
+                                  labelText: snapshot.data!.motherName,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -324,7 +324,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Contact",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -334,12 +334,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.studentMobile,
-                                  labelText: snapshot.data.studentMobile,
+                                  hintText: snapshot.data!.studentMobile,
+                                  labelText: snapshot.data!.studentMobile,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -353,7 +353,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Roll No",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -363,12 +363,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.number,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.rollNo,
-                                  labelText: snapshot.data.rollNo,
+                                  hintText: snapshot.data!.rollNo,
+                                  labelText: snapshot.data!.rollNo,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -382,7 +382,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Caste",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -392,12 +392,12 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               readOnly: true,
                               maxLines: 1,
                               keyboardType: TextInputType.number,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               decoration: InputDecoration(
-                                  hintText: snapshot.data.caste,
-                                  labelText: snapshot.data.caste,
+                                  hintText: snapshot.data!.caste,
+                                  labelText: snapshot.data!.caste,
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -411,7 +411,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Reciever's Name",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -420,13 +420,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                             child: TextFormField(
                               maxLines: 1,
                               keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               controller: recieverNameController,
                               decoration: InputDecoration(
                                   hintText: "Edit Reciever's Name",
                                   labelText: "Edit Reciever's Name",
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -440,7 +440,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Contact Number",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -449,13 +449,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                             child: TextFormField(
                               maxLines: 1,
                               keyboardType: TextInputType.phone,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               controller: recieverContactNumber,
                               decoration: InputDecoration(
                                   hintText: "Edit Contact Number",
                                   labelText: "Edit Contact Number",
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -469,7 +469,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Reason To Leave",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -478,13 +478,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                             child: TextFormField(
                               maxLines: 1,
                               keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               controller: reasonToLeaveController,
                               decoration: InputDecoration(
                                   hintText: "Edit Reason To Leave",
                                   labelText: "Edit Reason To Leave",
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -498,7 +498,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Gaurdian Relation",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -507,13 +507,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                             child: TextFormField(
                               maxLines: 1,
                               keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               controller: gaurdianRelationController,
                               decoration: InputDecoration(
                                   hintText: "Edit Gaurdian Relation",
                                   labelText: "Edit Gaurdian Relation",
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -527,7 +527,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                               "Leave Type",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge!
                                   .copyWith(fontSize: ScreenUtil().setSp(16)),
                             ),
                           ),
@@ -536,13 +536,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                             child: TextFormField(
                               maxLines: 1,
                               keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                               controller: leaveTypeController,
                               decoration: InputDecoration(
                                   hintText: "Edit Leave Type",
                                   labelText: "Edit Leave Type",
                                   labelStyle:
-                                      Theme.of(context).textTheme.headline4,
+                                      Theme.of(context).textTheme.headlineMedium,
                                   errorStyle: TextStyle(
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
@@ -567,10 +567,10 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                   color: Colors.grey,
                                   shape: BoxShape.circle,
                                   image: DecorationImage(
-                                      image: imageFile == null
+                                      image: (imageFile == null
                                           ? AssetImage(
                                               'assets/images/child.png')
-                                          : FileImage(File(imageFile.path)),
+                                          : FileImage(File(imageFile!.path))) as ImageProvider<Object>,
                                       fit: BoxFit.cover))),
                           SizedBox(
                             height: 10.0,
@@ -597,7 +597,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
   }
 
   Future<void> _createPDF() async {
-    var url = InfixApi.root + logo;
+    var url = InfixApi.root + logo!;
     print(url);
     var response = await http.get(Uri.parse(url));
     var data = response.bodyBytes;
@@ -606,7 +606,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
     final pdf = pw.Document();
     final imageLogo = pw.MemoryImage(data);
     final imageGaurdian =
-        pw.MemoryImage(File(imageFile.path).readAsBytesSync());
+        pw.MemoryImage(File(imageFile!.path).readAsBytesSync());
 
     pdf.addPage(pw.Page(
         pageFormat: PdfPageFormat.a4,
@@ -831,7 +831,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
         }));
 
     try {
-      final dir = await getExternalStorageDirectory();
+      final dir = (await getExternalStorageDirectory())!;
       final file = File('${dir.path}/filename.pdf');
       await file.writeAsBytes(await pdf.save());
       OpenFile.open('${dir.path}/filename.pdf');
@@ -868,7 +868,7 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
     }
 
     if (imageFile != null) {
-      print("You selected  image : " + imageFile.path);
+      print("You selected  image : " + imageFile!.path);
       setState(() {
         debugPrint("SELECTED IMAGE PICK   $imageFile");
       });

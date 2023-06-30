@@ -10,7 +10,7 @@ import 'package:infixedu/utils/model/WorkindDayStudent.dart';
 
 // ignore: must_be_immutable
 class StudentWorkingDayRow extends StatefulWidget {
-  WorkingDayStudent workingDayStudent;
+  WorkingDayStudent? workingDayStudent;
   dynamic totalWorkingDays;
   final studentWorkingDayData;
   StudentWorkingDayRow(
@@ -27,10 +27,9 @@ class _StudentWorkingDayRowState extends State<StudentWorkingDayRow> {
 
   @override
   Widget build(BuildContext context) {
-    String image = widget.workingDayStudent.photo == null ||
-            widget.workingDayStudent.photo == ''
+    String image = widget.workingDayStudent!.photo == ''
         ? 'http://saskolhmg.com/images/studentprofile.png'
-        : InfixApi.root + widget.workingDayStudent.photo;
+        : InfixApi.root + widget.workingDayStudent!.photo!;
 
     return Padding(
       padding: const EdgeInsets.only(top: 4.0, bottom: 4.0),
@@ -49,10 +48,10 @@ class _StudentWorkingDayRowState extends State<StudentWorkingDayRow> {
                 children: [
                   Expanded(
                     child: Text(
-                      widget.workingDayStudent.name,
+                      widget.workingDayStudent!.name!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -66,12 +65,12 @@ class _StudentWorkingDayRowState extends State<StudentWorkingDayRow> {
                   Padding(
                     padding: const EdgeInsets.all(1.0),
                     child: Text(
-                        'Class : ${widget.workingDayStudent.class_name == 'null' ? 'NA' : widget.workingDayStudent.class_name} | Section : ${widget.workingDayStudent.sectionName == 'null' ? 'NA' : widget.workingDayStudent.sectionName}',
-                        style: Theme.of(context).textTheme.headline4),
+                        'Class : ${widget.workingDayStudent!.class_name == 'null' ? 'NA' : widget.workingDayStudent!.class_name} | Section : ${widget.workingDayStudent!.sectionName == 'null' ? 'NA' : widget.workingDayStudent!.sectionName}',
+                        style: Theme.of(context).textTheme.headlineMedium),
                   ),
                   Text(
-                      'Admission No: ${widget.workingDayStudent.admissionNo ?? 'NA'} | Roll No :${widget.workingDayStudent.rollNo ?? 'NA'}',
-                      style: Theme.of(context).textTheme.headline4),
+                      'Admission No: ${widget.workingDayStudent!.admissionNo ?? 'NA'} | Roll No :${widget.workingDayStudent!.rollNo ?? 'NA'}',
+                      style: Theme.of(context).textTheme.headlineMedium),
                 ],
               ),
             ),
@@ -81,35 +80,35 @@ class _StudentWorkingDayRowState extends State<StudentWorkingDayRow> {
               child: ListTile(
                 subtitle: TextFormField(
                   initialValue: widget.studentWorkingDayData[
-                              widget.workingDayStudent.student_id.toString()] ==
+                              widget.workingDayStudent!.student_id.toString()] ==
                           null
-                      ? widget.workingDayStudent.workingDays.toString() ==
+                      ? widget.workingDayStudent!.workingDays.toString() ==
                               'null'
                           ? ""
-                          : widget.workingDayStudent.workingDays.toString()
+                          : widget.workingDayStudent!.workingDays.toString()
                       : widget.studentWorkingDayData[
-                          widget.workingDayStudent.student_id.toString()],
+                          widget.workingDayStudent!.student_id.toString()],
                   onChanged: (String days) {
                     widget.studentWorkingDayData[
-                            widget.workingDayStudent.student_id.toString()] =
+                            widget.workingDayStudent!.student_id.toString()] =
                         days != null ? days : 0;
 
                     // widget.marksStore["${widget.examStudent.id}"]
                   },
                   // controller: marksController[index],
                   keyboardType: TextInputType.numberWithOptions(signed: true),
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (String value) {
+                  validator: (String? value) {
                     RegExp regExp = new RegExp(r'^[0-9]+$');
 
-                    if (value.isEmpty) {
+                    if (value!.isEmpty) {
                       return 'Please enter a valid day';
                     }
                     if (!regExp.hasMatch(value)) {
                       return 'Please enter a number';
                     }
-                    if (int.tryParse(value) >
+                    if (int.tryParse(value)! >
                         int.parse(widget.totalWorkingDays)) {
                       return 'Working Days must not be greater than total days';
                     }
@@ -118,7 +117,7 @@ class _StudentWorkingDayRowState extends State<StudentWorkingDayRow> {
                   decoration: InputDecoration(
                     hintText: "Set Days out of ${widget.totalWorkingDays}",
                     labelText: "Set Days out of ${widget.totalWorkingDays}",
-                    labelStyle: Theme.of(context).textTheme.headline4,
+                    labelStyle: Theme.of(context).textTheme.headlineMedium,
                     errorStyle:
                         TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                     errorMaxLines: 3,

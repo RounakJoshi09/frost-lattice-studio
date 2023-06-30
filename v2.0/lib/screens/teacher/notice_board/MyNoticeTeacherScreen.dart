@@ -2,7 +2,6 @@
 import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -23,11 +22,11 @@ class MyNoticeTeacherScreen extends StatefulWidget {
 }
 
 class _MyNoticeTeacherScreenState extends State<MyNoticeTeacherScreen> {
-  Future<NoticeList> notices;
+  Future<NoticeList>? notices;
 
-  String _token;
-  String _schoolId;
-  String _id;
+  String? _token;
+  String? _schoolId;
+  String? _id;
   bool showLoader = false;
   @override
   initState() {
@@ -39,7 +38,7 @@ class _MyNoticeTeacherScreenState extends State<MyNoticeTeacherScreen> {
       Utils.getStringValue('id').then((value) {
         setState(() {
           _id = value;
-          notices = getNotices(int.parse(value), _schoolId);
+          notices = getNotices(int.parse(value!), _schoolId);
         });
       });
     });
@@ -62,7 +61,7 @@ class _MyNoticeTeacherScreenState extends State<MyNoticeTeacherScreen> {
 
   void refresh(String noticeId) {
     setState(() {
-      notices.then((value) {
+      notices!.then((value) {
         value.notices.removeWhere((element) => element.id == noticeId);
       });
     });
@@ -100,14 +99,14 @@ class _MyNoticeTeacherScreenState extends State<MyNoticeTeacherScreen> {
                 future: notices,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    if (snapshot.data.notices.length > 0) {
+                    if (snapshot.data!.notices.length > 0) {
                       return Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: ListView.builder(
-                          itemCount: snapshot.data.notices.length,
+                          itemCount: snapshot.data!.notices.length,
                           itemBuilder: (context, index) {
                             return NoticRowLayout(
-                              notice: snapshot.data.notices[index],
+                              notice: snapshot.data!.notices[index],
                               schoolId: _schoolId,
                               token: _token,
                               refresh: refresh,
@@ -144,7 +143,7 @@ class _MyNoticeTeacherScreenState extends State<MyNoticeTeacherScreen> {
     );
   }
 
-  Future<NoticeList> getNotices(dynamic id, String schoolId) async {
+  Future<NoticeList> getNotices(dynamic id, String? schoolId) async {
     print(InfixApi.myNotice(id, schoolId));
     final response = await http.get(Uri.parse(InfixApi.myNotice(id, schoolId)),
         headers: Utils.setHeader(_token.toString()));

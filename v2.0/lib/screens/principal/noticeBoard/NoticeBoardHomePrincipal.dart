@@ -19,8 +19,8 @@ class NoticeBoardHomePrincipal extends StatefulWidget {
 }
 
 class _NoticeBoardHomePrincipalState extends State<NoticeBoardHomePrincipal> {
-  bool isTapped;
-  int currentSelectedIndex;
+  bool? isTapped;
+  int? currentSelectedIndex;
   var _titles;
   var _images;
 

@@ -21,11 +21,11 @@ import 'package:infixedu/utils/widget/StudentAttendanceRow.dart';
 
 // ignore: must_be_immutable
 class StudentListAttendance extends StatefulWidget {
-  int classCode;
-  int sectionCode;
-  String url;
-  String date;
-  String token;
+  int? classCode;
+  int? sectionCode;
+  String? url;
+  String? date;
+  String? token;
   dynamic schoolId;
   StudentListAttendance(
       {this.classCode,
@@ -46,17 +46,17 @@ class StudentListAttendance extends StatefulWidget {
 }
 
 class _StudentListAttendanceState extends State<StudentListAttendance> {
-  int classCode;
-  int sectionCode;
-  String url;
-  Future<StudentList> students;
-  String date;
-  bool isResponse;
+  int? classCode;
+  int? sectionCode;
+  String? url;
+  Future<StudentList>? students;
+  String? date;
+  bool? isResponse;
   List<String> absent = [];
   int totalStudent = 0;
   var function = GlobalDatae();
   GlobalKey _key = GlobalKey();
-  String token;
+  String? token;
   bool attendanceDone = false;
   dynamic schoolId;
   int present = 0;
@@ -66,7 +66,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   int total = 0;
   int marked = 0;
 
-  Future<AttendanceList> newStudents;
+  Future<AttendanceList>? newStudents;
   final List<dynamic> attendanceList = [];
   final Map<String, dynamic> attendances = {};
   dynamic attendanceJson;
@@ -86,7 +86,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
       function.setZero();
       // students = getAllStudent();
       newStudents = getAttendance(schoolId);
-      newStudents.then((value) {
+      newStudents!.then((value) {
         value.attendances.forEach((element) {
           attendances.addAll(<String, dynamic>{
             element.sId.toString(): element.attendanceType ?? "P"
@@ -94,7 +94,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
         });
         setState(() {});
       });
-      newStudents.then((value) {
+      newStudents!.then((value) {
         value.attendances.forEach((element) {
           if (element.attendanceType == "P") {
             function.addPresent();
@@ -110,7 +110,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
           function.setPresent(value.attendances.length -
               function.getAbsent() -
               function.getLate() -
-              function.getHalfDay());
+              function.getHalfDay() as int);
           total = value.attendances.length;
           present = function.getPresent();
           absentno = function.getAbsent();
@@ -169,7 +169,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           "Student attendance not done yet.",
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(15)),
                         ),
                       ],
@@ -182,7 +182,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                 "Total- $total | Marked - $marked",
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: ScreenUtil().setSp(16)),
               ),
             ),
@@ -192,7 +192,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                 "Present - $present | Absent - $absentno | Late - $lateno | Halfday - $halfDay ",
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: ScreenUtil().setSp(16)),
               ),
             ),
@@ -201,20 +201,20 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                 future: newStudents,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    totalStudent = snapshot.data.attendances.length;
+                    totalStudent = snapshot.data!.attendances.length;
                     print(totalStudent);
-                    snapshot.data.attendances.sort((a, b) {
+                    snapshot.data!.attendances.sort((a, b) {
                       return a.name
                           .toString()
                           .toLowerCase()
                           .compareTo(b.name.toString().toLowerCase());
                     });
                     return ListView.builder(
-                      itemCount: snapshot.data.attendances.length,
+                      itemCount: snapshot.data!.attendances.length,
                       itemBuilder: (context, index) {
                         return StudentAttendanceRow(
                             attendanceStudents:
-                                snapshot.data.attendances[index],
+                                snapshot.data!.attendances[index],
                             mClass: classCode,
                             mSection: sectionCode,
                             date: date,
@@ -249,7 +249,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                     decoration: Utils.gradientBtnDecoration,
                     child: Text(
                       "Save",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           color: Colors.white,
                           fontSize: ScreenUtil().setSp(14)),
                     ),
@@ -400,7 +400,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   showAlertDialog(BuildContext context) {
     showDialog<void>(
       barrierDismissible: false,
-      context: _key.currentContext,
+      context: _key.currentContext!,
       builder: (BuildContext context) {
         // if (function.getAbsent() == 0) {
         //   setDefaultAttendance();
@@ -441,7 +441,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           'Success!',
                           textAlign: TextAlign.center,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline6.copyWith(
+                          style: Theme.of(context).textTheme.titleLarge!.copyWith(
                               fontWeight: FontWeight.w500, fontSize: 18.0),
                         ),
                       ),
@@ -453,7 +453,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline6
+                              .titleLarge!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                       ),
@@ -465,7 +465,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline6
+                              .titleLarge!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                       ),
@@ -485,14 +485,14 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                               "OK",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(
                                       color: Colors.white, fontSize: 16.0),
                             ),
                           ),
                           onTap: () {
                             sentNotificationToSection();
-                            Navigator.pop(_key.currentContext);
+                            Navigator.pop(_key.currentContext!);
                             Navigator.pop(context);
                           },
                         ),

@@ -22,21 +22,21 @@ class TransportScreen extends StatefulWidget {
 }
 
 class _TransportState extends State<TransportScreen> {
-  Future<TransportList> transports;
+  Future<TransportList>? transports;
 
-  String _token;
+  String? _token;
 
   @override
   void initState() {
     super.initState();
-    Utils.getStringValue('token').then((value) {
-      setState(() {
-        _token = value;
-      });
-    })
-      ..then((value) {
-        transports = getAllTransport();
-      });
+    // Utils.getStringValue('token').then((value) {
+    //   setState(() {
+    //     _token = value;
+    //   });
+    // })
+    //   ..then((value) {
+    //     transports = getAllTransport();
+    //   } as FutureOr<_> Function(Null));
   }
 
   @override
@@ -54,11 +54,11 @@ class _TransportState extends State<TransportScreen> {
             future: transports,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if (snapshot.data.transports.length > 0) {
+                if (snapshot.data!.transports.length > 0) {
                   return ListView.builder(
-                    itemCount: snapshot.data.transports.length,
+                    itemCount: snapshot.data!.transports.length,
                     itemBuilder: (context, index) {
-                      return TransportRow(snapshot.data.transports[index]);
+                      return TransportRow(snapshot.data!.transports[index]);
                     },
                   );
                 } else {

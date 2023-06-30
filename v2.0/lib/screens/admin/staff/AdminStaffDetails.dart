@@ -40,10 +40,10 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 52.0, left: 32.0),
                         child: Text(
-                          widget.staff.name,
+                          widget.staff.name!,
                           style: Theme.of(context)
                               .textTheme
-                              .headline5
+                              .headlineSmall!
                               .copyWith(color: Colors.white),
                         ),
                       ),
@@ -54,7 +54,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                           child: CircleAvatar(
                             radius: 70.0,
                             backgroundImage:
-                            widget.staff.photo == null || widget.staff.photo == "" ? NetworkImage(InfixApi.root + "public/uploads/staff/demo/staff.jpg") : NetworkImage(InfixApi.root + widget.staff.photo),
+                            widget.staff.photo == "" ? NetworkImage(InfixApi.root + "public/uploads/staff/demo/staff.jpg") : NetworkImage(InfixApi.root + widget.staff.photo!),
                             backgroundColor: Colors.transparent,
                           ),
                         ),
@@ -75,7 +75,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                         'Address : ${widget.staff.currentAddress}',
                         style: Theme.of(context)
                             .textTheme
-                            .headline6,
+                            .titleLarge,
                       ),
                     ),
                     Padding(
@@ -84,7 +84,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                         'Phone: ${widget.staff.phone}',
                         style: Theme.of(context)
                             .textTheme
-                            .headline6,
+                            .titleLarge,
                       ),
                     ),
                   ],
@@ -97,7 +97,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                   'Title : ${widget.staff.title}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline6,
+                      .titleLarge,
                 ),
               ),
               BottomLine(),
@@ -107,7 +107,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                   'Qualification: ${widget.staff.qualification}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline6,
+                      .titleLarge,
                 ),
               ),
               BottomLine(),
@@ -117,7 +117,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                   'Merital Status : ${widget.staff.maritalStatus}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline6,
+                      .titleLarge,
                 ),
               ),
               BottomLine(),
@@ -127,7 +127,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                   'Joining Date: ${widget.staff.dateOfJoining}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline6,
+                      .titleLarge,
                 ),
               ),
               BottomLine(),

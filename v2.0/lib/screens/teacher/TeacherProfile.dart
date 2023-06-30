@@ -42,15 +42,15 @@ class _TeacherProfileState extends State<TeacherProfile> {
   bool isTransport = false;
   bool isOthers = false;
   String section = 'personal';
-  String _email;
-  String _password;
-  String userId;
-  String id;
-  String image;
-  String schoolId;
-  String _token;
-  ProfileServiceTeacher profileService;
-  UserDetails userDetails;
+  String? _email;
+  String? _password;
+  String? userId;
+  String? id;
+  String? image;
+  String? schoolId;
+  String? _token;
+  late ProfileServiceTeacher profileService;
+  UserDetails? userDetails;
   var progress = "";
   var received;
   static List<Tab> tabs = <Tab>[
@@ -106,7 +106,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   FutureBuilder(
                     future: Utils.getStringValue('image'),
                     builder:
-                        (BuildContext context, AsyncSnapshot<String> snapshot) {
+                        (BuildContext context, AsyncSnapshot<String?> snapshot) {
                       if (snapshot.hasData) {
                         return Container(
                           alignment: Alignment.center,
@@ -114,8 +114,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
                             radius: ScreenUtil().setSp(25),
                             child: CachedNetworkImage(
                               imageUrl: image == null
-                                  ? InfixApi.root + snapshot.data
-                                  : image,
+                                  ? InfixApi.root + snapshot.data!
+                                  : image!,
                               imageBuilder: (context, imageProvider) =>
                                   Container(
                                 decoration: BoxDecoration(
@@ -190,7 +190,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   child: Builder(
                     builder: (context) {
                       final TabController tabController =
-                          DefaultTabController.of(context);
+                          DefaultTabController.of(context)!;
                       tabController.addListener(() {
                         if (tabController.indexIsChanging) {
                           print(tabController.index);
@@ -211,14 +211,14 @@ class _TeacherProfileState extends State<TeacherProfile> {
                             tabs: tabs,
                             labelStyle: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(
                                     color: Color(0xff415094),
                                     fontSize: ScreenUtil().setSp(11),
                                     fontWeight: FontWeight.bold),
                             unselectedLabelStyle: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(
                                     color: Color(0xff415094),
                                     fontSize: ScreenUtil().setSp(11),
@@ -264,28 +264,27 @@ class _TeacherProfileState extends State<TeacherProfile> {
   // ignore: missing_return
   String buildGuardianPhoto(UserDetails userDetails) {
     if (userDetails.relation == 'Father') {
-      if (userDetails.fathersPhoto == null || userDetails.fathersPhoto == '') {
+      if (userDetails.fathersPhoto == '') {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
-        return InfixApi.root + userDetails.fathersPhoto;
+        return InfixApi.root + userDetails.fathersPhoto!;
       }
     } else if (userDetails.relation == 'Mother') {
-      if (userDetails.mothersPhoto == null || userDetails.mothersPhoto == '') {
+      if (userDetails.mothersPhoto == '') {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
-        return InfixApi.root + userDetails.mothersPhoto;
+        return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == null ||
-          userDetails.guardiansPhoto == '') {
+      if (userDetails.guardiansPhoto == '') {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
-        return InfixApi.root + userDetails.guardiansPhoto;
+        return InfixApi.root + userDetails.guardiansPhoto!;
       }
     }
   }
 
-  Widget getProfileList(int index, String _schoolId) {
+  Widget getProfileList(int index, String? _schoolId) {
     print("Profile Header $_schoolId");
     return Container(
       height: MediaQuery.of(context).size.height,
@@ -294,7 +293,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
       child: FutureBuilder(
         future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
-          userId = snapshot.data;
+          userId = snapshot.data.toString();
           profileService = ProfileServiceTeacher(userId: userId, token: _token);
 
           return FutureBuilder(
@@ -303,10 +302,10 @@ class _TeacherProfileState extends State<TeacherProfile> {
                 (BuildContext context, AsyncSnapshot<List<InfixMap>> snapshot) {
               if (snapshot.hasData) {
                 return ListView.builder(
-                  itemCount: snapshot.data.length,
+                  itemCount: snapshot.data!.length,
                   itemBuilder: (BuildContext context, int index) {
                     return ProfileRowList(
-                        snapshot.data[index].key, snapshot.data[index].value);
+                        snapshot.data![index].key, snapshot.data![index].value);
                   },
                 );
               } else {
@@ -322,12 +321,12 @@ class _TeacherProfileState extends State<TeacherProfile> {
     );
   }
 
-  Widget getProfileHeader(String _schoolId) {
+  Widget getProfileHeader(String? _schoolId) {
     print("Profile Header $_schoolId");
     return FutureBuilder(
         future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
-          userId = snapshot.data;
+          userId = snapshot.data.toString();
           profileService = ProfileServiceTeacher(userId: userId, token: _token);
 
           return FutureBuilder(
@@ -338,8 +337,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      snapshot1.data[0].value,
-                      style: Theme.of(context).textTheme.headline5.copyWith(
+                      (snapshot1.data as Iterable).elementAt(0).value,
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                             fontWeight: FontWeight.bold,
                             fontSize: ScreenUtil().setSp(14),
                           ),
@@ -348,8 +347,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
                       height: 10.h,
                     ),
                     Text(
-                      'Staff Number | ' + snapshot1.data[1].value,
-                      style: Theme.of(context).textTheme.headline6.copyWith(
+                      'Staff Number | ' + (snapshot1.data as Iterable).elementAt(1).value,
+                      
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
                             color: Color(0xFF727FC8),
                             fontWeight: FontWeight.normal,
                             fontSize: ScreenUtil().setSp(14),
@@ -406,7 +406,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [
@@ -517,8 +517,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
 class ProfileDetailsRow extends StatelessWidget {
   ProfileDetailsRow({this.title, this.value});
 
-  final String title;
-  final String value;
+  final String? title;
+  final String? value;
 
   @override
   Widget build(BuildContext context) {
@@ -535,7 +535,7 @@ class ProfileDetailsRow extends StatelessWidget {
               children: [
                 Text(
                   title ?? "",
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -564,7 +564,7 @@ class ProfileDetailsRow extends StatelessWidget {
                 Text(
                   value ?? "",
                   textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -589,8 +589,8 @@ class ProfileDetailsRow extends StatelessWidget {
 }
 
 class ParentsDetailsRow extends StatelessWidget {
-  final String title;
-  final String value;
+  final String? title;
+  final String? value;
 
   ParentsDetailsRow({this.title, this.value});
 
@@ -610,7 +610,7 @@ class ParentsDetailsRow extends StatelessWidget {
                 Text(
                   title ?? "",
                   textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -638,9 +638,9 @@ class ParentsDetailsRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isNullOrEmpty(value) ? "" : value,
+                  isNullOrEmpty(value) ? "" : value!,
                   textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -665,4 +665,4 @@ class ParentsDetailsRow extends StatelessWidget {
   }
 }
 
-bool isNullOrEmpty(Object o) => o == null || o == "";
+bool isNullOrEmpty(Object? o) => o == "";

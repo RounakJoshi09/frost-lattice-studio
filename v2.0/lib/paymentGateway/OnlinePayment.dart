@@ -37,26 +37,26 @@ class OnlinePayment extends StatefulWidget {
 
 class _OnlinePaymentState extends State<OnlinePayment> {
   String id;
-  String _token;
+  String? _token;
   dynamic _selectedMethod;
-  PaymentMethod selectedPaymentMethod;
-  String gaurdianEmail;
-  String guardianMobile;
-  String studentEmail;
-  String studentMobile;
-  String studentFirstName;
-  String studentLastName;
-  String payersFirstName;
-  String payersLastName;
-  String payersEmail;
-  String payersMobile;
+  PaymentMethod? selectedPaymentMethod;
+  String? gaurdianEmail;
+  String? guardianMobile;
+  String? studentEmail;
+  String? studentMobile;
+  String? studentFirstName;
+  String? studentLastName;
+  String? payersFirstName;
+  String? payersLastName;
+  String? payersEmail;
+  String? payersMobile;
   Random random = new Random();
-  Future<ChildInfoList> childInfoList;
+  late Future<ChildInfoList> childInfoList;
   var txnId;
-  Future<PaymentMethodList> paymentMethods;
-  ProfileService profileService;
+  Future<PaymentMethodList>? paymentMethods;
+  ProfileService? profileService;
   _OnlinePaymentState(this.id);
-  PaymentMethodList paymentMethodList;
+  late PaymentMethodList paymentMethodList;
 
   @override
   void initState() {
@@ -89,12 +89,10 @@ class _OnlinePaymentState extends State<OnlinePayment> {
             payersMobile = studentMobile;
 
             paymentMethods = getAllPaymentMethod(int.parse(id));
-            if (paymentMethods != null) {
-              paymentMethods.then((value) {
-                _selectedMethod = value.paymentMethod[0].gateway_name;
-                paymentMethodList = value;
-              });
-            }
+            paymentMethods!.then((value) {
+              _selectedMethod = value.paymentMethod[0].gateway_name;
+              paymentMethodList = value;
+            });
           });
         });
         print("GET CHILD $childInfoList");
@@ -142,7 +140,7 @@ class _OnlinePaymentState extends State<OnlinePayment> {
                   Container(
                     child: Text(
                       "Select Payment Method",
-                      style: Theme.of(context).textTheme.headline5,
+                      style: Theme.of(context).textTheme.headlineSmall,
                       maxLines: 1,
                     ),
                   ),
@@ -162,7 +160,7 @@ class _OnlinePaymentState extends State<OnlinePayment> {
                           return ListView(
                             children: [
                               getPaymentMethodDropdown(
-                                  snapshot.data.paymentMethod),
+                                  snapshot.data!.paymentMethod),
                             ],
                           );
                         } else {
@@ -172,58 +170,58 @@ class _OnlinePaymentState extends State<OnlinePayment> {
                 ),
               ),
             ),
-            Padding(
-                padding: const EdgeInsets.all(20),
-                child: Container(
-                  height: 40,
-                  width: ScreenUtil().screenWidth,
-                  child: ElevatedButton(
-                      onPressed: () => {
-                            selectedPaymentMethod = getObj(
-                                paymentMethodList.paymentMethod,
-                                _selectedMethod),
-                            print(selectedPaymentMethod.gateway_name),
-                            if (selectedPaymentMethod.gateway_name ==
-                                "Sabpaisa")
-                              Navigator.push(
-                                  context,
-                                  ScaleRoute(
-                                      page: SabPaisa(
-                                    gateway_client_id:
-                                        selectedPaymentMethod.gateway_client_id,
-                                    payersEmail: payersEmail,
-                                    payersMobile: payersMobile,
-                                    gateway_password:
-                                        selectedPaymentMethod.gateway_password,
-                                    fee: widget.fee,
-                                    payersFirstName: payersFirstName,
-                                    gateway_username:
-                                        selectedPaymentMethod.gateway_username,
-                                    txnId: txnId,
-                                    payersLastName: payersLastName,
-                                  )))
-                          },
-                      child: Text("Make Payment",
-                          style: TextStyle(
-                            fontSize: 20,
-                          ))),
-                ))
+            // Padding(
+            //     padding: const EdgeInsets.all(20),
+            //     child: Container(
+            //       height: 40,
+            //       width: ScreenUtil().screenWidth,
+            //       child: ElevatedButton(
+            //           onPressed: () => {
+            //                 selectedPaymentMethod = getObj(
+            //                     paymentMethodList.paymentMethod,
+            //                     _selectedMethod),
+            //                 print(selectedPaymentMethod!.gateway_name),
+            //                 if (selectedPaymentMethod!.gateway_name ==
+            //                     "Sabpaisa")
+            //                   Navigator.push(
+            //                       context,
+            //                       ScaleRoute(
+            //                           page: SabPaisa(
+            //                         gateway_client_id:
+            //                             selectedPaymentMethod!.gateway_client_id,
+            //                         payersEmail: payersEmail,
+            //                         payersMobile: payersMobile,
+            //                         gateway_password:
+            //                             selectedPaymentMethod!.gateway_password,
+            //                         fee: widget.fee,
+            //                         payersFirstName: payersFirstName,
+            //                         gateway_username:
+            //                             selectedPaymentMethod!.gateway_username,
+            //                         txnId: txnId,
+            //                         payersLastName: payersLastName,
+            //                       )))
+            //               },
+            //           child: Text("Make Payment",
+            //               style: TextStyle(
+            //                 fontSize: 20,
+            //               ))),
+            //     ))
           ],
         ),
       ),
     );
   }
 
-  getObj<T>(T t, String name) {
-    PaymentMethod paymentMethod;
-    for (var pm in t) {
-      if (pm.gateway_name == name) {
-        paymentMethod = pm;
-        break;
-      }
-    }
-    return paymentMethod;
-  }
+  // getObj<T>(T t, String? name) {
+  //   PaymentMethod? paymentMethod;
+  //   for (var pm in t as Iterable<_>) {
+  //     if (pm.gateway_name == name) {
+  //       paymentMethod = pm;
+  //       break;
+  //     }
+  //   }
+  //   return paymentMethod;
+  // }
 
   Widget getPaymentMethodDropdown(List<PaymentMethod> paymentMethods) {
     print("Payment Method Dropdown");
@@ -239,17 +237,17 @@ class _OnlinePaymentState extends State<OnlinePayment> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
-                item.gateway_name,
-                style: Theme.of(context).textTheme.headline4,
+                item.gateway_name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedMethod = value;
           });

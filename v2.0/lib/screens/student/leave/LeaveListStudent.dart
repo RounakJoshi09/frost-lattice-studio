@@ -21,8 +21,8 @@ import 'package:infixedu/utils/widget/Line.dart';
 
 // ignore: must_be_immutable
 class LeaveListStudent extends StatefulWidget {
-  String id;
-  String schoolId;
+  String? id;
+  String? schoolId;
   LeaveListStudent({this.id, this.schoolId});
 
   @override
@@ -32,12 +32,12 @@ class LeaveListStudent extends StatefulWidget {
 class _LeaveListStudentState extends State<LeaveListStudent> {
   var id;
 
-  String _token;
-  String _schoolId;
-  Future myLeaves;
-  Future pendingLeaves;
-  Future approvedLeaves;
-  Future rejectedLeaves;
+  String? _token;
+  String? _schoolId;
+  Future? myLeaves;
+  Future? pendingLeaves;
+  Future? approvedLeaves;
+  Future? rejectedLeaves;
 
   var progress = "Download";
 
@@ -60,16 +60,16 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
         Utils.getStringValue('id').then((value) {
           setState(() {
             myLeaves = getMyLeaves(
-                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                widget.id != null ? int.parse(widget.id!) : int.parse(value!),
                 _schoolId);
             pendingLeaves = getPendingLeaves(
-                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                widget.id != null ? int.parse(widget.id!) : int.parse(value!),
                 _schoolId);
             approvedLeaves = getApprovedLeaves(
-                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                widget.id != null ? int.parse(widget.id!) : int.parse(value!),
                 _schoolId);
             rejectedLeaves = getRejectedLeaves(
-                widget.id != null ? int.parse(widget.id) : int.parse(value),
+                widget.id != null ? int.parse(widget.id!) : int.parse(value!),
                 _schoolId);
           });
         });
@@ -113,18 +113,18 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                 Container(
                   child: Text(
                     'My Leaves',
-                    style: Theme.of(context).textTheme.subtitle1,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 Container(
                   child: FutureBuilder<StudentMyLeavesList>(
-                    future: myLeaves,
+                    future: myLeaves?.then((value) => value as StudentMyLeavesList),
                     builder: (context, snapshot) {
                       if (snapshot.hasData) {
                         return Container(
                           child: ListView.builder(
                               shrinkWrap: true,
-                              itemCount: snapshot.data.studentMyLeave.length,
+                              itemCount: snapshot.data!.studentMyLeave.length,
                               physics: NeverScrollableScrollPhysics(),
                               itemBuilder: (context, index) {
                                 return Padding(
@@ -134,23 +134,23 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                       Expanded(
                                         child: Text(
                                           snapshot
-                                              .data.studentMyLeave[index].type,
+                                              .data!.studentMyLeave[index].type!,
                                           maxLines: 1,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4,
+                                              .headlineMedium,
                                         ),
                                       ),
                                       Expanded(
                                         child: Text(
-                                          snapshot.data.studentMyLeave[index]
+                                          snapshot.data!.studentMyLeave[index]
                                                   .days
                                                   .toString() +
                                               ' Days',
                                           maxLines: 1,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4,
+                                              .headlineMedium,
                                         ),
                                       ),
                                     ],
@@ -185,7 +185,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                 Container(
                   child: Text(
                     'Leave List',
-                    style: Theme.of(context).textTheme.subtitle1,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 SizedBox(
@@ -200,7 +200,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                       child: Builder(
                         builder: (context) {
                           final TabController tabController =
-                              DefaultTabController.of(context);
+                              DefaultTabController.of(context)!;
                           tabController.addListener(() {
                             if (tabController.indexIsChanging) {
                               print(tabController.index);
@@ -214,7 +214,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                               indicatorColor: Colors.purple,
                               tabs: tabs,
                               indicatorPadding: EdgeInsets.zero,
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                             ),
                             body: Padding(
                               padding: const EdgeInsets.only(top: 14.0),
@@ -238,15 +238,15 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
     );
   }
 
-  Widget getLeaves(Future future) {
+  Widget getLeaves(Future? future) {
     return Container(
       height: MediaQuery.of(context).size.height,
       child: FutureBuilder<LeaveAdminList>(
-        future: future,
+        future: future?.then((value) => value as LeaveAdminList),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
-            if (snapshot.data.leaves.length > 0) {
-              var data = snapshot.data.leaves;
+            if (snapshot.data!.leaves.length > 0) {
+              var data = snapshot.data!.leaves;
               return ListView.builder(
                   shrinkWrap: true,
                   itemCount: data.length,
@@ -262,12 +262,11 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  data[index].type == null ||
-                                          data[index].type == ''
+                                  data[index].type == ''
                                       ? 'N/A'
-                                      : data[index].type,
+                                      : data[index].type!,
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline6,
+                                  style: Theme.of(context).textTheme.titleLarge,
                                 ),
                               ),
                               Container(
@@ -277,7 +276,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   textAlign: TextAlign.end,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           color: Colors.deepPurpleAccent,
                                           decoration: TextDecoration.underline,
@@ -300,7 +299,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500),
                                     ),
@@ -310,10 +309,10 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     Text(
                                       data[index].applyDate == null
                                           ? 'N/A'
-                                          : data[index].applyDate,
+                                          : data[index].applyDate!,
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -327,7 +326,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500),
                                     ),
@@ -337,10 +336,10 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     Text(
                                       data[index].leaveFrom == null
                                           ? 'N/A'
-                                          : data[index].leaveFrom,
+                                          : data[index].leaveFrom!,
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -354,7 +353,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500),
                                     ),
@@ -364,10 +363,10 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     Text(
                                       data[index].leaveTo == null
                                           ? 'N/A'
-                                          : data[index].leaveTo,
+                                          : data[index].leaveTo!,
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -381,7 +380,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500),
                                     ),
@@ -419,7 +418,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
     );
   }
 
-  Widget getStatus(BuildContext context, String status) {
+  Widget getStatus(BuildContext context, String? status) {
     if (status == 'P') {
       return Container(
         width: MediaQuery.of(context).size.width,
@@ -432,7 +431,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -449,7 +448,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -466,7 +465,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -499,8 +498,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                         children: <Widget>[
                           Expanded(
                             child: Text(
-                              'Reason: ' + data.reason,
-                              style: Theme.of(context).textTheme.headline5,
+                              'Reason: ' + data.reason!,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                         ],
@@ -518,17 +517,17 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    data.leaveTo,
+                                    data.leaveTo!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -542,17 +541,17 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    data.applyDate,
+                                    data.applyDate!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -573,17 +572,17 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    data.type,
+                                    data.type!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -597,17 +596,17 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    data.leaveFrom,
+                                    data.leaveFrom!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -616,7 +615,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                         ),
                       ),
                       BottomLine(),
-                      data.file == null || data.file == ''
+                      data.file == ''
                           ? Container()
                           : GestureDetector(
                               onTap: () {
@@ -638,7 +637,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     'Attached File: ',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontSize: 16),
                                   ),
                                   SizedBox(
@@ -648,7 +647,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     'Download',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             decoration:
                                                 TextDecoration.underline,

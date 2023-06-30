@@ -11,7 +11,7 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 class MasterWorkingDayRow extends StatelessWidget {
   MasterWorkingDay masterWorkingDay;
   dynamic section_id;
-  String sectionName;
+  String? sectionName;
   MasterWorkingDayRow(this.masterWorkingDay, this.section_id, this.sectionName);
 
   @override
@@ -36,11 +36,11 @@ class MasterWorkingDayRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                masterWorkingDay.examGroupName,
+                masterWorkingDay.examGroupName!,
                 maxLines: 1,
                 style: Theme.of(context)
                     .textTheme
-                    .headline5
+                    .headlineSmall!
                     .copyWith(fontSize: ScreenUtil().setSp(18.5)),
               ),
               Padding(
@@ -56,7 +56,7 @@ class MasterWorkingDayRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(
                                     fontWeight: FontWeight.w500,
                                     fontSize: ScreenUtil().setSp(16.5)),
@@ -69,7 +69,7 @@ class MasterWorkingDayRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(
                                     fontWeight: FontWeight.w500,
                                     fontSize: ScreenUtil().setSp(16.5)),
@@ -93,18 +93,18 @@ class MasterWorkingDayRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
                             height: 10.0,
                           ),
                           Text(
-                            masterWorkingDay.className,
+                            masterWorkingDay.className!,
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                         ],
@@ -119,18 +119,18 @@ class MasterWorkingDayRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
                             height: 10.0,
                           ),
                           Text(
-                            masterWorkingDay.examGroupName,
+                            masterWorkingDay.examGroupName!,
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                         ],

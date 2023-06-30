@@ -17,8 +17,8 @@ import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/StudentHomework.dart';
 
 class UploadHomework extends StatefulWidget {
-  final Homework homework;
-  final String userID;
+  final Homework? homework;
+  final String? userID;
 
   UploadHomework({this.homework, this.userID});
 
@@ -29,21 +29,21 @@ class UploadHomework extends StatefulWidget {
 class _UploadHomeworkState extends State<UploadHomework> {
   // File _file;
 
-  List<File> files;
+  List<File>? files;
   List<String> fileNames = [];
-  String _token;
+  String? _token;
   bool isResponse = false;
 
   // double progress = 0.0;
 
   Future pickDocument(context) async {
-    FilePickerResult result =
+    FilePickerResult? result =
         await FilePicker.platform.pickFiles(allowMultiple: true);
 
     if (result != null) {
       setState(() {
-        files = result.paths.map((path) => File(path)).toList();
-        files.forEach((element) {
+        files = result.paths.map((path) => File(path!)).toList();
+        files!.forEach((element) {
           fileNames.add(element.path.toString().split('/').last);
         });
       });
@@ -106,7 +106,7 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                             'Select Homework file',
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(),
                                             maxLines: 2,
                                           )
@@ -116,12 +116,12 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: List.generate(
-                                                files.length,
+                                                files!.length,
                                                 (index) => Text(
                                                       '$index - ${fileNames[index]}',
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .headline4
+                                                          .headlineMedium!
                                                           .copyWith(),
                                                     )),
                                           ),
@@ -131,7 +131,7 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                   'Browse',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                         decoration: TextDecoration.underline,
                                       ),
@@ -149,24 +149,24 @@ class _UploadHomeworkState extends State<UploadHomework> {
                       ),
                       InkWell(
                         onTap: () async {
-                          print(widget.homework.id);
+                          print(widget.homework!.id);
                           if (files != null) {
                             setState(() {
                               isResponse = true;
                             });
                             List<MultipartFile> multipart = [];
 
-                            for (int i = 0; i < files.length; i++) {
+                            for (int i = 0; i < files!.length; i++) {
                               multipart.add(await MultipartFile.fromFile(
-                                  files[i].path,
-                                  filename: files[i].path));
+                                  files![i].path,
+                                  filename: files![i].path));
                             }
                             // print(multipart);
                             print("user_id ${widget.userID}");
-                            print("homework_id ${widget.homework.id}");
+                            print("homework_id ${widget.homework!.id}");
                             FormData formData = FormData.fromMap({
                               "user_id": widget.userID,
-                              "homework_id": widget.homework.id,
+                              "homework_id": widget.homework!.id,
                               'files': multipart,
                             });
 
@@ -193,10 +193,10 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                 }
                               },
                             ).catchError((e) {
-                              final errorMessage =
-                                  DioExceptions.fromDioError(e).toString();
-                              print(errorMessage);
-                              Utils.showToast(errorMessage);
+                              // // final errorMessage =
+                              // //     DioExceptions.fromDioError(e).toString();
+                              // // print(errorMessage);
+                              // Utils.showToast(errorMessage);
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
                             });
@@ -248,7 +248,7 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                 "Submit",
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline5
+                                    .headlineSmall!
                                     .copyWith(color: Colors.white),
                               ),
                             ],

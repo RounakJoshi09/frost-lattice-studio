@@ -1,12 +1,12 @@
 class ViewNotice {
-  String id;
-  String noticeTitle;
-  String noticeMessage;
-  String noticeDate;
-  String publishDate;
-  String createdBy;
-  String createdAt;
-  String fullName;
+  String? id;
+  String? noticeTitle;
+  String? noticeMessage;
+  String? noticeDate;
+  String? publishDate;
+  String? createdBy;
+  String? createdAt;
+  String? fullName;
   ViewNotice(
       {this.createdBy,
       this.id,

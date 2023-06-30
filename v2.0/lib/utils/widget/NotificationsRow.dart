@@ -22,7 +22,7 @@ class NotificationsRow extends StatefulWidget {
 
 class _NotificationsRowState extends State<NotificationsRow> {
   GlobalKey _globalKey = GlobalKey();
-  String _id;
+  String? _id;
 
   @override
   void initState() {
@@ -52,9 +52,9 @@ class _NotificationsRowState extends State<NotificationsRow> {
                       widget.notification.date == null
                           ? ""
                           : DateFormat.MMMd()
-                              .format(DateTime.parse(widget.notification.date))
+                              .format(DateTime.parse(widget.notification.date!))
                               .toString(),
-                      style: Theme.of(context).textTheme.headline6.copyWith(),
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(),
                     ),
                   ),
                   // Expanded(
@@ -87,18 +87,18 @@ class _NotificationsRowState extends State<NotificationsRow> {
               Text(
                 widget.notification.message == null
                     ? ""
-                    : widget.notification.message,
+                    : widget.notification.message!,
                 maxLines: 3,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontWeight: FontWeight.w500),
               ),
               Text(
-                widget.notification.url == null ? "" : widget.notification.url,
+                widget.notification.url == null ? "" : widget.notification.url!,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontWeight: FontWeight.w500),
               ),
               Container(
@@ -143,8 +143,8 @@ class _NotificationsRowState extends State<NotificationsRow> {
                         children: <Widget>[
                           Expanded(
                             child: Text(
-                              widget.notification.date,
-                              style: Theme.of(context).textTheme.headline5,
+                              widget.notification.date!,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                         ],
@@ -161,10 +161,10 @@ class _NotificationsRowState extends State<NotificationsRow> {
                               Text(
                                 widget.notification.message == null
                                     ? ''
-                                    : widget.notification.message,
+                                    : widget.notification.message!,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(),
                               ),
                             ],

@@ -21,15 +21,15 @@ import 'package:infixedu/utils/widget/StudentExamAttendanceRow.dart';
 
 // ignore: must_be_immutable
 class StudentListExamAttendance extends StatefulWidget {
-  int classCode;
-  int sectionCode;
-  int subjectCode;
-  int examCode;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  String token;
+  int? classCode;
+  int? sectionCode;
+  int? subjectCode;
+  int? examCode;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  String? token;
   dynamic schoolId;
   StudentListExamAttendance(
       {this.classCode,
@@ -59,20 +59,20 @@ class StudentListExamAttendance extends StatefulWidget {
 }
 
 class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
-  int classCode;
-  int sectionCode;
-  int subjectCode;
-  int examCode;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  Future<ExamStudentAttendanceList> attendances;
+  int? classCode;
+  int? sectionCode;
+  int? subjectCode;
+  int? examCode;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  late Future<ExamStudentAttendanceList> attendances;
   List<String> absent = [];
   int totalStudent = 0;
   var function = GlobalDatae();
   GlobalKey _key = GlobalKey();
-  String token;
+  String? token;
   bool attendanceDone = false;
   dynamic schoolId;
   int present = 0;
@@ -85,7 +85,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
   final Map<String, dynamic> attendanceStatus = {};
   bool setAttendance = false;
 
-  Future<ExamStudentList> newStudents;
+  Future<ExamStudentList>? newStudents;
 
   _StudentListExamAttendanceState({
     this.classCode,
@@ -157,7 +157,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
     setState(() {
       newStudents = getExamStudent(schoolId);
       attendances = getStudentAttendance(schoolId);
-      newStudents.then((value) {
+      newStudents!.then((value) {
         total = value.examStudents.length;
         value.examStudents.forEach((element) {
           attendanceId.add(element.id);
@@ -169,7 +169,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
       attendances.then((value) {
         value.examStudentAttendance.forEach((element) {
 //print("${element.id} ->  ${element.attendanceType}");
-          newStudents.then((students) {
+          newStudents!.then((students) {
             students.examStudents.forEach((stud) {
               if (stud.id == element.id) {
                 attendanceStatus[stud.id.toString()] = element.attendanceType;
@@ -247,7 +247,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                           "Student attendance not done yet.",
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(15)),
                         ),
                       ],
@@ -262,7 +262,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: ScreenUtil().setSp(18)),
               ),
             ),
@@ -273,7 +273,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                 "Total- $total | Marked - $marked",
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: ScreenUtil().setSp(16)),
               ),
             ),
@@ -283,7 +283,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                 "Present - $present | Absent - $absentno | Medical- $medical ",
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: ScreenUtil().setSp(16)),
               ),
             ),
@@ -292,19 +292,19 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                 future: newStudents,
                 builder: (context, snapshot) {
                   if (snapshot.hasData && setAttendance == true) {
-                    totalStudent = snapshot.data.examStudents.length;
+                    totalStudent = snapshot.data!.examStudents.length;
                     //    print(totalStudent);
-                    snapshot.data.examStudents.sort((a, b) {
+                    snapshot.data!.examStudents.sort((a, b) {
                       return a.fullName
                           .toString()
                           .toLowerCase()
                           .compareTo(b.fullName.toString().toLowerCase());
                     });
                     return ListView.builder(
-                      itemCount: snapshot.data.examStudents.length,
+                      itemCount: snapshot.data!.examStudents.length,
                       itemBuilder: (context, index) {
                         return StudentExamAttendanceRow(
-                          examStudent: snapshot.data.examStudents[index],
+                          examStudent: snapshot.data!.examStudents[index],
                           mClass: classCode,
                           mSection: sectionCode,
                           token: token,
@@ -346,7 +346,7 @@ class _StudentListExamAttendanceState extends State<StudentListExamAttendance> {
                     decoration: Utils.gradientBtnDecoration,
                     child: Text(
                       "Save",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           color: Colors.white,
                           fontSize: ScreenUtil().setSp(14)),
                     ),

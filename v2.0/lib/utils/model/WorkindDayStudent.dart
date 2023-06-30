@@ -1,12 +1,12 @@
 class WorkingDayStudent {
   dynamic student_id;
-  String name;
-  String photo;
-  String sectionName;
+  String? name;
+  String? photo;
+  String? sectionName;
   dynamic workingDays;
-  String class_name;
-  String admissionNo;
-  String rollNo;
+  String? class_name;
+  String? admissionNo;
+  String? rollNo;
 
   WorkingDayStudent(
       {this.name,

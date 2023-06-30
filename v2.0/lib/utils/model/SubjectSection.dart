@@ -1,6 +1,6 @@
 class SubjectSection {
-  String sectionName;
-  String className;
+  String? sectionName;
+  String? className;
   dynamic sectionId;
   dynamic classId;
 

@@ -1,6 +1,6 @@
 class ExamStudentAttendance {
-  int id;
-  String attendanceType;
+  int? id;
+  String? attendanceType;
   ExamStudentAttendance({this.id, this.attendanceType});
 
   factory ExamStudentAttendance.fromJson(Map<String, dynamic> json) {

@@ -48,10 +48,10 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      capitalize(admissionEnquiry.name),
+                      capitalize(admissionEnquiry.name!),
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 18),
                     ),
                   ),
@@ -89,7 +89,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -98,9 +98,9 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                           Text(
                             admissionEnquiry.class_name == null
                                 ? 'N/A'
-                                : admissionEnquiry.class_name,
+                                : admissionEnquiry.class_name!,
                             //maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -115,7 +115,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -124,9 +124,9 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                           Text(
                             admissionEnquiry.phone == null
                                 ? 'N/A'
-                                : admissionEnquiry.phone,
+                                : admissionEnquiry.phone!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -141,7 +141,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                             //maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -152,7 +152,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                                 ? 'N/A'
                                 : admissionEnquiry.no_of_child.toString(),
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -174,7 +174,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                           //maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -184,10 +184,10 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                           admissionEnquiry.date == null
                               ? 'N/A'
                               : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(admissionEnquiry.date))
+                                  .format(DateTime.parse(admissionEnquiry.date!))
                                   .toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -201,7 +201,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -212,10 +212,10 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                               ? 'N/A'
                               : DateFormat('dd-MM-yyyy')
                                   .format(DateTime.parse(
-                                      admissionEnquiry.next_follow_up_date))
+                                      admissionEnquiry.next_follow_up_date!))
                                   .toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -229,7 +229,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -240,7 +240,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                               ? 'N/A'
                               : admissionEnquiry.assigned.toString(),
                           // maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -287,7 +287,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         "Title",
-                        style: Theme.of(context).textTheme.headline5,
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 10.0),
@@ -302,7 +302,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
@@ -312,7 +312,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                                     "Date",
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -331,7 +331,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
                             Text(
                               "Description",
                               textAlign: TextAlign.left,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -360,7 +360,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -377,7 +377,7 @@ class AdmissionEnquiryListRow extends StatelessWidget {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),

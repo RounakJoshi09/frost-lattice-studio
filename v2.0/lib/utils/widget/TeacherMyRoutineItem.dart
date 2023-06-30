@@ -17,7 +17,7 @@ import 'RoutineRowWidget.dart';
 
 // ignore: must_be_immutable
 class TeacherRoutineRow extends StatefulWidget {
-  String title;
+  String? title;
 
   TeacherRoutineRow({this.title});
 
@@ -26,12 +26,12 @@ class TeacherRoutineRow extends StatefulWidget {
 }
 
 class _ClassRoutineState extends State<TeacherRoutineRow> {
-  String title;
-  Future<TeacherMyRoutineList> routine;
+  String? title;
+  Future<TeacherMyRoutineList>? routine;
 
   _ClassRoutineState(this.title);
-  String _token;
-  String _id;
+  String? _token;
+  String? _id;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -44,8 +44,8 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             print(title);
-            routine = fetchRoutine(int.parse(_id), value, title);
-            routine.then((value) {
+            routine = fetchRoutine(int.parse(_id!), value, title);
+            routine!.then((value) {
               value.schedules.removeWhere((element) => element.day != title);
               value.schedules.forEach((element) {
                 print(element.day);
@@ -69,10 +69,10 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
       children: [
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text(title,
+          child: Text(title!,
               style: Theme.of(context)
                   .textTheme
-                  .headline6
+                  .titleLarge!
                   .copyWith(fontSize: ScreenUtil().setSp(20))),
         ),
         Padding(
@@ -81,7 +81,7 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
             future: routine,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if (snapshot.data.schedules.length > 0) {
+                if (snapshot.data!.schedules.length > 0) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -93,7 +93,7 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
                               child: Text('Time',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline5
+                                      .headlineSmall!
                                       .copyWith()),
                             ),
                             Expanded(
@@ -101,7 +101,7 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
                                 'Class',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline5
+                                    .headlineSmall!
                                     .copyWith(),
                                 textAlign: TextAlign.center,
                               ),
@@ -110,14 +110,14 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
                               child: Text('Section',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline5
+                                      .headlineSmall!
                                       .copyWith()),
                             ),
                             Expanded(
                               child: Text('Subject',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline5
+                                      .headlineSmall!
                                       .copyWith()),
                             ),
                             Expanded(
@@ -125,7 +125,7 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
                                 'Room',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline5
+                                    .headlineSmall!
                                     .copyWith(),
                                 textAlign: TextAlign.center,
                               ),
@@ -134,18 +134,18 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
                         ),
                       ),
                       ListView.builder(
-                        itemCount: snapshot.data.schedules.length,
+                        itemCount: snapshot.data!.schedules.length,
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {
                           return RoutineRowDesign(
-                              snapshot.data.schedules[index].startTime +
+                              snapshot.data!.schedules[index].startTime! +
                                   ' - ' +
-                                  snapshot.data.schedules[index].endTime,
-                              snapshot.data.schedules[index].mClass,
-                              snapshot.data.schedules[index].mSection,
-                              snapshot.data.schedules[index].subject,
-                              snapshot.data.schedules[index].room);
+                                  snapshot.data!.schedules[index].endTime!,
+                              snapshot.data!.schedules[index].mClass,
+                              snapshot.data!.schedules[index].mSection,
+                              snapshot.data!.schedules[index].subject,
+                              snapshot.data!.schedules[index].room);
                         },
                       ),
                       Padding(
@@ -178,7 +178,7 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
   }
 
   Future<TeacherMyRoutineList> fetchRoutine(
-      dynamic id, dynamic schoolId, String title) async {
+      dynamic id, dynamic schoolId, String? title) async {
     print(InfixApi.getTeacherMyRoutine(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getTeacherMyRoutine(id, schoolId)),

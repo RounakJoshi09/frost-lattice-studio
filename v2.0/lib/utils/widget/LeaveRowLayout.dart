@@ -34,15 +34,15 @@ class LeaveRowLayout extends StatefulWidget {
 }
 
 class _LeaveRowLayoutState extends State<LeaveRowLayout> {
-  Response response;
+  late Response response;
 
   Dio dio = Dio();
 
   // final _globalKey = GlobalKey();
 
-  String radioStr = 'Pending';
+  String? radioStr = 'Pending';
 
-  String _token;
+  String? _token;
   var progress = "Download";
 
   var received;
@@ -65,8 +65,8 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  widget.leave.type,
-                  style: Theme.of(context).textTheme.headline5,
+                  widget.leave.type!,
+                  style: Theme.of(context).textTheme.headlineSmall,
                   maxLines: 1,
                 ),
               ),
@@ -79,7 +79,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                   child: Text(
                     'View',
                     textAlign: TextAlign.end,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         color: Colors.deepPurpleAccent,
                         decoration: TextDecoration.underline),
                   ),
@@ -100,16 +100,16 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
                         height: 10.0,
                       ),
                       Text(
-                        widget.leave.applyDate,
+                        widget.leave.applyDate!,
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -123,16 +123,16 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
                         height: 10.0,
                       ),
                       Text(
-                        widget.leave.leaveTo,
+                        widget.leave.leaveTo!,
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -146,16 +146,16 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
                         height: 10.0,
                       ),
                       Text(
-                        widget.leave.leaveFrom,
+                        widget.leave.leaveFrom!,
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -169,7 +169,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
@@ -224,9 +224,9 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                 children: <Widget>[
                                   Expanded(
                                     child: Text(
-                                      'Reason: ' + widget.leave.reason,
+                                      'Reason: ' + widget.leave.reason!,
                                       style:
-                                          Theme.of(context).textTheme.headline5,
+                                          Theme.of(context).textTheme.headlineSmall,
                                     ),
                                   ),
                                 ],
@@ -235,9 +235,9 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                 children: <Widget>[
                                   Expanded(
                                     child: Text(
-                                      'Applied by: ' + widget.leave.fullName,
+                                      'Applied by: ' + widget.leave.fullName!,
                                       style:
-                                          Theme.of(context).textTheme.headline5,
+                                          Theme.of(context).textTheme.headlineSmall,
                                     ),
                                   ),
                                 ],
@@ -257,7 +257,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -266,11 +266,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            widget.leave.type,
+                                            widget.leave.type!,
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -285,7 +285,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -294,11 +294,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            widget.leave.leaveFrom,
+                                            widget.leave.leaveFrom!,
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -320,7 +320,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -329,11 +329,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            widget.leave.leaveTo,
+                                            widget.leave.leaveTo!,
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -348,7 +348,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -357,11 +357,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            widget.leave.applyDate,
+                                            widget.leave.applyDate!,
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -369,8 +369,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                   ],
                                 ),
                               ),
-                              widget.leave.file == null ||
-                                      widget.leave.file == ''
+                              widget.leave.file == ''
                                   ? Container()
                                   : Padding(
                                       padding: const EdgeInsets.only(top: 20.0),
@@ -386,7 +385,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                               'Attached File: ',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontSize: ScreenUtil()
                                                           .setSp(16)),
@@ -398,7 +397,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                               'Download',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       decoration: TextDecoration
                                                           .underline,
@@ -416,7 +415,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                   'Leave Status',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           fontSize: ScreenUtil().setSp(14)),
                                   maxLines: 1,
@@ -427,11 +426,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                 title: Text("Pending",
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(14))),
                                 value: 'Pending',
-                                onChanged: (val) {
+                                onChanged: (dynamic val) {
                                   setState(() {
                                     radioStr = val;
                                   });
@@ -445,11 +444,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                 title: Text("Approve",
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(14))),
                                 value: 'Approve',
-                                onChanged: (val) {
+                                onChanged: (dynamic val) {
                                   setState(() {
                                     radioStr = val;
                                   });
@@ -463,11 +462,11 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                 title: Text("Cancel",
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(14))),
                                 value: 'Cancel',
-                                onChanged: (val) {
+                                onChanged: (dynamic val) {
                                   setState(() {
                                     radioStr = val;
                                   });
@@ -491,7 +490,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                       "Save",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               color: Colors.white,
                                               fontSize: ScreenUtil().setSp(14)),
@@ -502,7 +501,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                   Utils.showToast(
                                       '${widget.leave.id}  $radioStr');
                                   addUpdateData(widget.leave.id,
-                                          radioStr.substring(0, 1))
+                                          radioStr!.substring(0, 1))
                                       .then((value) {
                                     if (value) {
                                       Navigator.pop(context);
@@ -537,7 +536,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
     );
   }
 
-  showDownloadAlertDialog(BuildContext context, String title) {
+  showDownloadAlertDialog(BuildContext context, String? title) {
     // set up the buttons
     Widget cancelButton = TextButton(
       child: Text("No"),
@@ -549,7 +548,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
       child: Text("Download"),
       onPressed: () {
         widget.leave.file != null
-            ? downloadFile(widget.leave.file, context, title)
+            ? downloadFile(widget.leave.file!, context, title)
             : Utils.showToast('no file found');
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
@@ -559,7 +558,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [
@@ -578,7 +577,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
   }
 
   Future<void> downloadFile(
-      String url, BuildContext context, String title) async {
+      String url, BuildContext context, String? title) async {
     Dio dio = Dio();
 
     String dirloc = "";
@@ -681,9 +680,9 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
       ),
     )
         .catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     if (response.statusCode == 200) {
       Utils.showToast('Leave Updated');
@@ -707,7 +706,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -725,7 +724,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -743,7 +742,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),

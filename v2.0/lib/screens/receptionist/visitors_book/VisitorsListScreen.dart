@@ -26,21 +26,21 @@ class VisitorsList extends StatefulWidget {
 }
 
 class _VisitorsListState extends State<VisitorsList> {
-  Future<VisitorList> visitors;
+  Future<VisitorList>? visitors;
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String minDateTime = '1999-01-01';
 
   String _format = 'dd-MM-yyyy';
-  DateTime _dateTime;
-  DateTime date;
+  DateTime? _dateTime;
+  late DateTime date;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  String _selectedStartDate;
-  String _selectedEndDate;
-  bool showLoader;
+  String? _selectedStartDate;
+  String? _selectedEndDate;
+  bool? showLoader;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -91,7 +91,7 @@ class _VisitorsListState extends State<VisitorsList> {
                 "FROM",
                 style: Theme.of(context)
                     .textTheme
-                    .headline5
+                    .headlineSmall!
                     .copyWith(fontSize: 18),
               ),
             ),
@@ -121,9 +121,9 @@ class _VisitorsListState extends State<VisitorsList> {
                       setState(() {
                         _dateTime = dateTime;
                         print(
-                            '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                            '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                         _selectedStartDate =
-                            '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                            '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
 
                         visitors = fetchVisitorList(
                             _schoolId, _selectedStartDate, _selectedEndDate);
@@ -143,11 +143,11 @@ class _VisitorsListState extends State<VisitorsList> {
                           _selectedStartDate == null
                               ? 'FROM'
                               : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(_selectedStartDate))
+                                  .format(DateTime.parse(_selectedStartDate!))
                                   .toString(),
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(18)),
                         ),
                       ),
@@ -167,7 +167,7 @@ class _VisitorsListState extends State<VisitorsList> {
                 "TO",
                 style: Theme.of(context)
                     .textTheme
-                    .headline5
+                    .headlineSmall!
                     .copyWith(fontSize: 18),
               ),
             ),
@@ -197,9 +197,9 @@ class _VisitorsListState extends State<VisitorsList> {
                       setState(() {
                         _dateTime = dateTime;
                         print(
-                            '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                            '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                         _selectedEndDate =
-                            '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                            '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
 
                         visitors = fetchVisitorList(
                             _schoolId, _selectedStartDate, _selectedEndDate);
@@ -219,11 +219,11 @@ class _VisitorsListState extends State<VisitorsList> {
                           _selectedEndDate == null
                               ? 'TO'
                               : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(_selectedEndDate))
+                                  .format(DateTime.parse(_selectedEndDate!))
                                   .toString(),
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(18)),
                         ),
                       ),
@@ -241,13 +241,13 @@ class _VisitorsListState extends State<VisitorsList> {
               child: FutureBuilder<VisitorList>(
                 future: visitors,
                 builder: (context, snapshot) {
-                  if (snapshot.hasData && snapshot != null) {
-                    if (snapshot.data.visitorList.length > 0) {
+                  if (snapshot.hasData) {
+                    if (snapshot.data!.visitorList.length > 0) {
                       return ListView.builder(
-                        itemCount: snapshot.data.visitorList.length,
+                        itemCount: snapshot.data!.visitorList.length,
                         itemBuilder: (context, index) {
                           return VisitorListRow(
-                              snapshot.data.visitorList[index]);
+                              snapshot.data!.visitorList[index]);
                         },
                       );
                     } else {
@@ -270,7 +270,7 @@ class _VisitorsListState extends State<VisitorsList> {
   }
 
   Future<VisitorList> fetchVisitorList(
-      dynamic schoolId, String startDate, String endDate) async {
+      dynamic schoolId, String? startDate, String? endDate) async {
     print(InfixApi.getVisitorList(_schoolId, startDate, endDate));
     final response = await http.get(
         Uri.parse(InfixApi.getVisitorList(_schoolId, startDate, endDate)),

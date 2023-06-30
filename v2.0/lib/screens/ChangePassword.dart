@@ -18,8 +18,8 @@ class ChangePassword extends StatefulWidget {
 }
 
 class _ChangePasswordState extends State<ChangePassword> {
-  String id;
-  String _token;
+  String? id;
+  String? _token;
 
   bool isResponse = false;
 
@@ -61,12 +61,12 @@ class _ChangePasswordState extends State<ChangePassword> {
                     padding: const EdgeInsets.all(10.0),
                     child: TextFormField(
                       keyboardType: TextInputType.text,
-                      style: Theme.of(context).textTheme.headline6,
+                      style: Theme.of(context).textTheme.titleLarge,
                       controller: _currentPasswordController,
                       obscureText: true,
-                      validator: (String value) {
+                      validator: (String? value) {
                         // RegExp regExp = new RegExp(r'^[0-9]*$');
-                        if (value.isEmpty) {
+                        if (value!.isEmpty) {
                           return 'Please enter your current password';
                         }
                         if (value.length < 6) {
@@ -77,7 +77,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       decoration: InputDecoration(
                         hintText: "Current Password",
                         labelText: "Current Password",
-                        labelStyle: Theme.of(context).textTheme.headline4,
+                        labelStyle: Theme.of(context).textTheme.headlineMedium,
                         errorStyle:
                             TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                         border: OutlineInputBorder(
@@ -90,12 +90,12 @@ class _ChangePasswordState extends State<ChangePassword> {
                     padding: const EdgeInsets.all(10.0),
                     child: TextFormField(
                       keyboardType: TextInputType.text,
-                      style: Theme.of(context).textTheme.headline6,
+                      style: Theme.of(context).textTheme.titleLarge,
                       controller: _newPasswordController,
                       obscureText: true,
-                      validator: (String value) {
+                      validator: (String? value) {
                         // RegExp regExp = new RegExp(r'^[0-9]*$');
-                        if (value.isEmpty) {
+                        if (value!.isEmpty) {
                           return 'Please enter a new password';
                         }
                         if (value.length < 6) {
@@ -106,7 +106,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       decoration: InputDecoration(
                         hintText: "New Password",
                         labelText: "New Password",
-                        labelStyle: Theme.of(context).textTheme.headline4,
+                        labelStyle: Theme.of(context).textTheme.headlineMedium,
                         errorStyle:
                             TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                         border: OutlineInputBorder(
@@ -119,12 +119,12 @@ class _ChangePasswordState extends State<ChangePassword> {
                     padding: const EdgeInsets.all(10.0),
                     child: TextFormField(
                       keyboardType: TextInputType.text,
-                      style: Theme.of(context).textTheme.headline6,
+                      style: Theme.of(context).textTheme.titleLarge,
                       controller: _confirmPasswordController,
                       obscureText: true,
-                      validator: (String value) {
+                      validator: (String? value) {
                         // RegExp regExp = new RegExp(r'^[0-9]*$');
-                        if (value.isEmpty) {
+                        if (value!.isEmpty) {
                           return 'Please confirm your password';
                         }
                         if (value.length < 6) {
@@ -138,7 +138,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       decoration: InputDecoration(
                         hintText: "Confirm Password",
                         labelText: "Confirm Password",
-                        labelStyle: Theme.of(context).textTheme.headline4,
+                        labelStyle: Theme.of(context).textTheme.headlineMedium,
                         errorStyle:
                             TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                         border: OutlineInputBorder(
@@ -160,12 +160,12 @@ class _ChangePasswordState extends State<ChangePassword> {
                           "Change",
                           style: Theme.of(context)
                               .textTheme
-                              .headline5
+                              .headlineSmall!
                               .copyWith(color: Colors.white),
                         ),
                       ),
                       onTap: () async {
-                        if (_formKey.currentState.validate()) {
+                        if (_formKey.currentState!.validate()) {
                           setState(() {
                             isResponse = true;
                           });
@@ -178,7 +178,7 @@ class _ChangePasswordState extends State<ChangePassword> {
     
                           if (response.statusCode == 200) {
                             Map<String, dynamic> data =
-                                jsonDecode(response.body) as Map;
+                                (jsonDecode(response.body) as Map) as Map<String, dynamic>;
     
                             if (data['success'] == true) {
                               Utils.showToast('Password changed successfully');
@@ -196,7 +196,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                             });
                           } else if (response.statusCode == 404) {
                             Map<String, dynamic> data =
-                                jsonDecode(response.body) as Map;
+                                (jsonDecode(response.body) as Map) as Map<String, dynamic>;
     
                             if (data['success'] == false) {
                               Utils.showToast(

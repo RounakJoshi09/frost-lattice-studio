@@ -10,8 +10,8 @@ import 'package:infixedu/utils/widget/Routine_row.dart';
 // ignore: must_be_immutable
 class StudentRoutine extends StatelessWidget {
   List<String> weeks = AppFunction.weeks;
-  int classCode;
-  int sectionCode;
+  int? classCode;
+  int? sectionCode;
 
   StudentRoutine(this.classCode, this.sectionCode);
 

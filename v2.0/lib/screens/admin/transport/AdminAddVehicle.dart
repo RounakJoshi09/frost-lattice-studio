@@ -29,14 +29,14 @@ class _AddVehicleState extends State<AddVehicle> {
   TextEditingController vehicleModelController = TextEditingController();
   TextEditingController yearMadeModelController = TextEditingController();
   TextEditingController noteController = TextEditingController();
-  Future<StaffList> staffs;
-  Response response;
+  Future<StaffList>? staffs;
+  late Response response;
   Dio dio = Dio();
-  Future vehicles;
+  Future? vehicles;
 
-  String selectedDriver;
+  String? selectedDriver;
   dynamic selectedId;
-  String _token;
+  String? _token;
   bool staffFound = false;
 
   static const List<Tab> tabs = <Tab>[
@@ -58,7 +58,7 @@ class _AddVehicleState extends State<AddVehicle> {
       });
       vehicles = getAllVehicles();
       staffs = getAllStaff();
-      staffs.then((staffVal) {
+      staffs!.then((staffVal) {
         setState(() {
           if (staffVal.staffs.length < 0) {
             staffFound = false;
@@ -95,7 +95,7 @@ class _AddVehicleState extends State<AddVehicle> {
             child: Builder(
               builder: (context) {
                 final TabController tabController =
-                DefaultTabController.of(context);
+                DefaultTabController.of(context)!;
                 tabController.addListener(() {
                   if (tabController.indexIsChanging) {
                     setState(() {
@@ -139,12 +139,12 @@ class _AddVehicleState extends State<AddVehicle> {
       padding: const EdgeInsets.all(10.0),
       child: Container(
         child: FutureBuilder<AssignVehicleList>(
-            future: vehicles,
+            future: vehicles?.then((value) => value as AssignVehicleList),
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if (snapshot.data.assignVehicle.length > 0) {
+                if (snapshot.data!.assignVehicle.length > 0) {
                   return ListView.separated(
-                      itemCount: snapshot.data.assignVehicle.length,
+                      itemCount: snapshot.data!.assignVehicle.length,
                       separatorBuilder: (context, index) {
                         return BottomLine();
                       },
@@ -162,16 +162,16 @@ class _AddVehicleState extends State<AddVehicle> {
                                         maxLines: 1,
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data.assignVehicle[index].vehicleModel,
+                                        snapshot.data!.assignVehicle[index].vehicleModel!,
                                         maxLines: 1,
-                                        style: Theme.of(context).textTheme.headline4,
+                                        style: Theme.of(context).textTheme.headlineMedium,
                                       ),
                                     ],
                                   ),
@@ -184,15 +184,15 @@ class _AddVehicleState extends State<AddVehicle> {
                                         'Number',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data.assignVehicle[index].vehicleNo.toString(),
-                                        style: Theme.of(context).textTheme.headline4,
+                                        snapshot.data!.assignVehicle[index].vehicleNo.toString(),
+                                        style: Theme.of(context).textTheme.headlineMedium,
                                       ),
                                     ],
                                   ),
@@ -205,15 +205,15 @@ class _AddVehicleState extends State<AddVehicle> {
                                         'Made Year',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data.assignVehicle[index].madeYear.toString(),
-                                        style: Theme.of(context).textTheme.headline4,
+                                        snapshot.data!.assignVehicle[index].madeYear.toString(),
+                                        style: Theme.of(context).textTheme.headlineMedium,
                                       ),
                                     ],
                                   ),
@@ -232,15 +232,15 @@ class _AddVehicleState extends State<AddVehicle> {
                                         maxLines: 1,
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data.assignVehicle[index].note,
-                                        style: Theme.of(context).textTheme.headline4,
+                                        snapshot.data!.assignVehicle[index].note!,
+                                        style: Theme.of(context).textTheme.headlineMedium,
                                       ),
                                     ],
                                   ),
@@ -270,7 +270,7 @@ class _AddVehicleState extends State<AddVehicle> {
             padding: EdgeInsets.only(left: 10),
             child: TextField(
               controller: vehicleNoController,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               decoration: InputDecoration(hintText: 'Vehicle No'),
             ),
           ),
@@ -278,7 +278,7 @@ class _AddVehicleState extends State<AddVehicle> {
             padding: EdgeInsets.only(left: 10),
             child: TextField(
               controller: vehicleModelController,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               decoration: InputDecoration(hintText: 'Vehicle Model'),
             ),
           ),
@@ -286,7 +286,7 @@ class _AddVehicleState extends State<AddVehicle> {
             padding: EdgeInsets.only(left: 10),
             child: TextField(
               controller: yearMadeModelController,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               decoration: InputDecoration(hintText: 'Year Made'),
             ),
           ),
@@ -296,7 +296,7 @@ class _AddVehicleState extends State<AddVehicle> {
               if (snapshot.hasData) {
                 return Padding(
                   padding: EdgeInsets.only(left: 10),
-                  child: getDriverDropdown(context, snapshot.data.staffs),
+                  child: getDriverDropdown(context, snapshot.data!.staffs),
                 );
               } else {
                 return Container();
@@ -307,7 +307,7 @@ class _AddVehicleState extends State<AddVehicle> {
             padding: EdgeInsets.only(left: 10),
             child: TextField(
               controller: noteController,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               decoration: InputDecoration(hintText: 'Note'),
             ),
           ),
@@ -343,7 +343,7 @@ class _AddVehicleState extends State<AddVehicle> {
             padding: const EdgeInsets.all(8.0),
             child: Text(
               '',
-              style: Theme.of(context).textTheme.subtitle1,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           )
         ],
@@ -362,15 +362,15 @@ class _AddVehicleState extends State<AddVehicle> {
             value: item.name,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item.name,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.name!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedDriver = value;
-            selectedId = getCode(driverList, value);
+            // selectedId = getCode(driverList, value);
             debugPrint('User select $selectedId');
           });
         },
@@ -391,9 +391,9 @@ class _AddVehicleState extends State<AddVehicle> {
         },
       ),
     ).catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     if (response.statusCode == 200) {
       Utils.showToast('Vehicle Added');
@@ -403,16 +403,16 @@ class _AddVehicleState extends State<AddVehicle> {
     }
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.name == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.name == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
   Future<StaffList> getAllStaff() async {
     final response = await http.get(Uri.parse(InfixApi.driverList),

@@ -20,8 +20,8 @@ import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
 // Package imports:
 
 class DropDownDemo extends StatefulWidget {
-  String _schoolId;
-  String _token;
+  String? _schoolId;
+  String? _token;
   DropDownDemo(_schoolId, _token) {
     this._schoolId = _schoolId;
     this._token = _token;
@@ -31,11 +31,11 @@ class DropDownDemo extends StatefulWidget {
 }
 
 class _DropDownDemoState extends State<DropDownDemo> {
-  String schoolId;
-  String token;
+  String? schoolId;
+  String? token;
 
   _DropDownDemoState({this.schoolId, this.token});
-  AcademicService academicService;
+  late AcademicService academicService;
   static int cnt = 0;
   @override
   void initState() {
@@ -67,11 +67,11 @@ class _DropDownDemoState extends State<DropDownDemo> {
               builder: (context, schoolId) {
                 return FutureBuilder<List<AcademicYearElement>>(
                     future: academicService.fetchAcademicYear(
-                        schoolId.data, _token.data, cnt),
+                        schoolId.data.toString(), _token.data.toString(), cnt),
                     builder: (context, snapshot) {
                       if (snapshot.data != null) {
                         itemCount:
-                        snapshot.data.length;
+                        snapshot.data!.length;
                       }
                       if (snapshot.hasData) {
                         return DropdownButtonHideUnderline(
@@ -85,7 +85,7 @@ class _DropDownDemoState extends State<DropDownDemo> {
                                 fontSize: 16,
                               ),
                               hint: Text('Select Academic Year'),
-                              onChanged: (String newValue) {
+                              onChanged: (String? newValue) {
                                 setState(() {
                                   _myState = newValue;
                                   print(_myState);
@@ -122,8 +122,8 @@ class _DropDownDemoState extends State<DropDownDemo> {
         });
   }
 
-  List acadList;
-  String _myState;
+  List? acadList;
+  String? _myState;
 
   Future<String> _getAcadList(String _schoolId) async {
     // await http.post(stateInfoUrl, headers: {
@@ -141,5 +141,6 @@ class _DropDownDemoState extends State<DropDownDemo> {
     setState(() {
       acadList = data['state'];
     });
+    return '';
   }
 }

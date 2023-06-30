@@ -24,9 +24,9 @@ class TeacherAttendanceScreen extends StatefulWidget {
 }
 
 class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
-  Future<StudentAttendanceList> attendances;
-  int id;
-  String _token;
+  Future<StudentAttendanceList>? attendances;
+  int? id;
+  String? _token;
   dynamic schoolId;
 
   @override
@@ -36,10 +36,10 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
       setState(() {
         _token = value;
         Utils.getStringValue('id').then((value) {
-          id = int.parse(value);
+          id = int.parse(value!);
           Utils.getStringValue('schoolId').then((value) {
             setState(() {
-              schoolId = int.parse(value);
+              schoolId = int.parse(value!);
               DateTime date = DateTime.now();
               attendances =
                   getTeacherAttendance(id, date.month, date.year, schoolId);
@@ -80,9 +80,9 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                         id, date.month, date.year, schoolId);
                   });
                 },
-                weekendTextStyle: Theme.of(context).textTheme.headline6,
+                weekendTextStyle: Theme.of(context).textTheme.titleLarge,
                 thisMonthDayBorderColor: Colors.grey,
-                daysTextStyle: Theme.of(context).textTheme.headline4,
+                daysTextStyle: Theme.of(context).textTheme.headlineMedium,
 
 //      weekDays: null, /// for pass null when you do not want to render weekDays
 //      headerText: Container( /// Example for rendering custom header
@@ -91,11 +91,11 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                 showOnlyCurrentMonthDate: false,
                 headerTextStyle: Theme.of(context)
                     .textTheme
-                    .headline6
+                    .titleLarge!
                     .copyWith(fontSize: 15.0),
                 weekdayTextStyle: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: 15.0, fontWeight: FontWeight.w500),
                 customDayBuilder: (
                   /// you can provide your own build function to make custom day containers
@@ -128,8 +128,8 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
 
                         //print('${day.day} status ${getAttendanceStatus(day.day, snapshot.data.attendances)}');
 
-                        String status = getAttendanceStatus(
-                            day.day, snapshot.data.attendances);
+                        String? status = getAttendanceStatus(
+                            day.day, snapshot.data!.attendances);
 
                         return Center(
                           child: Container(
@@ -139,7 +139,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                 Text(day.day.toString(),
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             color: isToday == true
                                                 ? Colors.white
@@ -168,7 +168,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                 Text(day.day.toString(),
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             color: isToday == true
                                                 ? Colors.white
@@ -231,11 +231,11 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                   Expanded(
                       child: Text(
                     title,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         color: Colors.black45, fontWeight: FontWeight.w500),
                   )),
-                  Text(getStatusCount(titleVal, snapshot.data.attendances),
-                      style: Theme.of(context).textTheme.headline5),
+                  Text(getStatusCount(titleVal, snapshot.data!.attendances),
+                      style: Theme.of(context).textTheme.headlineSmall),
                 ],
               ),
             );
@@ -246,7 +246,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
   }
 
   Future<StudentAttendanceList> getTeacherAttendance(
-      int id, int month, int year, dynamic schoolId) async {
+      int? id, int month, int year, dynamic schoolId) async {
     debugPrint('call');
     InfixApi.getTeacherAttendence(id, month, year, schoolId);
     final response = await http.get(
@@ -263,22 +263,22 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
     }
   }
 
-  String getAttendanceStatus(int date, List<StudentAttendance> attendances) {
+  String? getAttendanceStatus(int date, List<StudentAttendance> attendances) {
     return getStatus(0, attendances.length - 1, attendances, date);
   }
 
-  String getStatus(
+  String? getStatus(
       int i, int j, List<StudentAttendance> attendances, int date) {
-    String status;
+    String? status;
     for (int a = i; a <= j; a++) {
       if (a < 10) {
-        if (AppFunction.getDay(attendances[a].date).substring(1) ==
+        if (AppFunction.getDay(attendances[a].date!).substring(1) ==
             date.toString()) {
           status = attendances[a].type;
           break;
         }
       } else {
-        if (AppFunction.getDay(attendances[a].date) == date.toString()) {
+        if (AppFunction.getDay(attendances[a].date!) == date.toString()) {
           status = attendances[a].type;
           break;
         }
@@ -287,7 +287,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
     return status;
   }
 
-  getStatusColor(String status) {
+  getStatusColor(String? status) {
     switch (status) {
       case 'P':
         return Colors.green;

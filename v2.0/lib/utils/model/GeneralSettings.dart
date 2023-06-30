@@ -1,10 +1,10 @@
 class GeneralSettings {
   dynamic id;
-  String school_name;
-  String address;
-  String email;
-  String website;
-  String logo;
+  String? school_name;
+  String? address;
+  String? email;
+  String? website;
+  String? logo;
 
   GeneralSettings(
       {this.address,

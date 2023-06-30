@@ -12,7 +12,6 @@ import 'package:http/http.dart' as http;
 // Project imports:
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/model/Child.dart';
 import 'package:infixedu/utils/widget/ChildRow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,16 +24,16 @@ Future<bool> saveStringValue(String key, String value) async {
 
 class ChildListScreen extends StatefulWidget {
   @override
-  String id;
+  String? id;
   ChildListScreen({this.id});
   _ChildListScreenState createState() => _ChildListScreenState(id);
 }
 
 class _ChildListScreenState extends State<ChildListScreen> {
-  Future<ChildList> childs;
-  String _token;
-  String _schoolId;
-  String _id;
+  Future<ChildList>? childs;
+  String? _token;
+  String? _schoolId;
+  String? _id;
   _ChildListScreenState(this._id);
   @override
   void didChangeDependencies() {
@@ -79,10 +78,10 @@ class _ChildListScreenState extends State<ChildListScreen> {
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               return ListView.builder(
-                itemCount: snapshot.data.students.length,
+                itemCount: snapshot.data!.students.length,
                 itemBuilder: (context, index) {
                   return ChildRow(
-                      _id, snapshot.data.students[index], _token, _schoolId);
+                      _id, snapshot.data!.students[index], _token, _schoolId);
                 },
               );
             } else {
@@ -94,7 +93,7 @@ class _ChildListScreenState extends State<ChildListScreen> {
     );
   }
 
-  Future<ChildList> getAllStudent(String id) async {
+  Future<ChildList> getAllStudent(String? id) async {
     // print(_schoolId);
     print(InfixApi.getParentChildList(id, _schoolId));
     final response = await http.get(

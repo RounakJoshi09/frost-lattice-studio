@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:edge_alert/edge_alert.dart';
+// import 'package:edge_alert/edge_alert.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,7 +23,6 @@ import 'package:rxdart/rxdart.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 // Project imports:
-import 'package:infixedu/screens/student/Profile.dart';
 import 'package:infixedu/utils/CardItem.dart';
 import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
@@ -51,10 +50,10 @@ class ReceivedNotification {
   final String payload;
 
   ReceivedNotification(
-      {@required this.id,
-      @required this.title,
-      @required this.body,
-      @required this.payload});
+      {required this.id,
+      required this.title,
+      required this.body,
+      required this.payload});
 }
 
 const AndroidNotificationChannel channel = AndroidNotificationChannel(
@@ -76,27 +75,27 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  bool isTapped;
-  int currentSelectedIndex;
-  int rtlValue;
-  String _email;
-  String _password;
-  String _rule;
-  String _id;
-  String _schoolId;
-  String isAdministrator;
+  bool? isTapped;
+  int? currentSelectedIndex;
+  int? rtlValue;
+  String? _email;
+  String? _password;
+  String? _rule;
+  String? _id;
+  String? _schoolId;
+  String? isAdministrator;
   var _titles;
   var _images;
   var _token;
   FirebaseMessaging messaging = FirebaseMessaging.instance;
 
-  String _notificationToken;
-  String schoolName = "";
+  String? _notificationToken;
+  String? schoolName = "";
 
   _HomeState(this._titles, this._images);
 
-  Future notificationCount;
-  Future noticeCount;
+  Future? notificationCount;
+  Future? noticeCount;
 
   @override
   void dispose() {
@@ -124,8 +123,8 @@ class _HomeState extends State<Home> {
       _schoolId = schoolId;
       Utils.getStringValue('id').then((value) {
         _id = value;
-        notificationCount = getNotificationCount(int.parse(_id));
-        noticeCount = getNoticeCount(int.parse(_id), int.parse(schoolId));
+        notificationCount = getNotificationCount(int.parse(_id!));
+        noticeCount = getNoticeCount(int.parse(_id!), int.parse(schoolId!));
       });
     });
     Utils.getStringValue('rule').then((value) {
@@ -223,18 +222,18 @@ class _HomeState extends State<Home> {
           print(
               'Message also contained a notification: ${message.notification}');
           if (mounted) {
-            EdgeAlert.show(
-              context,
-              title: message.notification.title,
-              description: message.notification.body,
-              gravity: EdgeAlert.TOP,
-              backgroundColor: Color.fromARGB(255, 179, 7, 7),
-              icon: Icons.notifications_active,
-              duration: 5,
-            );
+            // EdgeAlert.show(
+            //   context,
+            //   title: message.notification!.title!,
+            //   description: message.notification!.body!,
+            //   gravity: EdgeAlert.TOP,
+            //   backgroundColor: Color.fromARGB(255, 179, 7, 7),
+            //   icon: Icons.notifications_active,
+            //   duration: 5,
+            // );
           }
 
-          RemoteNotification notification = message.notification;
+          RemoteNotification notification = message.notification!;
 
           flutterLocalNotificationsPlugin.show(
               notification.hashCode,
@@ -259,15 +258,15 @@ class _HomeState extends State<Home> {
       if (message.notification != null) {
         print('Message also contained a notification: ${message.notification}');
         if (mounted) {
-          EdgeAlert.show(
-            context,
-            title: message.notification.title,
-            description: message.notification.body,
-            gravity: EdgeAlert.TOP,
-            backgroundColor: Color.fromARGB(255, 179, 7, 7),
-            icon: Icons.notifications_active,
-            duration: 5,
-          );
+          // EdgeAlert.show(
+          //   context,
+          //   title: message.notification!.title!,
+          //   description: message.notification!.body!,
+          //   gravity: EdgeAlert.TOP,
+          //   backgroundColor: Color.fromARGB(255, 179, 7, 7),
+          //   icon: Icons.notifications_active,
+          //   duration: 5,
+          // );
         }
       }
     });
@@ -305,8 +304,8 @@ class _HomeState extends State<Home> {
                   Padding(
                     padding: const EdgeInsets.only(left: 0.0),
                     child: Text(
-                      schoolName,
-                      style: Theme.of(context).textTheme.subtitle1.copyWith(
+                      schoolName!,
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
                           fontSize: ScreenUtil().setSp(20),
                           color: Colors.black),
                     ),
@@ -390,7 +389,7 @@ class _HomeState extends State<Home> {
                                                 // countSnap.data.toString(),
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline3
+                                                    .displaySmall!
                                                     .copyWith(
                                                       color: Colors.black,
                                                       fontSize: ScreenUtil()
@@ -455,7 +454,7 @@ class _HomeState extends State<Home> {
                                                 // countSnap.data.toString(),
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline3
+                                                    .displaySmall!
                                                     .copyWith(
                                                       color: Colors.black,
                                                       fontSize: ScreenUtil()
@@ -484,7 +483,7 @@ class _HomeState extends State<Home> {
                                       setState(() {
                                         notificationCount =
                                             getNotificationCount(
-                                                int.parse(_id));
+                                                int.parse(_id!));
                                       });
                                       buildNotificationDialog(context, _id);
                                     },
@@ -519,13 +518,13 @@ class _HomeState extends State<Home> {
                                             ),
                                             child: Center(
                                               child: Text(
-                                                countSnap.data >= 99
+                                                int.parse(countSnap.data.toString()) >= 99
                                                     ? "99+"
                                                     : countSnap.data.toString(),
                                                 // countSnap.data.toString(),
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline3
+                                                    .displaySmall!
                                                     .copyWith(
                                                       color: Colors.black,
                                                       fontSize: ScreenUtil()
@@ -576,7 +575,7 @@ class _HomeState extends State<Home> {
                                                 "0",
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline3
+                                                    .displaySmall!
                                                     .copyWith(
                                                       color: Colors.white,
                                                       fontSize: ScreenUtil()
@@ -600,7 +599,7 @@ class _HomeState extends State<Home> {
                           child: FutureBuilder(
                             future: Utils.getStringValue('email'),
                             builder: (BuildContext context,
-                                AsyncSnapshot<String> snapshot) {
+                                AsyncSnapshot<String?> snapshot) {
                               return getProfileImage(
                                   context, _email, _password, _rule);
                             },
@@ -707,7 +706,7 @@ class _HomeState extends State<Home> {
     );
   }
 
-  buildNotificationDialog(context, String id) {
+  buildNotificationDialog(context, String? id) {
     showDialog<void>(
       barrierDismissible: true,
       context: context,
@@ -738,16 +737,16 @@ class _HomeState extends State<Home> {
                       padding: const EdgeInsets.only(
                           left: 10.0, top: 20.0, right: 15.0),
                       child: FutureBuilder<UserNotificationList>(
-                          future: getNotifications(int.parse(id)),
+                          future: getNotifications(int.parse(id!)),
                           builder: (context, snapshot) {
                             if (snapshot.hasData && snapshot.data != null) {
-                              if (snapshot.data.userNotifications.length == 0) {
+                              if (snapshot.data!.userNotifications.length == 0) {
                                 return Container(
                                   child: Text(
                                     "No new notifications",
                                     textAlign: TextAlign.end,
                                     style:
-                                        Theme.of(context).textTheme.headline5,
+                                        Theme.of(context).textTheme.headlineSmall,
                                   ),
                                 );
                               } else {
@@ -757,10 +756,10 @@ class _HomeState extends State<Home> {
                                       child: ListView.builder(
                                         shrinkWrap: false,
                                         itemCount: snapshot
-                                            .data.userNotifications.length,
+                                            .data!.userNotifications.length,
                                         itemBuilder: (context, index) {
                                           final item = snapshot
-                                              .data.userNotifications[index];
+                                              .data!.userNotifications[index];
                                           return Material(
                                             color: Colors.transparent,
                                             clipBehavior: Clip.antiAlias,
@@ -800,7 +799,7 @@ class _HomeState extends State<Home> {
                                                         .readMyNotifications(
                                                             int.parse(id),
                                                             snapshot
-                                                                .data
+                                                                .data!
                                                                 .userNotifications[
                                                                     index]
                                                                 .id)),
@@ -811,15 +810,15 @@ class _HomeState extends State<Home> {
                                                     200) {
                                                   Map<String, dynamic>
                                                       notifications =
-                                                      jsonDecode(response.body)
-                                                          as Map;
-                                                  bool status =
+                                                      (jsonDecode(response.body)
+                                                          as Map) as Map<String, dynamic>;
+                                                  bool? status =
                                                       notifications['data']
                                                           ['status'];
                                                   if (status == true) {
                                                     setState(() {
                                                       print("Index :$index");
-                                                      snapshot.data
+                                                      snapshot.data!
                                                           .userNotifications
                                                           .removeAt(index);
                                                     });
@@ -831,7 +830,7 @@ class _HomeState extends State<Home> {
                                                 setState(() {
                                                   notificationCount =
                                                       getNotificationCount(
-                                                          int.parse(_id));
+                                                          int.parse(_id!));
                                                 });
                                                 ScaffoldMessenger.of(context)
                                                     .showSnackBar(SnackBar(
@@ -859,12 +858,12 @@ class _HomeState extends State<Home> {
                                                             .start,
                                                     children: [
                                                       Text(
-                                                        item.message,
+                                                        item.message!,
                                                         textAlign:
                                                             TextAlign.end,
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline5
+                                                            .headlineSmall!
                                                             .copyWith(
                                                               fontSize:
                                                                   ScreenUtil()
@@ -874,12 +873,12 @@ class _HomeState extends State<Home> {
                                                       ),
                                                       Text(
                                                         timeago.format(
-                                                            item.createdAt),
+                                                            item.createdAt!),
                                                         textAlign:
                                                             TextAlign.end,
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline5
+                                                            .headlineSmall!
                                                             .copyWith(
                                                               fontSize:
                                                                   ScreenUtil()
@@ -911,8 +910,8 @@ class _HomeState extends State<Home> {
                                         print(response.statusCode);
                                         if (response.statusCode == 200) {
                                           Map<String, dynamic> notifications =
-                                              jsonDecode(response.body) as Map;
-                                          bool status =
+                                              (jsonDecode(response.body) as Map) as Map<String, dynamic>;
+                                          bool? status =
                                               notifications['data']['status'];
                                           if (status == true) {
                                             print('readall');
@@ -923,7 +922,7 @@ class _HomeState extends State<Home> {
                                         setState(() {
                                           notificationCount =
                                               getNotificationCount(
-                                                  int.parse(_id));
+                                                  int.parse(_id!));
                                           Navigator.of(context).pop();
                                         });
                                       },
@@ -931,7 +930,7 @@ class _HomeState extends State<Home> {
                                         'Mark all as read',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline5
+                                            .headlineSmall!
                                             .copyWith(
                                               fontSize: ScreenUtil().setSp(12),
                                               color: Colors.white,
@@ -965,7 +964,7 @@ class _HomeState extends State<Home> {
     Widget cancelButton = TextButton(
       child: Text(
         "Cancel",
-        style: Theme.of(context).textTheme.headline5.copyWith(
+        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: ScreenUtil().setSp(12),
               color: Colors.red,
             ),
@@ -977,14 +976,14 @@ class _HomeState extends State<Home> {
     Widget yesButton = TextButton(
       child: Text(
         "Yes",
-        style: Theme.of(context).textTheme.headline5.copyWith(
+        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: ScreenUtil().setSp(12),
               color: Colors.green,
             ),
       ),
       onPressed: () async {
         Utils.clearAllValue();
-        Utils.saveIntValue('locale', rtlValue);
+        Utils.saveIntValue('locale', rtlValue!);
         Route route = MaterialPageRoute(builder: (context) => MyApp());
         Navigator.pushAndRemoveUntil(context, route, ModalRoute.withName('/'));
 
@@ -999,7 +998,7 @@ class _HomeState extends State<Home> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Logout",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to logout?"),
       actions: [
@@ -1080,7 +1079,7 @@ class _HomeState extends State<Home> {
                                 child: Text(
                                   "Change Password",
                                   textAlign: TextAlign.end,
-                                  style: Theme.of(context).textTheme.headline5,
+                                  style: Theme.of(context).textTheme.headlineSmall,
                                 ),
                               ),
                             ),
@@ -1089,7 +1088,7 @@ class _HomeState extends State<Home> {
                                 child: Text(
                                   "Logout",
                                   textAlign: TextAlign.end,
-                                  style: Theme.of(context).textTheme.headline5,
+                                  style: Theme.of(context).textTheme.headlineSmall,
                                 ),
                               ),
                               onTap: () {
@@ -1153,7 +1152,7 @@ class _HomeState extends State<Home> {
                             child: Text(
                               "Change Password",
                               textAlign: TextAlign.end,
-                              style: Theme.of(context).textTheme.headline5,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           SizedBox(
@@ -1163,7 +1162,7 @@ class _HomeState extends State<Home> {
                             child: Text(
                               "Logout",
                               textAlign: TextAlign.end,
-                              style: Theme.of(context).textTheme.headline5,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             onTap: () {
                               showAlertDialog(context);
@@ -1183,13 +1182,13 @@ class _HomeState extends State<Home> {
   }
 
   Widget getProfileImage(
-      BuildContext context, String email, String password, String rule) {
+      BuildContext context, String? email, String? password, String? rule) {
     return FutureBuilder(
       future: Utils.getStringValue('image'),
-      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+      builder: (BuildContext context, AsyncSnapshot<String?> snapshot) {
         if (snapshot.hasData) {
           // print('Profile Image: ${snapshot.data}');
-          Utils.saveStringValue('image', snapshot.data);
+          Utils.saveStringValue('image', snapshot.data!);
           return GestureDetector(
             onTap: () {
               rule == '2'
@@ -1201,7 +1200,7 @@ class _HomeState extends State<Home> {
               child: CircleAvatar(
                 radius: ScreenUtil().setSp(22),
                 child: CachedNetworkImage(
-                  imageUrl: InfixApi.root + snapshot.data,
+                  imageUrl: InfixApi.root + snapshot.data!,
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                       image: DecorationImage(
@@ -1270,27 +1269,27 @@ class _HomeState extends State<Home> {
     var response = await http.get(Uri.parse(InfixApi.login(email, password)));
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> user = jsonDecode(response.body) as Map;
+      Map<String, dynamic>? user = (jsonDecode(response.body) as Map?) as Map<String, dynamic>?;
       if (rule == '2')
-        image = InfixApi.root + user['data']['userDetails']['student_photo'];
+        image = InfixApi.root + user!['data']['userDetails']['student_photo'];
       else if (rule == '3')
-        image = InfixApi.root + user['data']['userDetails']['fathers_photo'];
+        image = InfixApi.root + user!['data']['userDetails']['fathers_photo'];
       else
-        image = InfixApi.root + user['data']['userDetails']['staff_photo'];
+        image = InfixApi.root + user!['data']['userDetails']['staff_photo'];
     }
     return image == InfixApi.root
         ? 'http://saskolhmg.com/images/studentprofile.png'
         : '$image';
   }
 
-  Future<int> getNotificationCount(int id) async {
-    var count = 0;
+  Future<int?> getNotificationCount(int id) async {
+    int? count = 0;
 
     var response = await http.get(Uri.parse(InfixApi.getMyNotifications(id)),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> notifications = jsonDecode(response.body) as Map;
+      Map<String, dynamic> notifications = (jsonDecode(response.body) as Map) as Map<String, dynamic>;
       count = notifications['data']['unread_notification'];
       // count = 120;
     } else {
@@ -1300,8 +1299,8 @@ class _HomeState extends State<Home> {
     return count;
   }
 
-  Future<int> getNoticeCount(int id, int schoolId) async {
-    var count = 0;
+  Future<int?> getNoticeCount(int id, int schoolId) async {
+    int? count = 0;
 
     var response = await http.get(
         Uri.parse(InfixApi.getNoticeCount(id, schoolId)),
@@ -1309,7 +1308,7 @@ class _HomeState extends State<Home> {
     print(InfixApi.getNoticeCount(id, schoolId));
     if (response.statusCode == 200) {
       print(response.body);
-      Map<String, dynamic> notifications = jsonDecode(response.body) as Map;
+      Map<String, dynamic> notifications = (jsonDecode(response.body) as Map) as Map<String, dynamic>;
       count = notifications['data'];
 
       // count = 120;
@@ -1337,7 +1336,7 @@ class _HomeState extends State<Home> {
     Navigator.pop(context);
   }
 
-  void sendTokenToServer(String token) async {
+  void sendTokenToServer(String? token) async {
     print('Send token: $token');
     print('id:$_id');
     final response = await http.get(Uri.parse(InfixApi.setToken(_id, token)),

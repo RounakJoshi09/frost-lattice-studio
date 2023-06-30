@@ -1,5 +1,5 @@
 class Section {
-  String name;
+  String? name;
   dynamic id;
 
   Section({this.name, this.id});

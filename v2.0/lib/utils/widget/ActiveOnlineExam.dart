@@ -27,10 +27,10 @@ class ActiveOnlineExamRow extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: Text(
-                    exam.title == null ? 'not assigned' : exam.title,
+                    exam.title == null ? 'not assigned' : exam.title!,
                     style: Theme.of(context)
                         .textTheme
-                        .headline6
+                        .titleLarge!
                         .copyWith(fontSize: ScreenUtil().setSp(15.0)),
                   ),
                 ),
@@ -49,16 +49,16 @@ class ActiveOnlineExamRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
                           height: 10.0,
                         ),
                         Text(
-                          exam.subject == null ? 'not assigned' : exam.subject,
+                          exam.subject == null ? 'not assigned' : exam.subject!,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -72,16 +72,16 @@ class ActiveOnlineExamRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
                           height: 10.0,
                         ),
                         Text(
-                          exam.date == null ? 'not assigned' : exam.date,
+                          exam.date == null ? 'not assigned' : exam.date!,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -118,7 +118,7 @@ class ActiveOnlineExamRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -148,16 +148,16 @@ class ActiveOnlineExamRow extends StatelessWidget {
   }
 
   Widget getExamStatusWidget(
-      {BuildContext context, dynamic isRunning, dynamic isWaiting, dynamic isClosed}) {
+      {BuildContext? context, dynamic isRunning, dynamic isWaiting, dynamic isClosed}) {
 
     if(isRunning == 1){
      return Text(
         'Running',
         textAlign: TextAlign.center,
         maxLines: 1,
-        style: Theme.of(context)
+        style: Theme.of(context!)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
       );
     }else if(isWaiting == 1){
@@ -165,9 +165,9 @@ class ActiveOnlineExamRow extends StatelessWidget {
         'Pending',
         textAlign: TextAlign.center,
         maxLines: 1,
-        style: Theme.of(context)
+        style: Theme.of(context!)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
       );
     }else if(isClosed == 1){
@@ -175,9 +175,9 @@ class ActiveOnlineExamRow extends StatelessWidget {
         'Closed',
         textAlign: TextAlign.center,
         maxLines: 1,
-        style: Theme.of(context)
+        style: Theme.of(context!)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
       );
     }else {
@@ -185,9 +185,9 @@ class ActiveOnlineExamRow extends StatelessWidget {
         'not assigned',
         textAlign: TextAlign.center,
         maxLines: 1,
-        style: Theme.of(context)
+        style: Theme.of(context!)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
       );
     }
@@ -207,7 +207,7 @@ class ActiveOnlineExamRow extends StatelessWidget {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -229,7 +229,7 @@ class ActiveOnlineExamRow extends StatelessWidget {
                 maxLines: 1,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
               ),
             ),
@@ -247,7 +247,7 @@ class ActiveOnlineExamRow extends StatelessWidget {
               maxLines: 1,
               style: Theme.of(context)
                   .textTheme
-                  .headline4
+                  .headlineMedium!
                   .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
             ),
           ),

@@ -18,7 +18,7 @@ import 'package:infixedu/utils/widget/NotificationsRow.dart';
 
 // ignore: must_be_immutable
 class NotificationsScreen extends StatefulWidget {
-  String id;
+  String? id;
 
   NotificationsScreen({this.id});
 
@@ -27,9 +27,9 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  Future<NotificationsList> notifications;
-  String _token;
-  String _school_Id;
+  Future<NotificationsList>? notifications;
+  String? _token;
+  String? _school_Id;
   @override
   void initState() {
     Utils.getStringValue('schoolId').then((value) {
@@ -41,7 +41,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         notifications = fetchNotifications(
-            widget.id != null ? int.parse(widget.id) : int.parse(value));
+            widget.id != null ? int.parse(widget.id!) : int.parse(value!));
       });
     });
     super.initState();
@@ -69,13 +69,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           child: FutureBuilder<NotificationsList>(
             future: notifications,
             builder: (context, snapshot) {
-              if (snapshot.hasData && snapshot != null) {
-                if (snapshot.data.notifications.length != 0) {
+              if (snapshot.hasData) {
+                if (snapshot.data!.notifications.length != 0) {
                   return ListView.builder(
-                    itemCount: snapshot.data.notifications.length,
+                    itemCount: snapshot.data!.notifications.length,
                     itemBuilder: (context, index) {
                       return NotificationsRow(
-                          snapshot.data.notifications[index]);
+                          snapshot.data!.notifications[index]);
                     },
                   );
                 } else {

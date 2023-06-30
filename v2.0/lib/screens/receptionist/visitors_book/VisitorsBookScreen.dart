@@ -21,8 +21,8 @@ class VisitorsBookScreen extends StatefulWidget {
 }
 
 class _VisitorsBookScreenState extends State<VisitorsBookScreen> {
-  bool isTapped;
-  int currentSelectedIndex;
+  bool? isTapped;
+  int? currentSelectedIndex;
   var _titles;
   var _images;
   var sId;

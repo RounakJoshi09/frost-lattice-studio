@@ -1,13 +1,13 @@
 class AttendanceReport {
-  int classId;
-  String className;
-  String section;
-  int present;
-  int absent;
-  int late;
-  String attendanceType;
-  int total;
-  int percent;
+  int? classId;
+  String? className;
+  String? section;
+  int? present;
+  int? absent;
+  int? late;
+  String? attendanceType;
+  int? total;
+  int? percent;
 
   AttendanceReport(
       {this.section,

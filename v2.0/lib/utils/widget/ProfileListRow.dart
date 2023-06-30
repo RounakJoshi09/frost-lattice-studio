@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 // ignore: must_be_immutable
 class ProfileRowList extends StatelessWidget {
   String _key;
-  String _value;
+  String? _value;
 
   ProfileRowList(this._key, this._value);
 
@@ -21,17 +21,17 @@ class ProfileRowList extends StatelessWidget {
       child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: _value != null
-              ? _value.contains('+') &&
+              ? _value!.contains('+') &&
                           (_key.contains('Phone number') ||
                               _key.contains('Phone')) ||
-                      _value.contains('@')
+                      _value!.contains('@')
                   ? InkWell(
                       onTap: () async {
-                        if (_value.contains('+')) {
+                        if (_value!.contains('+')) {
                           await canLaunch('tel:$_value')
                               ? await launch('tel:$_value')
                               : throw 'Couldnt laucnh $_value';
-                        } else if (_value.contains('@')) {
+                        } else if (_value!.contains('@')) {
                           print(_value);
                           await canLaunch('mailto:$_value')
                               ? await launch('mailto:$_value')
@@ -51,7 +51,7 @@ class ProfileRowList extends StatelessWidget {
                                   _key,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .subtitle2
+                                      .titleSmall!
                                       .copyWith(
                                         color: Color(0xff727fc8),
                                         fontWeight: FontWeight.normal,
@@ -80,12 +80,12 @@ class ProfileRowList extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  (_value == null || _value == 'NULL')
+                                  (_value == 'NULL')
                                       ? 'NA'
-                                      : _value,
+                                      : _value!,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .subtitle2
+                                      .titleSmall!
                                       .copyWith(
                                         color: Color(0xff727fc8),
                                         fontWeight: FontWeight.normal,
@@ -120,7 +120,7 @@ class ProfileRowList extends StatelessWidget {
                                 _key,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .subtitle2
+                                    .titleSmall!
                                     .copyWith(
                                       color: Color(0xff727fc8),
                                       fontWeight: FontWeight.normal,
@@ -148,14 +148,14 @@ class ProfileRowList extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                (_value == null || _value == 'NULL')
+                                (_value == 'NULL')
                                     ? 'NA'
-                                    : _value,
+                                    : _value!,
                                 textAlign: TextAlign.start,
                                 //  maxLines: 1,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .subtitle2
+                                    .titleSmall!
                                     .copyWith(
                                       color: Color(0xff727fc8),
                                       fontWeight: FontWeight.normal,

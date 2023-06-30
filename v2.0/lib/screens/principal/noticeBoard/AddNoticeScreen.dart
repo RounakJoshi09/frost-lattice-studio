@@ -17,14 +17,12 @@ import 'package:image_picker/image_picker.dart';
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
-import 'package:infixedu/utils/Wyswyg.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AllClass.dart';
 import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
 import 'package:infixedu/utils/model/RoleModel.dart';
-import 'package:infixedu/utils/widget/DailyStaffAttendanceReportRow.dart';
 
 class AddNoticeScreen extends StatefulWidget {
   @override
@@ -32,34 +30,34 @@ class AddNoticeScreen extends StatefulWidget {
 }
 
 class _AddNoticeScreenState extends State<AddNoticeScreen> {
-  String _id;
+  String? _id;
 
-  String day, year, month;
-  String messageToaster;
+  String? day, year, month;
+  String? messageToaster;
   String maxDateTime = '2030-01-01';
   String minDateTime = DateTime.now().toLocal().toString();
-  String _format;
+  String? _format;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
   TextEditingController noticeTitleController = new TextEditingController();
-  Future<AllClassesList> allClassList;
-  String _selectedClass = 'All Classes';
+  Future<AllClassesList>? allClassList;
+  String? _selectedClass = 'All Classes';
   String _selectedClassId = '';
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   Dio dio = new Dio();
   bool showLoader = true;
-  Future<DailyAttendanceReportModelList> dailyAttendanceReportList;
+  Future<DailyAttendanceReportModelList>? dailyAttendanceReportList;
   DateTime date = DateTime.now();
-  String _selectedNoticeDate;
-  String _selectedPublishDate;
+  String? _selectedNoticeDate;
+  String? _selectedPublishDate;
   bool allClasses = false;
   List<String> messageToType = ['Student', 'Other Staff'];
   Role role = new Role();
-  String _messageToType = 'Student';
-  Set<String> checkedRole = new Set();
-  Set<int> checkedClassId = new Set();
+  String? _messageToType = 'Student';
+  Set<String?> checkedRole = new Set();
+  Set<int?> checkedClassId = new Set();
   HtmlEditorController controller = HtmlEditorController();
-  FileUpload _imageFile;
+  FileUpload? _imageFile;
   @override
   void initState() {
     super.initState();
@@ -126,7 +124,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
                 child: Text(
                   'Enter Notice Title',
-                  style: Theme.of(context).textTheme.headline4.copyWith(
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
                       color: AllColors.mainColor),
@@ -137,12 +135,12 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 child: TextFormField(
                   onChanged: (text) {},
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: noticeTitleController,
                   decoration: InputDecoration(
                       hintText: "Enter Notice Title",
                       labelText: "Enter Notice Title",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -154,7 +152,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
                 child: Text(
                   'Enter Notice Date',
-                  style: Theme.of(context).textTheme.headline4.copyWith(
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
                       color: AllColors.mainColor),
@@ -211,10 +209,10 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 8.0, top: 8.0),
                           child: Text(
-                            _selectedNoticeDate,
+                            _selectedNoticeDate!,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(
                                     fontSize: ScreenUtil().setSp(16),
                                     fontWeight: FontWeight.w500,
@@ -224,7 +222,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       ),
                       Icon(
                         Icons.calendar_today,
-                        color: Theme.of(context).textTheme.subtitle1.color,
+                        color: Theme.of(context).textTheme.titleMedium!.color,
                         size: 20.0,
                       ),
                     ],
@@ -235,7 +233,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
                 child: Text(
                   'Publish On',
-                  style: Theme.of(context).textTheme.headline4.copyWith(
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
                       color: AllColors.mainColor),
@@ -292,10 +290,10 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 8.0, top: 8.0),
                           child: Text(
-                            _selectedPublishDate,
+                            _selectedPublishDate!,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(
                                     fontSize: ScreenUtil().setSp(16),
                                     fontWeight: FontWeight.w500,
@@ -305,7 +303,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       ),
                       Icon(
                         Icons.calendar_today,
-                        color: Theme.of(context).textTheme.subtitle1.color,
+                        color: Theme.of(context).textTheme.titleMedium!.color,
                         size: 20.0,
                       ),
                     ],
@@ -316,7 +314,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
                 child: Text(
                   'Message To',
-                  style: Theme.of(context).textTheme.headline4.copyWith(
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
                       color: AllColors.mainColor),
@@ -330,7 +328,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       builder: (context, snapshot) {
                         if (snapshot.hasData) {
                           //return getClassDropdown(snapshot.data.allClasses);
-                          return allClassesOption(snapshot.data.allClasses);
+                          return allClassesOption(snapshot.data!.allClasses);
                         } else {
                           return Center(child: CupertinoActivityIndicator());
                         }
@@ -384,13 +382,13 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       backgroundColor: Theme.of(context).colorScheme.secondary),
                   onPressed: () async {
                     ImagePicker imagePicker = ImagePicker();
-                    PickedFile compressedImage = await imagePicker.getImage(
+                    PickedFile compressedImage = (await imagePicker.getImage(
                       source: ImageSource.gallery,
                       imageQuality: 50,
-                    );
+                    ))!;
 
-                    String serverImageUrl;
-                    Response response;
+                    String? serverImageUrl;
+                    late Response response;
                     print(InfixApi.uploadImage());
                     response = await dio.post(
                       InfixApi.uploadImage(),
@@ -412,10 +410,10 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       },
                     ).catchError((e) {
                       print(response.statusCode);
-                      final errorMessage =
-                          DioExceptions.fromDioError(e).toString();
-                      print(errorMessage);
-                      Utils.showToast(errorMessage);
+                      // final errorMessage =
+                      //     DioExceptions.fromDioError(e).toString();
+                      // print(errorMessage);
+                      // Utils.showToast(errorMessage);
                     });
                     print(response.statusCode);
                     if (response.statusCode == 200) {
@@ -425,7 +423,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       serverImageUrl = data['data'];
                       print(serverImageUrl);
                       controller.insertNetworkImage(
-                          InfixApi.root + serverImageUrl,
+                          InfixApi.root + serverImageUrl!,
                           filename: 'Notice Image');
                     } else {
                       Utils.showToast('Something Went Wrong');
@@ -443,7 +441,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                     onPressed: sendNotice,
                     child: Text(
                       'Add Notice',
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           fontSize: 16,
                           fontWeight: FontWeight.w400,
                           color: Colors.white),
@@ -502,9 +500,9 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
         }
       },
     ).catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
       Navigator.of(context).pop();
     });
     print(response.statusCode);
@@ -533,7 +531,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
                 'All Classes',
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           ),
@@ -543,15 +541,15 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0, bottom: 10),
                 child: Text(
-                  item.className,
-                  style: Theme.of(context).textTheme.headline4,
+                  item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             );
           })
         ],
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             if (value != 'All Classes') {
@@ -569,8 +567,8 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
     );
   }
 
-  String getClassId<T>(String className, T t) {
-    int id;
+  String getClassId<T extends Iterable<AllClasses>>(String? className, T t) {
+    int? id;
     for (var classes in t) {
       if (classes.className == className) {
         id = classes.classId;
@@ -595,8 +593,8 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  Role.rolesList[index].name,
-                  style: Theme.of(context).textTheme.headline4.copyWith(
+                  Role.rolesList[index].name!,
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
                         color: Colors.black,
@@ -604,7 +602,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 ),
                 Checkbox(
                   value: checkedRole.contains(Role.rolesList[index].id),
-                  onChanged: (bool value) {
+                  onChanged: (bool? value) {
                     // checkedRole.forEach((value) {
                     //   print(value);
                     // });
@@ -637,7 +635,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               Expanded(
                 child: Text(
                   'All Classes',
-                  style: Theme.of(context).textTheme.headline4.copyWith(
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
                         color: Colors.black,
@@ -647,7 +645,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
               Expanded(
                 child: Checkbox(
                   value: allClasses,
-                  onChanged: (bool value) {
+                  onChanged: (bool? value) {
                     setState(() {
                       allClasses = !allClasses;
                     });
@@ -672,10 +670,10 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              classes[index].className,
+                              classes[index].className!,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w400,
@@ -687,7 +685,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                             child: Checkbox(
                               value: checkedClassId
                                   .contains(classes[index].classId),
-                              onChanged: (bool value) {
+                              onChanged: (bool? value) {
                                 // checkedRole.forEach((value) {
                                 //   print(value);
                                 // });
@@ -730,16 +728,16 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
                   item,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             );
           }).toList(),
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium!
               .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (value) {
+          onChanged: (dynamic value) {
             print(value);
             setState(() {
               _messageToType = value;

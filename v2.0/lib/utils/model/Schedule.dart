@@ -1,11 +1,11 @@
 class ClassRoutine {
-  final String day;
-  final String subject;
-  final String teacher;
-  final String startTime;
-  final String endTime;
-  final String room;
-  final String period;
+  final String? day;
+  final String? subject;
+  final String? teacher;
+  final String? startTime;
+  final String? endTime;
+  final String? room;
+  final String? period;
 
   ClassRoutine(
       {this.day,

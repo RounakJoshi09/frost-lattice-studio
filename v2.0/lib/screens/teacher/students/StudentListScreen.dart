@@ -19,11 +19,11 @@ import 'package:infixedu/utils/widget/StudentSearchRow.dart';
 class StudentListScreen extends StatefulWidget {
   dynamic classCode;
   dynamic sectionCode;
-  String name;
-  String roll;
-  String url;
-  String status;
-  String token;
+  String? name;
+  String? roll;
+  String? url;
+  String? status;
+  String? token;
 
   StudentListScreen(
       {this.classCode,
@@ -49,12 +49,12 @@ class StudentListScreen extends StatefulWidget {
 class _StudentListScreenState extends State<StudentListScreen> {
   dynamic classCode;
   dynamic sectionCode;
-  String name;
-  String roll;
-  String url;
-  Future<StudentList> students;
-  String status;
-  String token;
+  String? name;
+  String? roll;
+  String? url;
+  Future<StudentList>? students;
+  String? status;
+  String? token;
 
   _StudentListScreenState(
       {this.classCode,
@@ -96,26 +96,26 @@ class _StudentListScreenState extends State<StudentListScreen> {
           future: students,
           builder: (context, snapshot) {
             print("${snapshot.data}");
-            if (snapshot.hasData && snapshot.data.students.length > 0) {
+            if (snapshot.hasData && snapshot.data!.students.length > 0) {
               print('STATUS::: $status');
-              print("Size   ${snapshot.data.students.length}");
-              snapshot.data.students.sort((a, b) {
+              print("Size   ${snapshot.data!.students.length}");
+              snapshot.data!.students.sort((a, b) {
                 return a.name
                     .toString()
                     .toLowerCase()
                     .compareTo(b.name.toString().toLowerCase());
               });
               return ListView.builder(
-                itemCount: snapshot.data.students.length,
+                itemCount: snapshot.data!.students.length,
                 itemBuilder: (context, index) {
                   return StudentRow(
-                    snapshot.data.students[index],
+                    snapshot.data!.students[index],
                     status: status,
                     token: token,
                   );
                 },
               );
-            } else if (snapshot.hasData && snapshot.data.students.length == 0) {
+            } else if (snapshot.hasData && snapshot.data!.students.length == 0) {
               return Center(
                 child: Utils.noInfoWidget('Student'),
               );
@@ -138,7 +138,7 @@ class _StudentListScreenState extends State<StudentListScreen> {
 
   Future<StudentList> getAllStudent() async {
     print(url);
-    final response = await http.get(Uri.parse(url),
+    final response = await http.get(Uri.parse(url!),
         headers: Utils.setHeader(token.toString()));
 
     print(response.body);

@@ -26,15 +26,15 @@ import 'package:infixedu/utils/widget/StudentExamCoGradeRow.dart';
 
 // ignore: must_be_immutable
 class ExamGradeStudentList extends StatefulWidget {
-  int classCode;
-  int sectionCode;
-  int subjectCode;
-  int examCode;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  String token;
+  int? classCode;
+  int? sectionCode;
+  int? subjectCode;
+  int? examCode;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  String? token;
   dynamic schoolId;
   dynamic coScholasticGrade;
   ExamGradeStudentList(
@@ -65,20 +65,20 @@ class ExamGradeStudentList extends StatefulWidget {
 }
 
 class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
-  int classCode;
-  int sectionCode;
-  int subjectCode;
-  int examCode;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  Future<ExamStudentAttendanceList> attendances;
+  int? classCode;
+  int? sectionCode;
+  int? subjectCode;
+  int? examCode;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  late Future<ExamStudentAttendanceList> attendances;
   List<String> absent = [];
   int totalStudent = 0;
   var function = GlobalDatae();
   GlobalKey _key = GlobalKey();
-  String token;
+  String? token;
   bool attendanceDone = false;
   dynamic schoolId;
   int present = 0;
@@ -92,19 +92,19 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
   final Map<String, dynamic> attendanceStatus = {};
   final List<dynamic> studentids = [];
   Map<String, Map<String, dynamic>> marksStore = {};
-  Map<String, Map<String, String>> remarksStore = {};
+  Map<String, Map<String, String?>> remarksStore = {};
   Map<String, List<dynamic>> examSids = {};
-  Map<String, String> studentRollNo = {};
-  List<MarksEntry> marksEntry;
-  Map<String, String> admissionNo = {};
-  Map<String, String> studentGrade = {};
-  Future<ExamStudentList> newStudents;
-  Future<MarksEntryList> marksEntryForm;
-  Future<StudentMarksList> studentMarks;
-  Future<StudentRemarks> studentRemarks;
-  Future<MarksGradeList> coGradsList;
-  StudentGradesList studentGrades;
-  MarksGradeList marksGradeList;
+  Map<String, String?> studentRollNo = {};
+  List<MarksEntry>? marksEntry;
+  Map<String, String?> admissionNo = {};
+  Map<String, String?> studentGrade = {};
+  Future<ExamStudentList>? newStudents;
+  Future<MarksEntryList>? marksEntryForm;
+  late Future<StudentMarksList> studentMarks;
+  late Future<StudentRemarks> studentRemarks;
+  late Future<MarksGradeList> coGradsList;
+  late StudentGradesList studentGrades;
+  MarksGradeList? marksGradeList;
   bool isShow = false;
   bool isCoGradList = false;
   bool timeWindow = true;
@@ -152,7 +152,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
 
       marksEntryForm = getMarksEntryForm(schoolId);
       marksEntryForm != null
-          ? marksEntryForm.then((value) {
+          ? marksEntryForm!.then((value) {
               setState(() {
                 marksEntry = value.marksEntries;
                 marksField = true;
@@ -162,11 +162,11 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
       newStudents = getExamStudent(schoolId);
       attendances = getStudentAttendance(schoolId);
       setState(() {
-        newStudents.then((value) {
+        newStudents!.then((value) {
           value.examStudents.forEach((element) {
             List<dynamic> markFormIds = [];
             marksEntryForm != null
-                ? marksEntryForm.then((mE) {
+                ? marksEntryForm!.then((mE) {
                     setState(() {
                       mE.marksEntries.forEach((e) {
                         markFormIds.add(e.id);
@@ -175,8 +175,8 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                             e.id.toString(): 0
                           }
                         });
-                        remarksStore.addAll(<String, Map<String, String>>{
-                          element.id.toString(): <String, String>{
+                        remarksStore.addAll(<String, Map<String, String?>>{
+                          element.id.toString(): <String, String?>{
                             widget.subjectCode.toString(): ""
                           }
                         });
@@ -192,15 +192,15 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
       int check = 0;
       attendances.then((value) {
         value.examStudentAttendance.forEach((element) {
-          newStudents.then((students) {
+          newStudents!.then((students) {
             students.examStudents.forEach((stud) {
               if (check == 0) {
                 studentids.add(stud.id);
               }
               studentRollNo
-                  .addAll(<String, String>{stud.id.toString(): stud.rollNo});
+                  .addAll(<String, String?>{stud.id.toString(): stud.rollNo});
               admissionNo.addAll(
-                  <String, String>{stud.id.toString(): stud.admissionNo});
+                  <String, String?>{stud.id.toString(): stud.admissionNo});
               if (stud.id == element.id) {
                 stud.attendanceType = element.attendanceType;
                 if (stud.attendanceType == "P") {
@@ -231,7 +231,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
           print('GradeList');
           print(studentGrades.gradesList);
           studentGrades.gradesList.forEach((key, value) {
-            studentGrade.addAll(<String, String>{key: value});
+            studentGrade.addAll(<String, String?>{key: value});
           });
         });
 
@@ -241,16 +241,16 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
           });
 
           if (valueSRM.remarks.isNotEmpty && valueSM.marksList.isNotEmpty) {
-            newStudents.then((studentList) {
-              marksEntryForm.then((marksFormList) {
+            newStudents!.then((studentList) {
+              marksEntryForm!.then((marksFormList) {
                 studentList.examStudents.forEach((student) {
                   marksFormList.marksEntries.forEach((form) {
-                    marksStore[student.id.toString()][form.id.toString()] =
-                        valueSM.marksList[student.id.toString()]
+                    marksStore[student.id.toString()]![form.id.toString()] =
+                        valueSM.marksList[student.id.toString()]!
                             [form.id.toString()];
-                    remarksStore[student.id.toString()]
+                    remarksStore[student.id.toString()]!
                             [widget.subjectCode.toString()] =
-                        valueSRM.remarks[student.id.toString()]
+                        valueSRM.remarks[student.id.toString()]!
                             [widget.subjectCode.toString()];
                   });
                 });
@@ -296,7 +296,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: ScreenUtil().setSp(18)),
               ),
             ),
@@ -308,20 +308,20 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                       marksField == true &&
                       isShow == true &&
                       isCoGradList == true &&
-                      marksGradeList.marksGrades.isNotEmpty) {
-                    totalStudent = snapshot.data.examStudents.length;
+                      marksGradeList!.marksGrades.isNotEmpty) {
+                    totalStudent = snapshot.data!.examStudents.length;
 
-                    snapshot.data.examStudents.sort((a, b) {
+                    snapshot.data!.examStudents.sort((a, b) {
                       return a.fullName
                           .toString()
                           .toLowerCase()
                           .compareTo(b.fullName.toString().toLowerCase());
                     });
                     return ListView.builder(
-                      itemCount: snapshot.data.examStudents.length,
+                      itemCount: snapshot.data!.examStudents.length,
                       itemBuilder: (context, index) {
                         return StudentExamCoGradeRow(
-                            examStudent: snapshot.data.examStudents[index],
+                            examStudent: snapshot.data!.examStudents[index],
                             mClass: classCode,
                             mSection: sectionCode,
                             token: token,
@@ -345,7 +345,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                     );
                   } else if (snapshot.hasData &&
                       isCoGradList == true &&
-                      marksGradeList.marksGrades.isEmpty) {
+                      marksGradeList!.marksGrades.isEmpty) {
                     return Utils.noInfoWidget('Exam Grades');
                   } else {
                     return ListView.builder(
@@ -372,7 +372,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                     decoration: Utils.gradientBtnDecoration,
                     child: Text(
                       "Save",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           color: Colors.white,
                           fontSize: ScreenUtil().setSp(14)),
                     ),
@@ -450,9 +450,11 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
           "Exam Attendance not taken yet, please check exam attendance") {
         Utils.showToast("Student Attendance Not Done Yet");
         Navigator.pop(context);
+        return StudentRemarks({});
       } else if (jsonData['message'] == "Please set Marks Time Window") {
         Utils.showToast("Please set Marks Time Window");
         Navigator.pop(context);
+        return StudentRemarks({});
       } else
         throw Exception('Failed to load');
     } else {
@@ -484,9 +486,11 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
           "Exam Attendance not taken yet, please check exam attendance") {
         Utils.showToast("Student Attendance Not Done Yet");
         Navigator.pop(context);
+        return MarksGradeList([]);
       } else if (jsonData['message'] == "Please set Marks Time Window") {
         Utils.showToast("Please set Marks Time Window");
         Navigator.pop(context);
+        return MarksGradeList([]);
       } else
         throw Exception('Failed to load');
     } else {
@@ -526,9 +530,11 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
           "Exam Attendance not taken yet, please check exam attendance") {
         Utils.showToast("Student Attendance Not Done Yet");
         Navigator.pop(context);
+        return StudentMarksList({});
       } else if (jsonData['message'] == "Please set Marks Time Window") {
         Utils.showToast("Please set Marks Time Window");
         Navigator.pop(context);
+        return StudentMarksList({});
       } else
         throw Exception('Failed to load');
     } else {
@@ -559,13 +565,16 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
       if (jsonData['message'] ==
           "Exam Attendance not taken yet, please check exam attendance") {
         Utils.showToast("Student Attendance Not Done Yet");
+        return MarksEntryList([]);
         //  Navigator.pop(context);
       } else if (jsonData['message'] == "Please set Marks Time Window") {
         Utils.showToast("Please set Marks Time Window");
+        return MarksEntryList([]);
         //Navigator.pop(context);
       } else
         Utils.showToast(jsonData['message']);
       Navigator.pop(context);
+      return MarksEntryList([]);
     } else {
       throw Exception('Failed to load');
     }

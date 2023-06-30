@@ -20,7 +20,7 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
 class SearchStudentScreen extends StatefulWidget {
-  String status;
+  String? status;
 
   SearchStudentScreen({this.status});
 
@@ -30,20 +30,20 @@ class SearchStudentScreen extends StatefulWidget {
 }
 
 class _SearchStudentScreenState extends State<SearchStudentScreen> {
-  String _id;
+  String? _id;
   dynamic classId;
   dynamic sectionId;
   TextEditingController nameController = TextEditingController();
   TextEditingController rollController = TextEditingController();
   TextEditingController admissionController = TextEditingController();
-  String _selectedClass;
+  String? _selectedClass;
 
-  Future<AllClassesList> classes;
+  Future<AllClassesList>? classes;
 
-  String url;
-  String status;
-  String _token;
-  String _schoolId;
+  String? url;
+  String? status;
+  String? _token;
+  String? _schoolId;
   _SearchStudentScreenState({this.status});
 
   @override
@@ -60,9 +60,9 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
           setState(() {
             _schoolId = value;
 
-            classes = fetchClassList(int.parse(_schoolId));
+            classes = fetchClassList(int.parse(_schoolId!));
 
-            classes.then((value) {
+            classes!.then((value) {
               final uniqueClass = Set();
               value.allClasses
                   .retainWhere((element) => uniqueClass.add(element.className));
@@ -109,12 +109,12 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: nameController,
                           decoration: InputDecoration(
                               hintText: "Search by name",
                               labelText: "Name",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -126,12 +126,12 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: rollController,
                           decoration: InputDecoration(
                               hintText: "Search by roll",
                               labelText: "Roll",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -143,12 +143,12 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: admissionController,
                           decoration: InputDecoration(
                               hintText: "Search by Admission Number",
                               labelText: "Admission Number",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -175,7 +175,7 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Search",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
@@ -254,14 +254,14 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.className,
-                style: Theme.of(context).textTheme.headline4,
+                item.className!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             _selectedClass = value;
@@ -274,9 +274,9 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
     );
   }
 
-  int getClassId<T>(String className, T t) {
-    int id;
-    for (var classes in t) {
+  int? getClassId<T>(String? className, T t) {
+    int? id;
+    for (var classes in t as Iterable<AllClasses>) {
       if (classes.className == className) {
         id = classes.classId;
       }
@@ -285,9 +285,9 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
     return id;
   }
 
-  int getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getClassCode<T>(T t, String title) {
+    int? code;
+    for (var cls in t as Iterable<AllClasses>) {
       if (cls.className == title) {
         code = cls.classId;
         break;

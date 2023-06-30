@@ -27,28 +27,28 @@ class SubAttendanceHome extends StatefulWidget {
 }
 
 class _SubAttendanceHomeState extends State<SubAttendanceHome> {
-  String _id;
-  int classId;
-  int sectionId;
-  int subjectId;
+  String? _id;
+  int? classId;
+  int? sectionId;
+  int? subjectId;
 
-  String _selectedClass;
-  String _selectedSection;
-  Future<ClassList> classes;
-  Future<SectionList> sections;
-  Future<TeacherSubjectList> subjects;
-  TeacherSubjectList subjectList;
-  DateTime date;
-  String day, year, month;
-  String url;
-  String _selectedDate;
-  String _selectedSubject;
-  String maxDateTime;
+  String? _selectedClass;
+  String? _selectedSection;
+  Future<ClassList>? classes;
+  Future<SectionList>? sections;
+  Future<TeacherSubjectList>? subjects;
+  TeacherSubjectList? subjectList;
+  DateTime? date;
+  String? day, year, month;
+  String? url;
+  String? _selectedDate;
+  String? _selectedSubject;
+  late String maxDateTime;
   String minDateTime = '2019-01-01';
-  String _format;
+  String? _format;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -64,20 +64,20 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             _schoolId = value;
-            year = '${date.year}';
-            month = getAbsoluteDate(date.month);
-            day = getAbsoluteDate(date.day);
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
-            classes.then((value) {
+            year = '${date!.year}';
+            month = getAbsoluteDate(date!.month);
+            day = getAbsoluteDate(date!.day);
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+            classes!.then((value) {
               _selectedClass = value.classes[0].className;
               classId = value.classes[0].classId;
               sections =
-                  getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-              sections.then((sectionValue) {
+                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 _selectedSection = sectionValue.sections[0].name;
                 sectionId = sectionValue.sections[0].id;
-                subjects = getAllSubject(int.parse(_id), int.parse(_schoolId));
-                subjects.then((subVal) {
+                subjects = getAllSubject(int.parse(_id!), int.parse(_schoolId!));
+                subjects!.then((subVal) {
                   setState(() {
                     subjectList = subVal;
                     subjectId = subVal.subjects[0].subjectId;
@@ -119,13 +119,13 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
-                          snapshot.data.classes, int.parse(_schoolId)),
+                          snapshot.data!.classes, int.parse(_schoolId!)),
 
                       FutureBuilder<SectionList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.sections);
+                            return getSectionDropdown(secSnap.data!.sections);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -135,7 +135,7 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
                         future: subjects,
                         builder: (context, subSnap) {
                           if (subSnap.hasData) {
-                            return getSubjectDropdown(subSnap.data.subjects);
+                            return getSubjectDropdown(subSnap.data!.subjects);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -188,18 +188,18 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
                               setState(() {
                                 date = dateTime;
                                 print(
-                                    ' --onChange-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                                    ' --onChange-- ${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}');
                                 _selectedDate =
-                                    '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                                    '${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}';
                               });
                             },
                             onConfirm: (dateTime, List<int> index) {
                               setState(() {
                                 date = dateTime;
                                 print(
-                                    ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                                    ' --onConfirm-- ${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}');
                                 _selectedDate =
-                                    '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                                    '${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}';
                               });
                             },
                           );
@@ -215,10 +215,10 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
                                   child: Text(
                                     _selectedDate == null
                                         ? "$year-$month-$day"
-                                        : _selectedDate,
+                                        : _selectedDate!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(12)),
                                   ),
@@ -227,7 +227,7 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
                               Icon(
                                 Icons.calendar_today,
                                 color:
-                                    Theme.of(context).textTheme.subtitle1.color,
+                                    Theme.of(context).textTheme.titleMedium!.color,
                                 size: 20.0,
                               ),
                             ],
@@ -262,7 +262,7 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Continue",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
@@ -304,23 +304,23 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
             value: item.className,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.className,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedClass = value;
 
             classId = getClassCode(classes, value);
 
-            sections = getAllSection(int.parse(_id), classId, _schoolId);
-            sections.then((sectionValue) {
+            sections = getAllSection(int.parse(_id!), classId, _schoolId);
+            sections!.then((sectionValue) {
               _selectedSection = sectionValue.sections[0].name;
               sectionId = sectionValue.sections[0].id;
               url = InfixApi.getStudentByClassAndSection(
@@ -348,15 +348,15 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child:
-                  Text(item.name, style: Theme.of(context).textTheme.headline4),
+                  Text(item.name!, style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
@@ -377,20 +377,20 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
     return date < 10 ? '0$date' : '$date';
   }
 
-  int getSectionCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.sectionName == title) {
-        code = cls.sectionId;
+  int? getSectionCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Section>) {
+      if (cls.name == title) {
+        code = cls.id;
         break;
       }
     }
     return code;
   }
 
-  int getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.className == title) {
         code = cls.classId;
         break;
@@ -415,7 +415,7 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
     }
   }
 
-  Future<SectionList> getAllSection(int id, int classId, int schoolId) async {
+  Future<SectionList> getAllSection(int id, int? classId, int schoolId) async {
     print(InfixApi.getSectionById(id, classId, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSectionById(id, classId, schoolId)),
@@ -465,14 +465,14 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.subjectName,
-                style: Theme.of(context).textTheme.headline4,
+                item.subjectName!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSubject = value;
             subjectId = getSubjectId(subjectList, value);
@@ -484,9 +484,9 @@ class _SubAttendanceHomeState extends State<SubAttendanceHome> {
     );
   }
 
-  int getSubjectId<T>(T t, String subject) {
-    int code;
-    for (var s in t) {
+  int? getSubjectId<T>(T t, String? subject) {
+    int? code;
+    for (var s in t as Iterable<TeacherSubject>) {
       if (s.subjectName == subject) {
         code = s.subjectId;
       }

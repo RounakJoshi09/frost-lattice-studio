@@ -21,11 +21,11 @@ class OnlineExaminationHome extends StatefulWidget {
 }
 
 class _HomeState extends State<OnlineExaminationHome> {
-  bool isTapped;
-  int currentSelectedIndex;
+  bool? isTapped;
+  int? currentSelectedIndex;
   var _titles;
   var _images;
-  String schoolId;
+  String? schoolId;
   _HomeState(this._titles, this._images, this.schoolId);
 
   @override

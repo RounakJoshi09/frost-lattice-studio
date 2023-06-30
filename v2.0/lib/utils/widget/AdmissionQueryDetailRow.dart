@@ -10,7 +10,7 @@ import 'package:infixedu/utils/model/AdmissionEnquiry.dart';
 class AdmissionQueryDetailRow extends StatefulWidget {
   AdmissionQueryDetailRow(this.admissionEnquiry);
 
-  final AdmissionEnquiry admissionEnquiry;
+  final AdmissionEnquiry? admissionEnquiry;
 
   @override
   _AdmissionQueryDetailRowState createState() =>
@@ -36,19 +36,19 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(
                       height: 3.0,
                     ),
                     Text(
-                      widget.admissionEnquiry.created_by_name == null
+                      widget.admissionEnquiry!.created_by_name == null
                           ? 'N/A'
-                          : widget.admissionEnquiry.created_by_name,
+                          : widget.admissionEnquiry!.created_by_name!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 15),
                     ),
                   ],
@@ -63,19 +63,19 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(
                       height: 3.0,
                     ),
                     Text(
-                      widget.admissionEnquiry.assigned == null
+                      widget.admissionEnquiry!.assigned == null
                           ? 'N/A'
-                          : widget.admissionEnquiry.assigned,
+                          : widget.admissionEnquiry!.assigned!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 15),
                     ),
                   ],
@@ -97,19 +97,19 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(
                       height: 3.0,
                     ),
                     Text(
-                      widget.admissionEnquiry.source == null
+                      widget.admissionEnquiry!.source == null
                           ? 'N/A'
-                          : widget.admissionEnquiry.source,
+                          : widget.admissionEnquiry!.source!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 15),
                     ),
                   ],
@@ -124,19 +124,19 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(
                       height: 3.0,
                     ),
                     Text(
-                      widget.admissionEnquiry.reference == null
+                      widget.admissionEnquiry!.reference == null
                           ? 'N/A'
-                          : widget.admissionEnquiry.reference,
+                          : widget.admissionEnquiry!.reference!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 15),
                     ),
                   ],
@@ -158,19 +158,19 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(
                       height: 3.0,
                     ),
                     Text(
-                      widget.admissionEnquiry.class_name == null
+                      widget.admissionEnquiry!.class_name == null
                           ? 'N/A'
-                          : widget.admissionEnquiry.class_name,
+                          : widget.admissionEnquiry!.class_name!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 15),
                     ),
                   ],
@@ -185,19 +185,19 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(
                       height: 3.0,
                     ),
                     Text(
-                      widget.admissionEnquiry.no_of_child.toString() == null
+                      widget.admissionEnquiry!.no_of_child.toString() == null
                           ? 'N/A'
-                          : widget.admissionEnquiry.no_of_child.toString(),
+                          : widget.admissionEnquiry!.no_of_child.toString(),
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 15),
                     ),
                   ],
@@ -217,7 +217,7 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                 maxLines: 1,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
               ),
               SizedBox(
@@ -225,12 +225,12 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
               ),
               Expanded(
                 child: Text(
-                  widget.admissionEnquiry.email == null
+                  widget.admissionEnquiry!.email == null
                       ? 'N/A'
-                      : widget.admissionEnquiry.email,
+                      : widget.admissionEnquiry!.email!,
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: 15),
                 ),
               ),
@@ -248,7 +248,7 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                 maxLines: 1,
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium!
                     .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
               ),
               SizedBox(
@@ -256,13 +256,12 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
               ),
               Expanded(
                 child: Text(
-                  widget.admissionEnquiry.phone == null ||
-                          widget.admissionEnquiry.phone == ''
+                  widget.admissionEnquiry!.phone == ''
                       ? 'N/A'
-                      : widget.admissionEnquiry.phone,
+                      : widget.admissionEnquiry!.phone!,
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: 15),
                 ),
               ),
@@ -280,17 +279,16 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                   'Description',
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium!
                       .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                 ),
                 Text(
-                  widget.admissionEnquiry.description == null ||
-                          widget.admissionEnquiry.description == ''
+                  widget.admissionEnquiry!.description == ''
                       ? 'N/A'
-                      : "${widget.admissionEnquiry.description}",
+                      : "${widget.admissionEnquiry!.description}",
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: 15),
                   softWrap: true,
                 ),
@@ -309,17 +307,16 @@ class _AdmissionQueryDetailRowState extends State<AdmissionQueryDetailRow> {
                   'Address',
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium!
                       .copyWith(fontSize: 17, fontWeight: FontWeight.w500),
                 ),
                 Text(
-                  widget.admissionEnquiry.description == null ||
-                          widget.admissionEnquiry.description == ''
+                  widget.admissionEnquiry!.description == ''
                       ? 'N/A'
-                      : "${widget.admissionEnquiry.address}",
+                      : "${widget.admissionEnquiry!.address}",
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: 15),
                   softWrap: true,
                 ),

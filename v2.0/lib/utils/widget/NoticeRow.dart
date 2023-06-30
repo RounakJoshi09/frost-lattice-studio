@@ -7,25 +7,22 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:infixedu/screens/principal/noticeBoard/UpdateNotice.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/notice/NoticeDetails.dart';
 import 'package:infixedu/screens/teacher/notice_board/UpdateTeacherNoticeScreen.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/model/Notice.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class NoticRowLayout extends StatefulWidget {
-  Notice notice;
-  String token;
-  String schoolId;
-  Function refresh;
-  Function refreshNotice;
-  String noticeFrom;
+  Notice? notice;
+  String? token;
+  String? schoolId;
+  Function? refresh;
+  Function? refreshNotice;
+  String? noticeFrom;
   NoticRowLayout(
       {this.notice,
       this.token,
@@ -39,18 +36,18 @@ class NoticRowLayout extends StatefulWidget {
 }
 
 class _NoticRowLayoutState extends State<NoticRowLayout> {
-  Notice notice;
+  Notice? notice;
 
   _NoticRowLayoutState(this.notice);
-  List<String> noticeDate;
-  DateTime noticeTime;
-  String time;
+  late List<String> noticeDate;
+  late DateTime noticeTime;
+  late String time;
   @override
   void initState() {
     // TODO: implement initState
 
-    noticeDate = notice.noticeDate.split('-');
-    noticeTime = new DateFormat("yyyy-MM-dd hh:mm:ss").parse(notice.createdAt);
+    noticeDate = notice!.noticeDate!.split('-');
+    noticeTime = new DateFormat("yyyy-MM-dd hh:mm:ss").parse(notice!.createdAt!);
     time = DateFormat('hh:mm a').format(noticeTime);
     super.initState();
   }
@@ -76,9 +73,9 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Expanded(
-                        child: Text(notice.noticeTitle,
+                        child: Text(notice!.noticeTitle!,
                             style:
-                                Theme.of(context).textTheme.headline4.copyWith(
+                                Theme.of(context).textTheme.headlineMedium!.copyWith(
                                       fontSize: ScreenUtil().setSp(18),
                                       fontWeight: FontWeight.w700,
                                       color: Colors.lightBlue,
@@ -89,7 +86,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                         child: InkWell(
                           onTap: () {
                             //  widget.changeLoader();
-                            deleteNotice(notice.id);
+                            deleteNotice(notice!.id);
                             //  widget.changeLoader();
                           },
                           child: Icon(
@@ -108,13 +105,13 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                                 ? Navigator.push(
                                     context,
                                     ScaleRoute(
-                                        page: UpdateNoticeScreen(notice.id)))
+                                        page: UpdateNoticeScreen(notice!.id)))
                                 : widget.noticeFrom == 'teacher'
                                     ? Navigator.push(
                                         context,
                                         ScaleRoute(
                                             page: UpdateTeacherNoticeScreen(
-                                                notice.id)))
+                                                notice!.id)))
                                     : {};
                           },
                           child: Icon(
@@ -133,7 +130,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                     children: [
                       Text(
                           "${getProperDate(int.parse(noticeDate[2]))}-${getProperDate(int.parse(noticeDate[1]))}-${int.parse(noticeDate[0])}",
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.grey,
@@ -142,7 +139,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                         width: 10.0,
                       ),
                       Text(time,
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.grey,
@@ -154,7 +151,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
                     child: Container(
                       child: HtmlWidget(
                         //to show HTML as widget.
-                        notice.noticeMessage,
+                        notice!.noticeMessage!,
                       ),
                     ),
                   )
@@ -163,7 +160,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
         ));
   }
 
-  void deleteNotice(String noticeId) async {
+  void deleteNotice(String? noticeId) async {
     print(InfixApi.deleteNotice(noticeId, widget.schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.deleteNotice(noticeId, widget.schoolId)),
@@ -171,7 +168,7 @@ class _NoticRowLayoutState extends State<NoticRowLayout> {
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
-      widget.refresh(noticeId);
+      widget.refresh!(noticeId);
       print(jsonData);
       Utils.showToast(jsonData['message']);
     } else {

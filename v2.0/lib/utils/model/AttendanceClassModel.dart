@@ -1,5 +1,5 @@
 class AllClassAttendance {
-  String className;
+  String? className;
   dynamic Id;
 
   AllClassAttendance({

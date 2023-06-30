@@ -29,10 +29,10 @@ class StudentExamRow extends StatelessWidget {
                     child: Text(
                       exam.date == null
                           ? 'N/A'
-                          : "${DateFormat.MMMEd().format(DateTime.parse(exam.date))}",
+                          : "${DateFormat.MMMEd().format(DateTime.parse(exam.date!))}",
                       style: Theme.of(context)
                           .textTheme
-                          .subtitle1
+                          .titleMedium!
                           .copyWith(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
                   ),
@@ -44,10 +44,10 @@ class StudentExamRow extends StatelessWidget {
                     child: Text(
                       exam.subjectName == null
                           ? 'N/A'
-                          : "${exam.subjectName.toUpperCase()}",
+                          : "${exam.subjectName!.toUpperCase()}",
                       style: Theme.of(context)
                           .textTheme
-                          .headline5
+                          .headlineSmall!
                           .copyWith(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
                   ),
@@ -70,16 +70,16 @@ class StudentExamRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
                           height: 10.0,
                         ),
                         Text(
-                          exam.roomNo == null ? 'N/A' : exam.roomNo,
+                          exam.roomNo == null ? 'N/A' : exam.roomNo!,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -93,7 +93,7 @@ class StudentExamRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -102,9 +102,9 @@ class StudentExamRow extends StatelessWidget {
                         Text(
                           exam.startTime == null
                               ? 'N/A'
-                              : AppFunction.getAmPm(exam.startTime),
+                              : AppFunction.getAmPm(exam.startTime!),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -118,7 +118,7 @@ class StudentExamRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -127,9 +127,9 @@ class StudentExamRow extends StatelessWidget {
                         Text(
                           exam.endTime == null
                               ? 'N/A'
-                              : AppFunction.getAmPm(exam.endTime),
+                              : AppFunction.getAmPm(exam.endTime!),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),

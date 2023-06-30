@@ -12,15 +12,15 @@ import '../Utils.dart';
 
 class FeeService {
   int _id;
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   FeeService(this._id, this._token, this._schoolId);
 
   List<FeeElement> feeMap = [];
   List<double> totalMap = [];
   List<double> previousDueMap = [];
 
-  bool isNullOrEmpty(Object o) => o == null || "" == o;
+  bool isNullOrEmpty(Object? o) => "" == o;
 
   Future<List<FeeElement>> fetchFee() async {
     try {
@@ -39,7 +39,7 @@ class FeeService {
       var data = feeFromJson(response.body);
 
       if (isSuccess) {
-        for (var f in data.data.fees) {
+        for (var f in data.data!.fees!) {
           feeMap.add(FeeElement(
               feesName: f.feesName,
               dueDate: f.dueDate,
@@ -50,20 +50,22 @@ class FeeService {
                   this.isNullOrEmpty(f.discountAmount) ? 0 : f.discountAmount,
               fine: f.fine,
               feesTypeId: f.feesTypeId,
-              currencySymbol: data.data.currencySymbol.currencySymbol,
+              currencySymbol: data.data!.currencySymbol!.currencySymbol,
               academic_id: f.academic_id));
         }
       } else {
         Utils.showToast('try again later');
+        return [];
       }
 
       return feeMap;
     } catch (e) {
       print(e);
+      return [];
     }
   }
 
-  Future<List<double>> fetchTotalFee(int _acadId) async {
+  Future<List<double>> fetchTotalFee(int? _acadId) async {
     try {
       double _amount = 0;
       double _discount = 0;
@@ -81,7 +83,7 @@ class FeeService {
       print(data);
 
       if (isSuccess) {
-        data.data.fees.forEach((element) {
+        data.data!.fees!.forEach((element) {
           if (element.academic_id == _acadId) {
             print(_acadId);
             _amount = _amount + double.parse(element.amount.toString());
@@ -109,15 +111,17 @@ class FeeService {
         totalMap.add(_balance);
       } else {
         Utils.showToast('try again later');
+        return [];
       }
 
       return totalMap;
     } catch (e) {
       print(e);
+      return [];
     }
   }
 
-  Future<List<double>> prevTotalFee(int _acadId) async {
+  Future<List<double>> prevTotalFee(int? _acadId) async {
     try {
       double _amount = 0;
       double _discount = 0;
@@ -135,7 +139,7 @@ class FeeService {
       print(data);
 
       if (isSuccess) {
-        data.data.fees.forEach((element) {
+        data.data!.fees!.forEach((element) {
           if (element.academic_id != _acadId) {
             print(_acadId);
             _amount = _amount + double.parse(element.amount.toString());
@@ -163,10 +167,12 @@ class FeeService {
         previousDueMap.add(_balance);
       } else {
         Utils.showToast('try again later');
+        return [];
       }
       return previousDueMap;
     } catch (e) {
       print(e);
+      return [];
     }
   }
 }

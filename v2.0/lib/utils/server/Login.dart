@@ -22,20 +22,20 @@ class Login {
 
   Login(this.email, this.password);
 
-  Future<bool> getData(BuildContext context) async {
-    bool isSuccessed = false;
+  Future<bool?> getData(BuildContext context) async {
+    bool? isSuccessed = false;
     dynamic id;
     dynamic rule;
     dynamic schoolId;
-    String image;
-    String isAdministrator;
+    String? image;
+    String? isAdministrator;
     String zoom;
-    String token;
+    String? token;
 
     Response response = await get(Uri.parse(InfixApi.login(email, password)));
     if (response.statusCode == 200) {
       print(response.body);
-      Map<String, dynamic> user = jsonDecode(response.body) as Map;
+      Map<String, dynamic> user = (jsonDecode(response.body) as Map) as Map<String, dynamic>;
       isSuccessed = user['success'];
       id = user['data']['user']['id'];
       rule = user['data']['user']['role_id'];
@@ -70,7 +70,7 @@ class Login {
       }
 
       // print("IMAMMMAMA : $image");
-      if (isSuccessed) {
+      if (isSuccessed!) {
         saveBooleanValue('isLogged', isSuccessed);
         saveStringValue('email', email);
         saveStringValue('password', password);
@@ -87,42 +87,42 @@ class Login {
     return isSuccessed;
   }
 
-  Future<String> getData2(BuildContext context) async {
-    bool isSuccessed = false;
+  Future<String?> getData2(BuildContext context) async {
+    bool? isSuccessed = false;
     dynamic id;
     dynamic rule;
     dynamic schoolId;
-    String image;
-    String isAdministrator;
+    String? image;
+    String? isAdministrator;
     String zoom;
-    String token;
-    String schoolName;
-    String schoolCode;
-    String schoolAddress;
-    String schoolPhone;
-    String schoolEmail;
+    String? token;
+    String? schoolName;
+    String? schoolCode;
+    String? schoolAddress;
+    String? schoolPhone;
+    String? schoolEmail;
     String schoolImage;
     String sessionYear;
-    String websiteURL;
+    String? websiteURL;
     dynamic academicId;
-    bool isSuccessedSchool;
+    bool? isSuccessedSchool;
     var schoolMessage;
 
     var message;
 //    InfixApi api = InfixApi();
 
-    bool isNullOrEmpty(Object o) => o == null || o == "";
+    bool isNullOrEmpty(Object? o) => o == "";
     print(InfixApi.login(email, password));
     try {
       DIO.Dio dio = DIO.Dio();
       DIO.Response response =
           await dio.get(InfixApi.login(email, password)).catchError((e) {
-        message = DioExceptions.fromDioError(e).toString();
+        // message = DioExceptions.fromDioError(e).toString();
         print('DIO ERROR: $message');
       });
       print("Response $response");
       if (response.statusCode == 200) {
-        print(response.data);
+        print('Hello World');
         var user = response.data;
         isSuccessed = user['success'];
         message = user['message'];
@@ -136,12 +136,11 @@ class Login {
             .get(Uri.parse(InfixApi.generalSetting(schoolId)),
                 headers: Utils.setHeader(token.toString()))
             .catchError((e) {
-          message = DioExceptions.fromDioError(e).toString();
+          // message = DioExceptions.fromDioError(e).toString();
           print('DIO ERROR: $message');
         });
         if (response2.statusCode == 200) {
           var user2 = jsonDecode(response2.body);
-          print(user2);
           isSuccessedSchool = user2['success'];
           schoolName = user2['data']['school_name'];
           print(schoolName);
@@ -154,7 +153,7 @@ class Login {
               : user2['data']['data'].toString();
           academicId = user2['data']['academic_id'];
           websiteURL = user2['data']['website_url'];
-          if (isSuccessedSchool) {
+          if (isSuccessedSchool!) {
             saveStringValue('schoolName', schoolName.toString());
             Utils.getStringValue('schoolName').then((value) => print(value));
             saveStringValue('schoolAddress', schoolAddress.toString());
@@ -189,7 +188,7 @@ class Login {
               ? 'public/uploads/staff/demo/staff.jpg'
               : user['data']['userDetails']['guardian_photo'].toString();
         }
-        if (isSuccessed) {
+        if (isSuccessed!) {
           saveBooleanValue('isLogged', isSuccessed);
           saveStringValue('email', email);
           saveStringValue('password', password);

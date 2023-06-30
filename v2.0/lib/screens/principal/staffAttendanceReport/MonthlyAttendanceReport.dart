@@ -25,7 +25,7 @@ class MonthlyAttendanceReport extends StatefulWidget {
   var id;
   var token;
   var schoolId;
-  String staffName;
+  String? staffName;
   MonthlyAttendanceReport(this.staffName, {this.id, this.token, this.schoolId});
 
   @override
@@ -35,10 +35,10 @@ class MonthlyAttendanceReport extends StatefulWidget {
 
 class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
   var id;
-  String token;
-  String schoolId;
-  Future<StaffMonthlyAttendanceReportList> attendances;
-  int totalDays;
+  String? token;
+  String? schoolId;
+  Future<StaffMonthlyAttendanceReportList>? attendances;
+  int? totalDays;
   _MonthlyAttendanceReportState({this.id, this.token, this.schoolId});
 
   @override
@@ -86,17 +86,17 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                           widget.id, date.month, date.year, token, schoolId);
                     });
                   },
-                  weekendTextStyle: Theme.of(context).textTheme.headline6,
+                  weekendTextStyle: Theme.of(context).textTheme.titleLarge,
                   thisMonthDayBorderColor: Colors.grey,
-                  daysTextStyle: Theme.of(context).textTheme.headline4,
+                  daysTextStyle: Theme.of(context).textTheme.headlineMedium,
                   showOnlyCurrentMonthDate: false,
                   headerTextStyle: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: ScreenUtil().setSp(15.0)),
                   weekdayTextStyle: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium!
                       .copyWith(
                           fontSize: ScreenUtil().setSp(15.0),
                           fontWeight: FontWeight.w500),
@@ -119,8 +119,8 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                           // Utils.showToast(getAttendanceStatus(
                           //     day.day, snapshot.data.attendances));
 
-                          String status = getAttendanceStatus(
-                              day.day, snapshot.data.attendances);
+                          String? status = getAttendanceStatus(
+                              day.day, snapshot.data!.attendances);
 
                           // print('DAY : ${day.day} STATUS : $status');
                           //print('STATUS : $status');
@@ -146,7 +146,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                                       Text(day.day.toString(),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4
+                                              .headlineMedium!
                                               .copyWith(
                                                 color: Color(0xFF5F75EF),
                                                 fontSize:
@@ -178,7 +178,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                                         day.day.toString(),
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(
                                               color: Color(0xFF727FC8),
                                               fontSize:
@@ -211,7 +211,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                                     Text(day.day.toString(),
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(
                                                 fontSize:
                                                     ScreenUtil().setSp(14.0),
@@ -232,7 +232,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                                   Text(day.day.toString(),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(color: Color(0xFF727FC8))),
                                 ],
                               ),
@@ -250,7 +250,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                   todayBorderColor: Colors.transparent,
                   todayTextStyle: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium!
                       .copyWith(color: Colors.white)),
             ),
             Container(
@@ -291,11 +291,11 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                   Expanded(
                       child: Text(
                     title,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         color: Colors.black45, fontWeight: FontWeight.w500),
                   )),
-                  Text(getStatusCount(titleVal, snapshot.data.attendances),
-                      style: Theme.of(context).textTheme.headline5),
+                  Text(getStatusCount(titleVal, snapshot.data!.attendances),
+                      style: Theme.of(context).textTheme.headlineSmall),
                 ],
               ),
             );
@@ -306,7 +306,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
   }
 
   Future<StaffMonthlyAttendanceReportList> getStaffMonthlyAttendance(
-      var id, int month, int year, String token, String schoolId) async {
+      var id, int month, int year, String? token, String? schoolId) async {
     print(InfixApi.getMonthlyStaffAttendance(id, schoolId, month, year));
     final response = await http.get(
         Uri.parse(
@@ -335,7 +335,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
     }
   }
 
-  String getAttendanceStatus(
+  String? getAttendanceStatus(
       int date, List<StaffMonthlyAttendanceReport> attendances) {
     // print("ATTENTDENCE LEN : ${attendances.length}");
     //print(date);
@@ -350,11 +350,11 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
     return getStatus(0, attendances.length - 1, attendances, date);
   }
 
-  String getStatus(
+  String? getStatus(
       int i, int j, List<StaffMonthlyAttendanceReport> attendances, int date) {
-    String status = 'A';
+    String? status = 'A';
     for (int a = i; a <= j; a++) {
-      if (int.parse(AppFunction.getDay(attendances[a].date)) == date) {
+      if (int.parse(AppFunction.getDay(attendances[a].date!)) == date) {
         status = attendances[a].type;
         // print(AppFunction.getDay(attendances[a].date).substring(1));
         // print(date.toString());
@@ -364,7 +364,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
     return status;
   }
 
-  getStatusColor(String status) {
+  getStatusColor(String? status) {
     switch (status) {
       case 'P':
         return Colors.green;
@@ -396,7 +396,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
           count = count + 1;
         }
       }
-      int absent = totalDays - count;
+      int absent = totalDays! - count;
       return '$absent days';
     }
     int count = 0;

@@ -42,7 +42,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
   Random random = Random();
 
   GlobalKey _globalKey = GlobalKey();
-  String id;
+  String? id;
   dynamic schoolId;
   @override
   void initState() {
@@ -77,10 +77,10 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      widget.homework.subjectName,
+                      widget.homework.subjectName!,
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: ScreenUtil().setSp(14)),
                       maxLines: 1,
                     ),
@@ -103,7 +103,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                     child: Text(
                       'Update',
                       textAlign: TextAlign.end,
-                      style: Theme.of(context).textTheme.headline6.copyWith(
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
                           color: Colors.deepPurpleAccent,
                           decoration: TextDecoration.underline),
                     ),
@@ -123,7 +123,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -132,9 +132,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           Text(
                             widget.homework.homeworkDate == null
                                 ? 'not assigned'
-                                : widget.homework.homeworkDate,
+                                : widget.homework.homeworkDate!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -148,7 +148,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -157,9 +157,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           Text(
                             widget.homework.submissionDate == null
                                 ? 'N/A'
-                                : widget.homework.submissionDate,
+                                : widget.homework.submissionDate!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -173,7 +173,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -182,9 +182,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           Text(
                             widget.homework.evaluationDate == null
                                 ? 'N/A'
-                                : widget.homework.evaluationDate,
+                                : widget.homework.evaluationDate!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -198,7 +198,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -209,7 +209,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                 ? 'not assigned'
                                 : widget.homework.marks.toString(),
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -231,7 +231,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -240,11 +240,11 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           Text(
                             widget.homework.className == null
                                 ? 'N/A'
-                                : widget.homework.className,
+                                : widget.homework.className!,
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .subtitle2
+                                .titleSmall!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                         ],
@@ -259,7 +259,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -268,9 +268,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                           Text(
                             widget.homework.sectionName == null
                                 ? 'N/A'
-                                : widget.homework.sectionName,
+                                : widget.homework.sectionName!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.subtitle2,
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ],
                       ),
@@ -320,13 +320,13 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                         children: <Widget>[
                           Expanded(
                             child: Text(
-                              widget.homework.subjectName,
-                              style: Theme.of(context).textTheme.headline5,
+                              widget.homework.subjectName!,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Text(
-                            "Marks: " + widget.homework.marks,
-                            style: Theme.of(context).textTheme.headline5,
+                            "Marks: " + widget.homework.marks!,
+                            style: Theme.of(context).textTheme.headlineSmall,
                             maxLines: 1,
                           ),
                         ],
@@ -344,17 +344,17 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    widget.homework.homeworkDate,
+                                    widget.homework.homeworkDate!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -368,17 +368,17 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    widget.homework.submissionDate,
+                                    widget.homework.submissionDate!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -392,7 +392,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
@@ -401,10 +401,10 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                   Text(
                                     widget.homework.evaluationDate == null
                                         ? 'N/A'
-                                        : widget.homework.evaluationDate,
+                                        : widget.homework.evaluationDate!,
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -424,10 +424,10 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                               Text(
                                 widget.homework.description == null
                                     ? ''
-                                    : widget.homework.description,
+                                    : widget.homework.description!,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(fontSize: 16),
                               ),
                             ],
@@ -439,8 +439,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
-                            widget.homework.fileUrl == null ||
-                                    widget.homework.fileUrl == ''
+                            widget.homework.fileUrl == ''
                                 ? Expanded(
                                     child: Container(
                                       alignment: Alignment.center,
@@ -467,7 +466,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                             progress,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline5
+                                                .headlineSmall!
                                                 .copyWith(color: Colors.white),
                                           ),
                                         ],
@@ -509,7 +508,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -526,7 +525,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -536,7 +535,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
     }
   }
 
-  showDownloadAlertDialog(BuildContext context, String title) {
+  showDownloadAlertDialog(BuildContext context, String? title) {
     // set up the buttons
     Widget cancelButton = TextButton(
       child: Text("No"),
@@ -548,7 +547,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
       child: Text("Download"),
       onPressed: () {
         widget.homework.fileUrl != null
-            ? downloadFile(widget.homework.fileUrl, context, title)
+            ? downloadFile(widget.homework.fileUrl!, context, title)
             : Utils.showToast('no file found');
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
@@ -558,7 +557,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [
@@ -577,7 +576,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
   }
 
   Future<void> downloadFile(
-      String url, BuildContext context, String title) async {
+      String url, BuildContext context, String? title) async {
     Dio dio = Dio();
 
     String dirloc = "";

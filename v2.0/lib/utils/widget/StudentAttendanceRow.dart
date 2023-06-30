@@ -16,11 +16,11 @@ import 'package:infixedu/utils/model/GlobalClass.dart';
 // ignore: must_be_immutable
 class StudentAttendanceRow extends StatefulWidget {
   // Student student;
-  Attendance attendanceStudents;
+  Attendance? attendanceStudents;
   dynamic mClass, mSection;
-  String date, token;
+  String? date, token;
   dynamic schoolId;
-  Function changeAttenStatus;
+  Function? changeAttenStatus;
   final attendances;
   StudentAttendanceRow(
       {this.attendanceStudents,
@@ -44,17 +44,17 @@ class StudentAttendanceRow extends StatefulWidget {
 }
 
 class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
-  Attendance attendanceStudents;
-  Function changeAttenStatus;
+  Attendance? attendanceStudents;
+  Function? changeAttenStatus;
   bool isSelected = true;
   dynamic mClass, mSection;
-  String date;
-  String atten = 'P';
+  String? date;
+  String? atten = 'P';
   var function = GlobalDatae();
-  Future<bool> isChecked;
-  String token;
+  Future<bool>? isChecked;
+  String? token;
   dynamic schoolId;
-  Future getAttend;
+  Future? getAttend;
 
   _StudentAttendanceRowState(
       this.attendanceStudents,
@@ -69,7 +69,7 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
   void initState() {
     super.initState();
     setState(() {
-      atten = widget.attendances[attendanceStudents.sId.toString()];
+      atten = widget.attendances[attendanceStudents!.sId.toString()];
     });
   }
 
@@ -88,9 +88,9 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
   @override
   Widget build(BuildContext context) {
     String image =
-        attendanceStudents.photo == null || attendanceStudents.photo == ''
+        attendanceStudents!.photo == ''
             ? 'http://saskolhmg.com/images/studentprofile.png'
-            : InfixApi.root + attendanceStudents.photo;
+            : InfixApi.root + attendanceStudents!.photo!;
     return InkWell(
       onTap: () {
         setState(() {
@@ -122,8 +122,8 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
             //       ):
 
             title: Text(
-              attendanceStudents.name,
-              style: Theme.of(context).textTheme.headline6,
+              attendanceStudents!.name!,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
             subtitle: Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -131,8 +131,8 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                    'Class : ${attendanceStudents.className} | Section : ${attendanceStudents.sectionName}',
-                    style: Theme.of(context).textTheme.headline4),
+                    'Class : ${attendanceStudents!.className} | Section : ${attendanceStudents!.sectionName}',
+                    style: Theme.of(context).textTheme.headlineMedium),
                 CustomRadioButton(
                   defaultSelected: atten,
                   elevation: 0,
@@ -153,7 +153,7 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
                       selectedColor: Colors.white,
                       unSelectedColor: Color(0xff415094),
                       textStyle: TextStyle(fontSize: ScreenUtil().setSp(14))),
-                  radioButtonValue: (value) {
+                  radioButtonValue: (dynamic value) {
                     print(value);
                     setState(() {
                       // isSelected ? function.sub() : function.add();
@@ -197,9 +197,9 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
                       print("Late ${function.getLate()}");
                       print("Half Day ${function.getHalfDay()}");
                       //setAttendance();
-                      widget.attendances[attendanceStudents.sId.toString()] =
+                      widget.attendances[attendanceStudents!.sId.toString()] =
                           value;
-                      widget.changeAttenStatus();
+                      widget.changeAttenStatus!();
                     });
                   },
                   selectedColor: Theme.of(context).colorScheme.secondary,

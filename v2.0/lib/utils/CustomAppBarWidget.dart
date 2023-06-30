@@ -18,7 +18,6 @@ import 'package:timeago/timeago.dart' as timeago;
 // Project imports:
 import 'package:infixedu/main.dart';
 import 'package:infixedu/screens/ChangePassword.dart';
-import 'package:infixedu/screens/student/Profile.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/UserNotifications.dart';
@@ -26,12 +25,12 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 // ignore: must_be_immutable
 class CustomAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
-  final GlobalKey<ScaffoldState> scaffoldKey;
-  int homeIndicator = 1;
+  final GlobalKey<ScaffoldState>? scaffoldKey;
+  int? homeIndicator = 1;
 
   CustomAppBarWidget({this.title, this.scaffoldKey, this.homeIndicator});
 
-  String title;
+  String? title;
 
   @override
   _CustomAppBarWidgetState createState() =>
@@ -43,26 +42,26 @@ class CustomAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
 
 class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
   int i = 0;
-  Future notificationCount;
-  Future noticeCount;
+  Future? notificationCount;
+  Future? noticeCount;
 
-  int rtlValue;
-  String _email;
-  String _password;
-  String _rule;
-  String _id;
-  String schoolId;
-  String isAdministrator;
-  String _token;
-  String schoolName = "";
-  int _homeIndicator = 1;
-  final GlobalKey<ScaffoldState> scaffoldKey;
+  int? rtlValue;
+  String? _email;
+  String? _password;
+  String? _rule;
+  String? _id;
+  String? schoolId;
+  String? isAdministrator;
+  String? _token;
+  String? schoolName = "";
+  int? _homeIndicator = 1;
+  final GlobalKey<ScaffoldState>? scaffoldKey;
   _CustomAppBarWidgetState(this.scaffoldKey, this._homeIndicator);
   void navigateToPreviousPage(BuildContext context) {
     Navigator.pop(context);
   }
 
-  buildNotificationDialog(context, String id) {
+  buildNotificationDialog(context, String? id) {
     showDialog<void>(
       barrierDismissible: true,
       context: context,
@@ -93,16 +92,16 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                       padding: const EdgeInsets.only(
                           left: 10.0, top: 20.0, right: 15.0),
                       child: FutureBuilder<UserNotificationList>(
-                          future: getNotifications(int.parse(id)),
+                          future: getNotifications(int.parse(id!)),
                           builder: (context, snapshot) {
                             if (snapshot.hasData && snapshot.data != null) {
-                              if (snapshot.data.userNotifications.length == 0) {
+                              if (snapshot.data!.userNotifications.length == 0) {
                                 return Container(
                                   child: Text(
                                     "No new notifications",
                                     textAlign: TextAlign.end,
                                     style:
-                                        Theme.of(context).textTheme.headline5,
+                                        Theme.of(context).textTheme.headlineSmall,
                                   ),
                                 );
                               } else {
@@ -112,10 +111,10 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                       child: ListView.builder(
                                         shrinkWrap: false,
                                         itemCount: snapshot
-                                            .data.userNotifications.length,
+                                            .data!.userNotifications.length,
                                         itemBuilder: (context, index) {
                                           final item = snapshot
-                                              .data.userNotifications[index];
+                                              .data!.userNotifications[index];
                                           return Material(
                                             color: Colors.transparent,
                                             clipBehavior: Clip.antiAlias,
@@ -157,7 +156,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                           .readMyNotifications(
                                                               int.parse(id),
                                                               snapshot
-                                                                  .data
+                                                                  .data!
                                                                   .userNotifications[
                                                                       index]
                                                                   .id)),
@@ -168,16 +167,16 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                       200) {
                                                     Map<String, dynamic>
                                                         notifications =
-                                                        jsonDecode(
+                                                        (jsonDecode(
                                                                 response.body)
-                                                            as Map;
-                                                    bool status =
+                                                            as Map) as Map<String, dynamic>;
+                                                    bool? status =
                                                         notifications['data']
                                                             ['status'];
                                                     if (status == true) {
                                                       setState(() {
                                                         print("Index :$index");
-                                                        snapshot.data
+                                                        snapshot.data!
                                                             .userNotifications
                                                             .removeAt(index);
                                                       });
@@ -189,7 +188,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                   setState(() {
                                                     notificationCount =
                                                         getNotificationCount(
-                                                            int.parse(_id));
+                                                            int.parse(_id!));
                                                   });
                                                   ScaffoldMessenger.of(context)
                                                       .showSnackBar(SnackBar(
@@ -219,13 +218,13 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                               .start,
                                                       children: [
                                                         Text(
-                                                          item.message,
+                                                          item.message!,
                                                           textAlign:
                                                               TextAlign.end,
                                                           style:
                                                               Theme.of(context)
                                                                   .textTheme
-                                                                  .headline5
+                                                                  .headlineSmall!
                                                                   .copyWith(
                                                                     fontSize: ScreenUtil()
                                                                         .setSp(
@@ -234,13 +233,13 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                         ),
                                                         Text(
                                                           timeago.format(
-                                                              item.createdAt),
+                                                              item.createdAt!),
                                                           textAlign:
                                                               TextAlign.end,
                                                           style:
                                                               Theme.of(context)
                                                                   .textTheme
-                                                                  .headline5
+                                                                  .headlineSmall!
                                                                   .copyWith(
                                                                     fontSize: ScreenUtil()
                                                                         .setSp(
@@ -262,7 +261,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                     ),
                                     ElevatedButton(
                                       onPressed: () async {
-                                        snapshot.data.userNotifications
+                                        snapshot.data!.userNotifications
                                             .forEach((element) async {
                                           var response = await http.get(
                                               Uri.parse(
@@ -273,9 +272,9 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                   _token.toString()));
                                           if (response.statusCode == 200) {
                                             Map<String, dynamic> notifications =
-                                                jsonDecode(response.body)
-                                                    as Map;
-                                            bool status =
+                                                (jsonDecode(response.body)
+                                                    as Map) as Map<String, dynamic>;
+                                            bool? status =
                                                 notifications['data']['status'];
                                             if (status == true) {
                                               setState(() {
@@ -289,7 +288,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                         setState(() {
                                           notificationCount =
                                               getNotificationCount(
-                                                  int.parse(_id));
+                                                  int.parse(_id!));
                                           Navigator.of(context).pop();
                                         });
                                       },
@@ -297,7 +296,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                         'Mark all as read',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline5
+                                            .headlineSmall!
                                             .copyWith(
                                               fontSize: ScreenUtil().setSp(12),
                                               color: Colors.white,
@@ -332,7 +331,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     Widget cancelButton = TextButton(
       child: Text(
         "Cancel",
-        style: Theme.of(context).textTheme.headline5.copyWith(
+        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: ScreenUtil().setSp(12),
               color: Colors.red,
             ),
@@ -344,14 +343,14 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     Widget yesButton = TextButton(
       child: Text(
         "Yes",
-        style: Theme.of(context).textTheme.headline5.copyWith(
+        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: ScreenUtil().setSp(12),
               color: Colors.blue,
             ),
       ),
       onPressed: () async {
         Utils.clearAllValue();
-        Utils.saveIntValue('locale', rtlValue);
+        Utils.saveIntValue('locale', rtlValue!);
         Route route = MaterialPageRoute(builder: (context) => MyApp());
         Navigator.pushAndRemoveUntil(context, route, ModalRoute.withName('/'));
 
@@ -368,7 +367,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Logout",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to logout?"),
       actions: [
@@ -451,7 +450,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                 child: Text(
                                   "Change Password",
                                   textAlign: TextAlign.end,
-                                  style: Theme.of(context).textTheme.headline5,
+                                  style: Theme.of(context).textTheme.headlineSmall,
                                 ),
                               ),
                             ),
@@ -460,7 +459,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                 child: Text(
                                   "Logout",
                                   textAlign: TextAlign.end,
-                                  style: Theme.of(context).textTheme.headline5,
+                                  style: Theme.of(context).textTheme.headlineSmall,
                                 ),
                               ),
                               onTap: () {
@@ -524,7 +523,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                             child: Text(
                               "Change Password",
                               textAlign: TextAlign.end,
-                              style: Theme.of(context).textTheme.headline5,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           SizedBox(
@@ -534,7 +533,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                             child: Text(
                               "Logout",
                               textAlign: TextAlign.end,
-                              style: Theme.of(context).textTheme.headline5,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             onTap: () {
                               showAlertDialog(context);
@@ -554,13 +553,13 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
   }
 
   Widget getProfileImage(
-      BuildContext context, String email, String password, String rule) {
+      BuildContext context, String? email, String? password, String? rule) {
     return FutureBuilder(
       future: Utils.getStringValue('image'),
-      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+      builder: (BuildContext context, AsyncSnapshot<String?> snapshot) {
         if (snapshot.hasData) {
           // print('Profile Image: ${snapshot.data}');
-          Utils.saveStringValue('image', snapshot.data);
+          Utils.saveStringValue('image', snapshot.data!);
           return GestureDetector(
             onTap: () {
               rule == '2'
@@ -572,7 +571,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
               child: CircleAvatar(
                 radius: ScreenUtil().setSp(22),
                 child: CachedNetworkImage(
-                  imageUrl: InfixApi.root + snapshot.data,
+                  imageUrl: InfixApi.root + snapshot.data!,
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                       image: DecorationImage(
@@ -642,27 +641,27 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> user = jsonDecode(response.body) as Map;
+      Map<String, dynamic>? user = (jsonDecode(response.body) as Map?) as Map<String, dynamic>?;
       if (rule == '2')
-        image = InfixApi.root + user['data']['userDetails']['student_photo'];
+        image = InfixApi.root + user!['data']['userDetails']['student_photo'];
       else if (rule == '3')
-        image = InfixApi.root + user['data']['userDetails']['fathers_photo'];
+        image = InfixApi.root + user!['data']['userDetails']['fathers_photo'];
       else
-        image = InfixApi.root + user['data']['userDetails']['staff_photo'];
+        image = InfixApi.root + user!['data']['userDetails']['staff_photo'];
     }
     return image == InfixApi.root
         ? 'http://saskolhmg.com/images/studentprofile.png'
         : '$image';
   }
 
-  Future<int> getNotificationCount(int id) async {
-    var count = 0;
+  Future<int?> getNotificationCount(int id) async {
+    int? count = 0;
 
     var response = await http.get(Uri.parse(InfixApi.getMyNotifications(id)),
         headers: Utils.setHeader(_token.toString()));
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> notifications = jsonDecode(response.body) as Map;
+      Map<String, dynamic> notifications = (jsonDecode(response.body) as Map) as Map<String, dynamic>;
       count = notifications['data']['unread_notification'];
       // count = 120;
     } else {
@@ -672,8 +671,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     return count;
   }
 
-  Future<int> getNoticeCount(int id, int schoolId) async {
-    var count = 0;
+  Future<int?> getNoticeCount(int id, int schoolId) async {
+    int? count = 0;
 
     var response = await http.get(
         Uri.parse(InfixApi.getNoticeCount(id, schoolId)),
@@ -681,7 +680,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     print(InfixApi.getNoticeCount(id, schoolId));
     if (response.statusCode == 200) {
       print(response.body);
-      Map<String, dynamic> notifications = jsonDecode(response.body) as Map;
+      Map<String, dynamic> notifications = (jsonDecode(response.body) as Map) as Map<String, dynamic>;
       count = notifications['data'];
 
       // count = 120;
@@ -718,12 +717,12 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
     Utils.getStringValue('schoolName').then((value) {
       schoolName = value;
     });
-    Utils.getStringValue('schoolId').then((school_id) {
-      schoolId = school_id;
+    Utils.getStringValue('schoolId').then((schoolId) {
+      schoolId = schoolId;
       Utils.getStringValue('id').then((value) {
         _id = value;
-        notificationCount = getNotificationCount(int.parse(_id));
-        noticeCount = getNoticeCount(int.parse(_id), int.parse(schoolId));
+        notificationCount = getNotificationCount(int.parse(_id!));
+        noticeCount = getNoticeCount(int.parse(_id!), int.parse(schoolId!));
       });
     });
     Utils.getStringValue('rule').then((value) {
@@ -791,8 +790,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                     Padding(
                       padding: const EdgeInsets.only(left: 0.0),
                       child: Text(
-                        schoolName,
-                        style: Theme.of(context).textTheme.subtitle1.copyWith(
+                        schoolName!,
+                        style: Theme.of(context).textTheme.titleMedium!.copyWith(
                             fontSize: ScreenUtil().setSp(20),
                             color: Colors.black),
                       ),
@@ -816,7 +815,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                           size: ScreenUtil().setSp(30),
                                         ),
                                         onPressed: () {
-                                          scaffoldKey.currentState.openDrawer();
+                                          scaffoldKey!.currentState!.openDrawer();
                                         }),
                                   ),
                                 )
@@ -840,10 +839,10 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                             child: Padding(
                               padding: const EdgeInsets.only(left: 0.0),
                               child: Text(
-                                widget.title,
+                                widget.title!,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .subtitle1
+                                    .titleMedium!
                                     .copyWith(
                                         fontSize: ScreenUtil().setSp(20),
                                         color: Colors.black),
@@ -912,7 +911,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                   // countSnap.data.toString(),
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline3
+                                                      .displaySmall!
                                                       .copyWith(
                                                         color: Colors.black,
                                                         fontSize: ScreenUtil()
@@ -977,7 +976,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                   // countSnap.data.toString(),
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline3
+                                                      .displaySmall!
                                                       .copyWith(
                                                         color: Colors.black,
                                                         fontSize: ScreenUtil()
@@ -1006,7 +1005,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                         setState(() {
                                           notificationCount =
                                               getNotificationCount(
-                                                  int.parse(_id));
+                                                  int.parse(_id!));
                                         });
                                         buildNotificationDialog(context, _id);
                                       },
@@ -1042,14 +1041,14 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                               ),
                                               child: Center(
                                                 child: Text(
-                                                  countSnap.data >= 99
+                                                  int.parse(countSnap.data.toString()) >= 99
                                                       ? "99+"
                                                       : countSnap.data
                                                           .toString(),
                                                   // countSnap.data.toString(),
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline3
+                                                      .displaySmall!
                                                       .copyWith(
                                                         color: Colors.black,
                                                         fontSize: ScreenUtil()
@@ -1100,7 +1099,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                                                   "0",
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headline3
+                                                      .displaySmall!
                                                       .copyWith(
                                                         color: Colors.white,
                                                         fontSize: ScreenUtil()
@@ -1124,7 +1123,7 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                             child: FutureBuilder(
                               future: Utils.getStringValue('email'),
                               builder: (BuildContext context,
-                                  AsyncSnapshot<String> snapshot) {
+                                  AsyncSnapshot<String?> snapshot) {
                                 return getProfileImage(
                                     context, _email, _password, _rule);
                               },

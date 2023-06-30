@@ -25,13 +25,13 @@ class _AddDormitoryState extends State<AddDormitory> {
   TextEditingController intakeController = TextEditingController();
   TextEditingController addressController = TextEditingController();
   TextEditingController noteController = TextEditingController();
-  Future<AdminDormitoryList> dormitories;
-  Future<AdminRoomTypeList> rooms;
-  Response response;
+  Future<AdminDormitoryList>? dormitories;
+  Future<AdminRoomTypeList>? rooms;
+  late Response response;
   Dio dio = Dio();
-  String _token;
+  String? _token;
 
-  String selectedType;
+  String? selectedType;
 
   var types = ['Boys', 'Girls'];
 
@@ -69,7 +69,7 @@ class _AddDormitoryState extends State<AddDormitory> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: nameController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Dormitory name'),
                 ),
               ),
@@ -77,7 +77,7 @@ class _AddDormitoryState extends State<AddDormitory> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: intakeController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Intake'),
                 ),
               ),
@@ -85,7 +85,7 @@ class _AddDormitoryState extends State<AddDormitory> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: addressController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Address'),
                 ),
               ),
@@ -97,7 +97,7 @@ class _AddDormitoryState extends State<AddDormitory> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: noteController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Note'),
                 ),
               ),
@@ -114,7 +114,7 @@ class _AddDormitoryState extends State<AddDormitory> {
                             intakeController.text,
                             addressController.text,
                             noteController.text,
-                            selectedType.substring(0, 1))
+                            selectedType!.substring(0, 1))
                         .then((value) {
                       if (value) {
                         nameController.text = '';
@@ -145,12 +145,12 @@ class _AddDormitoryState extends State<AddDormitory> {
             value: item,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedType = value;
           });
@@ -184,9 +184,9 @@ class _AddDormitoryState extends State<AddDormitory> {
       ),
     )
         .catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     if (response.statusCode == 200) {
       Utils.showToast('dormitory Added');

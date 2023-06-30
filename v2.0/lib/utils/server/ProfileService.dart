@@ -3,7 +3,6 @@ import 'dart:async';
 import 'dart:convert';
 
 // Package imports:
-import 'package:age/age.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
@@ -13,11 +12,11 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/InfixMap.dart';
 
 class ProfileService {
-  String email;
-  String password;
-  String id;
-  String schoolId;
-  String token;
+  String? email;
+  String? password;
+  String? id;
+  String? schoolId;
+  String? token;
 
   ProfileService(
       {this.email, this.password, this.id, this.schoolId, this.token});
@@ -25,7 +24,7 @@ class ProfileService {
   List<InfixMap> infixMap = [];
 
   Future<List<InfixMap>> fetchPersonalServices(
-      int index, String schoolId) async {
+      int index, String? schoolId) async {
     infixMap.clear();
     print("SchoolID");
     print(schoolId);
@@ -35,7 +34,7 @@ class ProfileService {
 
     final response = await http.get(
         Uri.parse(id == null
-            ? InfixApi.login(email, password)
+            ? InfixApi.login(email!, password!)
             : InfixApi.getChildren(id, schoolId)),
         headers: id == null ? null : Utils.setHeader(token.toString()));
 
@@ -55,15 +54,14 @@ class ProfileService {
     DateTime birthday =
         DateTime(formatted.year, formatted.month, formatted.day);
     DateTime today = DateTime.now();
-    AgeDuration age;
-    age = Age.dateDifference(
-        fromDate: birthday, toDate: today, includeToDate: false);
+    // AgeDuration age;
+    // age = Age.dateDifference(       fromDate: birthday, toDate: today, includeToDate: false);
     // print(age.years);
     switch (index) {
       case 0:
         infixMap.add(
             InfixMap('Date of birth', details['date_of_birth'].toString()));
-        infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
+        // infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
         infixMap.add(InfixMap(
             'Date Of Admission',
             details['admission_date'] != null

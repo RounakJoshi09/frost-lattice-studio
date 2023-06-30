@@ -27,14 +27,14 @@ import 'package:permission_handler/permission_handler.dart';
 class UploadHomeworkScreen extends StatefulWidget {
   @override
   dynamic homeworkId;
-  String description;
-  String homeworkDate;
-  String submissionDate;
-  String marks;
+  String? description;
+  String? homeworkDate;
+  String? submissionDate;
+  String? marks;
   dynamic classId;
   dynamic sectionId;
   dynamic subjectId;
-  String subjectName;
+  String? subjectName;
   UploadHomeworkScreen({
     this.homeworkDate,
     this.classId,
@@ -51,8 +51,8 @@ class UploadHomeworkScreen extends StatefulWidget {
         classId,
         subjectId,
         sectionId,
-        description,
-        marks,
+        description!,
+        marks!,
         subjectName,
         homeworkDate,
         submissionDate,
@@ -60,38 +60,38 @@ class UploadHomeworkScreen extends StatefulWidget {
 }
 
 class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
-  String _id;
-  int classId;
-  int subjectId;
-  int sectionId;
-  int homeworkId;
-  String _selectedClass;
-  String _selectedSection;
-  String _selectedSubject;
-  String _selectedaAssignDate;
-  String _selectedSubmissionDate;
-  String currentSubject;
+  String? _id;
+  int? classId;
+  int? subjectId;
+  int? sectionId;
+  int? homeworkId;
+  String? _selectedClass;
+  String? _selectedSection;
+  String? _selectedSubject;
+  String? _selectedaAssignDate;
+  String? _selectedSubmissionDate;
+  String? currentSubject;
   String marks = "0";
   String description = "";
   TextEditingController markController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
-  Future<SubjectClassList> classes;
-  Future<SubjectSectionList> sections;
-  Future<TeacherSubjectList> subjects;
-  TeacherSubjectList subjectList;
-  DateTime date;
+  Future<SubjectClassList>? classes;
+  Future<SubjectSectionList>? sections;
+  Future<TeacherSubjectList>? subjects;
+  TeacherSubjectList? subjectList;
+  late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String _format = 'yyyy-MMMM-dd';
-  DateTime _dateTime;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  File _file;
+  File? _file;
   bool isResponse = false;
-  Response response;
+  Response? response;
   Dio dio = new Dio();
-  String _token;
+  String? _token;
   final _formKey = GlobalKey<FormState>();
-  String _schoolId;
+  String? _schoolId;
 
   _UploadHomeworkScreenState(
       this.homeworkId,
@@ -132,16 +132,16 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             _schoolId = value;
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
             //   print("The Class ${getClassName(classes, classId)}");
-            classes.then((value) {
+            classes!.then((value) {
               _selectedClass = value.classes
                   .firstWhere((element) => element.id == classId)
                   .name;
               classId = classId;
               sections =
-                  getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-              sections.then((sectionValue) {
+                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.sections = sectionValue.sections
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -153,9 +153,9 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                     .firstWhere((element) => element.sectionId == sectionId)
                     .sectionName;
                 sectionId = sectionId;
-                subjects = getAllSubject(int.parse(_id), int.parse(_schoolId));
+                subjects = getAllSubject(int.parse(_id!), int.parse(_schoolId!));
 
-                subjects.then((subVal) {
+                subjects!.then((subVal) {
                   subjectList = subVal;
                   subVal.subjects = subVal.subjects
                       .where((sub) =>
@@ -229,7 +229,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                   decoration: Utils.gradientBtnDecoration,
                   child: Text(
                     "Save",
-                    style: Theme.of(context).textTheme.headline4.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         color: Colors.white, fontSize: ScreenUtil().setSp(14)),
                   ),
                 ),
@@ -272,7 +272,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
-                          snapshot.data.classes, int.parse(_schoolId)),
+                          snapshot.data!.classes, int.parse(_schoolId!)),
                       FutureBuilder<SubjectSectionList>(
                         future: sections,
                         builder: (context, secSnap) {
@@ -287,8 +287,8 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                             //   return Center(
                             //       child: CupertinoActivityIndicator());
                             // }
-                            return getSectionDropdown(secSnap.data.sections,
-                                int.parse(_schoolId), classId);
+                            return getSectionDropdown(secSnap.data!.sections,
+                                int.parse(_schoolId!), classId);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -301,7 +301,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                         future: subjects,
                         builder: (context, subSnap) {
                           if (subSnap.hasData) {
-                            return getSubjectDropdown(subSnap.data.subjects);
+                            return getSubjectDropdown(subSnap.data!.subjects);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -337,9 +337,9 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                                 setState(() {
                                   _dateTime = dateTime;
                                   print(
-                                      '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                      '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                   _selectedaAssignDate =
-                                      '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                      '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                                 });
                               });
                             },
@@ -356,10 +356,10 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                                   child: Text(
                                     _selectedaAssignDate == null
                                         ? 'Assign Date'
-                                        : _selectedaAssignDate,
+                                        : _selectedaAssignDate!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(12)),
                                   ),
@@ -413,9 +413,9 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                                 setState(() {
                                   _dateTime = dateTime;
                                   print(
-                                      '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                      '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                   _selectedSubmissionDate =
-                                      '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                      '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                                 });
                               });
                             },
@@ -432,10 +432,10 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                                   child: Text(
                                     _selectedSubmissionDate == null
                                         ? 'Submission Date'
-                                        : _selectedSubmissionDate,
+                                        : _selectedSubmissionDate!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(12)),
                                   ),
@@ -474,10 +474,10 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                                 child: Padding(
                                   padding: const EdgeInsets.only(left: 8.0),
                                   child: Text(
-                                    _file == null ? 'Select file' : _file.path,
+                                    _file == null ? 'Select file' : _file!.path,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(12)),
                                     maxLines: 2,
@@ -487,7 +487,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                               Text('Browse',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           decoration:
                                               TextDecoration.underline)),
@@ -508,12 +508,12 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: markController,
                           decoration: InputDecoration(
                               hintText: "Mark",
                               labelText: "Mark",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -525,12 +525,12 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: descriptionController,
                           decoration: InputDecoration(
                               hintText: "Description",
                               labelText: "Description",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -564,22 +564,22 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(14)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedClass = value;
             classId = getClassCode(classes, value);
-            sections = getAllSection(int.parse(_id), classId, _schoolId);
-            sections.then((sectionValue) {
+            sections = getAllSection(int.parse(_id!), classId, _schoolId);
+            sections!.then((sectionValue) {
               sectionValue.sections = sectionValue.sections
                   .where((sec) => sec.classId == classId)
                   .toList();
@@ -595,9 +595,9 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
               //   }
               // });
             });
-            subjects = getAllSubject(int.parse(_id), _schoolId);
+            subjects = getAllSubject(int.parse(_id!), _schoolId);
 
-            subjects.then((subVal) {
+            subjects!.then((subVal) {
               subjectList = subVal;
               subVal.subjects = subVal.subjects
                   .where((sub) =>
@@ -631,7 +631,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
   }
 
   Widget getSectionDropdown(
-      List<SubjectSection> sectionlist, int _schoolId, int classId) {
+      List<SubjectSection> sectionlist, int _schoolId, int? classId) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
@@ -643,23 +643,23 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
             value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
-              child: Text(item.sectionName,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.sectionName!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15.0)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
             sectionId = getCode(sectionlist, value);
-            subjects = getAllSubject(int.parse(_id), _schoolId);
+            subjects = getAllSubject(int.parse(_id!), _schoolId);
 
-            subjects.then((subVal) {
+            subjects!.then((subVal) {
               subjectList = subVal;
               subVal.subjects = subVal.subjects
                   .where((sub) =>
@@ -705,14 +705,14 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.subjectName,
-                style: Theme.of(context).textTheme.headline4,
+                item.subjectName!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSubject = value;
             subjectId = getSubjectId(subjectList, value);
@@ -724,7 +724,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     );
   }
 
-  void uploadHomework(String schoolId) async {
+  void uploadHomework(String? schoolId) async {
     FormData formData;
     print("Class : $classId");
     print("Section : $sectionId");
@@ -758,7 +758,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
             "user_by": _id,
             "marks": markController.text,
             "id": homeworkId,
-            "homework_file": await MultipartFile.fromFile(_file.path),
+            "homework_file": await MultipartFile.fromFile(_file!.path),
           });
     print(InfixApi.updateHomework(_schoolId));
     print(_token);
@@ -779,14 +779,14 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     ).catchError((e) {
       print(response);
       // print(response.statusCode);
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
       // Navigator.of(context).pop();
       // Navigator.of(context).pop();
     });
-    print(response.statusCode);
-    if (response.statusCode == 200) {
+    print(response!.statusCode);
+    if (response!.statusCode == 200) {
       //print(response.data);
       Utils.showToast('Upload successful');
       sentNotificationToSection(classId, sectionId);
@@ -807,9 +807,9 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
   //   return className;
   // }
 
-  getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectClasses>) {
       if (cls.name == title) {
         code = cls.id;
         break;
@@ -818,20 +818,20 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     return code;
   }
 
-  getSectionName<T>(T t, int id) {
-    String sectionName;
-    for (var cls in t) {
-      if (cls.sectionId == id) {
-        sectionName = cls.sectionName;
-        break;
-      }
-    }
-    return sectionName;
-  }
+  // getSectionName<T>(T t, int id) {
+  //   String? sectionName;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.sectionId == id) {
+  //       sectionName = cls.sectionName;
+  //       break;
+  //     }
+  //   }
+  //   return sectionName;
+  // }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectSection>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -857,7 +857,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
   }
 
   Future<SubjectSectionList> getAllSection(
-      int id, int classId, int schoolId) async {
+      int id, int? classId, int schoolId) async {
     print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
@@ -888,9 +888,9 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     }
   }
 
-  int getSubjectId<T>(T t, String subject) {
-    int code;
-    for (var s in t) {
+  int? getSubjectId<T>(T t, String? subject) {
+    int? code;
+    for (var s in t as Iterable<TeacherSubject>) {
       if (s.subjectName == subject) {
         code = s.subjectId;
       }
@@ -904,10 +904,10 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
   }
 
   Future pickDocument() async {
-    FilePickerResult result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
     if (result != null) {
       setState(() {
-        _file = File(result.files.single.path);
+        _file = File(result.files.single.path!);
       });
     } else {
       Utils.showToast('Cancelled');
@@ -936,7 +936,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
   }
 
 
-  void sentNotificationToSection(int classCode, int sectionCode) async {
+  void sentNotificationToSection(int? classCode, int? sectionCode) async {
     final response = await http.get(Uri.parse(
         InfixApi.sentNotificationToSection(
             'Homework',

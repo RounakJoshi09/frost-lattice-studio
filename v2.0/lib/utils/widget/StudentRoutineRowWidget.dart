@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 // ignore: must_be_immutable
 class StudentRoutineRowDesign extends StatelessWidget {
   String time;
-  String subject;
-  String room;
-  String teacherName;
+  String? subject;
+  String? room;
+  String? teacherName;
 
   StudentRoutineRowDesign(this.time, this.subject, this.teacherName, this.room);
 
@@ -20,22 +20,22 @@ class StudentRoutineRowDesign extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Expanded(
-              child: Text(time, style: Theme.of(context).textTheme.headline4),
+              child: Text(time, style: Theme.of(context).textTheme.headlineMedium),
             ),
             Expanded(
               child: Text(
-                subject,
-                style: Theme.of(context).textTheme.headline4,
+                subject!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
             Expanded(
-              child: Text(teacherName,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(teacherName!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
             Expanded(
               child: Text(
-                room,
-                style: Theme.of(context).textTheme.headline4,
+                room!,
+                style: Theme.of(context).textTheme.headlineMedium,
                 textAlign: TextAlign.center,
               ),
             ),

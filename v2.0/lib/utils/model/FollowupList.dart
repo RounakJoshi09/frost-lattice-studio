@@ -1,13 +1,13 @@
 class Followup {
   dynamic id;
-  String response;
-  String note;
-  String date;
+  String? response;
+  String? note;
+  String? date;
   dynamic active_status;
   dynamic admission_query_id;
   dynamic created_by;
   dynamic school_id;
-  String created_by_name;
+  String? created_by_name;
   Followup(
       {this.created_by,
       this.created_by_name,

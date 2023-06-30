@@ -32,9 +32,9 @@ class StudentAttendanceScreen extends StatefulWidget {
 
 class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   var id;
-  String token;
-  String schoolId;
-  Future<StudentAttendanceList> attendances;
+  String? token;
+  String? schoolId;
+  Future<StudentAttendanceList>? attendances;
 
   _StudentAttendanceScreenState({this.id, this.token, this.schoolId});
 
@@ -61,7 +61,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
       Utils.getStringValue('id').then((value) {
         print(value);
         setState(() {
-          id = int.parse(value);
+          id = int.parse(value!);
           DateTime date = DateTime.now();
           attendances = getAllStudentAttendance(
               id, date.month, date.year, token, schoolId);
@@ -100,17 +100,17 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                           widget.id, date.month, date.year, token, schoolId);
                     });
                   },
-                  weekendTextStyle: Theme.of(context).textTheme.headline6,
+                  weekendTextStyle: Theme.of(context).textTheme.titleLarge,
                   thisMonthDayBorderColor: Colors.grey,
-                  daysTextStyle: Theme.of(context).textTheme.headline4,
+                  daysTextStyle: Theme.of(context).textTheme.headlineMedium,
                   showOnlyCurrentMonthDate: false,
                   headerTextStyle: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: ScreenUtil().setSp(15.0)),
                   weekdayTextStyle: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium!
                       .copyWith(
                           fontSize: ScreenUtil().setSp(15.0),
                           fontWeight: FontWeight.w500),
@@ -132,8 +132,8 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                         if (snapshot.hasData) {
                           //Utils.showToast(getAttendanceStatus(day.day, snapshot.data.attendances));
 
-                          String status = getAttendanceStatus(
-                              day.day, snapshot.data.attendances);
+                          String? status = getAttendanceStatus(
+                              day.day, snapshot.data!.attendances);
 
                           // print('DAY : ${day.day} STATUS : $status');
                           // print('STATUS : $status');
@@ -159,7 +159,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                                       Text(day.day.toString(),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4
+                                              .headlineMedium!
                                               .copyWith(
                                                 color: Color(0xFF5F75EF),
                                                 fontSize:
@@ -191,7 +191,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                                         day.day.toString(),
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(
                                               color: Color(0xFF727FC8),
                                               fontSize:
@@ -224,7 +224,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                                     Text(day.day.toString(),
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(
                                                 fontSize:
                                                     ScreenUtil().setSp(14.0),
@@ -245,7 +245,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                                   Text(day.day.toString(),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(color: Color(0xFF727FC8))),
                                 ],
                               ),
@@ -263,7 +263,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                   todayBorderColor: Colors.transparent,
                   todayTextStyle: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium!
                       .copyWith(color: Colors.white)),
             ),
             Container(
@@ -307,11 +307,11 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                   Expanded(
                       child: Text(
                     title,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         color: Colors.black45, fontWeight: FontWeight.w500),
                   )),
-                  Text(getStatusCount(titleVal, snapshot.data.attendances),
-                      style: Theme.of(context).textTheme.headline5),
+                  Text(getStatusCount(titleVal, snapshot.data!.attendances),
+                      style: Theme.of(context).textTheme.headlineSmall),
                 ],
               ),
             );
@@ -322,7 +322,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   }
 
   Future<StudentAttendanceList> getAllStudentAttendance(
-      var id, int month, int year, String token, String schoolId) async {
+      var id, int month, int year, String? token, String? schoolId) async {
     print(InfixApi.getStudentAttendence(id, schoolId, month, year));
     final response = await http.get(
         Uri.parse(InfixApi.getStudentAttendence(id, schoolId, month, year)),
@@ -342,16 +342,16 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
     }
   }
 
-  String getAttendanceStatus(int date, List<StudentAttendance> attendances) {
+  String? getAttendanceStatus(int date, List<StudentAttendance> attendances) {
     // print("ATTENTDENCE LEN : ${attendances.length}");
     return getStatus(0, attendances.length - 1, attendances, date);
   }
 
-  String getStatus(
+  String? getStatus(
       int i, int j, List<StudentAttendance> attendances, int date) {
-    String status;
+    String? status;
     for (int a = i; a <= j; a++) {
-      if (int.parse(AppFunction.getDay(attendances[a].date)) == date) {
+      if (int.parse(AppFunction.getDay(attendances[a].date!)) == date) {
         status = attendances[a].type;
         // print(AppFunction.getDay(attendances[a].date).substring(1));
         // print(date.toString());
@@ -361,7 +361,7 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
     return status;
   }
 
-  getStatusColor(String status) {
+  getStatusColor(String? status) {
     switch (status) {
       case 'P':
         return Colors.green;

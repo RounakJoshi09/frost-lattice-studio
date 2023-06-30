@@ -1,7 +1,7 @@
 class ActiveOnlineExam {
-  String title;
-  String subject;
-  String date;
+  String? title;
+  String? subject;
+  String? date;
   dynamic status;
   dynamic isRunning;
   dynamic isWaiting;

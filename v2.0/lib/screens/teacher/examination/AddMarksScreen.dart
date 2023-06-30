@@ -16,16 +16,16 @@ import 'package:infixedu/utils/model/MarksEntry.dart';
 
 
 class AddMarksScreen extends StatefulWidget {
-  List<MarksEntry> marksEntry;
-  ExamStudent examStudent;
-  int classCode;
-  int sectionCode;
-  int subjectCode;
-  int examCode;
-  String examName;
-  String subjectName;
-  String className;
-  String sectionName;
+  List<MarksEntry>? marksEntry;
+  ExamStudent? examStudent;
+  int? classCode;
+  int? sectionCode;
+  int? subjectCode;
+  int? examCode;
+  String? examName;
+  String? subjectName;
+  String? className;
+  String? sectionName;
   AddMarksScreen(
       {this.classCode,
       this.className,
@@ -52,7 +52,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
   String evaluationDate = '';
   bool isResponse = false;
 
-  Response response;
+  Response? response;
   Dio dio = Dio();
 
   String getAbsoluteDate(int date) {
@@ -101,11 +101,11 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                     controller: marksController,
                     keyboardType: TextInputType.numberWithOptions(
                         decimal: false, signed: false),
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (String value) {
+                    validator: (String? value) {
                       RegExp regExp = new RegExp(r'^[0-9]*$');
-                      if (value.isEmpty) {
+                      if (value!.isEmpty) {
                         return 'Please enter a valid mark';
                       }
                       if (!regExp.hasMatch(value)) {
@@ -120,7 +120,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                     decoration: InputDecoration(
                       //   hintText: "Set Marks out of ${widget.totalMarks}",
 //labelText: "Set Marks out of ${widget.totalMarks}",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       errorMaxLines: 3,
@@ -139,7 +139,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                       Padding(
                         padding: const EdgeInsets.only(left: 2.0),
                         child: Text('Comment',
-                            style: Theme.of(context).textTheme.headline4),
+                            style: Theme.of(context).textTheme.headlineMedium),
                       ),
                       SizedBox(
                         height: 5,
@@ -165,7 +165,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                                 unSelectedColor: Color(0xff415094),
                                 textStyle: TextStyle(
                                     fontSize: ScreenUtil().setSp(14))),
-                            radioButtonValue: (value) {
+                            radioButtonValue: (dynamic value) {
 //print(value);
                               setState(() {
                                 selectedComment = value;
@@ -199,7 +199,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                       Padding(
                         padding: const EdgeInsets.only(left: 2.0),
                         child: Text('Homework Status',
-                            style: Theme.of(context).textTheme.headline4),
+                            style: Theme.of(context).textTheme.headlineMedium),
                       ),
                       SizedBox(
                         height: 5,
@@ -227,7 +227,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                                   unSelectedColor: Color(0xff415094),
                                   textStyle: TextStyle(
                                       fontSize: ScreenUtil().setSp(14))),
-                              radioButtonValue: (value) {
+                              radioButtonValue: (dynamic value) {
                                 // print(value);
                                 setState(() {
                                   selectedStatus = value;
@@ -268,7 +268,7 @@ class _AddMarksScreenState extends State<AddMarksScreen> {
                           "Evaluate",
                           style: Theme.of(context)
                               .textTheme
-                              .headline5
+                              .headlineSmall!
                               .copyWith(color: Colors.white),
                         ),
                       ),

@@ -1,10 +1,10 @@
 // ignore: camel_case_types
 class classExam {
-  String subjectName;
-  String date;
-  String roomNo;
-  String startTime;
-  String endTime;
+  String? subjectName;
+  String? date;
+  String? roomNo;
+  String? startTime;
+  String? endTime;
 
   classExam(
       {this.subjectName, this.date, this.roomNo, this.startTime, this.endTime});

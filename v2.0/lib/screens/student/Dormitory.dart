@@ -22,21 +22,21 @@ class DormitoryScreen extends StatefulWidget {
 }
 
 class _DormitoryScreenState extends State<DormitoryScreen> {
-  Future<DormitoryList> dormitories;
+  Future<DormitoryList>? dormitories;
 
-  String _token;
+  String? _token;
 
   @override
   void initState() {
     super.initState();
-    Utils.getStringValue('token').then((value) {
-      setState(() {
-        _token = value;
-      });
-    })
-      ..then((value) {
-        dormitories = getAllDormitory();
-      });
+    // Utils.getStringValue('token').then((value) {
+    //   setState(() {
+    //     _token = value;
+    //   });
+    // })
+    //   ..then((value) {
+    //     dormitories = getAllDormitory();
+    //   } as FutureOr<_> Function(Null));
   }
 
   @override
@@ -55,11 +55,11 @@ class _DormitoryScreenState extends State<DormitoryScreen> {
           future: dormitories,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if (snapshot.data.dormitories.length > 0) {
+              if (snapshot.data!.dormitories.length > 0) {
                 return ListView.builder(
-                  itemCount: snapshot.data.dormitories.length,
+                  itemCount: snapshot.data!.dormitories.length,
                   itemBuilder: (context, index) {
-                    return DormitoryRow(snapshot.data.dormitories[index]);
+                    return DormitoryRow(snapshot.data!.dormitories[index]);
                   },
                 );
               } else {

@@ -28,8 +28,8 @@ import 'package:permission_handler/permission_handler.dart';
 class ContentRow extends StatefulWidget {
   Content content;
   Animation animation;
-  final VoidCallback onPressed;
-  String token;
+  final VoidCallback? onPressed;
+  String? token;
   dynamic index;
 
   ContentRow(this.content, this.animation,
@@ -51,7 +51,7 @@ class _ContentRowState extends State<ContentRow> {
   @override
   Widget build(BuildContext context) {
     return SizeTransition(
-      sizeFactor: widget.animation,
+      sizeFactor: widget.animation as Animation<double>,
       child: Container(
         child: InkWell(
           onTap: () {
@@ -79,10 +79,10 @@ class _ContentRowState extends State<ContentRow> {
                                   children: <Widget>[
                                     Expanded(
                                       child: Text(
-                                        widget.content.title,
+                                        widget.content.title!,
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline5,
+                                            .headlineSmall,
                                       ),
                                     ),
                                   ],
@@ -101,10 +101,10 @@ class _ContentRowState extends State<ContentRow> {
                                         Text(
                                           widget.content.description == null
                                               ? ''
-                                              : widget.content.description,
+                                              : widget.content.description!,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4
+                                              .headlineMedium!
                                               .copyWith(
                                                   fontSize:
                                                       ScreenUtil().setSp(12)),
@@ -132,10 +132,10 @@ class _ContentRowState extends State<ContentRow> {
                       child: Text(
                         widget.content.title == null
                             ? 'NA'
-                            : widget.content.title,
+                            : widget.content.title!,
                         style: Theme.of(context)
                             .textTheme
-                            .headline6
+                            .titleLarge!
                             .copyWith(fontSize: ScreenUtil().setSp(12)),
                         maxLines: 1,
                       ),
@@ -191,7 +191,7 @@ class _ContentRowState extends State<ContentRow> {
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
@@ -207,7 +207,7 @@ class _ContentRowState extends State<ContentRow> {
                                           : "Syllabus",
                               // : AppFunction.getContentType(content.type),
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -221,7 +221,7 @@ class _ContentRowState extends State<ContentRow> {
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
@@ -230,9 +230,9 @@ class _ContentRowState extends State<ContentRow> {
                             Text(
                               widget.content.uploadDate == null
                                   ? 'N/A'
-                                  : widget.content.uploadDate,
+                                  : widget.content.uploadDate!,
                               maxLines: 1,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -246,7 +246,7 @@ class _ContentRowState extends State<ContentRow> {
                               maxLines: 1,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
@@ -258,7 +258,7 @@ class _ContentRowState extends State<ContentRow> {
                                   : widget.content.availableForAdmin == "1"
                                       ? "All Admins"
                                       : "N/A",
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -306,7 +306,7 @@ class _ContentRowState extends State<ContentRow> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Delete",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to delete the file?"),
       actions: [
@@ -336,7 +336,7 @@ class _ContentRowState extends State<ContentRow> {
       child: Text("Download"),
       onPressed: () {
         widget.content.uploadFile != null
-            ? downloadFile(widget.content.uploadFile, context, title)
+            ? downloadFile(widget.content.uploadFile!, context, title)
             : Utils.showToast('no file found');
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
@@ -346,7 +346,7 @@ class _ContentRowState extends State<ContentRow> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [
@@ -369,7 +369,7 @@ class _ContentRowState extends State<ContentRow> {
         headers: Utils.setHeader(_token));
 
     if (response.statusCode == 200) {
-      widget.onPressed();
+      widget.onPressed!();
       Utils.showToast('Content deleted');
     } else {
       throw Exception('failed to load');
@@ -377,7 +377,7 @@ class _ContentRowState extends State<ContentRow> {
   }
 
   Future<void> downloadFile(
-      String url, BuildContext context, String title) async {
+      String url, BuildContext context, String? title) async {
     print("URL: $url");
     Dio dio = Dio();
 

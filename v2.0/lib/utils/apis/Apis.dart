@@ -18,19 +18,19 @@ class InfixApi {
   static String zoomMakeMeeting = "zoom-make-meeting";
   static String service = baseApi + 'service/check';
   static String zoomMakeMeetingUrl = "zoom-meeting-room";
-  static String updateHomework(String schoolId) {
+  static String updateHomework(String? schoolId) {
     return baseApi + 'update-homework';
   }
 
-  static String bookList(String schoolId) {
+  static String bookList(String? schoolId) {
     return baseApi + 'school/$schoolId/book-list';
   }
 
-  static String uploadHomework(String schoolId) {
+  static String uploadHomework(String? schoolId) {
     return baseApi + 'school/$schoolId/add-homework';
   }
 
-  static String uploadContent(String schoolId) {
+  static String uploadContent(String? schoolId) {
     return baseApi + 'school/$schoolId/save-upload-content';
   }
 
@@ -73,7 +73,7 @@ class InfixApi {
     return baseApi + "school/$schoolId/studentSubject/$id";
   }
 
-  static String getStudentTeacherUrl(dynamic id, String schoolId) {
+  static String getStudentTeacherUrl(dynamic id, String? schoolId) {
     return baseApi + "school/$schoolId/studentTeacher/$id";
   }
 
@@ -93,12 +93,12 @@ class InfixApi {
     return baseApi + "school/$schoolId/student-timeline/$id";
   }
 
-  static String getStudentClassExamName(var id, String schoolId) {
+  static String getStudentClassExamName(var id, String? schoolId) {
     return baseApi + "school/$schoolId/exam-list/$id";
   }
 
   static String getStudentClsExamShedule(
-      var id, dynamic code, String schoolId) {
+      var id, dynamic code, String? schoolId) {
     return baseApi + "school/$schoolId/exam-schedule/$id/$code";
   }
 
@@ -118,7 +118,7 @@ class InfixApi {
   }
 
   static String getStudentClassExamResult(
-      var id, dynamic examId, String schoolId) {
+      var id, dynamic examId, String? schoolId) {
     return baseApi + "school/$schoolId/exam-result/$id/$examId";
   }
 
@@ -126,20 +126,20 @@ class InfixApi {
     return baseApi + "school/$schoolId/search-student?class=$mClass";
   }
 
-  static String getStudentByName(String name, String schoolId) {
+  static String getStudentByName(String name, String? schoolId) {
     return baseApi + "school/$schoolId/search-student?name=$name";
   }
 
-  static String getStudentByRoll(String roll, String schoolId) {
+  static String getStudentByRoll(String roll, String? schoolId) {
     return baseApi + "school/$schoolId/search-student?roll_no=$roll";
   }
 
-  static String getStudentByAdmission(String admission, String schoolId) {
+  static String getStudentByAdmission(String admission, String? schoolId) {
     return baseApi + "school/$schoolId/search-student?admission_no=$admission";
   }
 
   static String getStudentByClassAndSection(
-      dynamic mClass, dynamic mSection, String schoolId) {
+      dynamic mClass, dynamic mSection, String? schoolId) {
     return baseApi +
         "school/$schoolId/search-student?section=$mSection&class=$mClass";
   }
@@ -153,7 +153,7 @@ class InfixApi {
         "school/$schoolId/teacher-section-list?id=$id&class=$classId";
   }
 
-  static String getExamType(int classId, String schoolId) {
+  static String getExamType(int? classId, String? schoolId) {
     return baseApi + "school/$schoolId/classExamList/$classId";
   }
 
@@ -173,7 +173,7 @@ class InfixApi {
     return baseApi + "school/$schoolId/teacher-subject-class-list/$id";
   }
 
-  static String getChildren(String id, String schoolId) {
+  static String getChildren(String? id, String? schoolId) {
     return baseApi + "school/$schoolId/child-info/$id";
   }
 
@@ -194,7 +194,7 @@ class InfixApi {
     return baseApi + "school/$schoolId/section-routine/$id/$mClass/$mSection";
   }
 
-  static String getAllContent(dynamic schoolId, String id) {
+  static String getAllContent(dynamic schoolId, String? id) {
     return baseApi + "content-list/$id";
   }
 
@@ -203,7 +203,7 @@ class InfixApi {
   }
 
   //Working
-  static String attendanceStore(String schoolId, String date) {
+  static String attendanceStore(String schoolId, String? date) {
     return baseApi +
         "school/$schoolId/set-student-attendance?attendance_date=$date";
   }
@@ -227,7 +227,7 @@ class InfixApi {
   }
 
   static String examAttendanceSearch(
-      String schoolId, int classId, int sectionId, int examId, int subjectId) {
+      String? schoolId, int? classId, int? sectionId, int? examId, int? subjectId) {
     return baseApi +
         "school/$schoolId/examAttendanceSearch?exam=$examId&subject=$subjectId&class=$classId&section=$sectionId";
   }
@@ -239,7 +239,7 @@ class InfixApi {
   }
 
   static String marksRegisterSearch(
-      String schoolId, int classId, int sectionId, int examId, int subjectId) {
+      String? schoolId, int? classId, int? sectionId, int? examId, int? subjectId) {
     return baseApi +
         "school/$schoolId/marksRegisterSearch?exam=$examId&subject=$subjectId&class=$classId&section=$sectionId";
   }
@@ -250,26 +250,26 @@ class InfixApi {
   //       "student-attendance-check?date=$date&class=$mClass&section=$mSection";
   // }
   static String studentAttendanceSearch(
-      String date, dynamic mClass, dynamic mSection, dynamic schoolId) {
+      String? date, dynamic mClass, dynamic mSection, dynamic schoolId) {
     return baseApi +
         "school/$schoolId/student-attendance-search?class_id=$mClass&section_id=$mSection&attendance_date=$date";
   }
 
-  static String subAttendanceCheck(String date, dynamic mClass,
+  static String subAttendanceCheck(String? date, dynamic mClass,
       dynamic mSection, dynamic mSubject, dynamic schoolId) {
     return baseApi +
         "student-attendance-check?date=$date&class=$mClass&section=$mSection&subject=$mSubject";
   }
 
-  static String studentFeePayment(String stuId, dynamic feesType, String amount,
-      String paidBy, String paymentMethod) {
+  static String studentFeePayment(String? stuId, dynamic feesType, String amount,
+      String? paidBy, String paymentMethod) {
     return baseApi +
         "student-fees-payment?student_id=$stuId&fees_type_id=$feesType&amount=$amount&paid_by=$paidBy&payment_mode=C";
   }
 
   static String about = baseApi + "parent-about";
 
-  static String getHomeWorkListUrl(dynamic id, String schoolId) {
+  static String getHomeWorkListUrl(dynamic id, String? schoolId) {
     return baseApi + "school/$schoolId/homework-list/$id";
   }
 
@@ -281,11 +281,11 @@ class InfixApi {
     return baseApi + "school/$schoolId/working-days/$classId";
   }
 
-  static String getParentChildList(String id, dynamic schoolId) {
+  static String getParentChildList(String? id, dynamic schoolId) {
     return baseApi + "school/$schoolId/child-list/$id";
   }
 
-  static String getStudentOnlineActiveExam(var id, String schoolId) {
+  static String getStudentOnlineActiveExam(var id, String? schoolId) {
     return baseApi + "school/$schoolId/student-online-exam/$id";
   }
 
@@ -347,8 +347,8 @@ class InfixApi {
       String price,
       String details,
       String date,
-      String userId,
-      String schoolId) {
+      String? userId,
+      String? schoolId) {
     return baseApi +
         "save-book-data?book_title=" +
         title +
@@ -386,7 +386,7 @@ class InfixApi {
       String secId,
       String studentId,
       String stuffId,
-      String createdBy) {
+      String? createdBy) {
     return baseApi +
         "add-library-member?member_type=" +
         memberType +
@@ -448,7 +448,7 @@ class InfixApi {
 
   static String adminAddDormitory = baseApi + "add-dormitory";
 
-  static String setToken(String id, String token) {
+  static String setToken(String? id, String? token) {
     return baseApi + "set-fcm-token?id=$id&token=$token";
   }
 
@@ -472,7 +472,7 @@ class InfixApi {
   }
 
   static String sendLeaveData(String applyDate, String leaveType,
-      String leaveForm, String leaveTo, String id, String reason, String path) {
+      String leaveForm, String leaveTo, String? id, String reason, String path) {
     return baseApi +
         "staff-apply-leave?teacher_id=$id&reason=$reason&leave_type=$leaveType&leave_from=$leaveForm&leave_to=$leaveTo&apply_date=$applyDate&attach_file=$path";
   }
@@ -541,7 +541,7 @@ class InfixApi {
   }
 
   static String changePassword(String currentPassword, String newPassword,
-      String confirmPassword, String userID) {
+      String confirmPassword, String? userID) {
     return baseApi +
         "change-password?current_password=$currentPassword&new_password=$newPassword&confirm_password=$confirmPassword&id=$userID";
   }
@@ -553,7 +553,7 @@ class InfixApi {
       String userID,
       dynamic feeTypeID,
       String paymentMode,
-      String paymentDate,
+      String? paymentDate,
       dynamic bankID) {
     return baseApi +
         "child-bank-slip-store?amount=$amount&class_id=$classID&section_id=$sectionID&user_id=$userID&fees_type_id=$feeTypeID&payment_mode=$paymentMode&date=$paymentDate&bank_id=$bankID";
@@ -566,7 +566,7 @@ class InfixApi {
     String userID,
     dynamic feeTypeID,
     String paymentMode,
-    String paymentDate,
+    String? paymentDate,
   ) {
     return baseApi +
         "child-bank-slip-store?amount=$amount&class_id=$classID&section_id=$sectionID&user_id=$userID&fees_type_id=$feeTypeID&payment_mode=$paymentMode&date=$paymentDate";
@@ -637,7 +637,7 @@ class InfixApi {
   }
 
   static String getVisitorList(
-      dynamic schoolId, String startDate, String endDate) {
+      dynamic schoolId, String? startDate, String? endDate) {
     return baseApi +
         "school/$schoolId/visitor-list?start_date=$startDate&end_date=$endDate";
   }
@@ -694,7 +694,7 @@ class InfixApi {
   // }
 
   static String getDailyAttendanceReport(
-      dynamic schoolId, String attendanceDate) {
+      dynamic schoolId, String? attendanceDate) {
     return baseApi +
         'school/$schoolId/staff-daily-attendance-report?attendance_date=$attendanceDate';
   }
@@ -753,12 +753,12 @@ class InfixApi {
     return baseApi + "upload-notice-image";
   }
 
-  static String getClasses(dynamic schoolId, String className) {
+  static String getClasses(dynamic schoolId, String? className) {
     return baseApi + "school/$schoolId/class";
   }
 
   static String getClassDetailsReport(
-      String attendancedate, dynamic schoolId, dynamic classId) {
+      String? attendancedate, dynamic schoolId, dynamic classId) {
     if (classId == "All Classes") {
       return baseApi +
           "school/$schoolId/student-attendance-report?attendance_date=$attendancedate";

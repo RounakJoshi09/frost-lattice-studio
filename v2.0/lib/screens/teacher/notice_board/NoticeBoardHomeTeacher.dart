@@ -19,8 +19,8 @@ class NoticeBoardHomeTeacher extends StatefulWidget {
 }
 
 class _NoticeBoardHomeTeacherState extends State<NoticeBoardHomeTeacher> {
-  bool isTapped;
-  int currentSelectedIndex;
+  bool? isTapped;
+  int? currentSelectedIndex;
   var _titles;
   var _images;
 

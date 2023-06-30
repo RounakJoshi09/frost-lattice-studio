@@ -1,11 +1,11 @@
 class Student {
   dynamic id;
   dynamic uid;
-  String photo;
-  String name;
-  String roll;
-  String className;
-  String sectionName;
+  String? photo;
+  String? name;
+  String? roll;
+  String? className;
+  String? sectionName;
   dynamic schoolId;
 
   Student(

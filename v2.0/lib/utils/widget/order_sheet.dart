@@ -10,10 +10,10 @@ import 'cookie_button.dart';
 enum PaymentType { cardPayment, googlePay, applePay }
 
 class OrderSheet extends StatelessWidget {
-  final bool googlePayEnabled;
-  final bool applePayEnabled;
-  final String balance;
-  final String email;
+  final bool? googlePayEnabled;
+  final bool? applePayEnabled;
+  final String? balance;
+  final String? email;
 
   OrderSheet({this.balance, this.googlePayEnabled, this.applePayEnabled,this.email});
 
@@ -44,7 +44,7 @@ class OrderSheet extends StatelessWidget {
                     children: <Widget>[
                       _ShippingInformation(email: email,),
                       _LineDivider(),
-                      _PaymentTotal(double.parse(balance)),
+                      _PaymentTotal(double.parse(balance!)),
                       _LineDivider(),
                       _RefundInformation(),
                       _payButtons(context),
@@ -90,7 +90,7 @@ class OrderSheet extends StatelessWidget {
             height: 64,
             width: MediaQuery.of(context).size.width * .4,
             child: ElevatedButton(
-              onPressed: googlePayEnabled || applePayEnabled
+              onPressed: googlePayEnabled! || applePayEnabled!
                   ? () {
                       if (Platform.isAndroid) {
                         Navigator.pop(context, PaymentType.googlePay);
@@ -113,7 +113,7 @@ class OrderSheet extends StatelessWidget {
 }
 
 class _ShippingInformation extends StatelessWidget {
-  final String email;
+  final String? email;
   _ShippingInformation({this.email});
   @override
   Widget build(BuildContext context) => Row(
@@ -123,7 +123,7 @@ class _ShippingInformation extends StatelessWidget {
           Padding(padding: EdgeInsets.only(left: 30)),
           Text(
             "Ship to",
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           Padding(padding: EdgeInsets.only(left: 30)),
           Column(
@@ -131,10 +131,10 @@ class _ShippingInformation extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  email,
+                  email!,
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontSize: 16.0, fontWeight: FontWeight.w500),
                   textAlign: TextAlign.center,
                 ),
@@ -175,12 +175,12 @@ class _PaymentTotal extends StatelessWidget {
           Padding(padding: EdgeInsets.only(left: 30)),
           Text(
             "Total",
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           Padding(padding: EdgeInsets.only(right: 47)),
           Text(
             "\$$balance",
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
             textAlign: TextAlign.center,
           ),
         ],
@@ -199,7 +199,7 @@ class _RefundInformation extends StatelessWidget {
               width: MediaQuery.of(context).size.width - 60,
               child: Text(
                 "You can refund this transaction through your Square dashboard, go to squareup.com/dashboard.",
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           ],

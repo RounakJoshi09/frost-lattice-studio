@@ -21,8 +21,8 @@ import '../model/StaffInfo.dart';
 // ignore: must_be_immutable
 class DailyStaffAttendanceReportRow extends StatefulWidget {
   DailyAttendanceReportModel dailyAttendanceReport;
-  String token;
-  String schoolId;
+  String? token;
+  String? schoolId;
   DailyStaffAttendanceReportRow(
       this.dailyAttendanceReport, this.token, this.schoolId);
 
@@ -33,7 +33,7 @@ class DailyStaffAttendanceReportRow extends StatefulWidget {
 
 class _DailyStaffAttendanceReportRowState
     extends State<DailyStaffAttendanceReportRow> {
-  Future<StaffInfo> _staffInfo;
+  late Future<StaffInfo> _staffInfo;
   bool loadingDialog = false;
   @override
   void initState() {}
@@ -44,10 +44,9 @@ class _DailyStaffAttendanceReportRowState
 
   @override
   Widget build(BuildContext context) {
-    String image = widget.dailyAttendanceReport.staffPhoto == null ||
-            widget.dailyAttendanceReport.staffPhoto == ''
+    String image = widget.dailyAttendanceReport.staffPhoto == ''
         ? 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg'
-        : InfixApi.root + widget.dailyAttendanceReport.staffPhoto;
+        : InfixApi.root + widget.dailyAttendanceReport.staffPhoto!;
     return InkWell(
       onTap: () {
         showMonthlyReportDialog(context, widget.dailyAttendanceReport.fullName);
@@ -63,8 +62,8 @@ class _DailyStaffAttendanceReportRowState
               backgroundColor: Colors.grey,
             ),
             title: Text(
-              widget.dailyAttendanceReport.fullName,
-              style: Theme.of(context).textTheme.headline6,
+              widget.dailyAttendanceReport.fullName!,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
             subtitle: Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -73,24 +72,22 @@ class _DailyStaffAttendanceReportRowState
               children: [
                 Text(
                     'Start Time : ${widget.dailyAttendanceReport.startTime ?? 'N/A'}',
-                    style: Theme.of(context).textTheme.headline4),
+                    style: Theme.of(context).textTheme.headlineMedium),
                 Text(
                     'End Time : ${widget.dailyAttendanceReport.endTime ?? 'N/A'}',
-                    style: Theme.of(context).textTheme.headline4)
+                    style: Theme.of(context).textTheme.headlineMedium)
               ],
             ),
             trailing: Container(
               height: 20,
               width: 70,
               decoration: BoxDecoration(
-                  color: widget.dailyAttendanceReport.attendenceType == null ||
-                          widget.dailyAttendanceReport.attendenceType == 'A'
+                  color: widget.dailyAttendanceReport.attendenceType == 'A'
                       ? Colors.red
                       : Colors.green,
                   borderRadius: BorderRadius.circular(8.0)),
               child: Center(
-                child: widget.dailyAttendanceReport.attendenceType == null ||
-                        widget.dailyAttendanceReport.attendenceType == 'A'
+                child: widget.dailyAttendanceReport.attendenceType == 'A'
                     ? Text(
                         'Absent',
                         style: TextStyle(color: Colors.white),
@@ -132,10 +129,11 @@ class _DailyStaffAttendanceReportRowState
     } else {
       Navigator.pop(context);
       Utils.showToast('Something Went Wrong');
+      return StaffInfo(userId: 0);
     }
   }
 
-  showMonthlyReportDialog(BuildContext context, String staffName) {
+  showMonthlyReportDialog(BuildContext context, String? staffName) {
     // set up the buttons
     Widget monthlyReportButton = TextButton(
       child: Text("Show Monthly Report"),
@@ -168,13 +166,13 @@ class _DailyStaffAttendanceReportRowState
         "Attendance Report",
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
       ),
       content: Text("What Would you like to view ?",
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium!
               .copyWith(color: Colors.black, fontWeight: FontWeight.normal)),
       actions: [
         monthlyReportButton,
@@ -218,7 +216,7 @@ class _DailyStaffAttendanceReportRowState
                             Expanded(
                               child: Text(
                                 staffInfo.fullName ?? 'N/A',
-                                style: Theme.of(context).textTheme.headline5,
+                                style: Theme.of(context).textTheme.headlineSmall,
                               ),
                             ),
                           ],
@@ -236,7 +234,7 @@ class _DailyStaffAttendanceReportRowState
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black),
@@ -248,7 +246,7 @@ class _DailyStaffAttendanceReportRowState
                                       staffInfo.className ?? 'N/A',
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -262,7 +260,7 @@ class _DailyStaffAttendanceReportRowState
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black),
@@ -274,7 +272,7 @@ class _DailyStaffAttendanceReportRowState
                                       staffInfo.sectionName ?? 'N/A',
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -288,7 +286,7 @@ class _DailyStaffAttendanceReportRowState
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black),
@@ -300,7 +298,7 @@ class _DailyStaffAttendanceReportRowState
                                       staffInfo.roleName ?? 'N/A',
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -321,7 +319,7 @@ class _DailyStaffAttendanceReportRowState
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black),
@@ -333,7 +331,7 @@ class _DailyStaffAttendanceReportRowState
                                       staffInfo.mobile ?? 'N/A',
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -347,7 +345,7 @@ class _DailyStaffAttendanceReportRowState
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black),
@@ -359,7 +357,7 @@ class _DailyStaffAttendanceReportRowState
                                       staffInfo.email ?? 'N/A',
                                       maxLines: 1,
                                       style:
-                                          Theme.of(context).textTheme.headline4,
+                                          Theme.of(context).textTheme.headlineMedium,
                                     ),
                                   ],
                                 ),

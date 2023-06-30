@@ -1,28 +1,23 @@
 // Flutter imports:
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-import 'package:infixedu/screens/principal/noticeBoard/UpdateNotice.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/notice/NoticeDetails.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
-import 'package:infixedu/utils/model/Notice.dart';
 import 'package:infixedu/utils/model/ViewNotice.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class ViewNoticRowLayout extends StatefulWidget {
-  ViewNotice notice;
-  String token;
-  String schoolId;
+  ViewNotice? notice;
+  String? token;
+  String? schoolId;
 
   ViewNoticRowLayout({
     this.notice,
@@ -35,24 +30,24 @@ class ViewNoticRowLayout extends StatefulWidget {
 }
 
 class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
-  ViewNotice notice;
+  ViewNotice? notice;
 
   _ViewNoticRowLayoutState(this.notice);
-  List<String> noticeDate;
-  String userId;
+  late List<String> noticeDate;
+  String? userId;
 
   getUserId() async {
     userId = await Utils.getStringValue('id');
   }
 
-  DateTime noticeTime;
-  String time;
+  late DateTime noticeTime;
+  late String time;
   @override
   void initState() {
     // TODO: implement initState
     getUserId();
-    noticeDate = notice.noticeDate.split('-');
-    noticeTime = DateTime.parse(notice.createdAt);
+    noticeDate = notice!.noticeDate!.split('-');
+    noticeTime = DateTime.parse(notice!.createdAt!);
     time = DateFormat('hh:mm a').format(noticeTime);
     super.initState();
   }
@@ -78,9 +73,9 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Expanded(
-                        child: Text(notice.noticeTitle,
+                        child: Text(notice!.noticeTitle!,
                             style:
-                                Theme.of(context).textTheme.headline4.copyWith(
+                                Theme.of(context).textTheme.headlineMedium!.copyWith(
                                       fontSize: ScreenUtil().setSp(18),
                                       fontWeight: FontWeight.w700,
                                       color: Colors.lightBlue,
@@ -88,8 +83,8 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                       ),
                     ],
                   ),
-                  Text(notice.fullName == null ? "N/A" : ":-${notice.fullName}",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                  Text(notice!.fullName == null ? "N/A" : ":-${notice!.fullName}",
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                             fontSize: ScreenUtil().setSp(14),
                             fontWeight: FontWeight.w600,
                             color: Colors.deepPurple,
@@ -101,7 +96,7 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                     children: [
                       Text(
                           "${getProperDate(int.parse(noticeDate[2]))}-${getProperDate(int.parse(noticeDate[1]))}-${int.parse(noticeDate[0])}",
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.grey,
@@ -110,7 +105,7 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                         width: 10.0,
                       ),
                       Text(time,
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.grey,
@@ -122,13 +117,13 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                     child: Container(
                       child: HtmlWidget(
                         //to show HTML as widget.
-                        notice.noticeMessage,
+                        notice!.noticeMessage!,
                       ),
                     ),
                   ),
                   TextButton(
                     onPressed: () async {
-                      String res = await markAsRead();
+                      String res = await (markAsRead() as FutureOr<String>);
                       Utils.showToast(res);
                     },
                     child: Text(
@@ -149,9 +144,9 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
   Future<dynamic> markAsRead() async {
     try {
       var response = await http.get(
-          Uri.parse(InfixApi.readNotice(userId, notice.id, widget.schoolId)),
+          Uri.parse(InfixApi.readNotice(userId, notice!.id, widget.schoolId)),
           headers: Utils.setHeader(widget.token.toString()));
-      print(InfixApi.readNotice(userId, notice.id, widget.schoolId));
+      print(InfixApi.readNotice(userId, notice!.id, widget.schoolId));
 
       if (response.statusCode == 200) {
         print(response.body);

@@ -1,6 +1,6 @@
 class Role {
-  String name;
-  String id;
+  String? name;
+  String? id;
   Role({this.name, this.id});
 
   static List<Role> rolesList = [

@@ -1,12 +1,12 @@
 class StaffInfo {
-  String fullName;
+  String? fullName;
   dynamic userId;
-  String email;
-  String mobile;
+  String? email;
+  String? mobile;
   dynamic roleId;
-  String roleName;
-  String className;
-  String sectionName;
+  String? roleName;
+  String? className;
+  String? sectionName;
 
   StaffInfo(
       {this.className,

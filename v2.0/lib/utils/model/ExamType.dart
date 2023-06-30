@@ -1,7 +1,7 @@
 class ExamType {
-  int exam_type_id;
-  String exam_title;
-  String exam_group;
+  int? exam_type_id;
+  String? exam_title;
+  String? exam_group;
   ExamType({this.exam_type_id, this.exam_title, this.exam_group});
 
   factory ExamType.fromJson(Map<String, dynamic> json) {

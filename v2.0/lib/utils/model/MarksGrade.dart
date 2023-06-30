@@ -1,12 +1,12 @@
 class MarksGrade {
   dynamic id;
-  String gradeName;
-  String gpa;
+  String? gradeName;
+  String? gpa;
   dynamic from;
   dynamic up;
   dynamic percentFrom;
   dynamic percentUpto;
-  String description;
+  String? description;
 
   MarksGrade(
       {this.description,

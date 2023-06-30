@@ -68,11 +68,11 @@ class _SettingScreenState extends State<SettingScreen> {
               ),
               title: Text(
                 'Change Language',
-                style: Theme.of(context).textTheme.headline6,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
               trailing: GestureDetector(
                 onTap: () {
-                  showChangeLanguageAlert(_scaffold.currentContext);
+                  showChangeLanguageAlert(_scaffold.currentContext!);
                 },
                 child: Container(
                     decoration: BoxDecoration(
@@ -84,7 +84,7 @@ class _SettingScreenState extends State<SettingScreen> {
                         'Language',
                         style: Theme.of(context)
                             .textTheme
-                            .headline6
+                            .titleLarge!
                             .copyWith(color: Colors.white),
                       ),
                     )),
@@ -191,7 +191,7 @@ class _SettingScreenState extends State<SettingScreen> {
                               },
                               child: Text(
                                 languagesList[index],
-                                style: Theme.of(context).textTheme.headline5,
+                                style: Theme.of(context).textTheme.headlineSmall,
                               ),
                             ),
                             BottomLine(),

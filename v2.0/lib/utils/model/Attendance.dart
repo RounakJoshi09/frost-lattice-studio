@@ -1,11 +1,11 @@
 class Attendance {
   dynamic sId;
-  String photo;
-  String name;
+  String? photo;
+  String? name;
   dynamic roll;
-  String className;
-  String sectionName;
-  String attendanceType;
+  String? className;
+  String? sectionName;
+  String? attendanceType;
 
   Attendance(
       {this.sId,

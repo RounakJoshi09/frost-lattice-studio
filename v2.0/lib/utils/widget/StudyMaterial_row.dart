@@ -53,23 +53,22 @@ class StudyMaterialListRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    uploadedContent.contentTitle,
-                    style: Theme.of(context).textTheme.headline6.copyWith(
+                    uploadedContent.contentTitle!,
+                    style: Theme.of(context).textTheme.titleLarge!.copyWith(
                           fontSize: ScreenUtil().setSp(16.5),
                         ),
                   ),
                   Expanded(
                     child: Container(),
                   ),
-                  uploadedContent.uploadFile == null ||
-                          uploadedContent.uploadFile == ''
+                  uploadedContent.uploadFile == ''
                       ? Container()
                       : Container(
                           child: Text(
                             'Download',
                             style: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(
                                     fontSize: ScreenUtil().setSp(12),
                                     color: Colors.deepPurpleAccent,
@@ -94,7 +93,7 @@ class StudyMaterialListRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -104,7 +103,7 @@ class StudyMaterialListRow extends StatelessWidget {
                           uploadedContent.description.toString() == null
                               ? 'not assigned'
                               : uploadedContent.description.toString(),
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -150,8 +149,8 @@ class StudyMaterialListRow extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        uploadedContent.contentTitle,
-                        style: Theme.of(context).textTheme.headline5,
+                        uploadedContent.contentTitle!,
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 10.0),
@@ -166,7 +165,7 @@ class StudyMaterialListRow extends StatelessWidget {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
@@ -176,7 +175,7 @@ class StudyMaterialListRow extends StatelessWidget {
                                     uploadedContent.uploadDate.toString(),
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -195,9 +194,9 @@ class StudyMaterialListRow extends StatelessWidget {
                             Text(
                               uploadedContent.description == null
                                   ? ''
-                                  : uploadedContent.description,
+                                  : uploadedContent.description!,
                               textAlign: TextAlign.left,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -213,22 +212,22 @@ class StudyMaterialListRow extends StatelessWidget {
     );
   }
 
-  showDownloadAlertDialog(BuildContext context, String title) {
+  showDownloadAlertDialog(BuildContext context, String? title) {
     // set up the buttons
     Widget cancelButton = TextButton(
       child: Text(
         "No",
-        style: Theme.of(context).textTheme.headline4,
+        style: Theme.of(context).textTheme.headlineMedium,
       ),
       onPressed: () {
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
     );
     Widget yesButton = TextButton(
-      child: Text("Download", style: Theme.of(context).textTheme.headline4),
+      child: Text("Download", style: Theme.of(context).textTheme.headlineMedium),
       onPressed: () {
         uploadedContent.uploadFile != null
-            ? downloadFile(uploadedContent.uploadFile, context, title)
+            ? downloadFile(uploadedContent.uploadFile!, context, title)
             : Utils.showToast('no file found');
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
@@ -238,7 +237,7 @@ class StudyMaterialListRow extends StatelessWidget {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [
@@ -257,7 +256,7 @@ class StudyMaterialListRow extends StatelessWidget {
   }
 
   Future<void> downloadFile(
-      String url, BuildContext context, String title) async {
+      String url, BuildContext context, String? title) async {
     Dio dio = Dio();
 
     String dirloc = "";

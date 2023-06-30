@@ -23,28 +23,28 @@ class AddVisitorsScreen extends StatefulWidget {
 }
 
 class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
-  String _id;
-  String _selectedaAssignDate;
+  String? _id;
+  String? _selectedaAssignDate;
   TextEditingController purposeController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController idController = TextEditingController();
   TextEditingController personsController = TextEditingController();
-  DateTime date;
-  TimeOfDay inTime = TimeOfDay(hour: 0, minute: 0);
-  TimeOfDay outTime = TimeOfDay(hour: 0, minute: 0);
+  late DateTime date;
+  TimeOfDay? inTime = TimeOfDay(hour: 0, minute: 0);
+  TimeOfDay? outTime = TimeOfDay(hour: 0, minute: 0);
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String _format = 'yyyy-MMMM-dd';
-  DateTime _dateTime;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  File _file;
+  File? _file;
   bool isResponse = false;
-  Response response;
+  late Response response;
   Dio dio = new Dio();
-  String _token;
+  String? _token;
   final _formKey = GlobalKey<FormState>();
-  String _schoolId;
+  String? _schoolId;
   @override
   void initState() {
     super.initState();
@@ -99,7 +99,7 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                   decoration: Utils.gradientBtnDecoration,
                   child: Text(
                     "Save",
-                    style: Theme.of(context).textTheme.headline4.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         color: Colors.white, fontSize: ScreenUtil().setSp(14)),
                   ),
                 ),
@@ -151,12 +151,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: purposeController,
                   decoration: InputDecoration(
                       hintText: "PURPOSE",
                       labelText: "PURPOSE",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -168,12 +168,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: nameController,
                   decoration: InputDecoration(
                       hintText: "NAME",
                       labelText: "NAME",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -185,12 +185,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: phoneController,
                   decoration: InputDecoration(
                       hintText: "PHONE",
                       labelText: "PHONE",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -202,12 +202,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: idController,
                   decoration: InputDecoration(
                       hintText: "ID",
                       labelText: "ID",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -219,12 +219,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: personsController,
                   decoration: InputDecoration(
                       hintText: "NO OF PERSONS",
                       labelText: "NO OF PERSONS",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -259,9 +259,9 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                         setState(() {
                           _dateTime = dateTime;
                           print(
-                              '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                              '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                           _selectedaAssignDate =
-                              '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                              '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                         });
                       });
                     },
@@ -277,10 +277,10 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                           child: Text(
                             _selectedaAssignDate == null
                                 ? 'DATE'
-                                : _selectedaAssignDate,
+                                : _selectedaAssignDate!,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(15)),
                           ),
                         ),
@@ -318,12 +318,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 8.0, top: 8.0),
                           child: Text(
-                            inTime.hour == 0 && inTime.minute == 0
+                            inTime!.hour == 0 && inTime!.minute == 0
                                 ? 'IN TIME '
-                                : "${inTime.hour}:${inTime.minute}",
+                                : "${inTime!.hour}:${inTime!.minute}",
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(15)),
                           ),
                         ),
@@ -358,12 +358,12 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 8.0, top: 8.0),
                           child: Text(
-                            outTime.hour == 0 && outTime.minute == 0
+                            outTime!.hour == 0 && outTime!.minute == 0
                                 ? 'OUT TIME '
-                                : "${outTime.hour}:${outTime.minute}",
+                                : "${outTime!.hour}:${outTime!.minute}",
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(15)),
                           ),
                         ),
@@ -401,10 +401,10 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 8.0),
                           child: Text(
-                            _file == null ? 'FILE' : _file.path,
+                            _file == null ? 'FILE' : _file!.path,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(16)),
                             maxLines: 2,
                           ),
@@ -413,7 +413,7 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                       Text('Browse',
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(decoration: TextDecoration.underline)),
                     ],
                   ),
@@ -436,14 +436,14 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
   }
 
   _selectInTime(BuildContext context) async {
-    final TimeOfDay timeOfDay = await showTimePicker(
+    final TimeOfDay? timeOfDay = await showTimePicker(
         context: context,
-        initialTime: inTime,
+        initialTime: inTime!,
         initialEntryMode: TimePickerEntryMode.dial,
         confirmText: "CONFIRM",
         cancelText: "NOT NOW",
         helpText: "IN TIME");
-    if (timeOfDay != null && timeOfDay != inTime) {
+    if (timeOfDay != inTime) {
       setState(() {
         inTime = timeOfDay;
       });
@@ -451,21 +451,21 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
   }
 
   _selectOutTime(BuildContext context) async {
-    final TimeOfDay timeOfDay = await showTimePicker(
+    final TimeOfDay? timeOfDay = await showTimePicker(
         context: context,
-        initialTime: inTime,
+        initialTime: inTime!,
         initialEntryMode: TimePickerEntryMode.dial,
         confirmText: "CONFIRM",
         cancelText: "NOT NOW",
         helpText: "OUT TIME");
-    if (timeOfDay != null && timeOfDay != inTime) {
+    if (timeOfDay != inTime) {
       setState(() {
         outTime = timeOfDay;
       });
     }
   }
 
-  void addVisitor(String schoolId) async {
+  void addVisitor(String? schoolId) async {
     FormData formData;
     formData = _file == null
         ? FormData.fromMap({
@@ -475,8 +475,8 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
             "visitor_id": idController.text,
             "no_of_person": personsController.text,
             "date": _selectedaAssignDate,
-            "in_time": "${inTime.hour}:${inTime.minute}",
-            "out_time": "${outTime.hour}:${outTime.minute}",
+            "in_time": "${inTime!.hour}:${inTime!.minute}",
+            "out_time": "${outTime!.hour}:${outTime!.minute}",
             "school_id": schoolId,
           })
         : FormData.fromMap({
@@ -486,10 +486,10 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
             "visitor_id": idController.text,
             "no_of_person": personsController.text,
             "date": _selectedaAssignDate,
-            "in_time": "${inTime.hour}:${inTime.minute}",
-            "out_time": "${outTime.hour}:${outTime.minute}",
+            "in_time": "${inTime!.hour}:${inTime!.minute}",
+            "out_time": "${outTime!.hour}:${outTime!.minute}",
             "school_id": schoolId,
-            "file": await MultipartFile.fromFile(_file.path),
+            "file": await MultipartFile.fromFile(_file!.path),
           });
     print(InfixApi.addVisitor());
     response = await dio.post(
@@ -508,9 +508,9 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
       },
     ).catchError((e) {
       print(response.statusCode);
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     print(response.statusCode);
     if (response.statusCode == 200) {
@@ -524,10 +524,10 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
   }
 
   Future pickDocument() async {
-    FilePickerResult result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
     if (result != null) {
       setState(() {
-        _file = File(result.files.single.path);
+        _file = File(result.files.single.path!);
       });
     } else {
       Utils.showToast('Cancelled');

@@ -22,7 +22,7 @@ class StaffListScreen extends StatefulWidget {
 }
 
 class _StaffListScreenState extends State<StaffListScreen> {
-  StaffListBloc listBloc;
+  late StaffListBloc listBloc;
 
   @override
   void initState() {
@@ -52,9 +52,9 @@ class _StaffListScreenState extends State<StaffListScreen> {
               if (snap.error != null) {
                 return _buildErrorWidget(snap.error.toString());
               }
-              return _buildStaffListWidget(snap.data);
+              return _buildStaffListWidget(snap.data!);
             } else if (snap.hasError) {
-              return _buildErrorWidget(snap.error);
+              return _buildErrorWidget(snap.error as String?);
             } else {
               return _buildLoadingWidget();
             }
@@ -68,7 +68,7 @@ class _StaffListScreenState extends State<StaffListScreen> {
     return Center(child: CircularProgressIndicator());
   }
 
-  Widget _buildErrorWidget(String error) {
+  Widget _buildErrorWidget(String? error) {
     return Center(
         child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -96,24 +96,23 @@ class _StaffListScreenState extends State<StaffListScreen> {
               child: ListTile(
                 leading: CircleAvatar(
                   radius: 25.0,
-                  backgroundImage: data.staffs[index].photo == null ||
-                          data.staffs[index].photo == ""
+                  backgroundImage: data.staffs[index].photo == ""
                       ? NetworkImage(
                           InfixApi.root + "public/uploads/staff/demo/staff.jpg")
-                      : NetworkImage(InfixApi.root + data.staffs[index].photo),
+                      : NetworkImage(InfixApi.root + data.staffs[index].photo!),
                   backgroundColor: Colors.transparent,
                 ),
                 title: Text(
-                  data.staffs[index].name,
-                  style: Theme.of(context).textTheme.headline6,
+                  data.staffs[index].name!,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Phone : ${data.staffs[index].phone}',
-                        style: Theme.of(context).textTheme.headline4),
+                        style: Theme.of(context).textTheme.headlineMedium),
                     Text('Address : ${data.staffs[index].currentAddress}',
-                        style: Theme.of(context).textTheme.headline4),
+                        style: Theme.of(context).textTheme.headlineMedium),
                   ],
                 ),
                 isThreeLine: true,

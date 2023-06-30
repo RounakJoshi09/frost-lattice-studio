@@ -19,8 +19,8 @@ class AttendanceReportHome extends StatefulWidget {
 }
 
 class _AttendanceReportHomeState extends State<AttendanceReportHome> {
-  bool isTapped;
-  int currentSelectedIndex;
+  bool? isTapped;
+  int? currentSelectedIndex;
   var _titles;
   var _images;
 

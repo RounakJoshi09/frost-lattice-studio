@@ -29,11 +29,11 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              result.examName,
+              result.examName!,
               textAlign: TextAlign.start,
               style: Theme.of(context)
                   .textTheme
-                  .headline6
+                  .titleLarge!
                   .copyWith(fontSize: ScreenUtil().setSp(15)),
             ),
             Padding(
@@ -49,16 +49,16 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
                           height: 10.0,
                         ),
                         Text(
-                          result.subject,
+                          result.subject!,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -72,7 +72,7 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -81,7 +81,7 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
                         Text(
                           result.marks.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -95,7 +95,7 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -104,7 +104,7 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
                         Text(
                           result.obtains.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -118,16 +118,16 @@ class _DormitoryScreenState extends State<ClassExamResultRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
                           height: 10.0,
                         ),
                         Text(
-                          result.grade,
+                          result.grade!,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),

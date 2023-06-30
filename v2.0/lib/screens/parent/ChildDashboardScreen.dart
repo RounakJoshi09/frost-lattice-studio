@@ -21,10 +21,10 @@ class ChildHome extends StatefulWidget {
   var _images;
   dynamic id;
   String profileImage;
-  String token;
-  String name;
-  String schoolId;
-  String parentId;
+  String? token;
+  String? name;
+  String? schoolId;
+  String? parentId;
   ChildHome(this._titles, this._images, this.id, this.profileImage, this.token,
       this.name, this.schoolId, this.parentId);
 
@@ -34,16 +34,16 @@ class ChildHome extends StatefulWidget {
 }
 
 class _ChildHomeState extends State<ChildHome> {
-  bool isTapped;
+  bool? isTapped;
   dynamic currentSelectedIndex;
   var _titles;
   var _images;
-  String _token;
-  String _name;
-  String _schoolId;
+  String? _token;
+  String? _name;
+  String? _schoolId;
   dynamic _id;
-  String _parentId;
-  Future<ChildList> childs;
+  String? _parentId;
+  Future<ChildList>? childs;
   _ChildHomeState(this._id, this._titles, this._images, this._token, this._name,
       this._schoolId, this._parentId);
 
@@ -141,15 +141,15 @@ class _ChildHomeState extends State<ChildHome> {
                 future: childs,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    print(snapshot.data.students);
+                    print(snapshot.data!.students);
                     return ListView.builder(
-                      itemCount: snapshot.data.students.length,
+                      itemCount: snapshot.data!.students.length,
                       itemBuilder: (context, index) {
                         print("XYZ");
-                        Child child = snapshot.data.students[index];
-                        String image = child.photo == null || child.photo == ""
+                        Child child = snapshot.data!.students[index];
+                        String image = child.photo == ""
                             ? "http://saskolhmg.com/images/studentprofile.png"
-                            : InfixApi.root + child.photo;
+                            : InfixApi.root + child.photo!;
                         print(child.name);
                         return InkWell(
                           onTap: () {
@@ -190,10 +190,10 @@ class _ChildHomeState extends State<ChildHome> {
                                   backgroundColor: Colors.red,
                                 ),
                                 title: Text(
-                                  child.name,
+                                  child.name!,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .subtitle2
+                                      .titleSmall!
                                       .copyWith(
                                         fontWeight: FontWeight.w600,
                                         color: Color(0xff415094),

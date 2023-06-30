@@ -20,7 +20,7 @@ class FeePaymentRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   fee.feesName,
-                  style: Theme.of(context).textTheme.headline5,
+                  style: Theme.of(context).textTheme.headlineSmall,
                   maxLines: 1,
                 ),
               ),
@@ -39,7 +39,7 @@ class FeePaymentRow extends StatelessWidget {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
@@ -48,7 +48,7 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         fee.dueDate.toString(),
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -62,7 +62,7 @@ class FeePaymentRow extends StatelessWidget {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
@@ -71,7 +71,7 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         '₹' + fee.amount.toString(),
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -85,7 +85,7 @@ class FeePaymentRow extends StatelessWidget {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
@@ -94,7 +94,7 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         '₹' + fee.paid.toString(),
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -108,7 +108,7 @@ class FeePaymentRow extends StatelessWidget {
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
@@ -117,7 +117,7 @@ class FeePaymentRow extends StatelessWidget {
                       Text(
                         '₹' + fee.balance.toString(),
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),

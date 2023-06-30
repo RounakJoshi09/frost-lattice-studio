@@ -28,26 +28,26 @@ class StudentExamAttendanceHome extends StatefulWidget {
 }
 
 class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
-  String _id;
-  int classId;
-  int sectionId;
-  String _selectedClass;
-  String _selectedSection;
-  Future<ClassList> classes;
-  Future<ClassList> sections;
-  Future<ExamTypeList> examTypes;
-  Future<ExamSubjectList> examSubjectList;
+  String? _id;
+  int? classId;
+  int? sectionId;
+  String? _selectedClass;
+  String? _selectedSection;
+  Future<ClassList>? classes;
+  Future<ClassList>? sections;
+  Future<ExamTypeList>? examTypes;
+  Future<ExamSubjectList>? examSubjectList;
   int showSubject = 0;
-  String url;
-  String _selectedSubject;
-  int _selectedSubjectId;
-  String _selectedExamType;
-  int _selectedExamTypeId;
-  String _token;
-  String _schoolId;
-  bool showExam;
-  bool showSection;
-  int examTypeLength;
+  String? url;
+  String? _selectedSubject;
+  int? _selectedSubjectId;
+  String? _selectedExamType;
+  int? _selectedExamTypeId;
+  String? _token;
+  String? _schoolId;
+  bool? showExam;
+  bool? showSection;
+  int? examTypeLength;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -64,9 +64,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             showSection = false;
             _schoolId = value;
 
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
 
-            classes.then((value) {
+            classes!.then((value) {
               final uniqueClass = Set();
               value.classes
                   .retainWhere((element) => uniqueClass.add(element.className));
@@ -76,24 +76,24 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
 
               examTypes = getAllExams(classId, _schoolId);
               examSubjectList = getAllExamSubject(classId, _schoolId);
-              examTypes.then((value) {
+              examTypes!.then((value) {
                 examTypeLength = value.examTypes.length;
                 _selectedExamType = value.examTypes[0].exam_title;
                 _selectedExamTypeId = value.examTypes[0].exam_type_id;
-                examSubjectList.then((value) {
+                examSubjectList!.then((value) {
                   setState(() {
-                    value.examSubjects.retainWhere(
+                    value.examSubjects!.retainWhere(
                         (element) => element.examTypeId == _selectedExamTypeId);
-                    _selectedSubject = value.examSubjects[0].subjectName;
-                    _selectedSubjectId = value.examSubjects[0].subjectId;
+                    _selectedSubject = value.examSubjects![0].subjectName;
+                    _selectedSubjectId = value.examSubjects![0].subjectId;
                     showSubject = 1;
                     showExam = true;
                   });
                 });
               });
 
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -135,16 +135,16 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
-                if (snapshot.hasData && snapshot.data.classes.length > 0) {
+                if (snapshot.hasData && snapshot.data!.classes.length > 0) {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
-                          snapshot.data.classes, int.parse(_schoolId)),
+                          snapshot.data!.classes, int.parse(_schoolId!)),
                       FutureBuilder<ClassList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData && showSection == true) {
-                            return getSectionDropdown(secSnap.data.classes);
+                            return getSectionDropdown(secSnap.data!.classes);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -155,9 +155,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                           builder: (context, snapshot) {
                             if (snapshot.hasData && showExam == true) {
                               return getExamTypeDropdown(
-                                  snapshot.data.examTypes);
+                                  snapshot.data!.examTypes);
                             } else if (snapshot.hasData &&
-                                snapshot.data.examTypes.length == 0) {
+                                snapshot.data!.examTypes.length == 0) {
                               return Utils.noExamWidget();
                             } else {
                               return Center(
@@ -171,7 +171,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                               return Container();
                             } else if (snapshot.hasData && showSubject == 1) {
                               return getExamSubjectDropdown(
-                                  snapshot.data.examSubjects);
+                                  snapshot.data!.examSubjects!);
                             } else {
                               return Center(
                                   child: CupertinoActivityIndicator());
@@ -190,7 +190,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                     ],
                   );
                 } else if (snapshot.hasData &&
-                    snapshot.data.classes.length == 0) {
+                    snapshot.data!.classes.length == 0) {
                   return Center(
                     child: Utils.noInfoWidget('Classes'),
                   );
@@ -211,7 +211,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Continue",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
@@ -256,16 +256,16 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             value: item.className,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.className,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             setState(() {
               showSection = false;
@@ -276,8 +276,8 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
 
             classId = getClassCode(classes, value);
 
-            sections = getAllClass(int.parse(_id), _schoolId);
-            sections.then((sectionValue) {
+            sections = getAllClass(int.parse(_id!), _schoolId);
+            sections!.then((sectionValue) {
               setState(() {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
@@ -294,18 +294,18 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
                 examTypes = getAllExams(classId, _schoolId.toString());
                 examSubjectList =
                     getAllExamSubject(classId, _schoolId.toString());
-                examTypes.then((value) {
+                examTypes!.then((value) {
                   setState(() {
                     examTypeLength = value.examTypes.length;
                     _selectedExamType = value.examTypes[0].exam_title;
                     _selectedExamTypeId = value.examTypes[0].exam_type_id;
                   });
-                  examSubjectList.then((value) {
+                  examSubjectList!.then((value) {
                     setState(() {
-                      value.examSubjects.retainWhere((element) =>
+                      value.examSubjects!.retainWhere((element) =>
                           element.examTypeId == _selectedExamTypeId);
-                      _selectedSubject = value.examSubjects[0].subjectName;
-                      _selectedSubjectId = value.examSubjects[0].subjectId;
+                      _selectedSubject = value.examSubjects![0].subjectName;
+                      _selectedSubjectId = value.examSubjects![0].subjectId;
                       setState(() {
                         showSubject = 1;
                         showExam = true;
@@ -340,25 +340,25 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child: Text('${item.exam_title} ~ ${item.exam_group}',
-                  style: Theme.of(context).textTheme.headline4),
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedExamType = value;
             _selectedExamTypeId = getExamTypeCode(examTypeList, value);
             examSubjectList = getAllExamSubject(classId, _schoolId);
             showSubject = 0;
-            examSubjectList.then((value) {
-              value.examSubjects.retainWhere(
+            examSubjectList!.then((value) {
+              value.examSubjects!.retainWhere(
                   (element) => element.examTypeId == _selectedExamTypeId);
               showSubject = 1;
-              _selectedSubject = value.examSubjects[0].subjectName;
+              _selectedSubject = value.examSubjects![0].subjectName;
               _selectedSubjectId =
                   getSubjectExamCode(value.examSubjects, _selectedSubject);
             });
@@ -385,16 +385,16 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             value: item.subjectName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.subjectName,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.subjectName!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSubject = value;
             _selectedSubjectId = getSubjectExamCode(examSubjectList, value);
@@ -420,16 +420,16 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
             value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.sectionName,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.sectionName!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
@@ -446,9 +446,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
     );
   }
 
-  int getSubjectExamCode<T>(T t, String title) {
-    int code;
-    for (var sub in t) {
+  int? getSubjectExamCode<T>(T t, String? title) {
+    int? code;
+    for (var sub in t as Iterable<ExamSubject>) {
       if (sub.subjectName == title) {
         code = sub.subjectId;
         break;
@@ -457,9 +457,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
     return code;
   }
 
-  int getExamTypeCode<T>(T t, String title) {
-    int code;
-    for (var exam in t) {
+  int? getExamTypeCode<T>(T t, String? title) {
+    int? code;
+    for (var exam in t as Iterable<ExamType>) {
       if (exam.exam_title == title) {
         code = exam.exam_type_id;
         break;
@@ -468,9 +468,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
     return code;
   }
 
-  int getSectionCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getSectionCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -479,9 +479,9 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
     return code;
   }
 
-  int getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.className == title) {
         code = cls.classId;
         break;
@@ -522,7 +522,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
     }
   }
 
-  Future<ExamTypeList> getAllExams(int classId, String schoolId) async {
+  Future<ExamTypeList> getAllExams(int? classId, String? schoolId) async {
     print(InfixApi.getExamType(classId, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getExamType(classId, schoolId)),
@@ -540,7 +540,7 @@ class _StudentExamAttendanceHomeState extends State<StudentExamAttendanceHome> {
   }
 
   Future<ExamSubjectList> getAllExamSubject(
-      int classId, String schoolId) async {
+      int? classId, String? schoolId) async {
     print(InfixApi.getExamType(classId, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getExamType(classId, schoolId)),

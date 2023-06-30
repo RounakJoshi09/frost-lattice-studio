@@ -27,16 +27,16 @@ class _AddRoomState extends State<AddRoom> {
   TextEditingController noOfBedController = TextEditingController();
   TextEditingController costPerBedController = TextEditingController();
   TextEditingController noteController = TextEditingController();
-  Future<AdminDormitoryList> dormitories;
-  Future<AdminRoomTypeList> rooms;
-  Response response;
+  Future<AdminDormitoryList>? dormitories;
+  Future<AdminRoomTypeList>? rooms;
+  Response? response;
   Dio dio = Dio();
 
-  String selectedDormitory;
+  String? selectedDormitory;
   dynamic selectedDormitoryId;
-  String selectedRoom;
+  String? selectedRoom;
   dynamic selectedRoomId;
-  String _token;
+  String? _token;
 
   @override
   void initState() {
@@ -46,13 +46,13 @@ class _AddRoomState extends State<AddRoom> {
         _token = value;
         dormitories = getAllDormitory();
         rooms = getAllRoomType();
-        rooms.then((roomVal) {
+        rooms!.then((roomVal) {
           setState(() {
             selectedRoom = roomVal.rooms[0].title;
             selectedRoomId = roomVal.rooms[0].id;
           });
         });
-        dormitories.then((dormiVal) {
+        dormitories!.then((dormiVal) {
           setState(() {
             selectedDormitory = dormiVal.dormitories[0].title;
             selectedDormitoryId = dormiVal.dormitories[0].id;
@@ -85,7 +85,7 @@ class _AddRoomState extends State<AddRoom> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: roomNoController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Room no'),
                 ),
               ),
@@ -93,7 +93,7 @@ class _AddRoomState extends State<AddRoom> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: noOfBedController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Number of bed'),
                 ),
               ),
@@ -101,7 +101,7 @@ class _AddRoomState extends State<AddRoom> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: costPerBedController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Cost per bed'),
                 ),
               ),
@@ -112,7 +112,7 @@ class _AddRoomState extends State<AddRoom> {
                     return Padding(
                       padding: EdgeInsets.only(left: 10),
                       child: getDormitoryDropdown(
-                          context, snapshot.data.dormitories),
+                          context, snapshot.data!.dormitories),
                     );
                   } else {
                     return Container();
@@ -125,7 +125,7 @@ class _AddRoomState extends State<AddRoom> {
                   if (snapshot.hasData) {
                     return Padding(
                       padding: EdgeInsets.only(left: 10),
-                      child: getRoomTypeDropdown(context, snapshot.data.rooms),
+                      child: getRoomTypeDropdown(context, snapshot.data!.rooms),
                     );
                   } else {
                     return Container();
@@ -136,7 +136,7 @@ class _AddRoomState extends State<AddRoom> {
                 padding: EdgeInsets.only(left: 10),
                 child: TextField(
                   controller: noteController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   decoration: InputDecoration(hintText: 'Note'),
                 ),
               ),
@@ -188,15 +188,15 @@ class _AddRoomState extends State<AddRoom> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item.title,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedRoom = value;
-            selectedRoomId = getCode(roomList, value);
+            // selectedRoomId = getCode(roomList, value);
             debugPrint('User select $selectedRoomId');
           });
         },
@@ -217,15 +217,15 @@ class _AddRoomState extends State<AddRoom> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item.title,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedDormitory = value;
-            selectedDormitoryId = getCode(dormitoryList, value);
+            // selectedDormitoryId = getCode(dormitoryList, value);
             debugPrint('User select $selectedDormitoryId');
           });
         },
@@ -256,14 +256,14 @@ class _AddRoomState extends State<AddRoom> {
           },
         ),
       ).catchError((e) {
-        final errorMessage = DioExceptions.fromDioError(e).toString();
-        print(errorMessage);
-        Utils.showToast(errorMessage);
+        // final errorMessage = DioExceptions.fromDioError(e).toString();
+        // print(errorMessage);
+        // Utils.showToast(errorMessage);
         Navigator.of(context).pop();
         Navigator.of(context).pop();
       });
       print(response);
-      if (response.statusCode == 200) {
+      if (response!.statusCode == 200) {
         Utils.showToast('Room Added Successfully');
         return true;
       } else {
@@ -275,16 +275,16 @@ class _AddRoomState extends State<AddRoom> {
     return false;
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.title == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.title == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
   Future<AdminDormitoryList> getAllDormitory() async {
     final response = await http.get(Uri.parse(InfixApi.dormitoryList),

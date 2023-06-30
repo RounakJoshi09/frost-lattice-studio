@@ -21,9 +21,9 @@ class AdminFeeListView extends StatefulWidget {
 }
 
 class _AdminFeeListViewState extends State<AdminFeeListView> {
-  Future<AdminFeesList> fees;
+  Future<AdminFeesList>? fees;
 
-  String _token;
+  String? _token;
 
   @override
   void initState() {
@@ -56,9 +56,9 @@ class _AdminFeeListViewState extends State<AdminFeeListView> {
             builder: (context, snapshot) {
               if (snapshot.hasData) {
                 return ListView.builder(
-                  itemCount: snapshot.data.adminFees.length,
+                  itemCount: snapshot.data!.adminFees.length,
                   itemBuilder: (context, index) {
-                    return AdminFeesListRow(snapshot.data.adminFees[index]);
+                    return AdminFeesListRow(snapshot.data!.adminFees[index]);
                   },
                 );
               } else {

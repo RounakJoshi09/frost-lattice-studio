@@ -27,25 +27,25 @@ class AddMember extends StatefulWidget {
 
 class _AddMemberState extends State<AddMember> {
   final idController = TextEditingController();
-  String selectedCategory;
-  Future<LibraryMemberList> categoryList;
-  Future<ClassList> classes;
-  Future<SectionList> sections;
-  Future<StudentList> students;
-  Future<StaffList> staffs;
+  String? selectedCategory;
+  Future<LibraryMemberList>? categoryList;
+  Future<ClassList>? classes;
+  Future<SectionList>? sections;
+  Future<StudentList>? students;
+  Future<StaffList>? staffs;
   dynamic selectedCategoryId;
   bool isStudentCategory = false;
-  String selectedClass;
+  String? selectedClass;
   dynamic selectedClassId;
-  String selectedSection;
+  String? selectedSection;
   dynamic selectedSectionId;
-  String selectedStudent;
+  String? selectedStudent;
   dynamic selectedStudentId;
-  String selectedStaff;
+  String? selectedStaff;
   dynamic selectedStaffId;
-  String _id;
-  String _token;
-  String _schoolId;
+  String? _id;
+  String? _token;
+  String? _schoolId;
   bool available = true;
 
   @override
@@ -58,13 +58,13 @@ class _AddMemberState extends State<AddMember> {
 
         categoryList = getAllCategory();
 
-        categoryList.then((value) {
+        categoryList!.then((value) {
           setState(() {
             selectedCategory = value.members[0].name;
             selectedCategoryId = value.members[0].id;
             print('Selected cat id : $selectedCategoryId');
             staffs = getAllStaff(selectedCategoryId);
-            staffs.then((staffVal) {
+            staffs!.then((staffVal) {
               setState(() {
                 selectedStaff = staffVal.staffs[0].name;
                 selectedStaffId = staffVal.staffs[0].userId;
@@ -78,17 +78,17 @@ class _AddMemberState extends State<AddMember> {
           Utils.getStringValue('schoolId').then((value) {
             setState(() {
               _schoolId = value;
-              classes = getAllClass(int.parse(_id), int.parse(_schoolId));
-              classes.then((value) {
+              classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              classes!.then((value) {
                 selectedClass = value.classes[0].className;
                 selectedClassId = value.classes[0].classId;
                 sections = getAllSection(
-                    int.parse(_id), selectedClassId, int.parse(_schoolId));
-                sections.then((sectionValue) {
+                    int.parse(_id!), selectedClassId, int.parse(_schoolId!));
+                sections!.then((sectionValue) {
                   selectedSection = sectionValue.sections[0].name;
                   selectedSectionId = sectionValue.sections[0].id;
                   students = getAllStudent(_schoolId);
-                  students.then((value) {
+                  students!.then((value) {
                     selectedStudent = value.students[0].name;
                     selectedStudentId = value.students[0].id;
                   });
@@ -124,7 +124,7 @@ class _AddMemberState extends State<AddMember> {
                 padding: EdgeInsets.only(left: 10.0),
                 child: TextField(
                   controller: idController,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   autofocus: false,
                   decoration: InputDecoration(
                     hintText: 'Enter ID Here',
@@ -136,7 +136,7 @@ class _AddMemberState extends State<AddMember> {
                 future: categoryList,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    return getCategoryDropdown(snapshot.data.members);
+                    return getCategoryDropdown(snapshot.data!.members);
                   } else {
                     return Container();
                   }
@@ -147,7 +147,7 @@ class _AddMemberState extends State<AddMember> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     return isStudentCategory
-                        ? getClassDropdown(snapshot.data.classes)
+                        ? getClassDropdown(snapshot.data!.classes)
                         : Container();
                   } else {
                     return Container();
@@ -159,7 +159,7 @@ class _AddMemberState extends State<AddMember> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     return isStudentCategory
-                        ? getSectionDropdown(snapshot.data.sections)
+                        ? getSectionDropdown(snapshot.data!.sections)
                         : Container();
                   } else {
                     return Container();
@@ -171,7 +171,7 @@ class _AddMemberState extends State<AddMember> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     return !isStudentCategory
-                        ? getStaffDropDown(snapshot.data.staffs)
+                        ? getStaffDropDown(snapshot.data!.staffs)
                         : Container();
                   } else {
                     return Container();
@@ -183,7 +183,7 @@ class _AddMemberState extends State<AddMember> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     return isStudentCategory
-                        ? getStudentDropdown(snapshot.data.students)
+                        ? getStudentDropdown(snapshot.data!.students)
                         : Container();
                   } else {
                     return Container();
@@ -258,17 +258,17 @@ class _AddMemberState extends State<AddMember> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedCategory = value;
-            selectedCategoryId = getCode(categories, value);
+            // selectedCategoryId = getCode(categories, value);
             print('SELECTED CAT: $selectedCategoryId');
             switch (selectedCategoryId) {
               case 2:
@@ -280,7 +280,7 @@ class _AddMemberState extends State<AddMember> {
                 setState(() {
                   isStudentCategory = false;
                   staffs = getAllStaff(selectedCategoryId);
-                  staffs.then((staffVal) {
+                  staffs!.then((staffVal) {
                     setState(() {
                       if (staffVal.staffs.length == 0) {
                         Utils.showToast('No staffs found');
@@ -314,20 +314,20 @@ class _AddMemberState extends State<AddMember> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
               child: Text(
-                item.className,
-                style: Theme.of(context).textTheme.headline4,
+                item.className!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedClass = value;
-            selectedClassId = getCode(classes, value);
+            // selectedClassId = getCode(classes, value);
             debugPrint('User select $selectedClassId');
             students = getAllStudent(_schoolId);
-            students.then((value) {
+            students!.then((value) {
               if (value.students.length == 0) {
                 Utils.showToast('No student found');
               }
@@ -353,21 +353,21 @@ class _AddMemberState extends State<AddMember> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedSection = value;
-            selectedSectionId = getCode(sections, value);
+            // selectedSectionId = getCode(sections, value);
             students = getAllStudent(_schoolId);
             debugPrint('User select $selectedSectionId');
             students = getAllStudent(_schoolId);
-            students.then((value) {
+            students!.then((value) {
               if (value.students.length == 0) {
                 Utils.showToast('No student found');
               }
@@ -393,18 +393,18 @@ class _AddMemberState extends State<AddMember> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             selectedStaff = value;
-            selectedStaffId = getCode2(staff, value);
+            // selectedStaffId = getCode2(staff, value);
             print(selectedStaffId);
             // staffs = getAllStaff(selectedStaffId);
             //
@@ -438,17 +438,17 @@ class _AddMemberState extends State<AddMember> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedStudent = value;
-            selectedStudentId = getCode(student, value);
+            // selectedStudentId = getCode(student, value);
             students = getAllStudent(_schoolId);
             debugPrint('User select $selectedStudentId');
           });
@@ -471,27 +471,27 @@ class _AddMemberState extends State<AddMember> {
     }
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.name == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.name == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
-  int getCode2<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.name == title) {
-        code = cls.userId;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode2<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.name == title) {
+  //       code = cls.userId;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
   Future<SectionList> getAllSection(
       dynamic id, dynamic classId, dynamic schoolId) async {
@@ -521,7 +521,7 @@ class _AddMemberState extends State<AddMember> {
     }
   }
 
-  Future<StudentList> getAllStudent(String schoolId) async {
+  Future<StudentList> getAllStudent(String? schoolId) async {
     final response = await http.get(
         Uri.parse(InfixApi.getStudentByClassAndSection(
             selectedClassId, selectedSectionId, schoolId)),
@@ -555,7 +555,7 @@ class _AddMemberState extends State<AddMember> {
       String sectionId,
       String studentId,
       String stuffId,
-      String createdBy) async {
+      String? createdBy) async {
     Response response;
     Dio dio = Dio();
 
@@ -573,9 +573,9 @@ class _AddMemberState extends State<AddMember> {
       ),
     )
         .catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     if (response.statusCode == 200) {
       Utils.showToast('Member Added');

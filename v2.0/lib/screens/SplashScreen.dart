@@ -22,10 +22,10 @@ class Splash extends StatefulWidget {
 }
 
 class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
-  AppTranslationsDelegate _newLocaleDelegate;
-  AppTranslations appTranslations;
-  Animation animation;
-  AnimationController controller;
+  late AppTranslationsDelegate _newLocaleDelegate;
+  AppTranslations? appTranslations;
+  late Animation animation;
+  late AnimationController controller;
 
   @override
   void initState() {
@@ -35,15 +35,13 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
 
     //getting language code from memory and using this code we fetch translated data from asset/locale
     Utils.getStringValue('lang').then((value) {
-      if (value != null) {
-        _newLocaleDelegate = AppTranslationsDelegate(newLocale: Locale(value));
-        _newLocaleDelegate.load(Locale(value)).then((val) {
-          if (!mounted) return;
-          setState(() {
-            appTranslations = val;
-          });
+      _newLocaleDelegate = AppTranslationsDelegate(newLocale: Locale(value!));
+      _newLocaleDelegate.load(Locale(value)).then((val) {
+        if (!mounted) return;
+        setState(() {
+          appTranslations = val;
         });
-      }
+      });
     });
 
     Route route;
@@ -113,7 +111,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                       padding: const EdgeInsets.only(bottom: 20.0),
                       child: Text(
                         appTranslations != null
-                            ? appTranslations.text('Welcome to')
+                            ? appTranslations!.text('Welcome to')
                             : 'Welcome to',
                         style: TextStyle(
                           color: Color(0xFF727FC8),
@@ -142,7 +140,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                       padding: const EdgeInsets.only(bottom: 60.0),
                       child: Text(
                         appTranslations != null
-                            ? appTranslations.text('UNLIMITED EDUCATION ERP')
+                            ? appTranslations!.text('UNLIMITED EDUCATION ERP')
                             : 'UNLIMITED EDUCATION ERP',
                         style: TextStyle(
                             color: Color(0xFF727FC8),

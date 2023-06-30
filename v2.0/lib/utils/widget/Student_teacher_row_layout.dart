@@ -39,9 +39,9 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
             ),
             Text(
                 widget.teacher.teacherName != null
-                    ? widget.teacher.teacherName
+                    ? widget.teacher.teacherName!
                     : "N/A",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     fontSize: ScreenUtil().setSp(18.0),
                     fontWeight: FontWeight.w500)),
           ],
@@ -73,18 +73,17 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
                     ),
                     Text(
                         widget.teacher.teacherEmail != null
-                            ? widget.teacher.teacherEmail
+                            ? widget.teacher.teacherEmail!
                             : "N/A",
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(14.0))),
                   ],
                 ),
               ),
             ),
-            widget.teacher.teacherPhone == null ||
-                    widget.teacher.teacherPhone == ''
+            widget.teacher.teacherPhone == ''
                 ? Container()
                 : InkWell(
                     onTap: () async {
@@ -106,11 +105,11 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
                           ),
                           Text(
                               widget.per == 1
-                                  ? widget.teacher.teacherPhone
+                                  ? widget.teacher.teacherPhone!
                                   : 'not available',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(
                                       fontSize: ScreenUtil().setSp(14.0))),
                         ],

@@ -1,12 +1,12 @@
 class TeacherSubject {
-  String subjectName;
-  String subjectCode;
-  String subjectType;
-  int subjectId;
-  int classId;
-  int sectionId;
-  String className;
-  String sectionName;
+  String? subjectName;
+  String? subjectCode;
+  String? subjectType;
+  int? subjectId;
+  int? classId;
+  int? sectionId;
+  String? className;
+  String? sectionName;
 
   TeacherSubject(
       {this.subjectName,

@@ -28,21 +28,21 @@ class AdmissionEnquiryListScreen extends StatefulWidget {
 
 class _AdmissionEnquiryListScreenState
     extends State<AdmissionEnquiryListScreen> {
-  Future<AdmissionEnquiryList> admissionEnquiry;
+  Future<AdmissionEnquiryList>? admissionEnquiry;
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String minDateTime = '1999-01-01';
 
   String _format = 'dd-MM-yyyy';
-  DateTime _dateTime;
-  DateTime date;
+  DateTime? _dateTime;
+  late DateTime date;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  String _selectedStartDate;
-  String _selectedEndDate;
-  bool showLoader;
+  String? _selectedStartDate;
+  String? _selectedEndDate;
+  bool? showLoader;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -92,7 +92,7 @@ class _AdmissionEnquiryListScreenState
                 "FROM",
                 style: Theme.of(context)
                     .textTheme
-                    .headline5
+                    .headlineSmall!
                     .copyWith(fontSize: 18),
               ),
             ),
@@ -121,9 +121,9 @@ class _AdmissionEnquiryListScreenState
                     setState(() {
                       _dateTime = dateTime;
                       print(
-                          '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                          '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                       _selectedStartDate =
-                          '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                          '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                     });
                   },
                 );
@@ -139,11 +139,11 @@ class _AdmissionEnquiryListScreenState
                           _selectedStartDate == null
                               ? 'FROM'
                               : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(_selectedStartDate))
+                                  .format(DateTime.parse(_selectedStartDate!))
                                   .toString(),
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(18)),
                         ),
                       ),
@@ -163,7 +163,7 @@ class _AdmissionEnquiryListScreenState
                 "TO",
                 style: Theme.of(context)
                     .textTheme
-                    .headline5
+                    .headlineSmall!
                     .copyWith(fontSize: 18),
               ),
             ),
@@ -193,9 +193,9 @@ class _AdmissionEnquiryListScreenState
                     setState(() {
                       _dateTime = dateTime;
                       print(
-                          '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                          '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                       _selectedEndDate =
-                          '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                          '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                     });
                   },
                 );
@@ -211,11 +211,11 @@ class _AdmissionEnquiryListScreenState
                           _selectedEndDate == null
                               ? 'TO'
                               : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(_selectedEndDate))
+                                  .format(DateTime.parse(_selectedEndDate!))
                                   .toString(),
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(18)),
                         ),
                       ),
@@ -240,10 +240,10 @@ class _AdmissionEnquiryListScreenState
                   ),
                 ),
                 onTap: () {
-                  if (_selectedStartDate == null || _selectedEndDate == null) {
+                  if (_selectedEndDate == null) {
                     Utils.showToast("Select Start Date and End Date");
-                  } else if (DateTime.parse(_selectedStartDate)
-                      .isAfter(DateTime.parse(_selectedEndDate))) {
+                  } else if (DateTime.parse(_selectedStartDate!)
+                      .isAfter(DateTime.parse(_selectedEndDate!))) {
                     Utils.showToast("End Date Must Be After Start Date");
                   } else {
                     setState(() {
@@ -274,13 +274,13 @@ class _AdmissionEnquiryListScreenState
                     child: FutureBuilder<AdmissionEnquiryList>(
                       future: admissionEnquiry,
                       builder: (context, snapshot) {
-                        if (snapshot.hasData && snapshot != null) {
-                          if (snapshot.data.admissionEnquiry.length > 0) {
+                        if (snapshot.hasData) {
+                          if (snapshot.data!.admissionEnquiry.length > 0) {
                             return ListView.builder(
-                              itemCount: snapshot.data.admissionEnquiry.length,
+                              itemCount: snapshot.data!.admissionEnquiry.length,
                               itemBuilder: (context, index) {
                                 return AdmissionEnquiryListRow(
-                                    snapshot.data.admissionEnquiry[index]);
+                                    snapshot.data!.admissionEnquiry[index]);
                               },
                             );
                           } else {

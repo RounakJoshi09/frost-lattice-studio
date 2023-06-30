@@ -28,11 +28,11 @@ class TransportRow extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      transport.route,
+                      transport.route!,
                       maxLines: 1,
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(fontWeight: FontWeight.w500, fontSize: ScreenUtil().setSp(14.0)),
                     ),
                   ),
@@ -41,7 +41,7 @@ class TransportRow extends StatelessWidget {
                     maxLines: 1,
                     style: Theme.of(context)
                         .textTheme
-                        .headline6
+                        .titleLarge!
                         .copyWith(decoration: TextDecoration.underline),
                   ),
                 ],
@@ -51,9 +51,9 @@ class TransportRow extends StatelessWidget {
               height: 10.0,
             ),
             Text(
-              transport.no,
+              transport.no!,
               maxLines: 1,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
             Container(
               height: 0.5,
@@ -91,11 +91,11 @@ class TransportRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        transport.route,
+                        transport.route!,
                         maxLines: 1,
                         style: Theme.of(context)
                             .textTheme
-                            .headline6
+                            .titleLarge!
                             .copyWith(fontWeight: FontWeight.w500),
                       ),
                       SizedBox(
@@ -112,16 +112,16 @@ class TransportRow extends StatelessWidget {
                                   maxLines: 1,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 SizedBox(
                                   height: 5.0,
                                 ),
                                 Text(
-                                  transport.no,
+                                  transport.no!,
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ],
                             ),
@@ -135,16 +135,16 @@ class TransportRow extends StatelessWidget {
                                   maxLines: 1,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 SizedBox(
                                   height: 10.0,
                                 ),
                                 Text(
-                                  transport.model,
+                                  transport.model!,
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ],
                             ),
@@ -165,7 +165,7 @@ class TransportRow extends StatelessWidget {
                                   maxLines: 1,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 SizedBox(
@@ -174,7 +174,7 @@ class TransportRow extends StatelessWidget {
                                 Text(
                                   transport.madeYear.toString(),
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ],
                             ),
@@ -188,16 +188,16 @@ class TransportRow extends StatelessWidget {
                                   maxLines: 1,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 SizedBox(
                                   height: 5.0,
                                 ),
                                 Text(
-                                  transport.driverName,
+                                  transport.driverName!,
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ],
                             ),
@@ -218,16 +218,16 @@ class TransportRow extends StatelessWidget {
                                   maxLines: 1,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 SizedBox(
                                   height: 5.0,
                                 ),
                                 Text(
-                                  transport.license,
+                                  transport.license!,
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ],
                             ),
@@ -241,16 +241,16 @@ class TransportRow extends StatelessWidget {
                                   maxLines: 1,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 SizedBox(
                                   height: 5.0,
                                 ),
                                 Text(
-                                  transport.mobile,
+                                  transport.mobile!,
                                   maxLines: 1,
-                                  style: Theme.of(context).textTheme.headline4,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                               ],
                             ),

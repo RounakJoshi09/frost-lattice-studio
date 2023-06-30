@@ -4,8 +4,8 @@ AcademicYear acadFromJson(String str) =>
     AcademicYear.fromJson(json.decode(str));
 
 class AcademicYear {
-  bool success;
-  Data data;
+  bool? success;
+  Data? data;
   dynamic message;
   AcademicYear({
     this.success,
@@ -21,7 +21,7 @@ class AcademicYear {
 }
 
 class Data {
-  List<AcademicYearElement> acad;
+  List<AcademicYearElement>? acad;
   Data({this.acad});
   factory Data.fromJson(Map<String, dynamic> json) => Data(
       acad: List<AcademicYearElement>.from(

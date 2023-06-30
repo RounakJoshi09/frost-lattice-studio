@@ -22,10 +22,10 @@ class MySubjectScreen extends StatefulWidget {
 }
 
 class _MySubjectScreenState extends State<MySubjectScreen> {
-  Future<TeacherSubjectList> subjects;
-  String _token;
-  String _schoolId;
-  String _id;
+  Future<TeacherSubjectList>? subjects;
+  String? _token;
+  String? _schoolId;
+  String? _id;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -38,7 +38,7 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
         Utils.getStringValue('schoolId').then((value) {
           _schoolId = value;
           setState(() {
-            subjects = getAllSubject(int.parse(_id), int.parse(_schoolId));
+            subjects = getAllSubject(int.parse(_id!), int.parse(_schoolId!));
           });
         });
       });
@@ -69,28 +69,28 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
                       child: Text('Subject',
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500)),
                     ),
                     Expanded(
                       child: Text('Class',
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500)),
                     ),
                     Expanded(
                       child: Text('Section',
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500)),
                     ),
                     Expanded(
                       child: Text('Type',
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500)),
                     ),
                   ],
@@ -103,10 +103,10 @@ class _MySubjectScreenState extends State<MySubjectScreen> {
                     if (snapshot.hasData) {
                       return ListView.builder(
                         shrinkWrap: true,
-                        itemCount: snapshot.data.subjects.length,
+                        itemCount: snapshot.data!.subjects.length,
                         itemBuilder: (context, index) {
                           return TeacherSubjectRowLayout(
-                              snapshot.data.subjects[index]);
+                              snapshot.data!.subjects[index]);
                         },
                       );
                     } else {

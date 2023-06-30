@@ -16,24 +16,24 @@ import 'package:infixedu/utils/model/MarksGrade.dart';
 // ignore: must_be_immutable
 class StudentExamGradeRow extends StatefulWidget {
   // Student student;
-  ExamStudent examStudent;
+  ExamStudent? examStudent;
   final attendanceId;
   final attendanceStatus;
   dynamic mClass, mSection;
   dynamic mSubject, mExam;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  String token;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  String? token;
   dynamic schoolId;
-  Function changeAttenStatus;
-  List<MarksEntry> marksEntryList;
+  Function? changeAttenStatus;
+  List<MarksEntry>? marksEntryList;
   final marksStore;
   final remarksStore;
-  Map<String, dynamic> gradeToMarks;
-  Map<dynamic, String> marksToGrade;
-  MarksGradeList marksGradeList;
+  Map<String, dynamic>? gradeToMarks;
+  Map<dynamic, String>? marksToGrade;
+  MarksGradeList? marksGradeList;
 
   StudentExamGradeRow(
       {this.examStudent,
@@ -75,24 +75,24 @@ class StudentExamGradeRow extends StatefulWidget {
 }
 
 class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
-  ExamStudent examStudent;
-  Function changeAttenStatus;
-  int marksFormLength;
-  List<TextEditingController> marksController;
-  TextEditingController remarkController;
+  ExamStudent? examStudent;
+  Function? changeAttenStatus;
+  int? marksFormLength;
+  List<TextEditingController>? marksController;
+  TextEditingController? remarkController;
   bool isSelected = false;
   dynamic mClass, mSection, mSubject, mExam;
   String atten = 'P';
   var function = GlobalDatae();
-  Future<bool> isChecked;
-  String token;
+  Future<bool>? isChecked;
+  String? token;
   dynamic schoolId;
-  Future getAttend;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  String _selectedGrade;
+  Future? getAttend;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  String? _selectedGrade;
   _StudentExamGradeRowState(
     this.examStudent,
     this.mClass,
@@ -112,28 +112,28 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
     super.initState();
     setState(() {
       marksController = List.generate(
-          widget.marksEntryList.length, (i) => TextEditingController());
+          widget.marksEntryList!.length, (i) => TextEditingController());
       dynamic intitalMarks;
-      if (widget.marksStore["${widget.examStudent.id}"]
-                      ["${widget.marksEntryList[0].id}"]
+      if (widget.marksStore["${widget.examStudent!.id}"]
+                      ["${widget.marksEntryList![0].id}"]
                   .toString() ==
               "null" ||
-          widget.marksStore["${widget.examStudent.id}"]
-                      ["${widget.marksEntryList[0].id}"]
+          widget.marksStore["${widget.examStudent!.id}"]
+                      ["${widget.marksEntryList![0].id}"]
                   .toString() ==
               "0") {
-        widget.marksStore["${widget.examStudent.id}"]
-            ["${widget.marksEntryList[0].id}"] = 0;
+        widget.marksStore["${widget.examStudent!.id}"]
+            ["${widget.marksEntryList![0].id}"] = 0;
 
-        _selectedGrade = widget.marksGradeList.marksGrades[0].gradeName;
+        _selectedGrade = widget.marksGradeList!.marksGrades[0].gradeName;
       } else {
-        intitalMarks = widget.marksStore["${widget.examStudent.id}"]
-            ["${widget.marksEntryList[0].id}"];
-        _selectedGrade = widget.marksToGrade[intitalMarks];
+        intitalMarks = widget.marksStore["${widget.examStudent!.id}"]
+            ["${widget.marksEntryList![0].id}"];
+        _selectedGrade = widget.marksToGrade![intitalMarks];
         dynamic marks =
-            getMarks(widget.marksGradeList.marksGrades, _selectedGrade);
-        widget.marksStore["${widget.examStudent.id}"]
-                ["${widget.marksEntryList[0].id}"] =
+            getMarks(widget.marksGradeList!.marksGrades, _selectedGrade);
+        widget.marksStore["${widget.examStudent!.id}"]
+                ["${widget.marksEntryList![0].id}"] =
             marks != null ? double.parse(marks) : 0;
       }
     });
@@ -142,9 +142,9 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
   @override
   Widget build(BuildContext context) {
     String image =
-        examStudent.studentPhoto == null || examStudent.studentPhoto == ''
+        examStudent!.studentPhoto == ''
             ? 'http://saskolhmg.com/images/studentprofile.png'
-            : InfixApi.root + examStudent.studentPhoto;
+            : InfixApi.root + examStudent!.studentPhoto!;
     //String image = 'http://saskolhmg.com/images/studentprofile.png';
     return InkWell(
       // onTap: () {
@@ -164,23 +164,23 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
               children: [
                 Expanded(
                   child: Text(
-                    examStudent.fullName,
-                    style: Theme.of(context).textTheme.headline6,
+                    examStudent!.fullName!,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                examStudent.attendanceType == "P"
+                examStudent!.attendanceType == "P"
                     ? ElevatedButton(
                         onPressed: () => {},
                         child: Text("Present"),
                         style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                       )
-                    : examStudent.attendanceType == "A"
+                    : examStudent!.attendanceType == "A"
                         ? ElevatedButton(
                             onPressed: () => {},
                             child: Text("Absent"),
                             style:
                                 ElevatedButton.styleFrom(backgroundColor: Colors.red))
-                        : examStudent.attendanceType == "M"
+                        : examStudent!.attendanceType == "M"
                             ? ElevatedButton(
                                 onPressed: () => {},
                                 child: Text("Medical"),
@@ -199,32 +199,30 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text('Class : $className | Section : $sectionName',
-                    style: Theme.of(context).textTheme.headline4),
+                    style: Theme.of(context).textTheme.headlineMedium),
                 Text(
-                    'Admission No: ${examStudent.admissionNo} | Roll No :${examStudent.rollNo}',
-                    style: Theme.of(context).textTheme.headline4),
+                    'Admission No: ${examStudent!.admissionNo} | Roll No :${examStudent!.rollNo}',
+                    style: Theme.of(context).textTheme.headlineMedium),
               ],
             ),
           ),
-          (widget.examStudent.attendanceType == "A" ||
-                      widget.examStudent.attendanceType == "M" ||
-                      widget.examStudent.attendanceType == null) ==
+          (widget.examStudent!.attendanceType == "A" ||
+                      widget.examStudent!.attendanceType == "M") ==
                   false
-              ? Container(child: getGradeDropdown(widget.marksGradeList))
+              ? Container(child: getGradeDropdown(widget.marksGradeList!))
               : Container(),
-          (widget.examStudent.attendanceType == "A" ||
-                      widget.examStudent.attendanceType == "M" ||
-                      widget.examStudent.attendanceType == null) ==
+          (widget.examStudent!.attendanceType == "A" ||
+                      widget.examStudent!.attendanceType == "M") ==
                   false
               ? Padding(
                   padding: const EdgeInsets.only(top: 0, left: 16.0),
                   child: TextFormField(
                     initialValue:
-                        widget.remarksStore["${widget.examStudent.id}"]
+                        widget.remarksStore["${widget.examStudent!.id}"]
                             ["${widget.mSubject}"],
                     onChanged: (String remark) {
                       widget.remarksStore.addAll(<String, Map<String, String>>{
-                        widget.examStudent.id.toString(): <String, String>{
+                        widget.examStudent!.id.toString(): <String, String>{
                           widget.mSubject.toString(): remark
                         },
                         // widget.remarksStore[widget.examStudent.id.toString()][widget.mSubject.toString()]=remark;
@@ -232,11 +230,11 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
                     },
                     //  controller: remarkController,
                     keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                     decoration: InputDecoration(
                       hintText: "Remarks",
                       labelText: "Remarks",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       errorMaxLines: 3,
@@ -274,20 +272,20 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
             value: item.gradeName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.gradeName,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.gradeName!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             dynamic marks = getMarks(marksGradeList.marksGrades, value);
-            widget.marksStore["${widget.examStudent.id}"]
-                    ["${widget.marksEntryList[0].id}"] =
+            widget.marksStore["${widget.examStudent!.id}"]
+                    ["${widget.marksEntryList![0].id}"] =
                 marks != null ? double.parse(marks) : 0;
           });
         },
@@ -296,9 +294,9 @@ class _StudentExamGradeRowState extends State<StudentExamGradeRow> {
     );
   }
 
-  dynamic getMarks<T>(T t, String grade) {
+  dynamic getMarks<T>(T t, String? grade) {
     dynamic marks;
-    for (var g in t) {
+    for (var g in t as Iterable<MarksGrade>) {
       if (g.gradeName == grade) {
         marks = g.percentUpto;
         break;

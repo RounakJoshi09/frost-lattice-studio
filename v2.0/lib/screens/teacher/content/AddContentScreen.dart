@@ -30,29 +30,29 @@ class AddContentScreeen extends StatefulWidget {
 }
 
 class _AddContentScreeenState extends State<AddContentScreeen> {
-  String _id;
-  int classId;
-  int subjectId;
-  int sectionId;
-  String _selectedClass;
-  String _selectedSection;
-  String _selectedContentType;
-  String _selectedaAssignDate;
+  String? _id;
+  int? classId;
+  int? subjectId;
+  int? sectionId;
+  String? _selectedClass;
+  String? _selectedSection;
+  String? _selectedContentType;
+  String? _selectedaAssignDate;
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
-  Future<SubjectClassList> classes;
-  Future<SubjectSectionList> sections;
-  Future<TeacherSubjectList> subjects;
-  TeacherSubjectList subjectList;
-  DateTime date;
+  Future<SubjectClassList>? classes;
+  Future<SubjectSectionList>? sections;
+  Future<TeacherSubjectList>? subjects;
+  TeacherSubjectList? subjectList;
+  late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
-  String _format;
-  DateTime _dateTime;
+  String? _format;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  File _file;
+  File? _file;
   bool isResponse = false;
-  Response response;
+  late Response response;
   Dio dio = new Dio();
   var contentType = [
     'Assignment',
@@ -60,11 +60,11 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     'Syllabus',
     'Class Notes' //cn code
   ];
-  String radioStr = 'admin';
-  int allClasses = 0;
+  String? radioStr = 'admin';
+  int? allClasses = 0;
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   @override
   void initState() {
     super.initState();
@@ -84,13 +84,13 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             _schoolId = value;
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
-            classes.then((value) {
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+            classes!.then((value) {
               _selectedClass = value.classes[0].name;
               classId = value.classes[0].id;
               sections =
-                  getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-              sections.then((sectionValue) {
+                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.sections = sectionValue.sections
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -105,7 +105,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
           });
         });
       });
-    });
+    } );
   }
 
   @override
@@ -141,7 +141,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                     "Save",
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .headlineMedium!
                         .copyWith(color: Colors.white),
                   ),
                 ),
@@ -152,7 +152,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
 
                 if (title.isNotEmpty &&
                     description.isNotEmpty &&
-                    _file.path.isNotEmpty) {
+                    _file!.path.isNotEmpty) {
                   setState(() {
                     isResponse = true;
                   });
@@ -190,12 +190,12 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                       padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
                         keyboardType: TextInputType.text,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                         controller: titleController,
                         decoration: InputDecoration(
                             hintText: "Title",
                             labelText: "Title",
-                            labelStyle: Theme.of(context).textTheme.headline4,
+                            labelStyle: Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent,
                                 fontSize: ScreenUtil().setSp(12)),
@@ -213,7 +213,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                         'Available for',
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(12)),
                       ),
                     ),
@@ -222,10 +222,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                       title: Text("All Admin",
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(12))),
                       value: 'admin',
-                      onChanged: (val) {
+                      onChanged: (dynamic val) {
                         setState(() {
                           radioStr = val;
                           allClasses = 0;
@@ -241,10 +241,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                       title: Text("Student",
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(12))),
                       value: 'student',
-                      onChanged: (val) {
+                      onChanged: (dynamic val) {
                         setState(() {
                           radioStr = val;
                           showAlertDialog(context);
@@ -283,9 +283,9 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                               setState(() {
                                 _dateTime = dateTime;
                                 print(
-                                    '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                    '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                 _selectedaAssignDate =
-                                    '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                    '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                               });
                             });
                           },
@@ -302,10 +302,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                 child: Text(
                                   _selectedaAssignDate == null
                                       ? 'Assign Date'
-                                      : _selectedaAssignDate,
+                                      : _selectedaAssignDate!,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           fontSize: ScreenUtil().setSp(12)),
                                 ),
@@ -346,10 +346,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                 child: Text(
                                   _file == null
                                       ? 'Select file'
-                                      : _file.path.split('/').last,
+                                      : _file!.path.split('/').last,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline4
+                                      .headlineMedium!
                                       .copyWith(
                                           fontSize: ScreenUtil().setSp(12)),
                                   maxLines: 2,
@@ -359,7 +359,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                             Text('Browse',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline4
+                                    .headlineMedium!
                                     .copyWith(
                                         decoration: TextDecoration.underline)),
                           ],
@@ -379,12 +379,12 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                       padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
                         keyboardType: TextInputType.text,
-                        style: Theme.of(context).textTheme.headline4,
+                        style: Theme.of(context).textTheme.headlineMedium,
                         controller: descriptionController,
                         decoration: InputDecoration(
                             hintText: "Description",
                             labelText: "Description",
-                            labelStyle: Theme.of(context).textTheme.headline4,
+                            labelStyle: Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent, fontSize: 15.0),
                             border: OutlineInputBorder(
@@ -418,13 +418,13 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
                 item,
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           setState(() {
             _selectedContentType = value;
             debugPrint('User select $_selectedContentType');
@@ -435,7 +435,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     );
   }
 
-  void uploadContent(String schoolId) async {
+  void uploadContent(String? schoolId) async {
     print(_token);
     print("Class $classId");
     print("Section $sectionId");
@@ -446,9 +446,9 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     print("content_title $titleController.text");
     print("content_file $_file.path");
     String contentType =
-        _selectedContentType.toLowerCase().substring(0, 2) == "cl"
+        _selectedContentType!.toLowerCase().substring(0, 2) == "cl"
             ? "cn"
-            : _selectedContentType.toLowerCase().substring(0, 2);
+            : _selectedContentType!.toLowerCase().substring(0, 2);
 
     FormData formData = FormData.fromMap({
       "class": '$classId',
@@ -461,7 +461,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
       "content_title": titleController.text,
       "content_type": contentType,
       "content_file":
-          await MultipartFile.fromFile(_file.path, filename: _file.path),
+          await MultipartFile.fromFile(_file!.path, filename: _file!.path),
     });
     print(formData.fields);
     print(InfixApi.uploadContent(schoolId));
@@ -482,8 +482,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
       },
     ).catchError((e) {
       print("XSSDSE");
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print('Error Message $errorMessage');
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print('Error Message $errorMessage');
     });
     print('Status CODE # ${response.statusCode}');
     if (response.statusCode == 200) {
@@ -504,9 +504,9 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     }
   }
 
-  getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectClasses>) {
       if (cls.name == title) {
         code = cls.id;
         break;
@@ -515,9 +515,9 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     return code;
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectSection>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -543,7 +543,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   Future<SubjectSectionList> getAllSection(
-      int id, int classId, int schoolId) async {
+      int id, int? classId, int schoolId) async {
     print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
@@ -591,10 +591,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                       title: Text("All Student",
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4
+                                              .headlineMedium!
                                               .copyWith(fontSize: 15.0)),
                                       value: 1,
-                                      onChanged: (val) {
+                                      onChanged: (dynamic val) {
                                         setState(() {
                                           allClasses = val;
                                           print('ALL CLASS: $allClasses');
@@ -619,30 +619,30 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                     child: DropdownButton(
                                       elevation: 0,
                                       isExpanded: true,
-                                      items: snapshot.data.classes.map((item) {
+                                      items: snapshot.data!.classes.map((item) {
                                         return DropdownMenuItem<String>(
                                           value: item.name,
                                           child: Padding(
                                             padding: const EdgeInsets.only(
                                                 left: 8.0),
-                                            child: Text(item.name),
+                                            child: Text(item.name!),
                                           ),
                                         );
                                       }).toList(),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(fontSize: 15.0),
-                                      onChanged: (value) {
+                                      onChanged: (dynamic value) {
                                         setState(() {
                                           _selectedClass = value;
                                           classId = getClassCode(
-                                              snapshot.data.classes, value);
+                                              snapshot.data!.classes, value);
                                           sections = getAllSection(
-                                              int.parse(_id),
+                                              int.parse(_id!),
                                               classId,
-                                              int.parse(_schoolId));
-                                          sections.then((sectionValue) {
+                                              int.parse(_schoolId!));
+                                          sections!.then((sectionValue) {
                                             sectionValue.sections = sectionValue
                                                 .sections
                                                 .where((sec) =>
@@ -681,7 +681,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                           child: DropdownButton(
                                             elevation: 0,
                                             isExpanded: true,
-                                            items: secSnap.data.sections
+                                            items: secSnap.data!.sections
                                                 .map((item) {
                                               return DropdownMenuItem<String>(
                                                 value: item.sectionName,
@@ -689,20 +689,20 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                                   padding:
                                                       const EdgeInsets.only(
                                                           left: 8.0),
-                                                  child: Text(item.sectionName),
+                                                  child: Text(item.sectionName!),
                                                 ),
                                               );
                                             }).toList(),
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(fontSize: 15.0),
-                                            onChanged: (value) {
+                                            onChanged: (dynamic value) {
                                               setState(() {
                                                 _selectedSection = value;
 
                                                 sectionId = getCode(
-                                                    secSnap.data.sections,
+                                                    secSnap.data!.sections,
                                                     value);
 
                                                 debugPrint(
@@ -742,17 +742,17 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   Future pickDocument() async {
-    FilePickerResult result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
     if (result != null) {
       setState(() {
-        _file = File(result.files.single.path);
+        _file = File(result.files.single.path!);
       });
     } else {
       Utils.showToast('Cancelled');
     }
   }
 
-  void sentNotificationToSection(int classCode, int sectionCode) async {
+  void sentNotificationToSection(int? classCode, int? sectionCode) async {
     final response = await http.get(Uri.parse(
         InfixApi.sentNotificationToSection(
             'Content',

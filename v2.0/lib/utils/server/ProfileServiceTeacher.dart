@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 
 // Package imports:
-import 'package:age/age.dart';
+// import 'package:age/age.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
@@ -13,8 +13,8 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/InfixMap.dart';
 
 class ProfileServiceTeacher {
-  String userId;
-  String token;
+  String? userId;
+  String? token;
 
   ProfileServiceTeacher({this.userId, this.token});
 
@@ -38,21 +38,21 @@ class ProfileServiceTeacher {
     var details = jsonData['data']['userDetails'];
     print(details);
     String dob = details['date_of_birth'];
-    String dateOfJoining = details['date_of_joining'];
+    String? dateOfJoining = details['date_of_joining'];
     String replaced = dob.replaceAll('-', '/');
     var formatted = DateFormat('y/M/d').parse(replaced);
     DateTime birthday =
         DateTime(formatted.year, formatted.month, formatted.day);
     DateTime today = DateTime.now();
-    AgeDuration age;
-    age = Age.dateDifference(
-        fromDate: birthday, toDate: today, includeToDate: false);
+    // AgeDuration age;
+    // age = Age.dateDifference(
+    //     fromDate: birthday, toDate: today, includeToDate: false);
     // print(age.years);
     switch (index) {
       case 0:
         infixMap.add(
             InfixMap('Date of birth', details['date_of_birth'].toString()));
-        infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
+        // infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
         infixMap.add(InfixMap('Date Of Joining', details['date_of_joining']));
         infixMap.add(InfixMap('Phone number', details['mobile'].toString()));
         infixMap.add(InfixMap('Email address',

@@ -12,7 +12,7 @@ class AdminFeesHome extends StatefulWidget {
   var _titles;
   var _images;
   dynamic id;
-  String profileImage;
+  String? profileImage;
 
   AdminFeesHome(this._titles, this._images);
 
@@ -21,7 +21,7 @@ class AdminFeesHome extends StatefulWidget {
 }
 
 class _AdminFeesHomeState extends State<AdminFeesHome> {
-  bool isTapped;
+  bool? isTapped;
   dynamic currentSelectedIndex;
   var _titles;
   var _images;

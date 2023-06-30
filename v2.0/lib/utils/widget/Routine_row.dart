@@ -17,10 +17,10 @@ import '../Utils.dart';
 
 // ignore: must_be_immutable
 class RoutineRow extends StatefulWidget {
-  String title;
+  String? title;
   dynamic classCode;
   dynamic sectionCode;
-  String id;
+  String? id;
 
   RoutineRow({this.title, this.classCode, this.sectionCode, this.id});
 
@@ -30,12 +30,12 @@ class RoutineRow extends StatefulWidget {
 }
 
 class _ClassRoutineState extends State<RoutineRow> {
-  String title;
+  String? title;
   dynamic classCode;
   dynamic sectionCode;
-  Future<ScheduleList> routine;
-  String _token;
-  String _school_Id;
+  Future<ScheduleList>? routine;
+  String? _token;
+  String? _school_Id;
 
   _ClassRoutineState(this.title, this.classCode, this.sectionCode);
 
@@ -58,11 +58,11 @@ class _ClassRoutineState extends State<RoutineRow> {
       setState(() {
         //if (classCode == null && sectionCode == null) {
         routine = fetchRoutine(
-            int.parse(widget.id != null ? widget.id : value), title);
+            int.parse(widget.id != null ? widget.id! : value!), title);
         //  else {
         //   routine = fetchRoutineByClsSec(int.parse(value), title);
         // }
-        routine.then((rout) {
+        routine!.then((rout) {
           rout.schedules.removeWhere((element) => element.day != title);
         });
       });
@@ -75,10 +75,10 @@ class _ClassRoutineState extends State<RoutineRow> {
       children: [
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text(title,
+          child: Text(title!,
               style: Theme.of(context)
                   .textTheme
-                  .headline6
+                  .titleLarge!
                   .copyWith(fontSize: ScreenUtil().setSp(20))),
         ),
         Padding(
@@ -88,7 +88,7 @@ class _ClassRoutineState extends State<RoutineRow> {
             builder: (context, snapshot) {
               print(snapshot.data);
               if (snapshot.hasData) {
-                if (snapshot.data.schedules.length > 0) {
+                if (snapshot.data!.schedules.length > 0) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -101,21 +101,21 @@ class _ClassRoutineState extends State<RoutineRow> {
                               child: Text('Time',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline5
+                                      .headlineSmall!
                                       .copyWith()),
                             ),
                             Expanded(
                               child: Text('Subject',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline5
+                                      .headlineSmall!
                                       .copyWith()),
                             ),
                             Expanded(
                               child: Text('Teacher',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline5
+                                      .headlineSmall!
                                       .copyWith()),
                             ),
                             Expanded(
@@ -123,7 +123,7 @@ class _ClassRoutineState extends State<RoutineRow> {
                                 'Room',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline5
+                                    .headlineSmall!
                                     .copyWith(),
                                 textAlign: TextAlign.center,
                               ),
@@ -133,16 +133,16 @@ class _ClassRoutineState extends State<RoutineRow> {
                       ),
                       ListView.builder(
                         physics: NeverScrollableScrollPhysics(),
-                        itemCount: snapshot.data.schedules.length,
+                        itemCount: snapshot.data!.schedules.length,
                         shrinkWrap: true,
                         itemBuilder: (context, index) {
                           return StudentRoutineRowDesign(
-                            snapshot.data.schedules[index].startTime +
+                            snapshot.data!.schedules[index].startTime! +
                                 '-' +
-                                snapshot.data.schedules[index].endTime,
-                            snapshot.data.schedules[index].subject,
-                            snapshot.data.schedules[index].teacher,
-                            snapshot.data.schedules[index].room,
+                                snapshot.data!.schedules[index].endTime!,
+                            snapshot.data!.schedules[index].subject,
+                            snapshot.data!.schedules[index].teacher,
+                            snapshot.data!.schedules[index].room,
                           );
                         },
                       ),
@@ -176,7 +176,7 @@ class _ClassRoutineState extends State<RoutineRow> {
     );
   }
 
-  Future<ScheduleList> fetchRoutine(dynamic id, String title) async {
+  Future<ScheduleList> fetchRoutine(dynamic id, String? title) async {
     print(InfixApi.getRoutineUrl(id, _school_Id));
     final response = await http.get(
         Uri.parse(InfixApi.getRoutineUrl(id, _school_Id)),

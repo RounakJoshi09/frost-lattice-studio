@@ -18,7 +18,7 @@ import 'package:infixedu/utils/widget/StudyMaterial_row.dart';
 
 // ignore: must_be_immutable
 class StudentOtherDownloads extends StatefulWidget {
-  String id;
+  String? id;
 
   StudentOtherDownloads({this.id});
 
@@ -27,10 +27,10 @@ class StudentOtherDownloads extends StatefulWidget {
 }
 
 class _StudentOtherDownloadsState extends State<StudentOtherDownloads> {
-  Future<UploadedContentList> assignments;
+  Future<UploadedContentList>? assignments;
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
 
   @override
   void initState() {
@@ -43,7 +43,7 @@ class _StudentOtherDownloadsState extends State<StudentOtherDownloads> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         assignments = fetchOtherDownloads(
-            widget.id != null ? int.parse(widget.id) : int.parse(value));
+            widget.id != null ? int.parse(widget.id!) : int.parse(value!));
       });
     });
     super.initState();
@@ -69,13 +69,13 @@ class _StudentOtherDownloadsState extends State<StudentOtherDownloads> {
         body: FutureBuilder<UploadedContentList>(
           future: assignments,
           builder: (context, snapshot) {
-            if (snapshot.hasData && snapshot != null) {
-              if (snapshot.data.uploadedContents.length > 0) {
+            if (snapshot.hasData) {
+              if (snapshot.data!.uploadedContents.length > 0) {
                 return ListView.builder(
-                  itemCount: snapshot.data.uploadedContents.length,
+                  itemCount: snapshot.data!.uploadedContents.length,
                   itemBuilder: (context, index) {
                     return StudyMaterialListRow(
-                        snapshot.data.uploadedContents[index]);
+                        snapshot.data!.uploadedContents[index]);
                   },
                 );
               } else {

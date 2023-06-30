@@ -16,18 +16,18 @@ import 'package:infixedu/utils/model/GlobalClass.dart';
 // ignore: must_be_immutable
 class StudentExamAttendanceRow extends StatefulWidget {
   // Student student;
-  ExamStudent examStudent;
+  ExamStudent? examStudent;
   final attendanceId;
   final attendanceStatus;
   dynamic mClass, mSection;
   dynamic mSubject, mExam;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  String token;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  String? token;
   dynamic schoolId;
-  Function changeAttenStatus;
+  Function? changeAttenStatus;
 
   StudentExamAttendanceRow({
     this.examStudent,
@@ -65,20 +65,20 @@ class StudentExamAttendanceRow extends StatefulWidget {
 }
 
 class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
-  ExamStudent examStudent;
-  Function changeAttenStatus;
+  ExamStudent? examStudent;
+  Function? changeAttenStatus;
   bool isSelected = false;
   dynamic mClass, mSection, mSubject, mExam;
-  String atten = 'P';
+  String? atten = 'P';
   var function = GlobalDatae();
-  Future<bool> isChecked;
-  String token;
+  Future<bool>? isChecked;
+  String? token;
   dynamic schoolId;
-  Future getAttend;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
+  Future? getAttend;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
   _StudentExamAttendanceRowState(
     this.examStudent,
     this.mClass,
@@ -98,10 +98,8 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
     // TODO: implement initState
     super.initState();
 
-    if (examStudent.attendanceType != null) {
-      isSelected = true;
-      atten = examStudent.attendanceType;
-    }
+    isSelected = true;
+    atten = examStudent!.attendanceType;
   }
 
   @override
@@ -120,9 +118,9 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
   @override
   Widget build(BuildContext context) {
     String image =
-        examStudent.studentPhoto == null || examStudent.studentPhoto == ''
+        examStudent!.studentPhoto == ''
             ? 'http://saskolhmg.com/images/studentprofile.png'
-            : InfixApi.root + examStudent.studentPhoto;
+            : InfixApi.root + examStudent!.studentPhoto!;
     //String image = 'http://saskolhmg.com/images/studentprofile.png';
     return InkWell(
       onTap: () {
@@ -155,8 +153,8 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
             //       ):
 
             title: Text(
-              examStudent.fullName,
-              style: Theme.of(context).textTheme.headline6,
+              examStudent!.fullName!,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
             subtitle: Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -164,12 +162,12 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text('Class : $className | Section : $sectionName',
-                    style: Theme.of(context).textTheme.headline4),
+                    style: Theme.of(context).textTheme.headlineMedium),
                 Text(
-                    'Admission No: ${examStudent.admissionNo} | Roll No :${examStudent.rollNo}',
-                    style: Theme.of(context).textTheme.headline4),
+                    'Admission No: ${examStudent!.admissionNo} | Roll No :${examStudent!.rollNo}',
+                    style: Theme.of(context).textTheme.headlineMedium),
                 CustomRadioButton(
-                  defaultSelected: examStudent.attendanceType,
+                  defaultSelected: examStudent!.attendanceType,
                   elevation: 0,
                   unSelectedColor: Theme.of(context).canvasColor,
                   buttonLables: ['Present', 'Absent', 'Medical'],
@@ -182,7 +180,7 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
                       selectedColor: Colors.white,
                       unSelectedColor: Color(0xff415094),
                       textStyle: TextStyle(fontSize: ScreenUtil().setSp(14))),
-                  radioButtonValue: (value) {
+                  radioButtonValue: (dynamic value) {
                     print(value);
                     setState(() {
                       // isSelected ? function.sub() : function.add();
@@ -218,12 +216,12 @@ class _StudentExamAttendanceRowState extends State<StudentExamAttendanceRow> {
                       print("Medical ${function.getMedical()}");
                       //      setAttendance();
                       //widget.attendanceId.add(examStudent.id);
-                      widget.attendanceStatus[examStudent.id.toString()] =
+                      widget.attendanceStatus[examStudent!.id.toString()] =
                           atten;
 
                       // widget.attendanceStatus.addAll(
                       //     <String, dynamic>{examStudent.id.toString(): atten});
-                      changeAttenStatus();
+                      changeAttenStatus!();
                     });
                   },
                   selectedColor: Theme.of(context).colorScheme.secondary,

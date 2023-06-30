@@ -22,11 +22,11 @@ class ContentListScreen extends StatefulWidget {
 }
 
 class _ContentListScreenState extends State<ContentListScreen> {
-  Future<ContentList> contents;
+  Future<ContentList>? contents;
   final GlobalKey<AnimatedListState> _listKey = GlobalKey();
 
-  String _token;
-  String _school_id;
+  String? _token;
+  String? _school_id;
 
   @override
   void initState() {
@@ -62,19 +62,19 @@ class _ContentListScreenState extends State<ContentListScreen> {
           future: contents,
           builder: (context, snapshot) {
             print(snapshot.data);
-            if (snapshot.hasData && snapshot != null) {
+            if (snapshot.hasData) {
               return AnimatedList(
                 key: _listKey,
-                initialItemCount: snapshot.data.contentLists.length,
+                initialItemCount: snapshot.data!.contentLists.length,
                 itemBuilder: (context, index, animation) {
                   return ContentRow(
-                    snapshot.data.contentLists[index],
+                    snapshot.data!.contentLists[index],
                     animation,
                     onPressed: () async {
 //                     snapshot.data.contents.removeAt(index);
                       Utils.showToast(
-                          '${snapshot.data.contentLists[index].title} deleted');
-                      _removeItem(index, snapshot.data.contentLists);
+                          '${snapshot.data!.contentLists[index].title} deleted');
+                      _removeItem(index, snapshot.data!.contentLists);
                     },
                     token: _token,
                   );
@@ -97,10 +97,10 @@ class _ContentListScreenState extends State<ContentListScreen> {
     AnimatedListRemovedItemBuilder builder = (context, animation) {
       return ContentRow(removeItem, animation, index: index);
     };
-    _listKey.currentState.removeItem(removeIndex, builder);
+    _listKey.currentState!.removeItem(removeIndex, builder);
   }
 
-  Future<ContentList> fetchContent(String id) async {
+  Future<ContentList> fetchContent(String? id) async {
     print(InfixApi.getAllContent(_school_id, id));
     final response = await http.get(
         Uri.parse(InfixApi.getAllContent(_school_id, id)),

@@ -30,31 +30,31 @@ class AddFollowupScreen extends StatefulWidget {
 }
 
 class _AddFollowupScreenState extends State<AddFollowupScreen> {
-  String _id;
-  String _selectedNextFollowupDate;
-  String _selectedFollowupDate;
-  Future<AdmissionEnquiry> admissionEnquiry;
+  String? _id;
+  String? _selectedNextFollowupDate;
+  String? _selectedFollowupDate;
+  late Future<AdmissionEnquiry> admissionEnquiry;
   TextEditingController responseController = TextEditingController();
   TextEditingController noteController = TextEditingController();
-  DateTime date;
+  late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String _format = 'yyyy-MMMM-dd';
-  DateTime _dateTime;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
   bool isResponse = false;
-  Response response;
+  late Response response;
   Dio dio = new Dio();
-  String _token;
+  String? _token;
   final _formKey = GlobalKey<FormState>();
-  String _schoolId;
+  String? _schoolId;
   List<AdmissionQueryStatus> status = [
     new AdmissionQueryStatus(status: "ACTIVE", val: "1"),
     new AdmissionQueryStatus(status: "INACTIVE", val: "0")
   ];
-  String _selectedStatus = "ACTIVE";
+  String? _selectedStatus = "ACTIVE";
   String _selectedStatusId = "1";
-  bool showLoader;
+  bool? showLoader;
   @override
   void initState() {
     super.initState();
@@ -122,7 +122,7 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                   decoration: Utils.gradientBtnDecoration,
                   child: Text(
                     "Save",
-                    style: Theme.of(context).textTheme.headline4.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         color: Colors.white, fontSize: ScreenUtil().setSp(14)),
                   ),
                 ),
@@ -175,9 +175,9 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                     setState(() {
                       _dateTime = dateTime;
                       print(
-                          '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                          '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                       _selectedFollowupDate =
-                          '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                          '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                     });
                   });
                 },
@@ -193,10 +193,10 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                       child: Text(
                         _selectedFollowupDate == null
                             ? 'Followup Date'
-                            : _selectedFollowupDate,
+                            : _selectedFollowupDate!,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(15)),
                       ),
                     ),
@@ -238,9 +238,9 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                     setState(() {
                       _dateTime = dateTime;
                       print(
-                          '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                          '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                       _selectedNextFollowupDate =
-                          '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                          '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                     });
                   });
                 },
@@ -256,10 +256,10 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                       child: Text(
                         _selectedNextFollowupDate == null
                             ? 'Next Followup Date'
-                            : _selectedNextFollowupDate,
+                            : _selectedNextFollowupDate!,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(15)),
                       ),
                     ),
@@ -285,12 +285,12 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                 child: TextFormField(
                   keyboardType: TextInputType.text,
                   maxLines: 3,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: responseController,
                   decoration: InputDecoration(
                       hintText: "RESPONSE",
                       labelText: "RESPONSE",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -303,12 +303,12 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                 child: TextFormField(
                   maxLines: 3,
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   controller: noteController,
                   decoration: InputDecoration(
                       hintText: "NOTE",
                       labelText: "NOTE",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -348,14 +348,14 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.status,
-                style: Theme.of(context).textTheme.headline4,
+                item.status!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             _selectedStatus = value;
@@ -368,7 +368,7 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
     );
   }
 
-  void AddFollowUp(String schoolId) async {
+  void AddFollowUp(String? schoolId) async {
     FormData formData;
     formData = FormData.fromMap({
       "response":
@@ -404,9 +404,9 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
       },
     ).catchError((e) {
       print(response.statusCode);
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     print(response.statusCode);
     if (response.statusCode == 200) {

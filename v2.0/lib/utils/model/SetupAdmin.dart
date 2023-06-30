@@ -1,8 +1,8 @@
 class AdminSetup {
   dynamic id;
   dynamic type;
-  String name;
-  String description;
+  String? name;
+  String? description;
   dynamic school_id;
   AdminSetup({
     this.description,

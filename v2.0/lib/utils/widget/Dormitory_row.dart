@@ -29,11 +29,11 @@ class _DormitoryScreenState extends State<DormitoryRow> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              dormitory.dormitoryName,
+              dormitory.dormitoryName!,
               textAlign: TextAlign.start,
               style: Theme.of(context)
                   .textTheme
-                  .headline6
+                  .titleLarge!
                   .copyWith(fontSize: ScreenUtil().setSp(15.0)),
             ),
             Padding(
@@ -49,7 +49,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -58,7 +58,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                         Text(
                           dormitory.roomNumber.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -72,7 +72,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -81,7 +81,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                         Text(
                           dormitory.numberOfBed.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -95,7 +95,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -104,7 +104,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                         Text(
                           dormitory.costPerBed.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -118,7 +118,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -160,7 +160,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white),
           ),
         ),
@@ -177,7 +177,7 @@ class _DormitoryScreenState extends State<DormitoryRow> {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white),
           ),
         ),

@@ -25,15 +25,15 @@ class SearchRoutineScreen extends StatefulWidget {
 }
 
 class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
-  String _id;
-  int classId;
-  int sectionId;
-  String _selectedClass;
-  String _selectedSection;
-  Future<SubjectClassList> classes;
-  Future<SubjectSectionList> sections;
-  String _token;
-  String _schoolId;
+  String? _id;
+  int? classId;
+  int? sectionId;
+  String? _selectedClass;
+  String? _selectedSection;
+  Future<SubjectClassList>? classes;
+  Future<SubjectSectionList>? sections;
+  String? _token;
+  String? _schoolId;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -46,13 +46,13 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             _schoolId = value;
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
-            classes.then((value) {
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+            classes!.then((value) {
               _selectedClass = value.classes[0].name;
               classId = value.classes[0].id;
               sections =
-                  getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-              sections.then((sectionValue) {
+                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.sections = sectionValue.sections
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -91,12 +91,12 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
                 if (snapshot.hasData) {
                   return ListView(
                     children: <Widget>[
-                      getClassDropdown(snapshot.data.classes),
+                      getClassDropdown(snapshot.data!.classes),
                       FutureBuilder<SubjectSectionList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.sections);
+                            return getSectionDropdown(secSnap.data!.sections);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -121,7 +121,7 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Search",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(16)),
               ),
             ),
@@ -148,24 +148,24 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedClass = value;
 
             classId = getClassCode(classes, value);
             sections =
-                getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-            sections.then((sectionValue) {
+                getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+            sections!.then((sectionValue) {
               sectionValue.sections = sectionValue.sections
                   .where((sec) => sec.classId == classId)
                   .toList();
@@ -201,16 +201,16 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
             value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.sectionName,
-                  style: Theme.of(context).textTheme.headline4),
+              child: Text(item.sectionName!,
+                  style: Theme.of(context).textTheme.headlineMedium),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
@@ -224,9 +224,9 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
     );
   }
 
-  getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectClasses>) {
       if (cls.name == title) {
         code = cls.id;
         break;
@@ -235,9 +235,9 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
     return code;
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectSection>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -263,7 +263,7 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
   }
 
   Future<SubjectSectionList> getAllSection(
-      int id, int classId, int schoolId) async {
+      int id, int? classId, int schoolId) async {
     print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),

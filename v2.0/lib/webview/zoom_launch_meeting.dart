@@ -12,8 +12,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 
 class ZoomLaunchMeeting extends StatefulWidget {
-  final String meetingUrl;
-  final String meetingName;
+  final String? meetingUrl;
+  final String? meetingName;
 
   ZoomLaunchMeeting({this.meetingUrl,this.meetingName});
 
@@ -24,7 +24,7 @@ class ZoomLaunchMeeting extends StatefulWidget {
 class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
   final GlobalKey webViewKey = GlobalKey();
 
-  InAppWebViewController webViewController;
+  late InAppWebViewController webViewController;
   InAppWebViewGroupOptions options = InAppWebViewGroupOptions(
       crossPlatform: InAppWebViewOptions(
         useShouldOverrideUrlLoading: true,
@@ -37,8 +37,8 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
         allowsInlineMediaPlayback: true,
       ));
 
-  PullToRefreshController pullToRefreshController;
-  String url = "";
+  PullToRefreshController? pullToRefreshController;
+  String? url = "";
   double progress = 0;
   final urlController = TextEditingController();
 
@@ -54,10 +54,10 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
       ),
       onRefresh: () async {
         if (Platform.isAndroid) {
-          webViewController?.reload();
+          webViewController.reload();
         } else if (Platform.isIOS) {
-          webViewController?.loadUrl(
-              urlRequest: URLRequest(url: await webViewController?.getUrl()));
+          webViewController.loadUrl(
+              urlRequest: URLRequest(url: await webViewController.getUrl()));
         }
       },
     );
@@ -79,7 +79,7 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
                   children: [
                     InAppWebView(
                       key: webViewKey,
-                      initialUrlRequest: URLRequest(url: Uri.parse(url)),
+                      initialUrlRequest: URLRequest(url: Uri.parse(url!)),
                       initialOptions: options,
                       pullToRefreshController: pullToRefreshController,
                       onWebViewCreated: (controller) {
@@ -88,7 +88,7 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
                       onLoadStart: (controller, url) {
                         setState(() {
                           this.url = url.toString();
-                          urlController.text = this.url;
+                          urlController.text = this.url!;
                         });
                       },
                       androidOnPermissionRequest:
@@ -99,7 +99,7 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
                       },
                       shouldOverrideUrlLoading:
                           (controller, navigationAction) async {
-                        var uri = navigationAction.request.url;
+                        var uri = navigationAction.request.url!;
 
                         if (![
                           "http",
@@ -110,10 +110,10 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
                           "javascript",
                           "about"
                         ].contains(uri.scheme)) {
-                          if (await canLaunch(url)) {
+                          if (await canLaunch(url!)) {
                             // Launch the App
                             await launch(
-                              url,
+                              url!,
                             );
                             // and cancel the request
                             return NavigationActionPolicy.CANCEL;
@@ -123,28 +123,28 @@ class _ZoomLaunchMeetingState extends State<ZoomLaunchMeeting> {
                         return NavigationActionPolicy.ALLOW;
                       },
                       onLoadStop: (controller, url) async {
-                        pullToRefreshController.endRefreshing();
+                        pullToRefreshController!.endRefreshing();
                         setState(() {
                           this.url = url.toString();
-                          urlController.text = this.url;
+                          urlController.text = this.url!;
                         });
                       },
                       onLoadError: (controller, url, code, message) {
-                        pullToRefreshController.endRefreshing();
+                        pullToRefreshController!.endRefreshing();
                       },
                       onProgressChanged: (controller, progress) {
                         if (progress == 100) {
-                          pullToRefreshController.endRefreshing();
+                          pullToRefreshController!.endRefreshing();
                         }
                         setState(() {
                           this.progress = progress / 100;
-                          urlController.text = this.url;
+                          urlController.text = this.url!;
                         });
                       },
                       onUpdateVisitedHistory: (controller, url, androidIsReload) {
                         setState(() {
                           this.url = url.toString();
-                          urlController.text = this.url;
+                          urlController.text = this.url!;
                         });
                       },
                       onConsoleMessage: (controller, consoleMessage) {

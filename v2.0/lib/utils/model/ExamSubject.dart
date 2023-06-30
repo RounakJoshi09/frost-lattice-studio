@@ -1,10 +1,10 @@
 class ExamSubject {
-  int examTypeId;
-  String examTitle;
-  int subjectId;
-  String subjectName;
-  String fullName;
-  String subjectType;
+  int? examTypeId;
+  String? examTitle;
+  int? subjectId;
+  String? subjectName;
+  String? fullName;
+  String? subjectType;
   ExamSubject(
       {this.examTitle,
       this.fullName,
@@ -26,7 +26,7 @@ class ExamSubject {
 }
 
 class ExamSubjectList {
-  List<ExamSubject> examSubjects = [];
+  List<ExamSubject>? examSubjects = [];
   ExamSubjectList({this.examSubjects});
 
   factory ExamSubjectList.fromJson(List<dynamic> json) {

@@ -1,10 +1,10 @@
 class ExamStudent {
-  int id;
-  String admissionNo;
-  String rollNo;
-  String attendanceType;
-  String fullName;
-  String studentPhoto;
+  int? id;
+  String? admissionNo;
+  String? rollNo;
+  String? attendanceType;
+  String? fullName;
+  String? studentPhoto;
   ExamStudent(
       {this.id,
       this.fullName,

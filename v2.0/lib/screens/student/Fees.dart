@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 // Flutter imports:
 
@@ -17,14 +16,13 @@ import 'package:infixedu/utils/server/FeesService.dart';
 import 'package:infixedu/utils/widget/Fees_row_layout.dart';
 import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
 import '../../utils/apis/Apis.dart';
-import '../../utils/widget/dropdown.dart';
 import '../../utils/model/AcademicYear.dart';
 
 // ignore: must_be_immutable
 class FeeScreen extends StatefulWidget {
-  String id;
-  String schoolId;
-  String token;
+  String? id;
+  String? schoolId;
+  String? token;
   FeeScreen({this.id, this.schoolId, this.token});
 
   @override
@@ -32,20 +30,20 @@ class FeeScreen extends StatefulWidget {
 }
 
 class _FeeScreenState extends State<FeeScreen> {
-  String _token;
-  String _schoolId;
-  Future<AcademicYearList> acad;
-  int acadId = 3;
-  int currentAcadId;
+  String? _token;
+  String? _schoolId;
+  Future<AcademicYearList>? acad;
+  int? acadId = 3;
+  int? currentAcadId;
   bool acadAvailable = false;
-  String acadValue;
+  String? acadValue;
 
   _FeeScreenState(_token, schoolId);
   @override
   void initState() {
     print("Init State");
     Utils.getStringValue('academicId').then((value) {
-      acadId = int.parse(value);
+      acadId = int.parse(value!);
       currentAcadId = acadId;
     });
     Utils.getStringValue('schoolId').then((value1) {
@@ -56,7 +54,7 @@ class _FeeScreenState extends State<FeeScreen> {
           setState(() {
             acad = getAllAcadYear(_schoolId);
 
-            acad.then((value) {
+            acad!.then((value) {
               setState(() {
                 if (value.academicYear.length > 0) {
                   acadValue = getAcadValue(value.academicYear, acadId);
@@ -96,7 +94,7 @@ class _FeeScreenState extends State<FeeScreen> {
                     builder: (context, snapshot) {
                       if (snapshot.hasData) {
                         return acadAvailable
-                            ? getAcadDropdown(snapshot.data.academicYear)
+                            ? getAcadDropdown(snapshot.data!.academicYear)
                             : ShimmerList(
                                 itemCount: 1,
                                 height: 5.0,
@@ -111,7 +109,7 @@ class _FeeScreenState extends State<FeeScreen> {
                   Expanded(
                     child: Text(
                       'Grand Total',
-                      style: Theme.of(context).textTheme.headline5.copyWith(),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(),
                       maxLines: 1,
                     ),
                   ),
@@ -130,8 +128,8 @@ class _FeeScreenState extends State<FeeScreen> {
                             stream: Stream.periodic(Duration(seconds: 5))
                                 .asyncMap((i) => FeeService(
                                         int.parse(widget.id != null
-                                            ? widget.id
-                                            : id.data),
+                                            ? widget.id!
+                                            : id.data.toString()),
                                         _token,
                                         _schoolId)
                                     .fetchTotalFee(acadId)),
@@ -149,7 +147,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -158,11 +156,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[0].toString(),
+                                            totalSnapshot.data![0].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -177,7 +175,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -186,11 +184,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[1].toString(),
+                                            totalSnapshot.data![1].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -205,7 +203,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -214,11 +212,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[2].toString(),
+                                            totalSnapshot.data![2].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -233,7 +231,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -242,11 +240,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[3].toString(),
+                                            totalSnapshot.data![3].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -261,7 +259,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -270,12 +268,12 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[4].toString(),
+                                            totalSnapshot.data![4].toString(),
                                             textAlign: TextAlign.center,
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -309,7 +307,7 @@ class _FeeScreenState extends State<FeeScreen> {
                   Expanded(
                     child: Text(
                       'Previous Year Dues',
-                      style: Theme.of(context).textTheme.headline5.copyWith(),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(),
                       maxLines: 1,
                     ),
                   ),
@@ -328,8 +326,8 @@ class _FeeScreenState extends State<FeeScreen> {
                             stream: Stream.periodic(Duration(seconds: 5))
                                 .asyncMap((i) => FeeService(
                                         int.parse(widget.id != null
-                                            ? widget.id
-                                            : id.data),
+                                            ? widget.id!
+                                            : id.data.toString()),
                                         _token,
                                         _schoolId)
                                     .prevTotalFee(currentAcadId)),
@@ -347,7 +345,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -356,11 +354,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[0].toString(),
+                                            totalSnapshot.data![0].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -375,7 +373,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -384,11 +382,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[1].toString(),
+                                            totalSnapshot.data![1].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -403,7 +401,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -412,11 +410,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[2].toString(),
+                                            totalSnapshot.data![2].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -431,7 +429,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -440,11 +438,11 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[3].toString(),
+                                            totalSnapshot.data![3].toString(),
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -459,7 +457,7 @@ class _FeeScreenState extends State<FeeScreen> {
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4
+                                                .headlineMedium!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w500),
@@ -468,12 +466,12 @@ class _FeeScreenState extends State<FeeScreen> {
                                             height: 10.0,
                                           ),
                                           Text(
-                                            totalSnapshot.data[4].toString(),
+                                            totalSnapshot.data![4].toString(),
                                             textAlign: TextAlign.center,
                                             maxLines: 1,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline4,
+                                                .headlineMedium,
                                           ),
                                         ],
                                       ),
@@ -525,23 +523,23 @@ class _FeeScreenState extends State<FeeScreen> {
                             stream: Stream.periodic(Duration(seconds: 5))
                                 .asyncMap((i) => FeeService(
                                         int.parse(widget.id != null
-                                            ? widget.id
-                                            : snapId.data),
+                                            ? widget.id!
+                                            : snapId.data.toString()),
                                         _token,
                                         _schoolId)
                                     .fetchFee()),
                             builder: (context, snapshot) {
                               if (snapshot.hasData) {
                                 return ListView.builder(
-                                    itemCount: snapshot.data.length,
+                                    itemCount: snapshot.data!.length,
                                     itemBuilder: (context, index) {
-                                      if (snapshot.data[index].academic_id ==
+                                      if (snapshot.data![index].academic_id ==
                                           acadId) {
                                         return FeesRow(
-                                            snapshot.data[index],
+                                            snapshot.data![index],
                                             widget.id != null
                                                 ? widget.id
-                                                : snapId.data,
+                                                : snapId.data.toString(),
                                             _schoolId);
                                       } else {
                                         return Container();
@@ -586,7 +584,7 @@ class _FeeScreenState extends State<FeeScreen> {
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
                   item.title,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 )),
             value: item.title,
           );
@@ -594,9 +592,9 @@ class _FeeScreenState extends State<FeeScreen> {
 
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(14)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             // leaveType = value;
             print(value);
@@ -612,9 +610,9 @@ class _FeeScreenState extends State<FeeScreen> {
     );
   }
 
-  int getAcadId<T>(T t, String type) {
-    int code;
-    for (var s in t) {
+  int? getAcadId<T>(T t, String? type) {
+    int? code;
+    for (var s in t as Iterable<AcademicYearElement>) {
       if (s.title == type) {
         code = s.id;
       }
@@ -622,9 +620,9 @@ class _FeeScreenState extends State<FeeScreen> {
     return code;
   }
 
-  String getAcadValue<T>(T t, int acadId) {
-    String value;
-    for (var s in t) {
+  String? getAcadValue<T>(T t, int? acadId) {
+    String? value;
+    for (var s in t as Iterable<AcademicYearElement>) {
       if (s.id == acadId) {
         value = s.title;
       }

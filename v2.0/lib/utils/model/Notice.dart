@@ -1,14 +1,14 @@
 class Notice {
-  String id;
-  String noticeTitle;
-  String noticeMessage;
-  String noticeDate;
-  String publishDate;
-  String createdBy;
-  String createdAt;
-  String informTo;
-  String classId;
-  String sectionId;
+  String? id;
+  String? noticeTitle;
+  String? noticeMessage;
+  String? noticeDate;
+  String? publishDate;
+  String? createdBy;
+  String? createdAt;
+  String? informTo;
+  String? classId;
+  String? sectionId;
   Notice(
       {this.createdBy,
       this.id,

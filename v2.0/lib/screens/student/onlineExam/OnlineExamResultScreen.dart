@@ -29,13 +29,13 @@ class OnlineExamResultScreen extends StatefulWidget {
 }
 
 class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
-  Future<OnlineExamResultList> results;
+  Future<OnlineExamResultList>? results;
   var id;
   dynamic code;
   var _selected;
-  Future<OnlineExamNameList> exams;
-  String _token;
-  String schoolId;
+  Future<OnlineExamNameList>? exams;
+  String? _token;
+  String? schoolId;
   _OnlineExamResultScreenState({this.schoolId});
   @override
   void initState() {
@@ -52,7 +52,7 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
       setState(() {
         id = widget.id != null ? widget.id : value;
         exams = getAllOnlineExam(id, schoolId);
-        exams.then((val) {
+        exams!.then((val) {
           _selected = val.names.length != 0 ? val.names[0].title : '';
           code = val.names.length != 0 ? val.names[0].id : 0;
           results = getAllOnlineExamResult(id, code, schoolId);
@@ -78,10 +78,10 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if (snapshot.data.names.length > 0) {
+              if (snapshot.data!.names.length > 0) {
                 return Column(
                   children: <Widget>[
-                    getDropdown(snapshot.data.names),
+                    getDropdown(snapshot.data!.names),
                     SizedBox(
                       height: 15.0,
                     ),
@@ -114,13 +114,13 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
               item.title,
               style: Theme.of(context)
                   .textTheme
-                  .headline4
+                  .headlineMedium!
                   .copyWith(fontWeight: FontWeight.w500),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           setState(() {
             _selected = value;
 
@@ -139,7 +139,7 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
   }
 
   Future<OnlineExamResultList> getAllOnlineExamResult(
-      var id, dynamic code, String schoolId) async {
+      var id, dynamic code, String? schoolId) async {
     print(InfixApi.getStudentOnlineActiveExamResult(id, code, schoolId));
     final response = await http.get(
         Uri.parse(
@@ -170,7 +170,7 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
     }
   }
 
-  dynamic getExamCode(List<OnlineExamName> names, String title) {
+  dynamic getExamCode(List<OnlineExamName> names, String? title) {
     dynamic code;
     for (OnlineExamName name in names) {
       if (name.title == title) {
@@ -187,10 +187,10 @@ class _OnlineExamResultScreenState extends State<OnlineExamResultScreen> {
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return ListView.builder(
-            itemCount: snapshot.data.results.length,
+            itemCount: snapshot.data!.results.length,
             shrinkWrap: true,
             itemBuilder: (context, index) {
-              return OnlineExamResultRow(snapshot.data.results[index]);
+              return OnlineExamResultRow(snapshot.data!.results[index]);
             },
           );
         } else {

@@ -14,22 +14,22 @@ import 'package:infixedu/utils/model/MarksEntry.dart';
 // ignore: must_be_immutable
 class StudentExamMarksRow extends StatefulWidget {
   // Student student;
-  ExamStudent examStudent;
+  ExamStudent? examStudent;
   final attendanceId;
   final attendanceStatus;
   dynamic mClass, mSection;
   dynamic mSubject, mExam;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
-  String token;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
+  String? token;
   dynamic schoolId;
-  Function changeAttenStatus;
-  List<MarksEntry> marksEntryList;
+  Function? changeAttenStatus;
+  List<MarksEntry>? marksEntryList;
   final marksStore;
   final remarksStore;
-  bool timeWindow;
+  bool? timeWindow;
 
   StudentExamMarksRow(
       {this.examStudent,
@@ -69,23 +69,23 @@ class StudentExamMarksRow extends StatefulWidget {
 }
 
 class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
-  ExamStudent examStudent;
-  Function changeAttenStatus;
-  int marksFormLength;
-  List<TextEditingController> marksController;
-  TextEditingController remarkController;
+  ExamStudent? examStudent;
+  Function? changeAttenStatus;
+  int? marksFormLength;
+  List<TextEditingController>? marksController;
+  TextEditingController? remarkController;
   bool isSelected = false;
   dynamic mClass, mSection, mSubject, mExam;
   String atten = 'P';
   var function = GlobalDatae();
-  Future<bool> isChecked;
-  String token;
+  Future<bool>? isChecked;
+  String? token;
   dynamic schoolId;
-  Future getAttend;
-  String className;
-  String sectionName;
-  String examName;
-  String subjectName;
+  Future? getAttend;
+  String? className;
+  String? sectionName;
+  String? examName;
+  String? subjectName;
   _StudentExamMarksRowState(
     this.examStudent,
     this.mClass,
@@ -106,7 +106,7 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
     super.initState();
     setState(() {
       marksController = List.generate(
-          widget.marksEntryList.length, (i) => TextEditingController());
+          widget.marksEntryList!.length, (i) => TextEditingController());
     });
   }
 
@@ -126,9 +126,9 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
   @override
   Widget build(BuildContext context) {
     String image =
-        examStudent.studentPhoto == null || examStudent.studentPhoto == ''
+        examStudent!.studentPhoto == ''
             ? 'http://saskolhmg.com/images/studentprofile.png'
-            : InfixApi.root + examStudent.studentPhoto;
+            : InfixApi.root + examStudent!.studentPhoto!;
     //String image = 'http://saskolhmg.com/images/studentprofile.png';
     return InkWell(
       // onTap: () {
@@ -148,23 +148,23 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
               children: [
                 Expanded(
                   child: Text(
-                    examStudent.fullName,
-                    style: Theme.of(context).textTheme.headline6,
+                    examStudent!.fullName!,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                examStudent.attendanceType == "P"
+                examStudent!.attendanceType == "P"
                     ? ElevatedButton(
                         onPressed: () => {},
                         child: Text("Present"),
                         style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                       )
-                    : examStudent.attendanceType == "A"
+                    : examStudent!.attendanceType == "A"
                         ? ElevatedButton(
                             onPressed: () => {},
                             child: Text("Absent"),
                             style:
                                 ElevatedButton.styleFrom(backgroundColor: Colors.red))
-                        : examStudent.attendanceType == "M"
+                        : examStudent!.attendanceType == "M"
                             ? ElevatedButton(
                                 onPressed: () => {},
                                 child: Text("Medical"),
@@ -183,46 +183,45 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text('Class : $className | Section : $sectionName',
-                    style: Theme.of(context).textTheme.headline4),
+                    style: Theme.of(context).textTheme.headlineMedium),
                 Text(
-                    'Admission No: ${examStudent.admissionNo} | Roll No :${examStudent.rollNo}',
-                    style: Theme.of(context).textTheme.headline4),
+                    'Admission No: ${examStudent!.admissionNo} | Roll No :${examStudent!.rollNo}',
+                    style: Theme.of(context).textTheme.headlineMedium),
               ],
             ),
           ),
-          (widget.examStudent.attendanceType == "A" ||
-                      widget.examStudent.attendanceType == "M" ||
-                      widget.examStudent.attendanceType == null) ==
+          (widget.examStudent!.attendanceType == "A" ||
+                      widget.examStudent!.attendanceType == "M") ==
                   false
               ? SizedBox(
-                  height: (widget.marksEntryList.length *
+                  height: (widget.marksEntryList!.length *
                       90.0), // Constrain height.
                   child: ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: widget.marksEntryList.length,
+                    itemCount: widget.marksEntryList!.length,
                     itemBuilder: ((context, index) => ListTile(
                           title: Text(
-                              "${widget.marksEntryList[index].examTitle}",
-                              style: Theme.of(context).textTheme.headline4),
+                              "${widget.marksEntryList![index].examTitle}",
+                              style: Theme.of(context).textTheme.headlineMedium),
                           subtitle: TextFormField(
                             readOnly: widget.timeWindow == false ? true : false,
                             initialValue: widget.marksStore[
-                                                "${widget.examStudent.id}"][
-                                                "${widget.marksEntryList[index].id}"]
+                                                "${widget.examStudent!.id}"][
+                                                "${widget.marksEntryList![index].id}"]
                                             .toString() ==
                                         "null" ||
                                     widget.marksStore[
-                                                "${widget.examStudent.id}"][
-                                                "${widget.marksEntryList[index].id}"]
+                                                "${widget.examStudent!.id}"][
+                                                "${widget.marksEntryList![index].id}"]
                                             .toString() ==
                                         "0"
                                 ? ""
-                                : widget.marksStore["${widget.examStudent.id}"]
-                                        ["${widget.marksEntryList[index].id}"]
+                                : widget.marksStore["${widget.examStudent!.id}"]
+                                        ["${widget.marksEntryList![index].id}"]
                                     .toString(),
                             onChanged: (String marks) {
-                              widget.marksStore["${widget.examStudent.id}"]
-                                      ["${widget.marksEntryList[index].id}"] =
+                              widget.marksStore["${widget.examStudent!.id}"]
+                                      ["${widget.marksEntryList![index].id}"] =
                                   marks != null ? double.parse(marks) : 0;
 
                               // widget.marksStore["${widget.examStudent.id}"]
@@ -230,31 +229,31 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                             // controller: marksController[index],
                             keyboardType: TextInputType.numberWithOptions(
                                 decimal: true, signed: true),
-                            style: Theme.of(context).textTheme.headline6,
+                            style: Theme.of(context).textTheme.titleLarge,
                             autovalidateMode:
                                 AutovalidateMode.onUserInteraction,
-                            validator: (String value) {
+                            validator: (String? value) {
                               RegExp regExp =
                                   new RegExp(r'^(\d)*(\.)?([0-9]{1})?$');
 
-                              if (value.isEmpty) {
+                              if (value!.isEmpty) {
                                 return 'Please enter a valid mark';
                               }
                               if (!regExp.hasMatch(value)) {
                                 return 'Please enter a number';
                               }
-                              if (double.tryParse(value) >
-                                  (widget.marksEntryList[index].examMarks)) {
+                              if (double.tryParse(value)! >
+                                  (widget.marksEntryList![index].examMarks)) {
                                 return 'Marks must not be greater than total marks';
                               }
                               return null;
                             },
                             decoration: InputDecoration(
                               hintText:
-                                  "Set Marks out of ${widget.marksEntryList[index].examMarks}",
+                                  "Set Marks out of ${widget.marksEntryList![index].examMarks}",
                               labelText:
-                                  "Set Marks out of ${widget.marksEntryList[index].examMarks}",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                                  "Set Marks out of ${widget.marksEntryList![index].examMarks}",
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               errorMaxLines: 3,
@@ -266,19 +265,18 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                         )),
                   ))
               : Container(),
-          (widget.examStudent.attendanceType == "A" ||
-                      widget.examStudent.attendanceType == "M" ||
-                      widget.examStudent.attendanceType == null) ==
+          (widget.examStudent!.attendanceType == "A" ||
+                      widget.examStudent!.attendanceType == "M") ==
                   false
               ? Padding(
                   padding: const EdgeInsets.only(top: 0, left: 16.0),
                   child: TextFormField(
                     initialValue:
-                        widget.remarksStore["${widget.examStudent.id}"]
+                        widget.remarksStore["${widget.examStudent!.id}"]
                             ["${widget.mSubject}"],
                     onChanged: (String remark) {
                       widget.remarksStore.addAll(<String, Map<String, String>>{
-                        widget.examStudent.id.toString(): <String, String>{
+                        widget.examStudent!.id.toString(): <String, String>{
                           widget.mSubject.toString(): remark
                         },
                         // widget.remarksStore[widget.examStudent.id.toString()][widget.mSubject.toString()]=remark;
@@ -286,11 +284,11 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                     },
                     //  controller: remarkController,
                     keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                     decoration: InputDecoration(
                       hintText: "Remarks",
                       labelText: "Remarks",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       errorMaxLines: 3,

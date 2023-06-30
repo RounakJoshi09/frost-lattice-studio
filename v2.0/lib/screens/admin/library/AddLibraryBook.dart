@@ -25,14 +25,14 @@ class AddAdminBook extends StatefulWidget {
 }
 
 class _AddAdminBookState extends State<AddAdminBook> {
-  String id;
+  String? id;
   var selectedCategory;
   var selectedCategoryId;
   var selectedSubject;
   var selectedSubjectId;
 
-  Future<AdminSubjectList> subjectList;
-  Future<AdminCategoryList> categoryList;
+  Future<AdminSubjectList>? subjectList;
+  Future<AdminCategoryList>? categoryList;
   TextEditingController titleController = TextEditingController();
   TextEditingController bookNoController = TextEditingController();
   TextEditingController isbnNoController = TextEditingController();
@@ -47,16 +47,16 @@ class _AddAdminBookState extends State<AddAdminBook> {
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String _format = 'yyyy-MMMM-dd';
-  DateTime date;
-  DateTime _dateTime;
+  late DateTime date;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
   String _selectedaAssignDate = 'Date';
 
-  Response response;
+  late Response response;
   Dio dio = Dio();
-  String _token;
+  String? _token;
 
-  String schoolID;
+  String? schoolID;
 
   @override
   void initState() {
@@ -73,13 +73,13 @@ class _AddAdminBookState extends State<AddAdminBook> {
           _token = value;
 
           subjectList = getAllSubject();
-          subjectList.then((value) {
+          subjectList!.then((value) {
             selectedSubject = value.subjects[0].title;
             selectedSubjectId = value.subjects[0].id;
           });
 
           categoryList = getAllCategory();
-          categoryList.then((value) {
+          categoryList!.then((value) {
             selectedCategory = value.categories[0].title;
             selectedCategoryId = value.categories[0].id;
           });
@@ -123,7 +123,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                           builder: (context, snapshot) {
                             if (snapshot.hasData) {
                               return getSubjectsDropdown(
-                                  snapshot.data.subjects);
+                                  snapshot.data!.subjects);
                             } else {
                               return Container();
                             }
@@ -136,7 +136,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                           builder: (context, snapshot) {
                             if (snapshot.hasData) {
                               return getCategoriesDropdown(
-                                  snapshot.data.categories);
+                                  snapshot.data!.categories);
                             } else {
                               return Container();
                             }
@@ -147,7 +147,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                   ),
                   TextField(
                     controller: titleController,
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                     autofocus: false,
                     decoration: InputDecoration(
                         hintText: 'Enter title here', border: InputBorder.none),
@@ -158,7 +158,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                       Expanded(
                         child: TextField(
                           controller: bookNoController,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           autofocus: false,
                           decoration: InputDecoration(
                               hintText: 'Book number',
@@ -168,7 +168,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                       Expanded(
                         child: TextField(
                           controller: isbnNoController,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           autofocus: false,
                           decoration: InputDecoration(
                               hintText: 'ISBN', border: InputBorder.none),
@@ -179,7 +179,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                   BottomLine(),
                   TextField(
                     controller: publisherNameController,
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                     autofocus: false,
                     decoration: InputDecoration(
                         hintText: 'Publisher name', border: InputBorder.none),
@@ -187,7 +187,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                   BottomLine(),
                   TextField(
                     controller: authorController,
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                     autofocus: false,
                     decoration: InputDecoration(
                         hintText: 'Author name', border: InputBorder.none),
@@ -198,7 +198,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                       Expanded(
                         child: TextField(
                           controller: rackNoController,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           autofocus: false,
                           decoration: InputDecoration(
                               hintText: 'Rack number',
@@ -208,7 +208,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                       Expanded(
                         child: TextField(
                           controller: quantityController,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           autofocus: false,
                           decoration: InputDecoration(
                               hintText: 'Quantity', border: InputBorder.none),
@@ -223,7 +223,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                         child: TextField(
                           autofocus: false,
                           controller: priceController,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           decoration: InputDecoration(
                               hintText: 'Price', border: InputBorder.none),
                         ),
@@ -254,9 +254,9 @@ class _AddAdminBookState extends State<AddAdminBook> {
                                   setState(() {
                                     _dateTime = dateTime;
                                     print(
-                                        '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                                        '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                                     _selectedaAssignDate =
-                                        '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                                        '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                                     dateController.text = _selectedaAssignDate;
                                   });
                                 });
@@ -265,7 +265,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                           },
                           child: Text(
                             _selectedaAssignDate,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ),
                       ),
@@ -274,7 +274,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                   BottomLine(),
                   TextField(
                     controller: descriptionController,
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                     autofocus: false,
                     decoration: InputDecoration(
                         hintText: 'Description', border: InputBorder.none),
@@ -301,7 +301,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
                         if (title.isNotEmpty &&
                             bookNo.isNotEmpty &&
                             isbn.isNotEmpty &&
-                            id.isNotEmpty) {
+                            id!.isNotEmpty) {
                           addBookData(
                                   title,
                                   '$selectedCategoryId',
@@ -354,16 +354,16 @@ class _AddAdminBookState extends State<AddAdminBook> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.title,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             //_selectedClass = value;
             selectedSubject = value;
-            selectedSubjectId = getCode(subjects, value);
+            // selectedSubjectId = getCode(subjects, value);
             debugPrint('User select $selectedSubjectId');
           });
         },
@@ -383,16 +383,16 @@ class _AddAdminBookState extends State<AddAdminBook> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.title,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             //_selectedClass = value;
             selectedCategory = value;
-            selectedCategoryId = getCode(categories, value);
+            // selectedCategoryId = getCode(categories, value);
             debugPrint('User select $selectedCategoryId');
           });
         },
@@ -401,16 +401,16 @@ class _AddAdminBookState extends State<AddAdminBook> {
     );
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.title == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.title == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
   Future<AdminSubjectList> getAllSubject() async {
     final response = await http.get(Uri.parse(InfixApi.subjectList),
@@ -453,7 +453,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
       String price,
       String details,
       String date,
-      String userId) async {
+      String? userId) async {
 
     FormData formData = FormData.fromMap({
       "book_title": title,
@@ -498,9 +498,9 @@ class _AddAdminBookState extends State<AddAdminBook> {
       ),
     )
         .catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
       // Navigator.of(context).pop();
       // Navigator.of(context).pop();
     });

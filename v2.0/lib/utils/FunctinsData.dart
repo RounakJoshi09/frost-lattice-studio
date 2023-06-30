@@ -91,7 +91,6 @@ import 'package:infixedu/screens/teacher/notice_board/NoticeBoardHomeTeacher.dar
 import 'package:infixedu/screens/teacher/students/StudentSearch.dart';
 import 'package:infixedu/screens/zoom/virtual_class.dart';
 import 'package:infixedu/screens/zoom/virtual_meeting.dart';
-import 'package:infixedu/utils/Wyswyg.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 class AppFunction {
@@ -535,7 +534,7 @@ class AppFunction {
   static var staffAttendanceReportIcons = [
     'assets/images/schedule.png',
   ];
-  static void getFunctions(BuildContext context, String rule, String zoom) {
+  static void getFunctions(BuildContext context, String? rule, String? zoom) {
     Route route;
 
     switch (rule) {
@@ -604,8 +603,8 @@ class AppFunction {
     }
   }
 
-  static void getDashboardPage(BuildContext context, String title,
-      {var id, String image, int zoom, String token, String schoolId}) {
+  static void getDashboardPage(BuildContext context, String? title,
+      {var id, String? image, int? zoom, String? token, String? schoolId}) {
     switch (title) {
       case 'Profile':
         print("getDashobored $schoolId");
@@ -738,7 +737,7 @@ class AppFunction {
   }
 
   static void getReceptionistDashboard(
-      BuildContext context, String title, String uid) {
+      BuildContext context, String? title, String? uid) {
     switch (title) {
       case 'Visitors Book':
         Navigator.push(
@@ -762,7 +761,7 @@ class AppFunction {
     }
   }
 
-  static void getVisitorsDashboard(BuildContext context, String title,
+  static void getVisitorsDashboard(BuildContext context, String? title,
       {var id}) {
     switch (title) {
       case 'Add Visitor':
@@ -774,7 +773,7 @@ class AppFunction {
     }
   }
 
-  static void getAdmissionEnquiryDashboard(BuildContext context, String title,
+  static void getAdmissionEnquiryDashboard(BuildContext context, String? title,
       {var id}) {
     switch (title) {
       case 'Add Enquiry':
@@ -786,7 +785,7 @@ class AppFunction {
     }
   }
 
-  static void getGatePassDashboard(BuildContext context, String title,
+  static void getGatePassDashboard(BuildContext context, String? title,
       {var id}) {
     switch (title) {
       case 'Add Gate Pass':
@@ -800,7 +799,7 @@ class AppFunction {
   }
 
   static void getAdminDashboardPage(
-      BuildContext context, String title, String uid) {
+      BuildContext context, String? title, String? uid) {
     switch (title) {
       case 'Students':
         Navigator.push(context, ScaleRoute(page: StudentSearch()));
@@ -858,7 +857,7 @@ class AppFunction {
   }
 
   static void getSaasAdminDashboardPage(
-      BuildContext context, String title, String uid) {
+      BuildContext context, String? title, String? uid) {
     switch (title) {
       case 'Students':
         Navigator.push(context, ScaleRoute(page: StudentSearch()));
@@ -915,7 +914,7 @@ class AppFunction {
     }
   }
 
-  static void getAdminFeePage(BuildContext context, String title) {
+  static void getAdminFeePage(BuildContext context, String? title) {
     switch (title) {
       case 'Add Fee':
         Navigator.push(context, ScaleRoute(page: AddFeeType()));
@@ -926,7 +925,7 @@ class AppFunction {
     }
   }
 
-  static void getAdminLibraryPage(BuildContext context, String title) {
+  static void getAdminLibraryPage(BuildContext context, String? title) {
     switch (title) {
       case 'Add Book':
         Navigator.push(context, ScaleRoute(page: AddAdminBook()));
@@ -940,7 +939,7 @@ class AppFunction {
     }
   }
 
-  static void getAdminDormitoryPage(BuildContext context, String title) {
+  static void getAdminDormitoryPage(BuildContext context, String? title) {
     switch (title) {
       case 'Room List':
         Navigator.push(context, ScaleRoute(page: DormitoryScreen()));
@@ -954,7 +953,7 @@ class AppFunction {
     }
   }
 
-  static void getAdminTransportPage(BuildContext context, String title) {
+  static void getAdminTransportPage(BuildContext context, String? title) {
     switch (title) {
       case 'Route':
         Navigator.push(context, ScaleRoute(page: AddRoute()));
@@ -972,7 +971,7 @@ class AppFunction {
   }
 
   static void getTeacherDashboardPage(
-      BuildContext context, String title, String uid, String schoolId) {
+      BuildContext context, String? title, String? uid, String? schoolId) {
     switch (title) {
       case 'Profile':
         Navigator.push(context, ScaleRoute(page: TeacherProfile()));
@@ -1046,7 +1045,7 @@ class AppFunction {
   }
 
   static void getParentDashboardPage(
-      BuildContext context, String title, String uid) {
+      BuildContext context, String? title, String? uid) {
     switch (title) {
       case 'Child':
         Navigator.push(context, ScaleRoute(page: ChildListScreen(id: uid)));
@@ -1069,7 +1068,7 @@ class AppFunction {
   }
 
   static void getPrincipalDashboardPage(
-      BuildContext context, String title, String uid, String schoolId) {
+      BuildContext context, String? title, String? uid, String? schoolId) {
     switch (title) {
       case 'Attendance Report':
         Navigator.push(
@@ -1100,7 +1099,7 @@ class AppFunction {
   }
 
   static void getTeacherNoticeBoardDashboard(
-      BuildContext context, String title) {
+      BuildContext context, String? title) {
     switch (title) {
       case 'Add Notice':
         Navigator.push(context, ScaleRoute(page: AddTeacherNoticeScreen()));
@@ -1115,7 +1114,7 @@ class AppFunction {
   }
 
   static void getTeacherExaminationDashboardPage(
-      BuildContext context, String title) {
+      BuildContext context, String? title) {
     switch (title) {
       case 'Exam Atten':
         Navigator.push(context, ScaleRoute(page: StudentExamAttendanceHome()));
@@ -1132,7 +1131,7 @@ class AppFunction {
     }
   }
 
-  static void getAttendanceReportDashboard(BuildContext context, String title) {
+  static void getAttendanceReportDashboard(BuildContext context, String? title) {
     switch (title) {
       case 'Class':
         Navigator.push(context, ScaleRoute(page: StudentAttendanceReport()));
@@ -1144,7 +1143,7 @@ class AppFunction {
   }
 
   static void getPrincipalNoticeBoardDashboard(
-      BuildContext context, String title) {
+      BuildContext context, String? title) {
     switch (title) {
       case 'Add Notice':
         Navigator.push(context, ScaleRoute(page: AddNoticeScreen()));
@@ -1158,7 +1157,7 @@ class AppFunction {
     }
   }
 
-  static void getStaffAttendanceDashboard(BuildContext context, String title) {
+  static void getStaffAttendanceDashboard(BuildContext context, String? title) {
     switch (title) {
       case 'Daily':
         Navigator.push(context, ScaleRoute(page: DailyAttendanceReport()));
@@ -1169,7 +1168,7 @@ class AppFunction {
     }
   }
 
-  static void getAttendanceDashboardPage(BuildContext context, String title) {
+  static void getAttendanceDashboardPage(BuildContext context, String? title) {
     switch (title) {
       case 'Class Atten':
         Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
@@ -1193,7 +1192,7 @@ class AppFunction {
   }
 
   static void getAdminAttendanceDashboardPage(
-      BuildContext context, String title) {
+      BuildContext context, String? title) {
     switch (title) {
       case 'Class Atten':
         Navigator.push(context, ScaleRoute(page: StudentAttendanceHome()));
@@ -1209,7 +1208,7 @@ class AppFunction {
     }
   }
 
-  static void getAcademicDashboardPage(BuildContext context, String title) {
+  static void getAcademicDashboardPage(BuildContext context, String? title) {
     switch (title) {
       case 'Subjects':
         Navigator.push(context, ScaleRoute(page: MySubjectScreen()));
@@ -1223,7 +1222,7 @@ class AppFunction {
     }
   }
 
-  static void getLibraryDashboardPage(BuildContext context, String title,
+  static void getLibraryDashboardPage(BuildContext context, String? title,
       {var id}) {
     switch (title) {
       case 'Book List':
@@ -1240,7 +1239,7 @@ class AppFunction {
     }
   }
 
-  static void getHomeworkDashboardPage(BuildContext context, String title) {
+  static void getHomeworkDashboardPage(BuildContext context, String? title) {
     switch (title) {
       case 'HW List':
         Navigator.push(context, ScaleRoute(page: TeacherHomework()));
@@ -1251,7 +1250,7 @@ class AppFunction {
     }
   }
 
-  static void getContentDashboardPage(BuildContext context, String title) {
+  static void getContentDashboardPage(BuildContext context, String? title) {
     switch (title) {
       case 'Content List':
         Navigator.push(context, ScaleRoute(page: ContentListScreen()));
@@ -1263,7 +1262,7 @@ class AppFunction {
   }
 
   static void getLeaveDashboardPage(
-      BuildContext context, String title, String schoolId) {
+      BuildContext context, String? title, String? schoolId) {
     switch (title) {
       case 'Leave List':
         Navigator.push(context, ScaleRoute(page: LeaveListScreen()));
@@ -1275,8 +1274,8 @@ class AppFunction {
     }
   }
 
-  static void getExaminationDashboardPage(BuildContext context, String title,
-      {var id, String schoolId}) {
+  static void getExaminationDashboardPage(BuildContext context, String? title,
+      {var id, String? schoolId}) {
     switch (title) {
       case 'Schedule':
         Navigator.push(
@@ -1299,7 +1298,7 @@ class AppFunction {
     }
   }
 
-  static void getDownloadsDashboardPage(BuildContext context, String title,
+  static void getDownloadsDashboardPage(BuildContext context, String? title,
       {var id}) {
     switch (title) {
       case 'Assignment':
@@ -1329,7 +1328,7 @@ class AppFunction {
     }
   }
 
-  static void getStudentLeaveDashboardPage(BuildContext context, String title,
+  static void getStudentLeaveDashboardPage(BuildContext context, String? title,
       {var id, var schoolId}) {
     print("getStudentLeaveDashboardPage $schoolId");
     switch (title) {
@@ -1345,7 +1344,7 @@ class AppFunction {
   }
 
   static void getOnlineExaminationDashboardPage(
-      BuildContext context, String title,
+      BuildContext context, String? title,
       {var id, var schoolId}) {
     switch (title) {
       case 'Active Exam':

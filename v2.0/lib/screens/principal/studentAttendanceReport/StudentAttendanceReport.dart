@@ -24,20 +24,20 @@ class StudentAttendanceReport extends StatefulWidget {
 }
 
 class _StudentAttendanceReport extends State<StudentAttendanceReport> {
-  String className;
-  Future<AtClassList> allclasses;
-  DateTime date;
-  String day, year, month;
-  String _selectedDate;
-  String _selectedOption;
-  String allClasses;
-  String ErrorMessage;
-  String maxDateTime;
+  String? className;
+  Future<AtClassList>? allclasses;
+  DateTime? date;
+  String? day, year, month;
+  String? _selectedDate;
+  String? _selectedOption;
+  String? allClasses;
+  late String ErrorMessage;
+  late String maxDateTime;
   String minDateTime = '2019-01-01';
-  String _format;
+  String? _format;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
 
   @override
   void didChangeDependencies() {
@@ -53,15 +53,15 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             _schoolId = value;
-            year = '${date.year}';
-            month = getAbsoluteDate(date.month);
-            day = getAbsoluteDate(date.day);
+            year = '${date!.year}';
+            month = getAbsoluteDate(date!.month);
+            day = getAbsoluteDate(date!.day);
             _selectedDate =
-                '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-            allclasses = getClass(int.parse(_schoolId), className);
+                '${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}';
+            allclasses = getClass(int.parse(_schoolId!), className);
             print(allclasses);
 
-            allclasses.then((value) {
+            allclasses!.then((value) {
               final uniqueClass = Set();
               value.classat
                   .retainWhere((element) => uniqueClass.add(element.Id));
@@ -97,7 +97,7 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
-                          snapshot.data.classat, int.parse(_schoolId)),
+                          snapshot.data!.classat, int.parse(_schoolId!)),
                       SizedBox(height: 5),
                       InkWell(
                         onTap: () {
@@ -120,18 +120,18 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                               setState(() {
                                 date = dateTime;
                                 print(
-                                    ' --onChange-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                                    ' --onChange-- ${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}');
                                 _selectedDate =
-                                    '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                                    '${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}';
                               });
                             },
                             onConfirm: (dateTime, List<int> index) {
                               setState(() {
                                 date = dateTime;
                                 print(
-                                    ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                                    ' --onConfirm-- ${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}');
                                 _selectedDate =
-                                    '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                                    '${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}';
                               });
                             },
                           );
@@ -147,10 +147,10 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                                   child: Text(
                                     _selectedDate == null
                                         ? "Select Date"
-                                        : _selectedDate,
+                                        : _selectedDate!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(12)),
                                   ),
@@ -159,7 +159,7 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                               Icon(
                                 Icons.calendar_today,
                                 color:
-                                    Theme.of(context).textTheme.subtitle1.color,
+                                    Theme.of(context).textTheme.titleMedium!.color,
                                 size: 20.0,
                               ),
                             ],
@@ -194,13 +194,13 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Continue",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
           ),
           onTap: () {
-            if (_selectedDate != null && _selectedOption != null) {
+            if (_selectedOption != null) {
               print('CLASS: $className');
               print('DATE: $year-$month-$day');
               var passedDate =
@@ -238,13 +238,11 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                 ));
               });
             }
-            if (ErrorMessage != null) {
-              Text(ErrorMessage,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headline4
-                      .copyWith(fontSize: ScreenUtil().setSp(16)));
-            }
+            Text(ErrorMessage,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineMedium!
+                    .copyWith(fontSize: ScreenUtil().setSp(16)));
           },
         ),
       ),
@@ -258,12 +256,12 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
       child: DropdownButton(
         hint: Text(
           _selectedOption ?? "Select Class",
-          style: Theme.of(context).textTheme.headline4.copyWith(
+          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: ScreenUtil().setSp(15),
               ),
         ),
         value: _selectedOption,
-        onChanged: (newvalue) {
+        onChanged: (dynamic newvalue) {
           setState(() {
             _selectedOption = newvalue;
 
@@ -282,15 +280,15 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
               value: item.className,
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0),
-                child: Text(item.className,
-                    style: Theme.of(context).textTheme.headline4),
+                child: Text(item.className!,
+                    style: Theme.of(context).textTheme.headlineMedium),
               ),
             );
           })
         ],
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
       ),
     );
@@ -300,9 +298,9 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
     return date < 10 ? '0$date' : '$date';
   }
 
-  String getClassCode<T>(T t, String title) {
-    String code;
-    for (var cls in t) {
+  String? getClassCode<T extends Iterable<AllClassAttendance>>(T t, String? title) {
+    String? code;
+    for (var cls in t ) {
       if (cls.className == title) {
         code = cls.className;
         break;
@@ -311,7 +309,7 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
     return code;
   }
 
-  Future<AtClassList> getClass(int schoolId, String className) async {
+  Future<AtClassList> getClass(int schoolId, String? className) async {
     print(InfixApi.getClasses(schoolId, className));
     final response = await http.get(
         Uri.parse(InfixApi.getClasses(schoolId, className)),

@@ -1,17 +1,17 @@
 class Content {
   dynamic id;
-  String title;
-  String type;
-  String availableForAdmin;
-  String availableForAllClasses;
-  String uploadDate;
-  String description;
-  String uploadFile;
-  String createdBy;
-  String updated_by;
-  String sourceUrl;
-  String schoolId;
-  String academicId;
+  String? title;
+  String? type;
+  String? availableForAdmin;
+  String? availableForAllClasses;
+  String? uploadDate;
+  String? description;
+  String? uploadFile;
+  String? createdBy;
+  String? updated_by;
+  String? sourceUrl;
+  String? schoolId;
+  String? academicId;
 
   Content(
       {this.id,

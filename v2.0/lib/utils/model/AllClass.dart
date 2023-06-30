@@ -1,5 +1,5 @@
 class AllClasses {
-  String className;
+  String? className;
   dynamic classId;
 
   AllClasses({

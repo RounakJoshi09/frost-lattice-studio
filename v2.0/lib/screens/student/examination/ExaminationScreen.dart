@@ -21,8 +21,8 @@ class ExaminationHome extends StatefulWidget {
 }
 
 class _HomeState extends State<ExaminationHome> {
-  bool isTapped;
-  int currentSelectedIndex;
+  bool? isTapped;
+  int? currentSelectedIndex;
   var _titles;
   var _images;
   var sId;

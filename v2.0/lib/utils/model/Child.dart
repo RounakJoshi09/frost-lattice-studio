@@ -1,12 +1,12 @@
 class Child {
   dynamic id;
   dynamic user_id;
-  String photo;
-  String name;
+  String? photo;
+  String? name;
   dynamic roll;
-  String className;
-  String sectionName;
-  String schoolId;
+  String? className;
+  String? sectionName;
+  String? schoolId;
 
   Child(
       {this.id,

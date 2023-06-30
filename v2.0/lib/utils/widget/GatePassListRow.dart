@@ -44,10 +44,10 @@ class GatePassListRow extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      capitalize(gatePass.student_name),
+                      capitalize(gatePass.student_name!),
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 18),
                     ),
                   ),
@@ -83,7 +83,7 @@ class GatePassListRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -92,9 +92,9 @@ class GatePassListRow extends StatelessWidget {
                           Text(
                             gatePass.class_name == null
                                 ? 'N/A'
-                                : gatePass.class_name,
+                                : gatePass.class_name!,
                             //maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -109,7 +109,7 @@ class GatePassListRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -118,9 +118,9 @@ class GatePassListRow extends StatelessWidget {
                           Text(
                             gatePass.section_name == null
                                 ? 'N/A'
-                                : gatePass.section_name,
+                                : gatePass.section_name!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -135,7 +135,7 @@ class GatePassListRow extends StatelessWidget {
                             //maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -144,9 +144,9 @@ class GatePassListRow extends StatelessWidget {
                           Text(
                             gatePass.guardian_contact_no == null
                                 ? 'N/A'
-                                : gatePass.guardian_contact_no,
+                                : gatePass.guardian_contact_no!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -168,7 +168,7 @@ class GatePassListRow extends StatelessWidget {
                           //maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -177,9 +177,9 @@ class GatePassListRow extends StatelessWidget {
                         Text(
                           gatePass.guardian_name == null
                               ? 'N/A'
-                              : gatePass.guardian_name,
+                              : gatePass.guardian_name!,
                           //maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -226,7 +226,7 @@ class GatePassListRow extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         "Title",
-                        style: Theme.of(context).textTheme.headline5,
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 10.0),
@@ -241,7 +241,7 @@ class GatePassListRow extends StatelessWidget {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
@@ -251,7 +251,7 @@ class GatePassListRow extends StatelessWidget {
                                     "Date",
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -270,7 +270,7 @@ class GatePassListRow extends StatelessWidget {
                             Text(
                               "Description",
                               textAlign: TextAlign.left,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -299,7 +299,7 @@ class GatePassListRow extends StatelessWidget {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),
@@ -316,7 +316,7 @@ class GatePassListRow extends StatelessWidget {
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.w500),
           ),
         ),

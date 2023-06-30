@@ -20,7 +20,7 @@ class WorkingDayListScreen extends StatefulWidget {
   dynamic class_id;
   dynamic section_id;
   dynamic school_id;
-  String sectionName;
+  String? sectionName;
   WorkingDayListScreen(
       {this.class_id, this.section_id, this.school_id, this.sectionName});
   _WorkingDayListScreenState createState() => _WorkingDayListScreenState(
@@ -31,12 +31,12 @@ class WorkingDayListScreen extends StatefulWidget {
 }
 
 class _WorkingDayListScreenState extends State<WorkingDayListScreen> {
-  Future<MasterWorkingDayList> masterWorkingDayList;
-  String _token;
+  Future<MasterWorkingDayList>? masterWorkingDayList;
+  String? _token;
   dynamic class_id;
   dynamic section_id;
   dynamic school_id;
-  String sectionName;
+  String? sectionName;
   _WorkingDayListScreenState(
       {this.class_id, this.section_id, this.school_id, this.sectionName});
   @override
@@ -69,18 +69,18 @@ class _WorkingDayListScreenState extends State<WorkingDayListScreen> {
           future: masterWorkingDayList,
           builder: (context, snapshot) {
             if (snapshot.hasData &&
-                snapshot.data.masterWorkingDays.length > 0) {
+                snapshot.data!.masterWorkingDays.length > 0) {
               return ListView.builder(
-                itemCount: snapshot.data.masterWorkingDays.length,
+                itemCount: snapshot.data!.masterWorkingDays.length,
                 itemBuilder: (context, index) {
                   return MasterWorkingDayRow(
-                      snapshot.data.masterWorkingDays[index],
+                      snapshot.data!.masterWorkingDays[index],
                       section_id,
                       sectionName);
                 },
               );
             } else if (snapshot.hasData &&
-                snapshot.data.masterWorkingDays.length == 0) {
+                snapshot.data!.masterWorkingDays.length == 0) {
               return Utils.noInfoWidget('Exam Group');
             } else {
               return Center(

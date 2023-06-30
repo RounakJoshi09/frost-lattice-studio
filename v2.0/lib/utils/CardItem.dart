@@ -9,27 +9,24 @@ class CustomWidget extends StatefulWidget {
   final int index;
   final bool isSelected;
   final VoidCallback onSelect;
-  final String headline;
-  final String icon;
+  final String? headline;
+  final String? icon;
 
   const CustomWidget({
-    Key key,
-    @required this.index,
-    @required this.isSelected,
-    @required this.onSelect,
-    @required this.headline,
-    @required this.icon,
-  })  : assert(index != null),
-        assert(isSelected != null),
-        assert(onSelect != null),
-        super(key: key);
+    Key? key,
+    required this.index,
+    required this.isSelected,
+    required this.onSelect,
+    required this.headline,
+    required this.icon,
+  })  : super(key: key);
 
   @override
   _CustomWidgetState createState() => _CustomWidgetState();
 }
 
 class _CustomWidgetState extends State<CustomWidget> {
-  String title;
+  String? title;
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +88,7 @@ class _CustomWidgetState extends State<CustomWidget> {
                   height: 70.h,
                 ),
                 Text(
-                  title != null ? title : '...',
+                  title != null ? title! : '...',
                   style: TextStyle(
                     color: Colors.black54,
                     fontSize: ScreenUtil().setSp(14),

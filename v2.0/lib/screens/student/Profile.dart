@@ -34,9 +34,9 @@ import 'package:infixedu/utils/widget/ShimmerListWidget.dart';
 
 // ignore: must_be_immutable
 class Profile extends StatefulWidget {
-  String id;
-  String image;
-  String schoolId;
+  String? id;
+  String? image;
+  String? schoolId;
   Profile({this.id, this.image, this.schoolId});
 
   @override
@@ -50,14 +50,14 @@ class _ProfileState extends State<Profile> {
   bool isTransport = false;
   bool isOthers = false;
   String section = 'personal';
-  String _email;
-  String _password;
-  String id;
-  String image;
-  String schoolId;
-  String _token;
-  ProfileService profileService;
-  UserDetails userDetails;
+  String? _email;
+  String? _password;
+  String? id;
+  String? image;
+  String? schoolId;
+  String? _token;
+  late ProfileService profileService;
+  UserDetails? userDetails;
   var progress = "";
   var received;
 
@@ -127,7 +127,7 @@ class _ProfileState extends State<Profile> {
                   FutureBuilder(
                     future: Utils.getStringValue('image'),
                     builder:
-                        (BuildContext context, AsyncSnapshot<String> snapshot) {
+                        (BuildContext context, AsyncSnapshot<String?> snapshot) {
                       if (snapshot.hasData) {
                         return Container(
                           alignment: Alignment.center,
@@ -135,8 +135,8 @@ class _ProfileState extends State<Profile> {
                             radius: ScreenUtil().setSp(25),
                             child: CachedNetworkImage(
                               imageUrl: image == null
-                                  ? InfixApi.root + snapshot.data
-                                  : image,
+                                  ? InfixApi.root + snapshot.data!
+                                  : image!,
                               imageBuilder: (context, imageProvider) =>
                                   Container(
                                 decoration: BoxDecoration(
@@ -211,7 +211,7 @@ class _ProfileState extends State<Profile> {
                   child: Builder(
                     builder: (context) {
                       final TabController tabController =
-                          DefaultTabController.of(context);
+                          DefaultTabController.of(context)!;
                       tabController.addListener(() {
                         if (tabController.indexIsChanging) {
                           print(tabController.index);
@@ -232,14 +232,14 @@ class _ProfileState extends State<Profile> {
                             tabs: tabs,
                             labelStyle: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(
                                     color: Color(0xff415094),
                                     fontSize: ScreenUtil().setSp(11),
                                     fontWeight: FontWeight.bold),
                             unselectedLabelStyle: Theme.of(context)
                                 .textTheme
-                                .headline6
+                                .titleLarge!
                                 .copyWith(
                                     color: Color(0xff415094),
                                     fontSize: ScreenUtil().setSp(11),
@@ -285,14 +285,14 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Widget getOtherDetails(String _schoolId) {
+  Widget getOtherDetails(String? _schoolId) {
     return Container(
       height: MediaQuery.of(context).size.height,
       margin: EdgeInsets.symmetric(horizontal: 16),
       child: FutureBuilder(
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
-          _password = snapshot.data;
+          _password = snapshot.data.toString();
 
           profileService = id == null
               ? ProfileService(
@@ -304,8 +304,8 @@ class _ProfileState extends State<Profile> {
             builder:
                 (BuildContext context, AsyncSnapshot<UserDetails> snapshot) {
               if (snapshot.hasData) {
-                var customField = json.decode(snapshot.data.customField);
-                String casteCertifiacte = customField["Caste Certificate No."];
+                var customField = json.decode(snapshot.data!.customField);
+                String? casteCertifiacte = customField["Caste Certificate No."];
                 return Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SingleChildScrollView(
@@ -327,7 +327,7 @@ class _ProfileState extends State<Profile> {
                         //         title: "Weight",
                         //         value: snapshot.data.weight,
                         //       ),
-                        casteCertifiacte == null || casteCertifiacte == ""
+                        casteCertifiacte == ""
                             ? ProfileDetailsRow(
                                 title: "Caste Certificate No.",
                                 value: "NA",
@@ -336,15 +336,14 @@ class _ProfileState extends State<Profile> {
                                 title: "Caste Certificate No.",
                                 value: casteCertifiacte,
                               ),
-                        snapshot.data.nationalIdNo == null ||
-                                snapshot.data.nationalIdNo == ""
+                        snapshot.data!.nationalIdNo == ""
                             ? ProfileDetailsRow(
                                 title: "Aadhar Number",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Aadhar Number",
-                                value: snapshot.data.nationalIdNo,
+                                value: snapshot.data!.nationalIdNo,
                               ),
                         // snapshot.data.localIdNo == null ||
                         //         snapshot.data.localIdNo == ""
@@ -353,45 +352,41 @@ class _ProfileState extends State<Profile> {
                         //         title: "Local ID Number",
                         //         value: snapshot.data.localIdNo,
                         //       ),
-                        snapshot.data.bankName == null ||
-                                snapshot.data.bankName == ""
+                        snapshot.data!.bankName == ""
                             ? ProfileDetailsRow(
                                 title: "Bank Name",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Bank Name",
-                                value: snapshot.data.bankName,
+                                value: snapshot.data!.bankName,
                               ),
-                        snapshot.data.bankAccountNo == null ||
-                                snapshot.data.bankAccountNo == ""
+                        snapshot.data!.bankAccountNo == ""
                             ? ProfileDetailsRow(
                                 title: "Bank Account Number",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Bank Account Number",
-                                value: snapshot.data.bankAccountNo,
+                                value: snapshot.data!.bankAccountNo,
                               ),
-                        snapshot.data.ifscCode == null ||
-                                snapshot.data.ifscCode == ""
+                        snapshot.data!.ifscCode == ""
                             ? ProfileDetailsRow(
                                 title: "IFSC Code",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "IFSC Code",
-                                value: snapshot.data.ifscCode,
+                                value: snapshot.data!.ifscCode,
                               ),
-                        snapshot.data.sssmStudentId == null ||
-                                snapshot.data.sssmStudentId == ""
+                        snapshot.data!.sssmStudentId == ""
                             ? ProfileDetailsRow(
                                 title: "SSSM Student ID",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "SSSM Student ID",
-                                value: snapshot.data.sssmStudentId,
+                                value: snapshot.data!.sssmStudentId,
                               ),
                         SizedBox(
                           height: 5,
@@ -553,14 +548,14 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Widget getParentDetails(String _schoolId) {
+  Widget getParentDetails(String? _schoolId) {
     return Container(
       height: MediaQuery.of(context).size.height,
       margin: EdgeInsets.symmetric(horizontal: 20),
       child: FutureBuilder(
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
-          _password = snapshot.data;
+          _password = snapshot.data.toString();
           profileService = id == null
               ? ProfileService(
                   email: _email, password: _password, schoolId: _schoolId)
@@ -582,7 +577,7 @@ class _ProfileState extends State<Profile> {
                           "Father",
                           style: Theme.of(context)
                               .textTheme
-                              .subtitle2
+                              .titleSmall!
                               .copyWith(color: Color(0xff727fc8)),
                         ),
                       ),
@@ -598,11 +593,10 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: snapshot.data.fathersPhoto == null ||
-                                        snapshot.data.fathersPhoto == ''
+                                imageUrl: snapshot.data!.fathersPhoto == ''
                                     ? "https://i.imgur.com/7PqjiH7.jpeg"
                                     : InfixApi.root +
-                                        snapshot.data.fathersPhoto,
+                                        snapshot.data!.fathersPhoto!,
                                 imageBuilder: (context, imageProvider) =>
                                     Container(
                                   decoration: BoxDecoration(
@@ -630,24 +624,24 @@ class _ProfileState extends State<Profile> {
                               children: [
                                 ParentsDetailsRow(
                                   title: "Name",
-                                  value: snapshot.data.fathersName,
+                                  value: snapshot.data!.fathersName,
                                 ),
                                 GestureDetector(
                                   onTap: () async {
                                     await canLaunch(
-                                            'tel:${snapshot.data.fathersMobile}')
+                                            'tel:${snapshot.data!.fathersMobile}')
                                         ? await launch(
-                                            'tel:${snapshot.data.fathersMobile}')
-                                        : throw 'Could not launch ${snapshot.data.fathersMobile}';
+                                            'tel:${snapshot.data!.fathersMobile}')
+                                        : throw 'Could not launch ${snapshot.data!.fathersMobile}';
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Phone",
-                                    value: snapshot.data.fathersMobile,
+                                    value: snapshot.data!.fathersMobile,
                                   ),
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: snapshot.data.fathersOccupation,
+                                  value: snapshot.data!.fathersOccupation,
                                 ),
                               ],
                             ),
@@ -663,7 +657,7 @@ class _ProfileState extends State<Profile> {
                           "Mother",
                           style: Theme.of(context)
                               .textTheme
-                              .subtitle2
+                              .titleSmall!
                               .copyWith(color: Color(0xff727fc8)),
                         ),
                       ),
@@ -679,11 +673,10 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: snapshot.data.mothersPhoto == null ||
-                                        snapshot.data.mothersPhoto == ''
+                                imageUrl: snapshot.data!.mothersPhoto == ''
                                     ? "https://i.imgur.com/7PqjiH7.jpeg"
                                     : InfixApi.root +
-                                        snapshot.data.mothersPhoto,
+                                        snapshot.data!.mothersPhoto!,
                                 imageBuilder: (context, imageProvider) =>
                                     Container(
                                   decoration: BoxDecoration(
@@ -711,24 +704,24 @@ class _ProfileState extends State<Profile> {
                               children: [
                                 ParentsDetailsRow(
                                   title: "Name",
-                                  value: snapshot.data.mothersName,
+                                  value: snapshot.data!.mothersName,
                                 ),
                                 GestureDetector(
                                   onTap: () async {
                                     await canLaunch(
-                                            'tel:${snapshot.data.mothersMobile}')
+                                            'tel:${snapshot.data!.mothersMobile}')
                                         ? await launch(
-                                            'tel:${snapshot.data.mothersMobile}')
-                                        : throw 'Could not launch ${snapshot.data.mothersMobile}';
+                                            'tel:${snapshot.data!.mothersMobile}')
+                                        : throw 'Could not launch ${snapshot.data!.mothersMobile}';
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Phone",
-                                    value: snapshot.data.mothersMobile,
+                                    value: snapshot.data!.mothersMobile,
                                   ),
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: snapshot.data.mothersOccupation,
+                                  value: snapshot.data!.mothersOccupation,
                                 ),
                               ],
                             ),
@@ -744,7 +737,7 @@ class _ProfileState extends State<Profile> {
                           "Guardian",
                           style: Theme.of(context)
                               .textTheme
-                              .subtitle2
+                              .titleSmall!
                               .copyWith(color: Color(0xff727fc8)),
                         ),
                       ),
@@ -760,7 +753,7 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: buildGuardianPhoto(snapshot.data),
+                                imageUrl: buildGuardianPhoto(snapshot.data!),
                                 imageBuilder: (context, imageProvider) =>
                                     Container(
                                   decoration: BoxDecoration(
@@ -788,41 +781,41 @@ class _ProfileState extends State<Profile> {
                               children: [
                                 ParentsDetailsRow(
                                   title: "Name",
-                                  value: snapshot.data.guardiansName,
+                                  value: snapshot.data!.guardiansName,
                                 ),
                                 GestureDetector(
                                   onTap: () async {
                                     await canLaunch(
-                                            'mailto:${snapshot.data.guardiansEmail}')
+                                            'mailto:${snapshot.data!.guardiansEmail}')
                                         ? await launch(
-                                            'mailto:${snapshot.data.guardiansEmail}')
-                                        : throw 'Could not launch ${snapshot.data.guardiansEmail}';
+                                            'mailto:${snapshot.data!.guardiansEmail}')
+                                        : throw 'Could not launch ${snapshot.data!.guardiansEmail}';
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Email",
-                                    value: snapshot.data.guardiansEmail,
+                                    value: snapshot.data!.guardiansEmail,
                                   ),
                                 ),
                                 GestureDetector(
                                   onTap: () async {
                                     await canLaunch(
-                                            'tel:${snapshot.data.guardiansMobile}')
+                                            'tel:${snapshot.data!.guardiansMobile}')
                                         ? await launch(
-                                            'tel:${snapshot.data.guardiansMobile}')
-                                        : throw 'Could not launch ${snapshot.data.guardiansMobile}';
+                                            'tel:${snapshot.data!.guardiansMobile}')
+                                        : throw 'Could not launch ${snapshot.data!.guardiansMobile}';
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Phone",
-                                    value: snapshot.data.guardiansMobile,
+                                    value: snapshot.data!.guardiansMobile,
                                   ),
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: snapshot.data.guardiansOccupation,
+                                  value: snapshot.data!.guardiansOccupation,
                                 ),
                                 ParentsDetailsRow(
                                   title: "Relation",
-                                  value: snapshot.data.guardiansRelation,
+                                  value: snapshot.data!.guardiansRelation,
                                 ),
                               ],
                             ),
@@ -848,32 +841,31 @@ class _ProfileState extends State<Profile> {
   // ignore: missing_return
   String buildGuardianPhoto(UserDetails userDetails) {
     if (userDetails.relation == 'Father') {
-      if (userDetails.fathersPhoto == null || userDetails.fathersPhoto == '') {
+      if (userDetails.fathersPhoto == '') {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
-        return InfixApi.root + userDetails.fathersPhoto;
+        return InfixApi.root + userDetails.fathersPhoto!;
       }
     } else if (userDetails.relation == 'Mother') {
-      if (userDetails.mothersPhoto == null || userDetails.mothersPhoto == '') {
+      if (userDetails.mothersPhoto == '') {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
-        return InfixApi.root + userDetails.mothersPhoto;
+        return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == null ||
-          userDetails.guardiansPhoto == '') {
+      if (userDetails.guardiansPhoto == '') {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
-        return InfixApi.root + userDetails.guardiansPhoto;
+        return InfixApi.root + userDetails.guardiansPhoto!;
       }
     }
   }
 
-  Future<UserDetails> fetchParentDetails(String _schoolId) async {
+  Future<UserDetails> fetchParentDetails(String? _schoolId) async {
     print("FetchPArentsDetail $_schoolId");
     final response = await http.get(
         Uri.parse(id == null
-            ? InfixApi.login(_email, _password)
+            ? InfixApi.login(_email!, _password!)
             : InfixApi.getChildren(id, _schoolId)),
         headers: id == null ? null : Utils.setHeader(_token.toString()));
 
@@ -887,7 +879,7 @@ class _ProfileState extends State<Profile> {
     }
   }
 
-  Widget getProfileList(int index, String _schoolId) {
+  Widget getProfileList(int index, String? _schoolId) {
     print("Profile Header $_schoolId");
     return Container(
       height: MediaQuery.of(context).size.height,
@@ -896,7 +888,7 @@ class _ProfileState extends State<Profile> {
       child: FutureBuilder(
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
-          _password = snapshot.data;
+          _password = snapshot.data.toString();
           profileService = id == null
               ? ProfileService(
                   email: _email, password: _password, schoolId: _schoolId)
@@ -908,10 +900,10 @@ class _ProfileState extends State<Profile> {
                 (BuildContext context, AsyncSnapshot<List<InfixMap>> snapshot) {
               if (snapshot.hasData) {
                 return ListView.builder(
-                  itemCount: snapshot.data.length,
+                  itemCount: snapshot.data!.length,
                   itemBuilder: (BuildContext context, int index) {
                     return ProfileRowList(
-                        snapshot.data[index].key, snapshot.data[index].value);
+                        snapshot.data![index].key, snapshot.data![index].value);
                   },
                 );
               } else {
@@ -927,12 +919,12 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Widget getProfileHeader(String _schoolId) {
+  Widget getProfileHeader(String? _schoolId) {
     print("Profile Header $_schoolId");
     return FutureBuilder(
         future: Utils.getStringValue('password'),
         builder: (context, snapshot) {
-          _password = snapshot.data;
+          _password = snapshot.data.toString();
           profileService = id == null
               ? ProfileService(
                   email: _email, password: _password, schoolId: _schoolId)
@@ -946,8 +938,8 @@ class _ProfileState extends State<Profile> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      snapshot1.data[0].value,
-                      style: Theme.of(context).textTheme.headline5.copyWith(
+                      (snapshot1.data as Iterable).elementAt(0)?.value,
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                             fontWeight: FontWeight.bold,
                             fontSize: ScreenUtil().setSp(14),
                           ),
@@ -957,10 +949,10 @@ class _ProfileState extends State<Profile> {
                     ),
                     Text(
                       'Class : ' +
-                          snapshot1.data[2].value +
+                          (snapshot1.data as Iterable).elementAt(2)?.value +
                           ' | Section : ' +
-                          snapshot1.data[1].value,
-                      style: Theme.of(context).textTheme.headline6.copyWith(
+                          (snapshot1.data as Iterable).elementAt(1)?.value,
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
                             color: Color(0xFF727FC8),
                             fontWeight: FontWeight.normal,
                             fontSize: ScreenUtil().setSp(12),
@@ -971,10 +963,10 @@ class _ProfileState extends State<Profile> {
                     ),
                     Text(
                       'Roll : ' +
-                          snapshot1.data[3].value.toString() +
+                          (snapshot1.data as Iterable).elementAt(3)?.value +
                           ' | Admission : ' +
-                          snapshot1.data[4].value.toString(),
-                      style: Theme.of(context).textTheme.headline6.copyWith(
+                          (snapshot1.data as Iterable).elementAt(4)?.value,
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
                             color: Color(0xFF727FC8),
                             fontWeight: FontWeight.normal,
                             fontSize: ScreenUtil().setSp(12),
@@ -998,17 +990,17 @@ class _ProfileState extends State<Profile> {
   }
 
   Future<String> getImageUrl(String email, String password, String rule) async {
-    var image = 'https://i.imgur.com/BoN9kdC.png';
+    String? image = 'https://i.imgur.com/BoN9kdC.png';
 
     var response = await http.get(Uri.parse(InfixApi.login(email, password)));
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> user = jsonDecode(response.body) as Map;
+      Map<String, dynamic>? user = (jsonDecode(response.body) as Map?) as Map<String, dynamic>?;
 
       if (rule == '2')
-        image = user['data']['userDetails']['student_photo'];
+        image = user!['data']['userDetails']['student_photo'];
       else
-        image = user['data']['userDetails']['staff_photo'];
+        image = user!['data']['userDetails']['staff_photo'];
     }
     return InfixApi.root + '$image';
   }
@@ -1033,7 +1025,7 @@ class _ProfileState extends State<Profile> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [
@@ -1143,8 +1135,8 @@ class _ProfileState extends State<Profile> {
 class ProfileDetailsRow extends StatelessWidget {
   ProfileDetailsRow({this.title, this.value});
 
-  final String title;
-  final String value;
+  final String? title;
+  final String? value;
 
   @override
   Widget build(BuildContext context) {
@@ -1161,7 +1153,7 @@ class ProfileDetailsRow extends StatelessWidget {
               children: [
                 Text(
                   title ?? "",
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -1190,7 +1182,7 @@ class ProfileDetailsRow extends StatelessWidget {
                 Text(
                   value ?? "",
                   textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -1215,8 +1207,8 @@ class ProfileDetailsRow extends StatelessWidget {
 }
 
 class ParentsDetailsRow extends StatelessWidget {
-  final String title;
-  final String value;
+  final String? title;
+  final String? value;
 
   ParentsDetailsRow({this.title, this.value});
 
@@ -1236,7 +1228,7 @@ class ParentsDetailsRow extends StatelessWidget {
                 Text(
                   title ?? "",
                   textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -1264,9 +1256,9 @@ class ParentsDetailsRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isNullOrEmpty(value) ? "" : value,
+                  isNullOrEmpty(value) ? "" : value!,
                   textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.subtitle2.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                         color: Color(0xff727fc8),
                         fontWeight: FontWeight.normal,
                         fontSize: ScreenUtil().setSp(12),
@@ -1291,4 +1283,4 @@ class ParentsDetailsRow extends StatelessWidget {
   }
 }
 
-bool isNullOrEmpty(Object o) => o == null || o == "";
+bool isNullOrEmpty(Object? o) => o == "";

@@ -21,13 +21,13 @@ import 'package:infixedu/utils/widget/StudentAttendanceRow.dart';
 
 // ignore: must_be_immutable
 class StudentListAttendance extends StatefulWidget {
-  int classCode;
-  int sectionCode;
-  String url;
-  String date;
-  String token;
+  int? classCode;
+  int? sectionCode;
+  String? url;
+  String? date;
+  String? token;
   dynamic schoolId;
-  int subjectCode;
+  int? subjectCode;
   StudentListAttendance(
       {this.classCode,
       this.sectionCode,
@@ -49,21 +49,21 @@ class StudentListAttendance extends StatefulWidget {
 }
 
 class _StudentListAttendanceState extends State<StudentListAttendance> {
-  int classCode;
-  int sectionCode;
-  int subjectCode;
-  String url;
-  Future<StudentList> students;
-  String date;
+  int? classCode;
+  int? sectionCode;
+  int? subjectCode;
+  String? url;
+  Future<StudentList>? students;
+  String? date;
   List<String> absent = [];
   int totalStudent = 0;
   var function = GlobalDatae();
   GlobalKey _key = GlobalKey();
-  String token;
+  String? token;
   bool attendanceDone = false;
   dynamic schoolId;
 
-  Future<AttendanceList> newStudents;
+  Future<AttendanceList>? newStudents;
 
   _StudentListAttendanceState(
       {this.classCode,
@@ -115,14 +115,14 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           "Student attendance not done yet.",
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(15)),
                         ),
                         Text(
                           "Select Present/Late/Absent/Halfday",
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontSize: ScreenUtil().setSp(14)),
                         ),
                       ],
@@ -134,14 +134,14 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                 future: newStudents,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    totalStudent = snapshot.data.attendances.length;
+                    totalStudent = snapshot.data!.attendances.length;
                     print(totalStudent);
                     return ListView.builder(
-                      itemCount: snapshot.data.attendances.length,
+                      itemCount: snapshot.data!.attendances.length,
                       itemBuilder: (context, index) {
                         return StudentAttendanceRow(
                             attendanceStudents:
-                                snapshot.data.attendances[index],
+                                snapshot.data!.attendances[index],
                             mClass: classCode,
                             mSection: sectionCode,
                             date: date,
@@ -175,7 +175,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                     decoration: Utils.gradientBtnDecoration,
                     child: Text(
                       "Set All Present",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           color: Colors.white,
                           fontSize: ScreenUtil().setSp(14)),
                     ),
@@ -227,7 +227,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   }
 
   Future<StudentList> getAllStudent() async {
-    final response = await http.get(Uri.parse(url),
+    final response = await http.get(Uri.parse(url!),
         headers: Utils.setHeader(token.toString()));
 
     if (response.statusCode == 200) {
@@ -242,7 +242,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
   showAlertDialog(BuildContext context) {
     showDialog<void>(
       barrierDismissible: false,
-      context: _key.currentContext,
+      context: _key.currentContext!,
       builder: (BuildContext context) {
         if (function.getAbsent() == 0) {
           setDefaultAttendance();
@@ -283,7 +283,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           'Success!',
                           textAlign: TextAlign.center,
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline6.copyWith(
+                          style: Theme.of(context).textTheme.titleLarge!.copyWith(
                               fontWeight: FontWeight.w500, fontSize: 18.0),
                         ),
                       ),
@@ -295,7 +295,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline6
+                              .titleLarge!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                       ),
@@ -307,7 +307,7 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline6
+                              .titleLarge!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                       ),
@@ -327,14 +327,14 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
                               "OK",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(
                                       color: Colors.white, fontSize: 16.0),
                             ),
                           ),
                           onTap: () {
                             sentNotificationToSection();
-                            Navigator.pop(_key.currentContext);
+                            Navigator.pop(_key.currentContext!);
                             Navigator.pop(context);
                           },
                         ),
@@ -352,10 +352,10 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
 
   void setDefaultAttendance() async {
     print(InfixApi.attendanceDefaultSent(
-        date, '$classCode', '$sectionCode', '$schoolId'));
+        date!, '$classCode', '$sectionCode', '$schoolId'));
     final response = await http.get(
         Uri.parse(InfixApi.attendanceDefaultSent(
-            date, '$classCode', '$sectionCode', '$schoolId')),
+            date!, '$classCode', '$sectionCode', '$schoolId')),
         headers: Utils.setHeader(token));
     print(response.statusCode);
     if (response.statusCode == 200) {

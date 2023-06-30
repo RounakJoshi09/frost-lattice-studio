@@ -1,9 +1,9 @@
 class Notifications {
-  String message;
-  String date;
-  String url;
+  String? message;
+  String? date;
+  String? url;
   dynamic id;
-  int isRead;
+  int? isRead;
 
   Notifications({this.message, this.date, this.url, this.id, this.isRead});
 

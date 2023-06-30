@@ -1,11 +1,11 @@
 class TeacherMyRoutine {
-  final String day;
-  final String startTime;
-  final String endTime;
-  final String subject;
-  final String room;
-  final String mClass;
-  final String mSection;
+  final String? day;
+  final String? startTime;
+  final String? endTime;
+  final String? subject;
+  final String? room;
+  final String? mClass;
+  final String? mSection;
 //  final String period;
 
   TeacherMyRoutine({

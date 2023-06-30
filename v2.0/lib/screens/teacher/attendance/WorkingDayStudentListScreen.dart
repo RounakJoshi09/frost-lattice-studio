@@ -20,9 +20,9 @@ import 'package:infixedu/utils/widget/StudentWorkingDayRow.dart';
 
 // ignore: must_be_immutable
 class WorkingDayStudentListScreen extends StatefulWidget {
-  int sectionCode;
-  MasterWorkingDay masterWorkingDay;
-  String sectionName;
+  int? sectionCode;
+  MasterWorkingDay? masterWorkingDay;
+  String? sectionName;
 
   WorkingDayStudentListScreen({
     this.masterWorkingDay,
@@ -37,8 +37,8 @@ class WorkingDayStudentListScreen extends StatefulWidget {
 
 class _WorkingDayStudentListScreenState
     extends State<WorkingDayStudentListScreen> {
-  Future<WorkingDayStudentList> workingDayStudentList;
-  String token;
+  Future<WorkingDayStudentList>? workingDayStudentList;
+  String? token;
   bool isResponse = false;
   final Map<String, dynamic> studentWorkingDayData = {};
   @override
@@ -51,7 +51,7 @@ class _WorkingDayStudentListScreenState
       });
       setState(() {
         workingDayStudentList =
-            fetchWorkingDayStudent(widget.masterWorkingDay.schoolId);
+            fetchWorkingDayStudent(widget.masterWorkingDay!.schoolId);
       });
     });
   }
@@ -69,7 +69,7 @@ class _WorkingDayStudentListScreenState
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: CustomAppBarWidget(
-          title: '${widget.masterWorkingDay.examGroupName}',
+          title: '${widget.masterWorkingDay!.examGroupName}',
         ),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
@@ -81,26 +81,26 @@ class _WorkingDayStudentListScreenState
                 future: workingDayStudentList,
                 builder: (context, snapshot) {
                   if (snapshot.hasData &&
-                      snapshot.data.workingDayStudents.length > 0) {
-                    snapshot.data.workingDayStudents.sort((a, b) {
+                      snapshot.data!.workingDayStudents.length > 0) {
+                    snapshot.data!.workingDayStudents.sort((a, b) {
                       return a.name
                           .toString()
                           .toLowerCase()
                           .compareTo(b.name.toString().toLowerCase());
                     });
                     return ListView.builder(
-                      itemCount: snapshot.data.workingDayStudents.length,
+                      itemCount: snapshot.data!.workingDayStudents.length,
                       itemBuilder: (context, index) {
                         return StudentWorkingDayRow(
                             totalWorkingDays:
-                                widget.masterWorkingDay.totalWorkingDays,
+                                widget.masterWorkingDay!.totalWorkingDays,
                             workingDayStudent:
-                                snapshot.data.workingDayStudents[index],
+                                snapshot.data!.workingDayStudents[index],
                             studentWorkingDayData: studentWorkingDayData);
                       },
                     );
                   } else if (snapshot.hasData &&
-                      snapshot.data.workingDayStudents.length == 0) {
+                      snapshot.data!.workingDayStudents.length == 0) {
                     return Utils.noInfoWidget('Student');
                   } else {
                     return ListView.builder(
@@ -127,7 +127,7 @@ class _WorkingDayStudentListScreenState
                     decoration: Utils.gradientBtnDecoration,
                     child: Text(
                       "Save",
-                      style: Theme.of(context).textTheme.headline4.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           color: Colors.white,
                           fontSize: ScreenUtil().setSp(14)),
                     ),
@@ -155,11 +155,11 @@ class _WorkingDayStudentListScreenState
 
   Future<WorkingDayStudentList> fetchWorkingDayStudent(dynamic schoolId) async {
     print(InfixApi.workingDayStudentSearch(schoolId.toString(),
-        widget.masterWorkingDay.masterId, widget.sectionCode));
+        widget.masterWorkingDay!.masterId, widget.sectionCode));
 
     final response = await http.get(
       Uri.parse(InfixApi.workingDayStudentSearch(schoolId.toString(),
-          widget.masterWorkingDay.masterId, widget.sectionCode)),
+          widget.masterWorkingDay!.masterId, widget.sectionCode)),
       headers: Utils.setHeader(token),
     );
 
@@ -186,10 +186,10 @@ class _WorkingDayStudentListScreenState
       isResponse = true;
     });
     print(InfixApi.workingDayStore(
-        widget.masterWorkingDay.schoolId, widget.masterWorkingDay.masterId));
+        widget.masterWorkingDay!.schoolId, widget.masterWorkingDay!.masterId));
     final response = await http.post(
       Uri.parse(InfixApi.workingDayStore(
-          widget.masterWorkingDay.schoolId, widget.masterWorkingDay.masterId)),
+          widget.masterWorkingDay!.schoolId, widget.masterWorkingDay!.masterId)),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         "Authorization": token.toString(),

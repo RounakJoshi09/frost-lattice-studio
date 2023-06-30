@@ -17,20 +17,16 @@ import 'package:image_picker/image_picker.dart';
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
-import 'package:infixedu/utils/Wyswyg.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
 import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AllClass.dart';
 import 'package:infixedu/utils/model/Classes.dart';
-import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
 import 'package:infixedu/utils/model/Notice.dart';
-import 'package:infixedu/utils/model/RoleModel.dart';
 import 'package:infixedu/utils/model/Section.dart';
-import 'package:infixedu/utils/widget/DailyStaffAttendanceReportRow.dart';
 
 class UpdateTeacherNoticeScreen extends StatefulWidget {
-  String noticeId;
+  String? noticeId;
   UpdateTeacherNoticeScreen(this.noticeId);
 
   @override
@@ -39,32 +35,32 @@ class UpdateTeacherNoticeScreen extends StatefulWidget {
 }
 
 class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
-  String _id;
+  String? _id;
 
   dynamic classId;
   dynamic sectionId;
-  String _selectedClass;
-  String _selectedSection;
-  Future<ClassList> classes;
-  Future<ClassList> sections;
+  String? _selectedClass;
+  String? _selectedSection;
+  Future<ClassList>? classes;
+  Future<ClassList>? sections;
 
-  String day, year, month;
-  String messageToaster;
+  String? day, year, month;
+  String? messageToaster;
   String maxDateTime = '2030-01-01';
   String minDateTime = DateTime.now().toLocal().toString();
-  String _format;
+  String? _format;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
   TextEditingController noticeTitleController = new TextEditingController();
-  Future<AllClassesList> allClassList;
-  String _token;
-  String _schoolId;
+  Future<AllClassesList>? allClassList;
+  String? _token;
+  String? _schoolId;
   Dio dio = new Dio();
-  bool showLoader;
+  bool? showLoader;
   DateTime date = DateTime.now();
-  String _selectedNoticeDate;
-  String _selectedPublishDate;
+  String? _selectedNoticeDate;
+  String? _selectedPublishDate;
   bool allClasses = true;
-  Future<Notice> notice;
+  Future<Notice>? notice;
 
   HtmlEditorController controller = HtmlEditorController();
   @override
@@ -87,16 +83,16 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
             _schoolId = value;
             notice = getNoticeById(widget.noticeId, _schoolId);
 
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
 
-            classes.then((value) {
+            classes!.then((value) {
               final uniqueClass = Set();
               value.classes
                   .retainWhere((element) => uniqueClass.add(element.className));
               _selectedClass = value.classes[0].className;
               classId = value.classes[0].classId;
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -105,7 +101,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                     .retainWhere((element) => set.add(element.sectionName));
                 _selectedSection = sectionValue.classes[0].sectionName;
                 sectionId = sectionValue.classes[0].sectionId;
-                notice.then((Notice) {
+                notice!.then((Notice) {
                   _selectedNoticeDate = Notice.noticeDate;
                   _selectedPublishDate = Notice.publishDate;
                   classId = Notice.classId;
@@ -179,7 +175,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Enter Notice Title',
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                               fontSize: 18,
                               fontWeight: FontWeight.w400,
                               color: AllColors.mainColor),
@@ -190,12 +186,12 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                         child: TextFormField(
                           onChanged: (text) {},
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: noticeTitleController,
                           decoration: InputDecoration(
                               hintText: "Enter Notice Title",
                               labelText: "Enter Notice Title",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -208,7 +204,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Enter Notice Date',
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                               fontSize: 18,
                               fontWeight: FontWeight.w400,
                               color: AllColors.mainColor),
@@ -266,10 +262,10 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                                   padding: const EdgeInsets.only(
                                       left: 8.0, top: 8.0),
                                   child: Text(
-                                    _selectedNoticeDate,
+                                    _selectedNoticeDate!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(16),
                                             fontWeight: FontWeight.w500,
@@ -280,7 +276,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                               Icon(
                                 Icons.calendar_today,
                                 color:
-                                    Theme.of(context).textTheme.subtitle1.color,
+                                    Theme.of(context).textTheme.titleMedium!.color,
                                 size: 20.0,
                               ),
                             ],
@@ -292,7 +288,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Publish On',
-                          style: Theme.of(context).textTheme.headline4.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                               fontSize: 18,
                               fontWeight: FontWeight.w400,
                               color: AllColors.mainColor),
@@ -350,10 +346,10 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                                   padding: const EdgeInsets.only(
                                       left: 8.0, top: 8.0),
                                   child: Text(
-                                    _selectedPublishDate,
+                                    _selectedPublishDate!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(
                                             fontSize: ScreenUtil().setSp(16),
                                             fontWeight: FontWeight.w500,
@@ -364,7 +360,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                               Icon(
                                 Icons.calendar_today,
                                 color:
-                                    Theme.of(context).textTheme.subtitle1.color,
+                                    Theme.of(context).textTheme.titleMedium!.color,
                                 size: 20.0,
                               ),
                             ],
@@ -377,16 +373,16 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                           future: classes,
                           builder: (context, snapshot) {
                             if (snapshot.hasData &&
-                                snapshot.data.classes.length > 0) {
+                                snapshot.data!.classes.length > 0) {
                               return Column(
                                 children: <Widget>[
-                                  getClassDropdown(snapshot.data.classes),
+                                  getClassDropdown(snapshot.data!.classes),
                                   FutureBuilder<ClassList>(
                                     future: sections,
                                     builder: (context, secSnap) {
                                       if (secSnap.hasData) {
                                         return getSectionDropdown(
-                                            secSnap.data.classes);
+                                            secSnap.data!.classes);
                                       } else {
                                         return Center(
                                             child:
@@ -400,7 +396,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                                 ],
                               );
                             } else if (snapshot.hasData &&
-                                snapshot.data.classes.length == 0) {
+                                snapshot.data!.classes.length == 0) {
                               return Center(child: Utils.noInfoWidget('Class'));
                             } else {
                               return Center(
@@ -418,7 +414,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                             callbacks: Callbacks(
                                 onInit: () {
                                   controller
-                                      .insertHtml(snapshot.data.noticeMessage);
+                                      .insertHtml(snapshot.data!.noticeMessage!);
                                 },
                                 onImageUpload: (FileUpload file) {}),
                             controller: controller, //required
@@ -465,13 +461,13 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                           onPressed: () async {
                             ImagePicker imagePicker = ImagePicker();
                             PickedFile compressedImage =
-                                await imagePicker.getImage(
+                                (await imagePicker.getImage(
                               source: ImageSource.gallery,
                               imageQuality: 50,
-                            );
+                            ))!;
 
-                            String serverImageUrl;
-                            Response response;
+                            String? serverImageUrl;
+                            late Response response;
                             response = await dio.post(
                               InfixApi.uploadImage(),
                               data: FormData.fromMap({
@@ -493,10 +489,10 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                               },
                             ).catchError((e) {
                               print(response.statusCode);
-                              final errorMessage =
-                                  DioExceptions.fromDioError(e).toString();
-                              print(errorMessage);
-                              Utils.showToast(errorMessage);
+                              // final errorMessage =
+                              //     DioExceptions.fromDioError(e).toString();
+                              // print(errorMessage);
+                              // Utils.showToast(errorMessage);
                             });
                             print(response.statusCode);
                             if (response.statusCode == 200) {
@@ -506,7 +502,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                               serverImageUrl = data['data'];
                               print(serverImageUrl);
                               controller.insertNetworkImage(
-                                  InfixApi.root + serverImageUrl,
+                                  InfixApi.root + serverImageUrl!,
                                   filename: 'Notice Image');
                             } else {
                               Utils.showToast('Something Went Wrong');
@@ -524,7 +520,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                             onPressed: () async {
                               String data = await controller.getText();
                               FormData formData;
-                              Response response;
+                              late Response response;
 
                               formData = FormData.fromMap({
                                 "notice_title":
@@ -558,10 +554,10 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                                 },
                               ).catchError((e) {
                                 print(response.statusCode);
-                                final errorMessage =
-                                    DioExceptions.fromDioError(e).toString();
-                                print(errorMessage);
-                                Utils.showToast(errorMessage);
+                                // final errorMessage =
+                                //     DioExceptions.fromDioError(e).toString();
+                                // print(errorMessage);
+                                // Utils.showToast(errorMessage);
                                 Navigator.of(context).pop();
                                 // Navigator.of(context).pop();
                               });
@@ -581,7 +577,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
                               'Update Notice',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w400,
@@ -604,7 +600,7 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
     );
   }
 
-  Future<Notice> getNoticeById(dynamic id, String schoolId) async {
+  Future<Notice> getNoticeById(dynamic id, String? schoolId) async {
     print(InfixApi.noticeById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.noticeById(id, schoolId)),
@@ -619,20 +615,20 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
     }
   }
 
-  String getClassId<T>(String className, T t) {
-    int id;
-    for (var classes in t) {
-      if (classes.className == className) {
-        id = classes.classId;
-      }
-    }
+  // String getClassId<T>(String className, T t) {
+  //   int? id;
+  //   for (var classes in t as Iterable<_>) {
+  //     if (classes.className == className) {
+  //       id = classes.classId;
+  //     }
+  //   }
 
-    return id.toString();
-  }
+  //   return id.toString();
+  // }
 
-  String getClassName<T>(String classId, T t) {
-    String className;
-    for (var classes in t) {
+  String getClassName<T>(String? classId, T t) {
+    String? className;
+    for (var classes in t as Iterable<Classes>) {
       if (classes.classId.toString() == classId) {
         className = classes.className;
         break;
@@ -660,17 +656,17 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
-                  item.className,
-                  style: Theme.of(context).textTheme.headline4,
+                  item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             );
           }).toList(),
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium!
               .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (value) {
+          onChanged: (dynamic value) {
             setState(() {
               _selectedClass = value;
               classId = getClassCode(classes, value);
@@ -679,8 +675,8 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
               // value.classes
               //     .retainWhere((element) => uniqueClass.add(element.name));
 
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -713,16 +709,16 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.sectionName ?? "",
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
@@ -739,9 +735,9 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
     );
   }
 
-  int getSectionCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getSectionCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -750,9 +746,9 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
     return code;
   }
 
-  String getSectionName<T>(String sectionId, T t) {
-    String sectionName;
-    for (var section in t) {
+  String getSectionName<T>(String? sectionId, T t) {
+    String? sectionName;
+    for (var section in t as Iterable<Classes>) {
       if (section.sectionId.toString() == sectionId) {
         sectionName = section.sectionName;
         break;
@@ -762,9 +758,9 @@ class _UpdateTeacherNoticeScreenState extends State<UpdateTeacherNoticeScreen> {
     return sectionName ?? '';
   }
 
-  int getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.className == title) {
         code = cls.classId;
         break;

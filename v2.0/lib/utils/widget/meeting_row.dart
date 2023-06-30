@@ -88,7 +88,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
               textAlign: TextAlign.start,
               style: Theme.of(context)
                   .textTheme
-                  .headline6
+                  .titleLarge!
                   .copyWith(fontSize: ScreenUtil().setSp(15)),
             ),
             Padding(
@@ -104,7 +104,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -113,7 +113,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                         Text(
                           '${zoomMeeting.startDate}',
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -129,15 +129,15 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
                           height: 10.0,
                         ),
                         Text(
-                          '${zoomMeeting.startTime} - ${DateFormat('hh:mm a').format(zoomMeeting.endTime)}',
-                          style: Theme.of(context).textTheme.headline4,
+                          '${zoomMeeting.startTime} - ${DateFormat('hh:mm a').format(zoomMeeting.endTime!)}',
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -151,7 +151,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -160,7 +160,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                         Text(
                           '${zoomMeeting.password}',
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -169,7 +169,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                     child: OutlinedButton(
                         child: Text(
                           'Join',
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                         // borderSide:
                         //     BorderSide(width: 1, color: Colors.deepPurple),

@@ -28,22 +28,22 @@ class WorkingDayHome extends StatefulWidget {
 }
 
 class _WorkingDayHomeState extends State<WorkingDayHome> {
-  String _id;
+  String? _id;
   dynamic classId;
   dynamic sectionId;
   TextEditingController nameController = TextEditingController();
   TextEditingController rollController = TextEditingController();
   TextEditingController admissionController = TextEditingController();
-  String _selectedClass;
-  String _selectedSection;
+  String? _selectedClass;
+  String? _selectedSection;
   // dynamic _selectedClassId;
   // dynamic _selectedSectionId;
-  Future<ClassList> classes;
-  Future<ClassList> sections;
-  String url;
-  String status;
-  String _token;
-  String _schoolId;
+  Future<ClassList>? classes;
+  Future<ClassList>? sections;
+  String? url;
+  String? status;
+  String? _token;
+  String? _schoolId;
   _WorkingDayHomeState();
 
   @override
@@ -60,16 +60,16 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
           setState(() {
             _schoolId = value;
 
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
 
-            classes.then((value) {
+            classes!.then((value) {
               final uniqueClass = Set();
               value.classes
                   .retainWhere((element) => uniqueClass.add(element.className));
               _selectedClass = value.classes[0].className;
               classId = value.classes[0].classId;
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -107,15 +107,15 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
             child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
-                if (snapshot.hasData && snapshot.data.classes.length > 0) {
+                if (snapshot.hasData && snapshot.data!.classes.length > 0) {
                   return ListView(
                     children: <Widget>[
-                      getClassDropdown(snapshot.data.classes),
+                      getClassDropdown(snapshot.data!.classes),
                       FutureBuilder<ClassList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.classes);
+                            return getSectionDropdown(secSnap.data!.classes);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -127,7 +127,7 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
                     ],
                   );
                 } else if (snapshot.hasData &&
-                    snapshot.data.classes.length == 0) {
+                    snapshot.data!.classes.length == 0) {
                   return Center(child: Utils.noInfoWidget('Class'));
                 } else {
                   return Center(child: CupertinoActivityIndicator());
@@ -146,7 +146,7 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Search",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
@@ -183,17 +183,17 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
-                  item.className,
-                  style: Theme.of(context).textTheme.headline4,
+                  item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             );
           }).toList(),
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium!
               .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (value) {
+          onChanged: (dynamic value) {
             setState(() {
               _selectedClass = value;
               classId = getClassCode(classes, value);
@@ -202,8 +202,8 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
               // value.classes
               //     .retainWhere((element) => uniqueClass.add(element.name));
 
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -238,16 +238,16 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.sectionName ?? "",
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
@@ -264,9 +264,9 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
     );
   }
 
-  int getSectionCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getSectionCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -275,9 +275,9 @@ class _WorkingDayHomeState extends State<WorkingDayHome> {
     return code;
   }
 
-  int getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.className == title) {
         code = cls.classId;
         break;

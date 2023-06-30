@@ -10,31 +10,31 @@ import 'package:infixedu/utils/model/Fee.dart';
 class SabPaisa extends StatefulWidget {
   final dynamic id;
   final txnId;
-  final FeeElement fee;
-  final String gateway_name;
-  final String gateway_username;
-  final String gateway_password;
-  final String gateway_signature;
-  final String gateway_client_id;
-  final String gateway_mode;
-  final String gateway_secret_key;
-  final String gateway_secret_word;
-  final String gateway_publisher_key;
-  final String gateway_private_key;
-  final String bank_details;
-  final String cheque_details;
+  final FeeElement? fee;
+  final String? gateway_name;
+  final String? gateway_username;
+  final String? gateway_password;
+  final String? gateway_signature;
+  final String? gateway_client_id;
+  final String? gateway_mode;
+  final String? gateway_secret_key;
+  final String? gateway_secret_word;
+  final String? gateway_publisher_key;
+  final String? gateway_private_key;
+  final String? bank_details;
+  final String? cheque_details;
   final dynamic school_id;
-  final String domain;
-  final String auth_key;
-  final String auth_iv;
+  final String? domain;
+  final String? auth_key;
+  final String? auth_iv;
   final dynamic class_id;
   final dynamic bank_id;
   final dynamic payment_gateway_id;
   final dynamic academic_id;
-  final String payersFirstName;
-  final String payersLastName;
-  final String payersEmail;
-  final String payersMobile;
+  final String? payersFirstName;
+  final String? payersLastName;
+  final String? payersEmail;
+  final String? payersMobile;
   SabPaisa(
       {this.txnId,
       this.academic_id,
@@ -111,7 +111,7 @@ class _SabPaisaState extends State<SabPaisa> {
       contactNo: widget.payersMobile.toString(),
       channelId: "m",
       pass: widget.gateway_password,
-      amt: widget.fee.amount.toString(),
+      amt: widget.fee!.amount.toString(),
       firstName: widget.payersFirstName,
       Add: "XYZ",
       programId: programID,

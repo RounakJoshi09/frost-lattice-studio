@@ -1,13 +1,13 @@
 class DailyAttendanceReportModel {
-  String fullName;
-  String staffPhoto;
+  String? fullName;
+  String? staffPhoto;
   dynamic staffId;
   dynamic user_id;
-  String attendenceDate;
-  String attendenceType;
-  String startTime;
-  String endTime;
-  String roleId;
+  String? attendenceDate;
+  String? attendenceType;
+  String? startTime;
+  String? endTime;
+  String? roleId;
 
   DailyAttendanceReportModel(
       {this.attendenceDate,

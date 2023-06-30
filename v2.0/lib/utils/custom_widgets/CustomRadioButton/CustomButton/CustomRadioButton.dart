@@ -8,8 +8,8 @@ import 'CustomListViewSpacing.dart';
 // ignore: must_be_immutable
 class CustomRadioButton<T> extends StatefulWidget {
   CustomRadioButton({
-    this.buttonLables,
-    this.buttonValues,
+    required this.buttonLables,
+    required this.buttonValues,
     this.buttonTextStyle = const ButtonTextStyle(),
     this.autoWidth = false,
     this.radioButtonValue,
@@ -31,12 +31,8 @@ class CustomRadioButton<T> extends StatefulWidget {
     this.wrapAlignment = WrapAlignment.start,
   })  : assert(buttonLables.length == buttonValues.length,
             "Button values list and button lables list should have same number of eliments "),
-        assert(unSelectedColor != null, "Unselected color cannot be null"),
         assert(buttonValues.toSet().length == buttonValues.length,
-            "Multiple buttons with same value cannot exist"),
-        // assert(buttonLables.toSet().length == buttonLables.length,
-        //     "Multiple buttons label wth same value cannot exist"),
-        assert(selectedColor != null, "Selected color cannot be null");
+            "Multiple buttons with same value cannot exist");
 
   ///Orientation of the Button Group
   final bool horizontal;
@@ -55,7 +51,7 @@ class CustomRadioButton<T> extends StatefulWidget {
   double spacing;
 
   ///Default selected value
-  final T defaultSelected;
+  final T? defaultSelected;
 
   ///Only applied when in vertical mode
   ///This will use minimum space required
@@ -70,22 +66,22 @@ class CustomRadioButton<T> extends StatefulWidget {
   ///Styling class for label
   final ButtonTextStyle buttonTextStyle;
 
-  final void Function(T) radioButtonValue;
+  final void Function(T)? radioButtonValue;
 
   ///Unselected Color of the button
-  final Color unSelectedColor;
+  final Color? unSelectedColor;
 
   ///Selected Color of button
-  final Color selectedColor;
+  final Color? selectedColor;
 
   ///Unselected Color of the button border
-  final Color unSelectedBorderColor;
+  final Color? unSelectedBorderColor;
 
   ///Selected Color of button border
-  final Color selectedBorderColor;
+  final Color? selectedBorderColor;
 
   /// A custom Shape can be applied (will work only if [enableShape] is true)
-  final ShapeBorder customShape;
+  final ShapeBorder? customShape;
 
   ///alignment for button when [enableButtonWrap] is true
   final WrapAlignment wrapAlignment;
@@ -102,7 +98,7 @@ class CustomRadioButton<T> extends StatefulWidget {
 }
 
 class _CustomRadioButtonState extends State<CustomRadioButton> {
-  String _currentSelectedLabel;
+  String? _currentSelectedLabel;
 
   Color borderColor(index) => (_currentSelectedLabel == widget.buttonLables[index] ? widget.selectedBorderColor : widget.unSelectedBorderColor) ?? Theme.of(context).primaryColor;
 
@@ -153,7 +149,7 @@ class _CustomRadioButtonState extends State<CustomRadioButton> {
                       borderRadius: BorderRadius.zero,
                     ),
               onPressed: () {
-                widget.radioButtonValue(e);
+                widget.radioButtonValue!(e);
                 setState(() {
                   _currentSelectedLabel = widget.buttonLables[index];
                 });
@@ -213,7 +209,7 @@ class _CustomRadioButtonState extends State<CustomRadioButton> {
                     borderRadius: BorderRadius.zero,
                   ),
             onPressed: () {
-              widget.radioButtonValue(e);
+              widget.radioButtonValue!(e);
               setState(() {
                 _currentSelectedLabel = widget.buttonLables[index];
               });

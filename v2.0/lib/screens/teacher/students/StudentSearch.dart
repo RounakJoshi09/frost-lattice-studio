@@ -21,7 +21,7 @@ import 'StudentListScreen.dart';
 
 // ignore: must_be_immutable
 class StudentSearch extends StatefulWidget {
-  String status;
+  String? status;
 
   StudentSearch({this.status});
 
@@ -30,20 +30,20 @@ class StudentSearch extends StatefulWidget {
 }
 
 class _StudentSearchState extends State<StudentSearch> {
-  String _id;
+  String? _id;
   dynamic classId;
   dynamic sectionId;
   TextEditingController nameController = TextEditingController();
   TextEditingController rollController = TextEditingController();
   TextEditingController admissionController = TextEditingController();
-  String _selectedClass;
-  String _selectedSection;
-  Future<ClassList> classes;
-  Future<ClassList> sections;
-  String url;
-  String status;
-  String _token;
-  String _schoolId;
+  String? _selectedClass;
+  String? _selectedSection;
+  Future<ClassList>? classes;
+  Future<ClassList>? sections;
+  String? url;
+  String? status;
+  String? _token;
+  String? _schoolId;
   _StudentSearchState({this.status});
 
   @override
@@ -60,16 +60,16 @@ class _StudentSearchState extends State<StudentSearch> {
           setState(() {
             _schoolId = value;
 
-            classes = getAllClass(int.parse(_id), int.parse(_schoolId));
+            classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
 
-            classes.then((value) {
+            classes!.then((value) {
               final uniqueClass = Set();
               value.classes
                   .retainWhere((element) => uniqueClass.add(element.className));
               _selectedClass = value.classes[0].className;
               classId = value.classes[0].classId;
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -109,15 +109,15 @@ class _StudentSearchState extends State<StudentSearch> {
             child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
-                if (snapshot.hasData && snapshot.data.classes.length > 0) {
+                if (snapshot.hasData && snapshot.data!.classes.length > 0) {
                   return ListView(
                     children: <Widget>[
-                      getClassDropdown(snapshot.data.classes),
+                      getClassDropdown(snapshot.data!.classes),
                       FutureBuilder<ClassList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data.classes);
+                            return getSectionDropdown(secSnap.data!.classes);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -130,12 +130,12 @@ class _StudentSearchState extends State<StudentSearch> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: nameController,
                           decoration: InputDecoration(
                               hintText: "Search by name",
                               labelText: "Name",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -147,12 +147,12 @@ class _StudentSearchState extends State<StudentSearch> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: rollController,
                           decoration: InputDecoration(
                               hintText: "Search by roll",
                               labelText: "Roll",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -164,12 +164,12 @@ class _StudentSearchState extends State<StudentSearch> {
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
                           keyboardType: TextInputType.text,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                           controller: admissionController,
                           decoration: InputDecoration(
                               hintText: "Search by Admission Number",
                               labelText: "Admission Number",
-                              labelStyle: Theme.of(context).textTheme.headline4,
+                              labelStyle: Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -180,7 +180,7 @@ class _StudentSearchState extends State<StudentSearch> {
                     ],
                   );
                 } else if (snapshot.hasData &&
-                    snapshot.data.classes.length == 0) {
+                    snapshot.data!.classes.length == 0) {
                   return Center(child: Utils.noInfoWidget('Class'));
                 } else {
                   return Center(child: CupertinoActivityIndicator());
@@ -199,7 +199,7 @@ class _StudentSearchState extends State<StudentSearch> {
               decoration: Utils.gradientBtnDecoration,
               child: Text(
                 "Search",
-                style: Theme.of(context).textTheme.headline4.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     color: Colors.white, fontSize: ScreenUtil().setSp(14)),
               ),
             ),
@@ -305,17 +305,17 @@ class _StudentSearchState extends State<StudentSearch> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
-                  item.className,
-                  style: Theme.of(context).textTheme.headline4,
+                  item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             );
           }).toList(),
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium!
               .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (value) {
+          onChanged: (dynamic value) {
             setState(() {
               _selectedClass = value;
               classId = getClassCode(classes, value);
@@ -324,8 +324,8 @@ class _StudentSearchState extends State<StudentSearch> {
               // value.classes
               //     .retainWhere((element) => uniqueClass.add(element.name));
 
-              sections = getAllClass(int.parse(_id), int.parse(_schoolId));
-              sections.then((sectionValue) {
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
                 sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
@@ -360,16 +360,16 @@ class _StudentSearchState extends State<StudentSearch> {
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.sectionName ?? "",
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium!
             .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           setState(() {
             _selectedSection = value;
 
@@ -386,9 +386,9 @@ class _StudentSearchState extends State<StudentSearch> {
     );
   }
 
-  int getSectionCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getSectionCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -397,9 +397,9 @@ class _StudentSearchState extends State<StudentSearch> {
     return code;
   }
 
-  int getClassCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
+  int? getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
       if (cls.className == title) {
         code = cls.classId;
         break;

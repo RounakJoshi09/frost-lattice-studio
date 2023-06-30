@@ -32,13 +32,13 @@ class AddAdmissionQueryScreen extends StatefulWidget {
 }
 
 class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
-  String _id;
-  String _selectedDate;
-  String _selectedFollowupDate;
-  Future<AdmissionEnquiry> admissionEnquiry;
-  Future<AdminSetupList> sourceList;
-  Future<AdminSetupList> referenceList;
-  Future<AllClassesList> allClassList;
+  String? _id;
+  String? _selectedDate;
+  String? _selectedFollowupDate;
+  Future<AdmissionEnquiry>? admissionEnquiry;
+  Future<AdminSetupList>? sourceList;
+  Future<AdminSetupList>? referenceList;
+  Future<AllClassesList>? allClassList;
 
   TextEditingController responseController = TextEditingController();
   TextEditingController noteController = TextEditingController();
@@ -50,32 +50,32 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
   TextEditingController assignedController = TextEditingController();
   TextEditingController noOfChildController = TextEditingController();
 
-  DateTime date;
+  late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
   String _format = 'yyyy-MMMM-dd';
-  DateTime _dateTime;
+  DateTime? _dateTime;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
   bool isResponse = false;
-  Response response;
+  late Response response;
   Dio dio = new Dio();
-  String _token;
+  String? _token;
   final _formKey = GlobalKey<FormState>();
-  String _schoolId;
+  String? _schoolId;
   List<AdmissionQueryStatus> status = [
     new AdmissionQueryStatus(status: "ACTIVE", val: "1"),
     new AdmissionQueryStatus(status: "INACTIVE", val: "0")
   ];
-  String _selectedSource;
+  String? _selectedSource;
   dynamic _selectedSourceId;
-  String _selectedReference;
+  String? _selectedReference;
   dynamic _selectedReferenceId;
-  String _selectedClass;
+  String? _selectedClass;
   dynamic _selectedClassId;
 
-  bool showLoaderSource;
-  bool showLoaderReference;
-  bool showLoaderClass;
+  bool? showLoaderSource;
+  bool? showLoaderReference;
+  bool? showLoaderClass;
   @override
   void initState() {
     super.initState();
@@ -98,7 +98,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             allClassList = fetchClassList(_schoolId);
             sourceList = fetchSourceList(_schoolId);
             referenceList = fetchReferenceList(_schoolId);
-            sourceList.then((value) {
+            sourceList!.then((value) {
               setState(() {
                 print("Source");
                 // value.adminSetup.forEach((element) {
@@ -110,7 +110,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               });
             });
 
-            referenceList.then((value) {
+            referenceList!.then((value) {
               setState(() {
                 print("Refernece");
                 // value.adminSetup.forEach((element) {
@@ -123,7 +123,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               });
             });
 
-            allClassList.then((value) {
+            allClassList!.then((value) {
               setState(() {
                 _selectedClass = value.allClasses[0].className;
                 _selectedClassId = value.allClasses[0].classId;
@@ -167,7 +167,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   decoration: Utils.gradientBtnDecoration,
                   child: Text(
                     "Save",
-                    style: Theme.of(context).textTheme.headline4.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         color: Colors.white, fontSize: ScreenUtil().setSp(14)),
                   ),
                 ),
@@ -201,7 +201,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               "SOURCE",
               style: Theme.of(context)
                   .textTheme
-                  .headline5
+                  .headlineSmall!
                   .copyWith(fontSize: ScreenUtil().setSp(16)),
             ),
           ),
@@ -209,7 +209,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               future: sourceList,
               builder: (context, snapshot) {
                 if (snapshot.hasData && showLoaderSource == false) {
-                  return getSourceDropdown(snapshot.data.adminSetup);
+                  return getSourceDropdown(snapshot.data!.adminSetup);
                 } else {
                   return Center(child: CupertinoActivityIndicator());
                 }
@@ -220,7 +220,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               "REFERENCE",
               style: Theme.of(context)
                   .textTheme
-                  .headline5
+                  .headlineSmall!
                   .copyWith(fontSize: ScreenUtil().setSp(16)),
             ),
           ),
@@ -228,7 +228,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               future: referenceList,
               builder: (context, snapshot) {
                 if (snapshot.hasData && showLoaderReference == false) {
-                  return getReferenceDropdown(snapshot.data.adminSetup);
+                  return getReferenceDropdown(snapshot.data!.adminSetup);
                 } else {
                   return Center(child: CupertinoActivityIndicator());
                 }
@@ -239,7 +239,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               "CLASS",
               style: Theme.of(context)
                   .textTheme
-                  .headline5
+                  .headlineSmall!
                   .copyWith(fontSize: ScreenUtil().setSp(16)),
             ),
           ),
@@ -247,7 +247,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
               future: allClassList,
               builder: (context, snapshot) {
                 if (snapshot.hasData && showLoaderClass == false) {
-                  return getClassDropdown(snapshot.data.allClasses);
+                  return getClassDropdown(snapshot.data!.allClasses);
                 } else {
                   return Center(child: CupertinoActivityIndicator());
                 }
@@ -277,9 +277,9 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                     setState(() {
                       _dateTime = dateTime;
                       print(
-                          '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                          '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                       _selectedDate =
-                          '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                          '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                     });
                   });
                 },
@@ -293,10 +293,10 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                     child: Padding(
                       padding: const EdgeInsets.only(left: 8.0, top: 8.0),
                       child: Text(
-                        _selectedDate == null ? 'Date' : _selectedDate,
+                        _selectedDate == null ? 'Date' : _selectedDate!,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(16)),
                       ),
                     ),
@@ -338,9 +338,9 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                     setState(() {
                       _dateTime = dateTime;
                       print(
-                          '${_dateTime.year}-0${_dateTime.month}-${_dateTime.day}');
+                          '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
                       _selectedFollowupDate =
-                          '${_dateTime.year}-${getAbsoluteDate(_dateTime.month)}-${getAbsoluteDate(_dateTime.day)}';
+                          '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                     });
                   });
                 },
@@ -356,10 +356,10 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                       child: Text(
                         _selectedFollowupDate == null
                             ? 'NEXT FOLLOWUP DATE'
-                            : _selectedFollowupDate,
+                            : _selectedFollowupDate!,
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium!
                             .copyWith(fontSize: ScreenUtil().setSp(16)),
                       ),
                     ),
@@ -381,12 +381,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               keyboardType: TextInputType.text,
               maxLines: 1,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: nameController,
               decoration: InputDecoration(
                   hintText: "NAME",
                   labelText: "NAME",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -399,12 +399,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               maxLines: 1,
               keyboardType: TextInputType.phone,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: phoneController,
               decoration: InputDecoration(
                   hintText: "PHONE",
                   labelText: "PHONE",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -417,12 +417,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               maxLines: 1,
               keyboardType: TextInputType.emailAddress,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: emailController,
               decoration: InputDecoration(
                   hintText: "EMAIL",
                   labelText: "EMAIL",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -435,12 +435,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               maxLines: 1,
               keyboardType: TextInputType.streetAddress,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: addressController,
               decoration: InputDecoration(
                   hintText: "ADDRESS",
                   labelText: "ADDRESS",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -453,12 +453,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               maxLines: 1,
               keyboardType: TextInputType.text,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: descriptionController,
               decoration: InputDecoration(
                   hintText: "DESCRIPTION",
                   labelText: "DESCRIPTION",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -471,12 +471,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               maxLines: 1,
               keyboardType: TextInputType.text,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: assignedController,
               decoration: InputDecoration(
                   hintText: "ASSIGNED",
                   labelText: "ASSIGNED",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -489,12 +489,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: TextFormField(
               maxLines: 1,
               keyboardType: TextInputType.number,
-              style: Theme.of(context).textTheme.headline4,
+              style: Theme.of(context).textTheme.headlineMedium,
               controller: noOfChildController,
               decoration: InputDecoration(
                   hintText: "NO OF CHILD",
                   labelText: "NO OF CHILD",
-                  labelStyle: Theme.of(context).textTheme.headline4,
+                  labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                   border: OutlineInputBorder(
@@ -532,14 +532,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             _selectedSource = value;
@@ -565,14 +565,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.name,
-                style: Theme.of(context).textTheme.headline4,
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             _selectedReference = value;
@@ -598,14 +598,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10),
               child: Text(
-                item.className,
-                style: Theme.of(context).textTheme.headline4,
+                item.className!,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           print(value);
           setState(() {
             _selectedClass = value;
@@ -618,9 +618,9 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
     );
   }
 
-  int getSourceId<T>(String source, T t) {
-    int id;
-    for (var src in t) {
+  int? getSourceId<T>(String? source, T t) {
+    int? id;
+    for (var src in t as Iterable<AdminSetup>) {
       if (src.name == source) {
         id = src.id;
       }
@@ -629,9 +629,9 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
     return id;
   }
 
-  int getReferenceId<T>(String ref, T t) {
-    int id;
-    for (var reference in t) {
+  int? getReferenceId<T>(String? ref, T t) {
+    int? id;
+    for (var reference in t as Iterable<AdminSetup>) {
       if (reference.name == ref) {
         id = reference.id;
       }
@@ -640,9 +640,9 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
     return id;
   }
 
-  int getClassId<T>(String className, T t) {
-    int id;
-    for (var classes in t) {
+  int? getClassId<T>(String? className, T t) {
+    int? id;
+    for (var classes in t as Iterable<AllClasses>) {
       if (classes.className == className) {
         id = classes.classId;
       }
@@ -651,7 +651,7 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
     return id;
   }
 
-  void AddAdmissionQuery(String schoolId) async {
+  void AddAdmissionQuery(String? schoolId) async {
     FormData formData;
     formData = FormData.fromMap({
       "name": nameController.text != null ? nameController.text : " ",
@@ -693,9 +693,9 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
       },
     ).catchError((e) {
       print(response.statusCode);
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     print(response.statusCode);
     if (response.statusCode == 200) {

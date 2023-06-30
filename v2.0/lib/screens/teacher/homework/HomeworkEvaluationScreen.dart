@@ -23,9 +23,9 @@ class HomeworkEvaluationScreen extends StatefulWidget {
   HomeworkEvaluationScreen(
       {this.classId, this.sectionId, this.homeworkId, this.schoolId});
 
-  final int classId;
-  final int sectionId;
-  final int homeworkId;
+  final int? classId;
+  final int? sectionId;
+  final int? homeworkId;
   final dynamic schoolId;
 
   @override
@@ -34,10 +34,10 @@ class HomeworkEvaluationScreen extends StatefulWidget {
 }
 
 class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
-  Future<StudentEvaluationList> evaluations;
-  Future<StudentHomeworkEvaluation> homeWorks;
+  Future<StudentEvaluationList>? evaluations;
+  Future<StudentHomeworkEvaluation>? homeWorks;
 
-  String _token;
+  String? _token;
   var totalMarks;
 
   @override
@@ -75,10 +75,10 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                 child: FutureBuilder<StudentHomeworkEvaluation>(
                   future: homeWorks,
                   builder: (context, snapshot) {
-                    if (snapshot.hasData && snapshot != null) {
+                    if (snapshot.hasData) {
                       return StatefulBuilder(builder: (context, state) {
                         state(() {
-                          totalMarks = snapshot.data.marks;
+                          totalMarks = snapshot.data!.marks;
                         });
                         return HomeWorkEvaluationDetailsRow(snapshot.data);
                       });
@@ -109,7 +109,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                           widget.homeworkId,
                           widget.schoolId)),
                   builder: (context, snapshot) {
-                    if (snapshot.hasData && snapshot != null) {
+                    if (snapshot.hasData) {
                       // print(snapshot.data.studentEvaluation.length);
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,7 +121,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                             'Students',
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(
                                     fontWeight: FontWeight.w500,
                                     fontSize: ScreenUtil().setSp(14),
@@ -132,7 +132,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                           ),
                           Expanded(
                             child: ListView.builder(
-                              itemCount: snapshot.data.studentEvaluation.length,
+                              itemCount: snapshot.data!.studentEvaluation.length,
                               itemBuilder: (context, index) {
                                 return Column(
                                   children: [
@@ -147,7 +147,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                 'Name',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline4
+                                                    .headlineMedium!
                                                     .copyWith(
                                                         fontWeight:
                                                             FontWeight.w500),
@@ -155,31 +155,31 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                               SizedBox(height: 2.0),
                                               Text(
                                                 snapshot
-                                                            .data
+                                                            .data!
                                                             .studentEvaluation[
                                                                 index]
                                                             .studentName ==
                                                         null
                                                     ? 'N/A'
                                                     : snapshot
-                                                        .data
+                                                        .data!
                                                         .studentEvaluation[
                                                             index]
-                                                        .studentName,
+                                                        .studentName!,
                                                 maxLines: 1,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline4,
+                                                    .headlineMedium,
                                               ),
                                               SizedBox(height: 10.0),
                                             ],
                                           ),
                                         ),
-                                        snapshot.data.studentEvaluation[index]
+                                        snapshot.data!.studentEvaluation[index]
                                                         .marks ==
                                                     null ||
                                                 snapshot
-                                                        .data
+                                                        .data!
                                                         .studentEvaluation[
                                                             index]
                                                         .marks ==
@@ -196,39 +196,39 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                                     totalMarks:
                                                                         totalMarks,
                                                                     marks: snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .marks,
                                                                     teacherComment: snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .teacherComments,
                                                                     status: snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .completeStatus,
                                                                     studentId: snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .studentId,
                                                                     homeworkId: snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .homeworkId,
                                                                     files: snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .file,
                                                                     studentName: snapshot
-                                                                            .data
+                                                                            .data!
                                                                             .studentEvaluation[index]
-                                                                            .studentName +
+                                                                            .studentName! +
                                                                         '\'s Homework',
                                                                   )));
                                                     },
@@ -236,7 +236,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                       'Evaluate',
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .headline4
+                                                          .headlineMedium!
                                                           .copyWith(
                                                               fontWeight:
                                                                   FontWeight
@@ -264,7 +264,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline4
+                                                                .headlineMedium!
                                                                 .copyWith(
                                                                     fontWeight:
                                                                         FontWeight
@@ -272,17 +272,17 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                           ),
                                                           SizedBox(height: 2.0),
                                                           Text(
-                                                            snapshot.data.studentEvaluation[index].marks ==
+                                                            snapshot.data!.studentEvaluation[index].marks ==
                                                                         null ||
                                                                     snapshot
-                                                                            .data
+                                                                            .data!
                                                                             .studentEvaluation[
                                                                                 index]
                                                                             .marks ==
                                                                         ""
                                                                 ? 'N/A'
                                                                 : snapshot
-                                                                    .data
+                                                                    .data!
                                                                     .studentEvaluation[
                                                                         index]
                                                                     .marks,
@@ -290,7 +290,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline4,
+                                                                .headlineMedium,
                                                           ),
                                                           SizedBox(
                                                               height: 10.0),
@@ -308,7 +308,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline4
+                                                                .headlineMedium!
                                                                 .copyWith(
                                                                     fontWeight:
                                                                         FontWeight
@@ -317,14 +317,14 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                           SizedBox(height: 2.0),
                                                           Text(
                                                             snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .teacherComments ==
                                                                     null
                                                                 ? 'N/A'
                                                                 : snapshot
-                                                                            .data
+                                                                            .data!
                                                                             .studentEvaluation[index]
                                                                             .teacherComments ==
                                                                         "NG"
@@ -334,7 +334,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline4,
+                                                                .headlineMedium,
                                                           ),
                                                           SizedBox(
                                                               height: 10.0),
@@ -352,7 +352,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline4
+                                                                .headlineMedium!
                                                                 .copyWith(
                                                                     fontWeight:
                                                                         FontWeight
@@ -361,14 +361,14 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                           SizedBox(height: 2.0),
                                                           Text(
                                                             snapshot
-                                                                        .data
+                                                                        .data!
                                                                         .studentEvaluation[
                                                                             index]
                                                                         .completeStatus ==
                                                                     null
                                                                 ? 'N/A'
                                                                 : snapshot
-                                                                            .data
+                                                                            .data!
                                                                             .studentEvaluation[index]
                                                                             .completeStatus ==
                                                                         "C"
@@ -378,7 +378,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline4,
+                                                                .headlineMedium,
                                                           ),
                                                           SizedBox(
                                                               height: 10.0),
@@ -401,14 +401,14 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                 'Submitted Files: ',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline4
+                                                    .headlineMedium!
                                                     .copyWith(
                                                         fontWeight:
                                                             FontWeight.w500),
                                               ),
                                               SizedBox(width: 2.0),
                                               snapshot
-                                                          .data
+                                                          .data!
                                                           .studentEvaluation[
                                                               index]
                                                           .file
@@ -419,7 +419,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                       maxLines: 1,
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .headline4,
+                                                          .headlineMedium,
                                                     )
                                                   : Container(
                                                       child: InkWell(
@@ -430,9 +430,9 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                                       (context) =>
                                                                           UploadedFilesView(
                                                                             files:
-                                                                                snapshot.data.studentEvaluation[index].file,
+                                                                                snapshot.data!.studentEvaluation[index].file,
                                                                             fileName:
-                                                                                snapshot.data.studentEvaluation[index].studentName + '\'s attached file',
+                                                                                snapshot.data!.studentEvaluation[index].studentName! + '\'s attached file',
                                                                           )));
                                                         },
                                                         child: Text(
@@ -442,7 +442,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                           style: Theme.of(
                                                                   context)
                                                               .textTheme
-                                                              .headline4
+                                                              .headlineMedium!
                                                               .copyWith(
                                                                   fontWeight:
                                                                       FontWeight
@@ -493,7 +493,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
   }
 
   Future<StudentEvaluationList> fetchEvaluationList(
-      int classId, int sectionId, int homeworkId, dynamic schoolId) async {
+      int? classId, int? sectionId, int? homeworkId, dynamic schoolId) async {
     print(InfixApi.homeworkEvaluationList(
         classId, sectionId, homeworkId, schoolId));
     final response = await http.get(
@@ -512,7 +512,7 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
   }
 
   Future<StudentHomeworkEvaluation> fetchHomeworkDetails(
-      int classId, int sectionId, int homeworkId, dynamic schoolId) async {
+      int? classId, int? sectionId, int? homeworkId, dynamic schoolId) async {
     print(InfixApi.homeworkEvaluationList(
         classId, sectionId, homeworkId, schoolId));
     final response = await http.get(

@@ -13,7 +13,7 @@ import 'package:infixedu/utils/model/Staff.dart';
 
 class StaffApiProvider{
 
-  String token;
+  String? token;
 
   Future<LibraryMemberList> getAllCategory() async {
     await Utils.getStringValue('token').then((value) {

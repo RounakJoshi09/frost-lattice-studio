@@ -24,11 +24,11 @@ class _AddFeeTypeState extends State<AddFeeType> {
 
   TextEditingController descripController = TextEditingController();
 
-  Response response;
+  late Response response;
 
   Dio dio = Dio();
 
-  String _token;
+  String? _token;
 
   @override
   void initState() {
@@ -59,12 +59,12 @@ class _AddFeeTypeState extends State<AddFeeType> {
             children: <Widget>[
               TextField(
                 controller: titleController,
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
                 decoration: InputDecoration(hintText: 'Enter title here'),
               ),
               TextField(
                 controller: descripController,
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
                 decoration: InputDecoration(hintText: 'Enter description here'),
               ),
               Expanded(child: Container()),
@@ -106,9 +106,9 @@ class _AddFeeTypeState extends State<AddFeeType> {
       ),
     )
         .catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
       Navigator.of(context).pop();
     });
     if (response.statusCode == 200) {

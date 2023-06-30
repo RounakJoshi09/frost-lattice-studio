@@ -24,9 +24,9 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   var _formKey = GlobalKey<FormState>();
-  String user;
-  String email;
-  Future<String> futureEmail;
+  String? user;
+  String? email;
+  late Future<String?> futureEmail;
   String password = '123456';
   bool isResponse = false;
   bool isDemo = false;
@@ -34,7 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    TextStyle textStyle = Theme.of(context).textTheme.headline6;
+    TextStyle? textStyle = Theme.of(context).textTheme.titleLarge;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       futureEmail.then((value) {
                                         setState(() {
                                           email = value;
-                                          emailController.text = email;
+                                          emailController.text = email!;
                                           passwordController.text = password;
                                         });
                                       });
@@ -98,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       "Student",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(color: Colors.white),
                                     ),
                                   ),
@@ -112,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         futureEmail.then((value) {
                                           setState(() {
                                             email = value;
-                                            emailController.text = email;
+                                            emailController.text = email!;
                                             passwordController.text = password;
                                           });
                                         });
@@ -128,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     child: Text("Teacher",
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(color: Colors.white)),
                                   ),
                                 ),
@@ -140,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       futureEmail.then((value) {
                                         setState(() {
                                           email = value;
-                                          emailController.text = email;
+                                          emailController.text = email!;
                                           passwordController.text = password;
                                         });
                                       });
@@ -156,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     child: Text("Parents",
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline4
+                                            .headlineMedium!
                                             .copyWith(color: Colors.white)),
                                   ),
                                 ),
@@ -173,8 +173,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: textStyle,
                           controller: emailController,
                           autovalidateMode: AutovalidateMode.onUserInteraction,
-                          validator: (String value) {
-                            if (value.isEmpty) {
+                          validator: (String? value) {
+                            if (value!.isEmpty) {
                               return 'please enter a valid email';
                             }
                             return null;
@@ -199,8 +199,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: textStyle,
                           controller: passwordController,
                           autovalidateMode: AutovalidateMode.onUserInteraction,
-                          validator: (String value) {
-                            if (value.isEmpty) {
+                          validator: (String? value) {
+                            if (value!.isEmpty) {
                               return 'please enter a valid password';
                             }
                             return null;
@@ -253,12 +253,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   "Login",
                   style: Theme.of(context)
                       .textTheme
-                      .headline5
+                      .headlineSmall!
                       .copyWith(color: Colors.white),
                 ),
               ),
               onTap: () {
-                if (_formKey.currentState.validate()) {
+                if (_formKey.currentState!.validate()) {
                   String email = emailController.text;
                   String password = passwordController.text;
 
@@ -270,7 +270,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       setState(() {
                         isResponse = false;
                       });
-                      Utils.showToast(result);
+                      Utils.showToast(result!=null?result:'Failed');
                     });
                   } else {
                     setState(() {
@@ -295,7 +295,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Future<String> getEmail(String user) async {
+  Future<String?> getEmail(String? user) async {
     final response = await http.get(Uri.parse(InfixApi.getEmail));
     print(response.body);
     var jsonData = json.decode(response.body);

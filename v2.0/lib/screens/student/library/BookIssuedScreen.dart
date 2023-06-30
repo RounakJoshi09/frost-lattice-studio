@@ -27,10 +27,10 @@ class BookIssuedScreen extends StatefulWidget {
 }
 
 class _BookIssuedScreenState extends State<BookIssuedScreen> {
-  Future<BookIssuedList> bookList;
+  Future<BookIssuedList>? bookList;
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -48,7 +48,7 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         bookList = getIssuedBooks(
-            widget.id != null ? int.parse(widget.id) : int.parse(value),
+            widget.id != null ? int.parse(widget.id) : int.parse(value!),
             _schoolId);
       });
     });
@@ -70,13 +70,13 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
           future: bookList,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if (snapshot.data.bookIssues.length > 0) {
+              if (snapshot.data!.bookIssues.length > 0) {
                 return Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ListView.builder(
-                    itemCount: snapshot.data.bookIssues.length,
+                    itemCount: snapshot.data!.bookIssues.length,
                     itemBuilder: (context, index) {
-                      return BookListRow(snapshot.data.bookIssues[index]);
+                      return BookListRow(snapshot.data!.bookIssues[index]);
                     },
                   ),
                 );
@@ -92,7 +92,7 @@ class _BookIssuedScreenState extends State<BookIssuedScreen> {
     );
   }
 
-  Future<BookIssuedList> getIssuedBooks(int id, String schoolId) async {
+  Future<BookIssuedList> getIssuedBooks(int id, String? schoolId) async {
     print(InfixApi.getStudentIssuedBook(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getStudentIssuedBook(id, schoolId)),

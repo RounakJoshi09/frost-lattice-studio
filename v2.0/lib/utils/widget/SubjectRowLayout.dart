@@ -18,17 +18,17 @@ class SubjectRowLayout extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                child: Text(subject.subjectName,
-                    style: Theme.of(context).textTheme.headline6),
+                child: Text(subject.subjectName!,
+                    style: Theme.of(context).textTheme.titleLarge),
               ),
               Expanded(
                 child: Text(
-                    subject.teacherName != null ? subject.teacherName : "N/A",
-                    style: Theme.of(context).textTheme.headline6),
+                    subject.teacherName != null ? subject.teacherName! : "N/A",
+                    style: Theme.of(context).textTheme.titleLarge),
               ),
               Expanded(
                 child: Text(subject.subjectType == 'T' ? 'Theory' : 'Lab',
-                    style: Theme.of(context).textTheme.headline6),
+                    style: Theme.of(context).textTheme.titleLarge),
               ),
             ],
           ),

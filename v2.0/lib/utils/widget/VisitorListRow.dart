@@ -53,10 +53,10 @@ class VisitorListRow extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      capitalize(visitor.name),
+                      capitalize(visitor.name!),
                       style: Theme.of(context)
                           .textTheme
-                          .headline6
+                          .titleLarge!
                           .copyWith(fontSize: 18),
                     ),
                   ),
@@ -66,11 +66,11 @@ class VisitorListRow extends StatelessWidget {
                       children: <Widget>[
                         Text(
                           DateFormat('dd-MM-yyyy')
-                              .format(DateTime.parse(visitor.date))
+                              .format(DateTime.parse(visitor.date!))
                               .toString(),
                           style: Theme.of(context)
                               .textTheme
-                              .headline6
+                              .titleLarge!
                               .copyWith(fontSize: 18),
                         ),
                       ],
@@ -107,16 +107,16 @@ class VisitorListRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
                             height: 10.0,
                           ),
                           Text(
-                            visitor.purpose == null ? 'N/A' : visitor.purpose,
+                            visitor.purpose == null ? 'N/A' : visitor.purpose!,
                             //maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -131,16 +131,16 @@ class VisitorListRow extends StatelessWidget {
                             maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
                             height: 10.0,
                           ),
                           Text(
-                            visitor.phone == null ? 'N/A' : visitor.phone,
+                            visitor.phone == null ? 'N/A' : visitor.phone!,
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -155,7 +155,7 @@ class VisitorListRow extends StatelessWidget {
                             //maxLines: 1,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
@@ -166,7 +166,7 @@ class VisitorListRow extends StatelessWidget {
                                 ? 'N/A'
                                 : visitor.no_of_persons.toString(),
                             maxLines: 1,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ],
                       ),
@@ -188,7 +188,7 @@ class VisitorListRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -199,7 +199,7 @@ class VisitorListRow extends StatelessWidget {
                               ? 'N/A'
                               : visitor.inTime.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -213,7 +213,7 @@ class VisitorListRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -224,7 +224,7 @@ class VisitorListRow extends StatelessWidget {
                               ? 'N/A'
                               : visitor.outTime.toString(),
                           maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -238,7 +238,7 @@ class VisitorListRow extends StatelessWidget {
                           maxLines: 1,
                           style: Theme.of(context)
                               .textTheme
-                              .headline4
+                              .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
                         ),
                         SizedBox(
@@ -249,7 +249,7 @@ class VisitorListRow extends StatelessWidget {
                               ? 'N/A'
                               : visitor.visitor_id.toString(),
                           // maxLines: 1,
-                          style: Theme.of(context).textTheme.headline4,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ],
                     ),
@@ -296,7 +296,7 @@ class VisitorListRow extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         "Title",
-                        style: Theme.of(context).textTheme.headline5,
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 10.0),
@@ -311,7 +311,7 @@ class VisitorListRow extends StatelessWidget {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
@@ -321,7 +321,7 @@ class VisitorListRow extends StatelessWidget {
                                     "Date",
                                     maxLines: 1,
                                     style:
-                                        Theme.of(context).textTheme.headline4,
+                                        Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -340,7 +340,7 @@ class VisitorListRow extends StatelessWidget {
                             Text(
                               "Description",
                               textAlign: TextAlign.left,
-                              style: Theme.of(context).textTheme.headline4,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],
                         ),
@@ -361,17 +361,17 @@ class VisitorListRow extends StatelessWidget {
     Widget cancelButton = TextButton(
       child: Text(
         "No",
-        style: Theme.of(context).textTheme.headline4,
+        style: Theme.of(context).textTheme.headlineMedium,
       ),
       onPressed: () {
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
     );
     Widget yesButton = TextButton(
-      child: Text("Download", style: Theme.of(context).textTheme.headline4),
+      child: Text("Download", style: Theme.of(context).textTheme.headlineMedium),
       onPressed: () {
         visitor.fileName != null
-            ? downloadFile(visitor.fileName, context, title)
+            ? downloadFile(visitor.fileName!, context, title)
             : Utils.showToast('no file found');
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
@@ -381,7 +381,7 @@ class VisitorListRow extends StatelessWidget {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download ID",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [

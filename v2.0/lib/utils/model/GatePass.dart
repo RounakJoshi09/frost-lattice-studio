@@ -1,19 +1,19 @@
 class GatePass {
   dynamic id;
-  String date_time;
-  String student_id;
-  String guardian_name;
-  String guardian_contact_no;
-  String guardian_relation;
-  String leave_type;
-  String leave_reason;
-  String guardian_photo;
-  String gp_name;
-  String gp_type;
+  String? date_time;
+  String? student_id;
+  String? guardian_name;
+  String? guardian_contact_no;
+  String? guardian_relation;
+  String? leave_type;
+  String? leave_reason;
+  String? guardian_photo;
+  String? gp_name;
+  String? gp_type;
   dynamic school_id;
-  String student_name;
-  String class_name;
-  String section_name;
+  String? student_name;
+  String? class_name;
+  String? section_name;
   GatePass(
       {this.date_time,
       this.gp_name,

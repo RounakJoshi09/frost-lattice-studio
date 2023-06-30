@@ -59,7 +59,7 @@ class _RazorPaymentState extends State<RazorPayment> {
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
                   "Check your amount of fee  \nwhen you make payment",
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             ),
@@ -82,7 +82,7 @@ class _RazorPaymentState extends State<RazorPayment> {
                       'Make Payment',
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium!
                           .copyWith(color: Colors.white),
                     ),
                   ),
@@ -110,7 +110,7 @@ class AddRazorAmount extends StatefulWidget {
 
 class _AddRazorAmountState extends State<AddRazorAmount> {
   FeeElement fee;
-  String amount;
+  String? amount;
   var options;
   TextEditingController amountController = TextEditingController();
   // static const platform = const MethodChannel("razorpay_flutter"); // TODO:: test Razorpay
@@ -118,7 +118,7 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
 
   _AddRazorAmountState(this.fee) {
     amount = '${absoluteAmount(fee.balance.toString())}';
-    amountController.text = amount;
+    amountController.text = amount!;
   }
 
   @override
@@ -146,10 +146,10 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                   controller: amountController,
-                  validator: (String value) {
-                    if (value.isEmpty) {
+                  validator: (String? value) {
+                    if (value!.isEmpty) {
                       return 'please enter a valid amount';
                     }
                     return value;
@@ -157,7 +157,7 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
                   decoration: InputDecoration(
                       hintText: "amount",
                       labelText: "amount",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -177,7 +177,7 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
                     child: Center(
                       child: Text(
                         "Enter amount",
-                        style: Theme.of(context).textTheme.headline4.copyWith(
+                        style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                             color: Colors.white, fontWeight: FontWeight.w700),
                       ),
                     ),
@@ -223,7 +223,7 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
     try {
 //      _razorpay.open(options);
     } catch (e) {
-      debugPrint(e);
+      debugPrint(e.toString());
     }
   }
 
@@ -261,7 +261,7 @@ class _AddRazorAmountState extends State<AddRazorAmount> {
     }
   }
 
-  Future<bool> isPaymentSuccesful() async {
+  Future<bool?> isPaymentSuccesful() async {
     final response = await http.get(Uri.parse(InfixApi.studentFeePayment(
         widget.id,
         int.parse(widget.fee.feesTypeId.toString()),

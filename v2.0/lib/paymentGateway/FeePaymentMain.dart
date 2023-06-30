@@ -37,7 +37,7 @@ class FeePaymentMain extends StatefulWidget {
 }
 
 class _FeePaymentMainState extends State<FeePaymentMain> {
-  String _email;
+  String? _email;
 
   @override
   void initState() {
@@ -92,7 +92,7 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
                     'Bank Payment',
                     style: Theme.of(context)
                         .textTheme
-                        .headline5
+                        .headlineSmall!
                         .copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -121,7 +121,7 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
                     'Online Payment',
                     style: Theme.of(context)
                         .textTheme
-                        .headline5
+                        .headlineSmall!
                         .copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -153,7 +153,7 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
                     'Cheque Payment',
                     style: Theme.of(context)
                         .textTheme
-                        .headline5
+                        .headlineSmall!
                         .copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -169,7 +169,7 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
 // ignore: must_be_immutable
 class BankOrCheque extends StatefulWidget {
   final FeeElement fee;
-  String email;
+  String? email;
   final String id;
   final String paymentType;
   final String schoolId;
@@ -183,28 +183,28 @@ class BankOrCheque extends StatefulWidget {
 class _BankOrChequeState extends State<BankOrCheque> {
   TextEditingController amountController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  File _file;
-  String amount;
+  File? _file;
+  String? amount;
   bool isResponse = false;
-  String _token;
-  Future bank;
-  String _selectedBank;
-  String bankAccountName;
-  String bankAccountNumber;
-  int bankId;
+  String? _token;
+  Future? bank;
+  String? _selectedBank;
+  String? bankAccountName;
+  String? bankAccountNumber;
+  int? bankId;
   bool bankAvailable = true;
-  DateTime _dateTime;
+  late DateTime _dateTime;
   var paymentDate;
   var paymentUrl;
 
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
-      log(value);
+      log(value!);
       setState(() {
         _token = value;
         bank = getBankList();
-        bank.then((value) {
+        bank!.then((value) {
           _selectedBank =
               value.banks.length != 0 ? value.banks[0].bankName : '';
           bankId = value.banks.length != 0 ? value.banks[0].id : 0;
@@ -226,7 +226,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
     });
     amount = '${absoluteAmount(widget.fee.balance.toString())}';
     print(amount);
-    amountController.text = amount;
+    amountController.text = amount!;
 
     _dateTime = DateTime.now();
     paymentDate =
@@ -236,10 +236,10 @@ class _BankOrChequeState extends State<BankOrCheque> {
   }
 
   Future pickDocument() async {
-    FilePickerResult result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
     if (result != null) {
       setState(() {
-        _file = File(result.files.single.path);
+        _file = File(result.files.single.path!);
       });
     } else {
       Utils.showToast('Cancelled');
@@ -261,42 +261,42 @@ class _BankOrChequeState extends State<BankOrCheque> {
     }
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.bankName == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.bankName == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
-  String getBankAccountName<T>(T t, String title) {
-    String code;
-    for (var cls in t) {
-      if (cls.bankName == title) {
-        code = cls.accountName;
-        break;
-      }
-    }
-    print('CODE:$code');
-    return code;
-  }
+  // String? getBankAccountName<T>(T t, String? title) {
+  //   String? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.bankName == title) {
+  //       code = cls.accountName;
+  //       break;
+  //     }
+  //   }
+  //   print('CODE:$code');
+  //   return code;
+  // }
 
-  String getBankAccountNumber<T>(T t, String title) {
-    String code;
-    for (var cls in t) {
-      if (cls.bankName == title) {
-        code = cls.accountNumber;
-        break;
-      }
-    }
-    return code;
-  }
+  // String? getBankAccountNumber<T>(T t, String? title) {
+  //   String? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.bankName == title) {
+  //       code = cls.accountNumber;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
   Future submitPayment(context, user) async {
-    if (_formKey.currentState.validate()) {
+    if (_formKey.currentState!.validate()) {
       if (_file != null) {
         if (widget.paymentType == "Bank Payment") {
           paymentUrl = InfixApi.childFeeBankPayment(
@@ -334,7 +334,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
             "payment_mode": 'bank',
             "date": paymentDate,
             "bank_id": bankId,
-            "slip": await MultipartFile.fromFile(_file.path),
+            "slip": await MultipartFile.fromFile(_file!.path),
           });
         } else {
           formData = FormData.fromMap({
@@ -346,7 +346,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
             "payment_mode": 'bank',
             "date": paymentDate,
             "bank_id": bankId,
-            "slip": await MultipartFile.fromFile(_file.path),
+            "slip": await MultipartFile.fromFile(_file!.path),
           });
         }
         Response response;
@@ -367,9 +367,9 @@ class _BankOrChequeState extends State<BankOrCheque> {
             }
           },
         ).catchError((e) {
-          final errorMessage = DioExceptions.fromDioError(e).toString();
-          print(errorMessage);
-          Utils.showToast(errorMessage);
+          // final errorMessage = DioExceptions.fromDioError(e).toString();
+          // print(errorMessage);
+          // Utils.showToast(errorMessage);
           Navigator.of(context).pop();
           Navigator.of(context).pop();
         });
@@ -432,99 +432,99 @@ class _BankOrChequeState extends State<BankOrCheque> {
                             child: FeePaymentRow(widget.fee),
                           ),
                           // Utils.checkTextValue("CLASS",user.classId),
-                          widget.paymentType == "Bank Payment"
-                              ? FutureBuilder<BankList>(
-                                  future: bank,
-                                  builder: (context, snapshot) {
-                                    print(snapshot.data);
-                                    if (snapshot.hasData) {
-                                      return Container(
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 10.0),
-                                        child: Column(
-                                          children: [
-                                            DropdownButton(
-                                              elevation: 0,
-                                              isExpanded: true,
-                                              items: snapshot.data.banks
-                                                  .map((item) {
-                                                return DropdownMenuItem<String>(
-                                                  value: item.bankName,
-                                                  child: Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 8.0),
-                                                    child: Text(item.bankName),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .headline4
-                                                  .copyWith(fontSize: 15.0),
-                                              onChanged: (value) {
-                                                setState(() {
-                                                  _selectedBank = value;
-                                                  bankId = getCode(
-                                                      snapshot.data.banks,
-                                                      value);
-                                                  bankAccountName =
-                                                      getBankAccountName(
-                                                          snapshot.data.banks,
-                                                          value);
-                                                  bankAccountNumber =
-                                                      getBankAccountNumber(
-                                                          snapshot.data.banks,
-                                                          value);
-                                                  debugPrint(
-                                                      'User select $bankId');
-                                                });
-                                              },
-                                              value: _selectedBank,
-                                            ),
-                                            ListTile(
-                                              contentPadding:
-                                                  EdgeInsets.only(left: 8),
-                                              title: Text(
-                                                bankAccountName,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headline5
-                                                    .copyWith(fontSize: 14),
-                                              ),
-                                              subtitle: Text(
-                                                bankAccountNumber,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headline5
-                                                    .copyWith(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.normal),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    } else {
-                                      return Container();
-                                    }
-                                  })
-                              : Container(),
+                          // widget.paymentType == "Bank Payment"
+                          //     ? FutureBuilder<BankList>(
+                          //         future: bank.then((value) => value as BankList),
+                          //         builder: (context, snapshot) {
+                          //           print(snapshot.data);
+                          //           if (snapshot.hasData) {
+                          //             return Container(
+                          //               width:
+                          //                   MediaQuery.of(context).size.width,
+                          //               padding: EdgeInsets.symmetric(
+                          //                   horizontal: 10.0),
+                          //               child: Column(
+                          //                 children: [
+                          //                   DropdownButton(
+                          //                     elevation: 0,
+                          //                     isExpanded: true,
+                          //                     items: snapshot.data!.banks
+                          //                         .map((item) {
+                          //                       return DropdownMenuItem<String>(
+                          //                         value: item.bankName,
+                          //                         child: Padding(
+                          //                           padding:
+                          //                               const EdgeInsets.only(
+                          //                                   left: 8.0),
+                          //                           child: Text(item.bankName!),
+                          //                         ),
+                          //                       );
+                          //                     }).toList(),
+                          //                     style: Theme.of(context)
+                          //                         .textTheme
+                          //                         .headlineMedium!
+                          //                         .copyWith(fontSize: 15.0),
+                          //                     onChanged: (dynamic value) {
+                          //                       setState(() {
+                          //                         _selectedBank = value;
+                          //                         bankId = getCode(
+                          //                             snapshot.data!.banks,
+                          //                             value);
+                          //                         bankAccountName =
+                          //                             getBankAccountName(
+                          //                                 snapshot.data!.banks,
+                          //                                 value);
+                          //                         bankAccountNumber =
+                          //                             getBankAccountNumber(
+                          //                                 snapshot.data!.banks,
+                          //                                 value);
+                          //                         debugPrint(
+                          //                             'User select $bankId');
+                          //                       });
+                          //                     },
+                          //                     value: _selectedBank,
+                          //                   ),
+                          //                   ListTile(
+                          //                     contentPadding:
+                          //                         EdgeInsets.only(left: 8),
+                          //                     title: Text(
+                          //                       bankAccountName!,
+                          //                       style: Theme.of(context)
+                          //                           .textTheme
+                          //                           .headlineSmall!
+                          //                           .copyWith(fontSize: 14),
+                          //                     ),
+                          //                     subtitle: Text(
+                          //                       bankAccountNumber!,
+                          //                       style: Theme.of(context)
+                          //                           .textTheme
+                          //                           .headlineSmall!
+                          //                           .copyWith(
+                          //                               fontSize: 12,
+                          //                               fontWeight:
+                          //                                   FontWeight.normal),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             );
+                          //           } else {
+                          //             return Container();
+                          //           }
+                          //         })
+                          //     : Container(),
                           Padding(
                             padding: const EdgeInsets.all(10.0),
                             child: TextFormField(
                               keyboardType: TextInputType.numberWithOptions(
                                   decimal: false, signed: false),
-                              style: Theme.of(context).textTheme.headline6,
+                              style: Theme.of(context).textTheme.titleLarge,
                               controller: amountController,
                               autovalidateMode:
                                   AutovalidateMode.onUserInteraction,
-                              validator: (String value) {
+                              validator: (String? value) {
                                 RegExp regExp = new RegExp(r'^[0-9]*$');
-                                if (value.isEmpty) {
+                                if (value!.isEmpty) {
                                   return 'Please enter a valid amount';
                                 }
                                 if (int.tryParse(value) == 0) {
@@ -533,9 +533,9 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                 if (!regExp.hasMatch(value)) {
                                   return 'Please enter a number';
                                 }
-                                if (int.tryParse(value) >
+                                if (int.tryParse(value)! >
                                     int.tryParse(
-                                        widget.fee.balance.toString())) {
+                                        widget.fee.balance.toString())!) {
                                   return 'Amount must not greater than balance';
                                 }
                                 return null;
@@ -544,7 +544,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                 hintText: "Amount",
                                 labelText: "Amount",
                                 labelStyle:
-                                    Theme.of(context).textTheme.headline4,
+                                    Theme.of(context).textTheme.headlineMedium,
                                 errorStyle: TextStyle(
                                     color: Colors.pinkAccent, fontSize: 15.0),
                                 border: OutlineInputBorder(
@@ -579,10 +579,10 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                                       "Bank Payment"
                                                   ? 'Select Bank payment slip'
                                                   : 'Select Cheque payment slip'
-                                              : _file.path.split('/').last,
+                                              : _file!.path.split('/').last,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headline4
+                                              .headlineMedium!
                                               .copyWith(),
                                           maxLines: 2,
                                         ),
@@ -592,7 +592,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                       'Browse',
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headline4
+                                          .headlineMedium!
                                           .copyWith(
                                             decoration:
                                                 TextDecoration.underline,
@@ -623,7 +623,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                         "PAY",
                                         style: Theme.of(context)
                                             .textTheme
-                                            .headline5
+                                            .headlineSmall!
                                             .copyWith(color: Colors.white),
                                       ),
                                     ),
@@ -637,7 +637,7 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                     "No Bank Available for payment. Please use a different payment method.",
                                     textAlign: TextAlign.center,
                                     style:
-                                        Theme.of(context).textTheme.headline5,
+                                        Theme.of(context).textTheme.headlineSmall,
                                   ),
                                 ),
                           SizedBox(

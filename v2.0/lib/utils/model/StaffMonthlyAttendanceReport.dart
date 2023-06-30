@@ -1,6 +1,6 @@
 class StaffMonthlyAttendanceReport {
-  String type;
-  String date;
+  String? type;
+  String? date;
 
   StaffMonthlyAttendanceReport({this.type, this.date});
 

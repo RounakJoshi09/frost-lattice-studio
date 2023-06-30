@@ -21,14 +21,14 @@ import 'package:pdf_flutter/pdf_flutter.dart';
 import 'package:http/http.dart' as http;
 
 class EvaluateScreen extends StatefulWidget {
-  final String studentName;
-  final String marks;
-  final String teacherComment;
-  final String status;
-  final int studentId;
-  final int homeworkId;
-  final List<String> files;
-  final String totalMarks;
+  final String? studentName;
+  final String? marks;
+  final String? teacherComment;
+  final String? status;
+  final int? studentId;
+  final int? homeworkId;
+  final List<String>? files;
+  final String? totalMarks;
   final dynamic schoolId;
 
   EvaluateScreen(
@@ -50,13 +50,13 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
   TextEditingController marksController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
-  String selectedComment = '';
-  String selectedStatus = '';
+  String? selectedComment = '';
+  String? selectedStatus = '';
 
   String evaluationDate = '';
   bool isResponse = false;
 
-  Response response;
+  Response? response;
   Dio dio = Dio();
 
   String getAbsoluteDate(int date) {
@@ -78,7 +78,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
       'files': widget.files,
       'totalMarkse': widget.totalMarks
     });
-    marksController.text = widget.marks;
+    marksController.text = widget.marks!;
     print(marksController.text);
     selectedComment = widget.teacherComment;
     selectedStatus = widget.status;
@@ -122,18 +122,18 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                     controller: marksController,
                     keyboardType: TextInputType.numberWithOptions(
                         decimal: false, signed: false),
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (String value) {
+                    validator: (String? value) {
                       RegExp regExp = new RegExp(r'^[0-9]*$');
-                      if (value.isEmpty) {
+                      if (value!.isEmpty) {
                         return 'Please enter a valid mark';
                       }
                       if (!regExp.hasMatch(value)) {
                         return 'Please enter a number';
                       }
-                      if (int.tryParse(value) >
-                          int.tryParse(widget.totalMarks)) {
+                      if (int.tryParse(value)! >
+                          int.tryParse(widget.totalMarks!)!) {
                         return 'Marks must not greater than total marks';
                       }
                       return null;
@@ -141,7 +141,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                     decoration: InputDecoration(
                       hintText: "Set Marks out of ${widget.totalMarks}",
                       labelText: "Set Marks out of ${widget.totalMarks}",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       errorMaxLines: 3,
@@ -160,7 +160,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                       Padding(
                         padding: const EdgeInsets.only(left: 2.0),
                         child: Text('Comment',
-                            style: Theme.of(context).textTheme.headline4),
+                            style: Theme.of(context).textTheme.headlineMedium),
                       ),
                       SizedBox(
                         height: 5,
@@ -186,7 +186,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                 unSelectedColor: Color(0xff415094),
                                 textStyle: TextStyle(
                                     fontSize: ScreenUtil().setSp(14))),
-                            radioButtonValue: (value) {
+                            radioButtonValue: (dynamic value) {
                               print(value);
                               setState(() {
                                 selectedComment = value;
@@ -220,7 +220,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                       Padding(
                         padding: const EdgeInsets.only(left: 2.0),
                         child: Text('Homework Status',
-                            style: Theme.of(context).textTheme.headline4),
+                            style: Theme.of(context).textTheme.headlineMedium),
                       ),
                       SizedBox(
                         height: 5,
@@ -248,7 +248,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                   unSelectedColor: Color(0xff415094),
                                   textStyle: TextStyle(
                                       fontSize: ScreenUtil().setSp(14))),
-                              radioButtonValue: (value) {
+                              radioButtonValue: (dynamic value) {
                                 print(value);
                                 setState(() {
                                   selectedStatus = value;
@@ -289,7 +289,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                           "Evaluate",
                           style: Theme.of(context)
                               .textTheme
-                              .headline5
+                              .headlineSmall!
                               .copyWith(color: Colors.white),
                         ),
                       ),
@@ -306,12 +306,12 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                   ),
                   ListView.separated(
                       shrinkWrap: true,
-                      itemCount: widget.files.length,
+                      itemCount: widget.files!.length,
                       separatorBuilder: (context, index) {
                         return BottomLine();
                       },
                       itemBuilder: (context, index) {
-                        return widget.files[index].contains('.pdf')
+                        return widget.files![index].contains('.pdf')
                             ? Container(
                                 child: InkWell(
                                   onTap: () {
@@ -321,14 +321,14 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                                 DownloadViewer(
                                                   title: 'PDF',
                                                   filePath: InfixApi.root +
-                                                      widget.files[index],
+                                                      widget.files![index],
                                                 )));
                                   },
                                   child: Stack(
                                     fit: StackFit.loose,
                                     children: [
                                       PDF.network(
-                                        InfixApi.root + widget.files[index],
+                                        InfixApi.root + widget.files![index],
                                         height: 300,
                                         width: double.maxFinite,
                                       ),
@@ -345,7 +345,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                               'View',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline4
+                                                  .headlineMedium!
                                                   .copyWith(
                                                       fontWeight:
                                                           FontWeight.w500,
@@ -359,7 +359,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                 ),
                               )
                             : ExtendedImage.network(
-                                InfixApi.root + widget.files[index],
+                                InfixApi.root + widget.files![index],
                                 fit: BoxFit.fill,
                                 cache: true,
                                 mode: ExtendedImageMode.gesture,
@@ -389,7 +389,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
   }
 
   void evaluateSubmit() async {
-    if (_formKey.currentState.validate()) {
+    if (_formKey.currentState!.validate()) {
       setState(() {
         isResponse = true;
       });

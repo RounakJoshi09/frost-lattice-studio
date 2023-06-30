@@ -30,14 +30,14 @@ class _AddRouteState extends State<AddRoute> {
 
   TextEditingController fareController = TextEditingController();
 
-  String _token;
-  String id;
+  String? _token;
+  String? id;
 
-  Response response;
+  late Response response;
 
   Dio dio = Dio();
 
-  Future getRoute;
+  Future? getRoute;
 
   static const List<Tab> tabs = <Tab>[
     Tab(
@@ -50,16 +50,16 @@ class _AddRouteState extends State<AddRoute> {
 
   @override
   void initState() {
-    Utils.getStringValue('token').then((value) {
-      _token = value;
-    }).then((value) {
-      setState(() {
-        Utils.getStringValue('id').then((value) {
-          id = value;
-        });
-        getRoute = getRouteList();
-      });
-    });
+    // Utils.getStringValue('token').then((value) {
+    //   _token = value;
+    // }).then((value) {
+    //   setState(() {
+    //     Utils.getStringValue('id').then((value) {
+    //       id = value;
+    //     });
+    //     getRoute = getRouteList();
+    //   });
+    // } as FutureOr<_> Function(Null));
     super.initState();
   }
 
@@ -86,7 +86,7 @@ class _AddRouteState extends State<AddRoute> {
             child: Builder(
               builder: (context) {
                 final TabController tabController =
-                    DefaultTabController.of(context);
+                    DefaultTabController.of(context)!;
                 tabController.addListener(() {
                   if (tabController.indexIsChanging) {
                     print(tabController.index);
@@ -103,7 +103,7 @@ class _AddRouteState extends State<AddRoute> {
                       indicatorColor: Colors.purple,
                       tabs: tabs,
                       indicatorPadding: EdgeInsets.zero,
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   body: Padding(
@@ -129,12 +129,12 @@ class _AddRouteState extends State<AddRoute> {
       padding: const EdgeInsets.all(10.0),
       child: Container(
         child: FutureBuilder<VehicleRouteList>(
-            future: getRoute,
+            future: getRoute?.then((value) => value as VehicleRouteList),
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if (snapshot.data.routes.length > 0) {
+                if (snapshot.data!.routes.length > 0) {
                   return ListView.separated(
-                      itemCount: snapshot.data.routes.length,
+                      itemCount: snapshot.data!.routes.length,
                       separatorBuilder: (context, index) {
                         return Divider();
                       },
@@ -150,16 +150,16 @@ class _AddRouteState extends State<AddRoute> {
                                     maxLines: 1,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    snapshot.data.routes[index].title,
+                                    snapshot.data!.routes[index].title!,
                                     maxLines: 1,
-                                    style: Theme.of(context).textTheme.headline4,
+                                    style: Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -172,15 +172,15 @@ class _AddRouteState extends State<AddRoute> {
                                     'Fare',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline4
+                                        .headlineMedium!
                                         .copyWith(fontWeight: FontWeight.w500),
                                   ),
                                   SizedBox(
                                     height: 10.0,
                                   ),
                                   Text(
-                                    snapshot.data.routes[index].far.toString(),
-                                    style: Theme.of(context).textTheme.headline4,
+                                    snapshot.data!.routes[index].far.toString(),
+                                    style: Theme.of(context).textTheme.headlineMedium,
                                   ),
                                 ],
                               ),
@@ -206,12 +206,12 @@ class _AddRouteState extends State<AddRoute> {
         children: [
           TextField(
             controller: titleController,
-            style: Theme.of(context).textTheme.headline4,
+            style: Theme.of(context).textTheme.headlineMedium,
             decoration: InputDecoration(hintText: 'Route title here'),
           ),
           TextField(
             controller: fareController,
-            style: Theme.of(context).textTheme.headline4,
+            style: Theme.of(context).textTheme.headlineMedium,
             decoration: InputDecoration(hintText: 'Enter fare here'),
           ),
           Container(
@@ -222,7 +222,7 @@ class _AddRouteState extends State<AddRoute> {
                 backgroundColor: Colors.deepPurpleAccent,
               ),
               onPressed: () {
-                addFeeData(titleController.text, fareController.text, id)
+                addFeeData(titleController.text, fareController.text, id!)
                     .then((value) {
                   if (value) {
                     titleController.text = '';
@@ -239,14 +239,14 @@ class _AddRouteState extends State<AddRoute> {
   }
 
   // ignore: missing_return
-  Future<VehicleRouteList> getRouteList() async {
-    final response = await http.get(Uri.parse(InfixApi.transportRoute),
-        headers: Utils.setHeader(_token.toString()));
-    if (response.statusCode == 200) {
-      var data = json.decode(response.body);
-      return VehicleRouteList.fromJson(data['data']);
-    }
-  }
+  // Future<VehicleRouteList> getRouteList() async {
+  //   final response = await http.get(Uri.parse(InfixApi.transportRoute),
+  //       headers: Utils.setHeader(_token.toString()));
+  //   if (response.statusCode == 200) {
+  //     var data = json.decode(response.body);
+  //     return VehicleRouteList.fromJson(data['data']);
+  //   }
+  // }
 
   Future<bool> addFeeData(String title, String fare, String uid) async {
     print(InfixApi.addRoute(title, fare, uid));
@@ -261,9 +261,9 @@ class _AddRouteState extends State<AddRoute> {
       ),
     )
         .catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
-      Utils.showToast(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
+      // Utils.showToast(errorMessage);
     });
     if (response.statusCode == 200) {
       Utils.showToast('Route Added');

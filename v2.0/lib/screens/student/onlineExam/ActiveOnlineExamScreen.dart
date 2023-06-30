@@ -28,10 +28,10 @@ class ActiveOnlineExamScreen extends StatefulWidget {
 }
 
 class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
-  Future<ActiveExamList> exams;
+  Future<ActiveExamList>? exams;
   var id;
-  String schoolId;
-  String _token;
+  String? schoolId;
+  String? _token;
 
   _ActiveOnlineExamScreenState({this.id, this.schoolId});
 
@@ -71,7 +71,7 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if (snapshot.data.activeExams.length > 0) {
+              if (snapshot.data!.activeExams.length > 0) {
                 return Column(
                   children: <Widget>[Expanded(child: getExamList())],
                 );
@@ -93,10 +93,10 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return ListView.builder(
-            itemCount: snapshot.data.activeExams.length,
+            itemCount: snapshot.data!.activeExams.length,
             shrinkWrap: true,
             itemBuilder: (context, index) {
-              return ActiveOnlineExamRow(snapshot.data.activeExams[index]);
+              return ActiveOnlineExamRow(snapshot.data!.activeExams[index]);
             },
           );
         } else {
@@ -106,7 +106,7 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
     );
   }
 
-  Future<ActiveExamList> getAllActiveExam(var id, String schoolId) async {
+  Future<ActiveExamList> getAllActiveExam(var id, String? schoolId) async {
     print(InfixApi.getStudentOnlineActiveExam(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getStudentOnlineActiveExam(id, schoolId)),

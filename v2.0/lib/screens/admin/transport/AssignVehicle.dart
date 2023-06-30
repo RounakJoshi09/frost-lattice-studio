@@ -34,48 +34,48 @@ class _AssignVehicleState extends State<AssignVehicle> {
 
   TextEditingController fareController = TextEditingController();
 
-  String _token;
-  String id;
+  String? _token;
+  String? id;
 
-  Response response;
+  late Response response;
 
   Dio dio = Dio();
 
-  Future<VehicleRouteList> getRoute;
+  Future<VehicleRouteList>? getRoute;
 
-  Future<AssignVehicleList> getVehicle;
+  Future<AssignVehicleList>? getVehicle;
 
-  String selectedRoute;
+  String? selectedRoute;
   dynamic selectedRouteId;
 
-  String selectedVehicle;
+  String? selectedVehicle;
   dynamic selectedVehicleId;
 
   bool isResponse = false;
 
   @override
   void initState() {
-    Utils.getStringValue('token').then((value) {
-      _token = value;
-    }).then((value) {
-      setState(() {
-        Utils.getStringValue('id').then((value) {
-          id = value;
-        });
-        getRoute = getRouteList();
-        getRoute.then((value) {
-          selectedRoute = value.routes[0].title;
-          selectedRouteId = value.routes[0].id;
-        });
+    // Utils.getStringValue('token').then((value) {
+    //   _token = value;
+    // }).then((value) {
+    //   setState(() {
+    //     Utils.getStringValue('id').then((value) {
+    //       id = value;
+    //     });
+    //     // getRoute = getRouteList();
+    //     getRoute!.then((value) {
+    //       selectedRoute = value.routes[0].title;
+    //       selectedRouteId = value.routes[0].id;
+    //     });
 
-        getVehicle = getAllVehicles();
-        getVehicle.then((value) {
-          selectedVehicle = value.assignVehicle[0].vehicleNo;
-          selectedVehicleId = value.assignVehicle[0].id;
-        });
-      });
-    });
-    super.initState();
+    //     getVehicle = getAllVehicles();
+    //     getVehicle!.then((value) {
+    //       selectedVehicle = value.assignVehicle[0].vehicleNo;
+    //       selectedVehicleId = value.assignVehicle[0].id;
+    //     });
+    //   });
+    // } as FutureOr<_> Function(Null));
+    // super.initState();
   }
 
   @override
@@ -108,7 +108,7 @@ class _AssignVehicleState extends State<AssignVehicle> {
                   textAlign: TextAlign.start,
                   style: Theme.of(context)
                       .textTheme
-                      .subtitle1
+                      .titleMedium!
                       .copyWith(),
                 ),
               ),
@@ -116,8 +116,8 @@ class _AssignVehicleState extends State<AssignVehicle> {
                   future: getRoute,
                   builder: (context, snapshot) {
                     if (snapshot.hasData) {
-                      if (snapshot.data.routes.length > 0) {
-                        return getRouteDropDown(snapshot.data.routes);
+                      if (snapshot.data!.routes.length > 0) {
+                        return getRouteDropDown(snapshot.data!.routes);
                       } else {
                         return Utils.noDataWidget();
                       }
@@ -135,7 +135,7 @@ class _AssignVehicleState extends State<AssignVehicle> {
                   textAlign: TextAlign.start,
                   style: Theme.of(context)
                       .textTheme
-                      .subtitle1
+                      .titleMedium!
                       .copyWith(),
                 ),
               ),
@@ -143,8 +143,8 @@ class _AssignVehicleState extends State<AssignVehicle> {
                   future: getVehicle,
                   builder: (context, snapshot) {
                     if (snapshot.hasData) {
-                      if (snapshot.data.assignVehicle.length > 0) {
-                        return getVehicleDropDown(snapshot.data.assignVehicle);
+                      if (snapshot.data!.assignVehicle.length > 0) {
+                        return getVehicleDropDown(snapshot.data!.assignVehicle);
                       } else {
                         return Utils.noDataWidget();
                       }
@@ -165,7 +165,7 @@ class _AssignVehicleState extends State<AssignVehicle> {
                     "Save",
                     style: Theme.of(context)
                         .textTheme
-                        .headline5
+                        .headlineSmall!
                         .copyWith(color: Colors.white),
                   ),
                 ),
@@ -197,15 +197,15 @@ class _AssignVehicleState extends State<AssignVehicle> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.title,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedRoute = value;
-            selectedRouteId = getCode(routes, value);
+            // selectedRouteId = getCode(routes, value);
             print('SELECTED Route: $selectedRoute');
             debugPrint('User select $selectedRouteId');
           });
@@ -226,15 +226,15 @@ class _AssignVehicleState extends State<AssignVehicle> {
             value: item.vehicleNo,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.vehicleNo,style: Theme.of(context).textTheme.headline4,),
+              child: Text(item.vehicleNo!,style: Theme.of(context).textTheme.headlineMedium,),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 13.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        onChanged: (dynamic value) {
           setState(() {
             selectedVehicle = value;
-            selectedVehicleId = getCode2(vehicles, value);
+            // selectedVehicleId = getCode2(vehicles, value);
             print('SELECTED Route: $selectedVehicle');
             debugPrint('User select $selectedVehicleId');
           });
@@ -244,37 +244,37 @@ class _AssignVehicleState extends State<AssignVehicle> {
     );
   }
 
-  int getCode<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.title == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.title == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
-  int getCode2<T>(T t, String title) {
-    int code;
-    for (var cls in t) {
-      if (cls.vehicleNo == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
+  // int? getCode2<T>(T t, String? title) {
+  //   int? code;
+  //   for (var cls in t as Iterable<_>) {
+  //     if (cls.vehicleNo == title) {
+  //       code = cls.id;
+  //       break;
+  //     }
+  //   }
+  //   return code;
+  // }
 
   // ignore: missing_return
-  Future<VehicleRouteList> getRouteList() async {
-    final response = await http.get(Uri.parse(InfixApi.transportRoute),
-        headers: Utils.setHeader(_token.toString()));
-    if (response.statusCode == 200) {
-      var data = json.decode(response.body);
-      return VehicleRouteList.fromJson(data['data']);
-    }
-  }
+  // Future<VehicleRouteList> getRouteList() async {
+  //   final response = await http.get(Uri.parse(InfixApi.transportRoute),
+  //       headers: Utils.setHeader(_token.toString()));
+  //   if (response.statusCode == 200) {
+  //     var data = json.decode(response.body);
+  //     return VehicleRouteList.fromJson(data['data']);
+  //   }
+  // }
 
   Future<AssignVehicleList> getAllVehicles() async {
     final response = await http.get(Uri.parse(InfixApi.vehicles),
@@ -309,14 +309,14 @@ class _AssignVehicleState extends State<AssignVehicle> {
         },
       ),
     ).catchError((e) {
-      final errorMessage = DioExceptions.fromDioError(e).toString();
-      print(errorMessage);
+      // final errorMessage = DioExceptions.fromDioError(e).toString();
+      // print(errorMessage);
       setState(() {
         isResponse = false;
       });
       Utils.showToast(
           'Already Assigned');
-      Utils.showToast(errorMessage);
+      // Utils.showToast(errorMessage);
     });
 
     if (response.statusCode == 200) {

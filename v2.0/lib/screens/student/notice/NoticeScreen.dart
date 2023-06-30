@@ -2,7 +2,6 @@
 import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -14,13 +13,11 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
-import 'package:infixedu/utils/model/Notice.dart';
 import 'package:infixedu/utils/model/ViewNotice.dart';
-import 'package:infixedu/utils/widget/NoticeRow.dart';
 import 'package:infixedu/utils/widget/ViewNoticeRow.dart';
 
 class StudentViewNoticeScreen extends StatefulWidget {
-  String id;
+  String? id;
   StudentViewNoticeScreen(this.id);
   @override
   _StudentViewNoticeScreenState createState() =>
@@ -28,10 +25,10 @@ class StudentViewNoticeScreen extends StatefulWidget {
 }
 
 class _StudentViewNoticeScreenState extends State<StudentViewNoticeScreen> {
-  Future<ViewNoticeList> notices;
+  Future<ViewNoticeList>? notices;
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   bool showLoader = false;
   @override
   initState() {
@@ -80,14 +77,14 @@ class _StudentViewNoticeScreenState extends State<StudentViewNoticeScreen> {
               future: notices,
               builder: (context, snapshot) {
                 if (snapshot.hasData) {
-                  if (snapshot.data.notices.length > 0) {
+                  if (snapshot.data!.notices.length > 0) {
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ListView.builder(
-                        itemCount: snapshot.data.notices.length,
+                        itemCount: snapshot.data!.notices.length,
                         itemBuilder: (context, index) {
                           return ViewNoticRowLayout(
-                            notice: snapshot.data.notices[index],
+                            notice: snapshot.data!.notices[index],
                             schoolId: _schoolId,
                             token: _token,
                           );

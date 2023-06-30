@@ -1,14 +1,14 @@
 class Visitor {
   dynamic id;
-  String name;
-  String phone;
-  String visitor_id;
+  String? name;
+  String? phone;
+  String? visitor_id;
   dynamic no_of_persons;
-  String purpose;
-  String date;
-  String inTime;
-  String outTime;
-  String fileName;
+  String? purpose;
+  String? date;
+  String? inTime;
+  String? outTime;
+  String? fileName;
 
   Visitor(
       {this.id,

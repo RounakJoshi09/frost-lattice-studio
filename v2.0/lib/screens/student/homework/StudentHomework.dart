@@ -18,7 +18,7 @@ import 'package:infixedu/utils/widget/Homework_row.dart';
 
 // ignore: must_be_immutable
 class StudentHomework extends StatefulWidget {
-  String id;
+  String? id;
 
   StudentHomework({this.id});
 
@@ -27,9 +27,9 @@ class StudentHomework extends StatefulWidget {
 }
 
 class _StudentHomeworkState extends State<StudentHomework> {
-  Future<HomeworkList> homeworks;
-  String _token;
-  String _school_Id;
+  Future<HomeworkList>? homeworks;
+  String? _token;
+  String? _school_Id;
   @override
   void initState() {
     Utils.getStringValue('schoolId').then((value) {
@@ -41,7 +41,7 @@ class _StudentHomeworkState extends State<StudentHomework> {
     Utils.getStringValue('id').then((value) {
       setState(() {
         homeworks = fetchHomework(
-            widget.id != null ? int.parse(widget.id) : int.parse(value));
+            widget.id != null ? int.parse(widget.id!) : int.parse(value!));
       });
     });
     super.initState();
@@ -69,13 +69,13 @@ class _StudentHomeworkState extends State<StudentHomework> {
           child: FutureBuilder<HomeworkList>(
             future: homeworks,
             builder: (context, snapshot) {
-              if (snapshot.hasData && snapshot != null) {
-                if (snapshot.data.homeworks.length != 0) {
+              if (snapshot.hasData) {
+                if (snapshot.data!.homeworks.length != 0) {
                   return ListView.builder(
-                    itemCount: snapshot.data.homeworks.length,
+                    itemCount: snapshot.data!.homeworks.length,
                     itemBuilder: (context, index) {
                       return StudentHomeworkRow(
-                          snapshot.data.homeworks[index], 'student');
+                          snapshot.data!.homeworks[index], 'student');
                     },
                   );
                 } else {

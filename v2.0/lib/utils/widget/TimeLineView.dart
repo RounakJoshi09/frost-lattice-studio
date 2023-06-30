@@ -82,33 +82,33 @@ class TimeLineView extends StatelessWidget {
             mainAxisSize: MainAxisSize.max,
             children: <Widget>[
               Text(
-                timeline.title,
+                timeline.title!,
                 maxLines: 1,
                 style: Theme.of(context)
                     .textTheme
-                    .headline6
+                    .titleLarge!
                     .copyWith(fontWeight: FontWeight.w500),
               ),
               SizedBox(
                 height: 10,
               ),
               Text(
-                timeline.date,
+                timeline.date!,
                 maxLines: 1,
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
               SizedBox(
                 height: 10,
               ),
               Text(
-                timeline.description,
+                timeline.description!,
                 maxLines: 5,
-                style: Theme.of(context).textTheme.headline4,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
               SizedBox(
                 height: 10,
               ),
-              timeline.file != "" && timeline.file != null
+              timeline.file != ""
                   ? ListTile(
                       visualDensity: VisualDensity(horizontal: 0, vertical: -4),
                       dense: true,
@@ -132,7 +132,7 @@ class TimeLineView extends StatelessWidget {
                           Text(
                             "Download",
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headline6,
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ],
                       ),
@@ -156,8 +156,8 @@ class TimeLineView extends StatelessWidget {
     Widget yesButton = TextButton(
       child: Text("Download"),
       onPressed: () {
-        timeline.file != null && timeline.file != ""
-            ? downloadFile(timeline.file)
+        timeline.file != ""
+            ? downloadFile(timeline.file!)
             : Utils.showToast('no file found');
         Navigator.of(context, rootNavigator: true).pop('dialog');
       },
@@ -167,7 +167,7 @@ class TimeLineView extends StatelessWidget {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Download",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to download the file?"),
       actions: [

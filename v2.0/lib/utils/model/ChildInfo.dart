@@ -1,22 +1,22 @@
 class ChildInfo {
   dynamic id;
-  String admissionNumber;
-  String fatherName;
-  String motherName;
-  String rollNo;
-  String caste;
-  String photo;
-  String full_name;
-  String first_name;
-  String last_name;
-  String className;
-  String sectionName;
+  String? admissionNumber;
+  String? fatherName;
+  String? motherName;
+  String? rollNo;
+  String? caste;
+  String? photo;
+  String? full_name;
+  String? first_name;
+  String? last_name;
+  String? className;
+  String? sectionName;
   dynamic schoolId;
-  String gaurdianMobile;
-  String studentMobile;
-  String gaurdianEmail;
-  String studentEmail;
-  String gaurdianName;
+  String? gaurdianMobile;
+  String? studentMobile;
+  String? gaurdianEmail;
+  String? studentEmail;
+  String? gaurdianName;
 
   ChildInfo(
       {this.id,

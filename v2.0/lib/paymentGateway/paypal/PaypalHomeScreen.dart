@@ -37,9 +37,9 @@ class _PayPalPaymentState extends State<PayPalPayment> {
 
   final flutterWebviewPlugin = FlutterWebviewPlugin();
 
-  StreamSubscription _onDestroy;
-  StreamSubscription<String> _onUrlChanged;
-  StreamSubscription<WebViewStateChanged> _onStateChanged;
+  late StreamSubscription _onDestroy;
+  late StreamSubscription<String> _onUrlChanged;
+  late StreamSubscription<WebViewStateChanged> _onStateChanged;
 
   var isCompleted = false;
 
@@ -60,7 +60,7 @@ class _PayPalPaymentState extends State<PayPalPayment> {
 
     _onDestroy = flutterWebviewPlugin.onDestroy.listen((_) {
       print("destroy");
-    });
+    } as void Function(Null)?);
 
     _onStateChanged =
         flutterWebviewPlugin.onStateChanged.listen((WebViewStateChanged state) {
@@ -73,7 +73,7 @@ class _PayPalPaymentState extends State<PayPalPayment> {
         //print("URL changed: $url");
         if (url.contains('success')) {
           isPaymentSuccesful().then((value) {
-            if (value) {
+            if (value!) {
               setState(() {
                 isCompleted = true;
                 _onDestroy.cancel();
@@ -108,7 +108,7 @@ class _PayPalPaymentState extends State<PayPalPayment> {
         ));
   }
 
-  Future<bool> isPaymentSuccesful() async {
+  Future<bool?> isPaymentSuccesful() async {
     final response = await http.get(Uri.parse(InfixApi.studentFeePayment(
         widget.id, int.parse(widget.fee.feesTypeId.toString()), amount, widget.id, 'C')));
     var jsonData = json.decode(response.body);
@@ -120,12 +120,12 @@ class _PayPalPaymentState extends State<PayPalPayment> {
 class AddPaypalAmount extends StatelessWidget {
   FeeElement fee;
   String id;
-  String amount;
+  String? amount;
   TextEditingController amountController = TextEditingController();
 
   AddPaypalAmount(this.fee, this.id) {
     amount = '${absoluteAmount(fee.balance.toString())}';
-    amountController.text = amount;
+    amountController.text = amount!;
   }
 
   @override
@@ -153,10 +153,10 @@ class AddPaypalAmount extends StatelessWidget {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                   controller: amountController,
-                  validator: (String value) {
-                    if (value.isEmpty) {
+                  validator: (String? value) {
+                    if (value!.isEmpty) {
                       return 'please enter a valid amount';
                     }
                     return value;
@@ -164,7 +164,7 @@ class AddPaypalAmount extends StatelessWidget {
                   decoration: InputDecoration(
                       hintText: "amount",
                       labelText: "amount",
-                      labelStyle: Theme.of(context).textTheme.headline4,
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
@@ -191,7 +191,7 @@ class AddPaypalAmount extends StatelessWidget {
                     "Enter amount",
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .headlineMedium!
                         .copyWith(color: Colors.white),
                   ),
                 ),

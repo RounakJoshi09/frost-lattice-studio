@@ -22,11 +22,11 @@ class TeacherHomework extends StatefulWidget {
 }
 
 class _TeacherHomeworkState extends State<TeacherHomework> {
-  Future<HomeworkList> homeworks;
+  Future<HomeworkList>? homeworks;
 
-  String _token;
-  String _id;
-  String _schoolId;
+  String? _token;
+  String? _id;
+  String? _schoolId;
   @override
   void initState() {
     super.initState();
@@ -39,7 +39,7 @@ class _TeacherHomeworkState extends State<TeacherHomework> {
           Utils.getStringValue('schoolId').then((value) {
             _schoolId = value;
             setState(() {
-              homeworks = fetchHomework(int.parse(_id), _schoolId);
+              homeworks = fetchHomework(int.parse(_id!), _schoolId);
             });
           });
         });
@@ -62,12 +62,12 @@ class _TeacherHomeworkState extends State<TeacherHomework> {
         body: FutureBuilder<HomeworkList>(
           future: homeworks,
           builder: (context, snapshot) {
-            if (snapshot.hasData && snapshot != null) {
-              print(snapshot.data.homeworks.length);
+            if (snapshot.hasData) {
+              print(snapshot.data!.homeworks.length);
               return ListView.builder(
-                itemCount: snapshot.data.homeworks.length,
+                itemCount: snapshot.data!.homeworks.length,
                 itemBuilder: (context, index) {
-                  return TeacherHomeworkRow(snapshot.data.homeworks[index]);
+                  return TeacherHomeworkRow(snapshot.data!.homeworks[index]);
                 },
               );
             } else {
@@ -81,7 +81,7 @@ class _TeacherHomeworkState extends State<TeacherHomework> {
     );
   }
 
-  Future<HomeworkList> fetchHomework(int id, String schoolId) async {
+  Future<HomeworkList> fetchHomework(int id, String? schoolId) async {
     print(InfixApi.getHomeWorkListUrl(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getHomeWorkListUrl(id, schoolId)),

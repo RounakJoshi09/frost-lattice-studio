@@ -1,9 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as en;
@@ -46,21 +44,21 @@ class Constants {
 
 class PaymentProcess extends StatelessWidget {
   // Declare a field that holds the RechargeValues data
-  final RechargeValues rechargevalues;
+  final RechargeValues? rechargevalues;
 
-  const PaymentProcess({Key key, this.rechargevalues}) : super(key: key);
+  const PaymentProcess({Key? key, this.rechargevalues}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    print(rechargevalues._clientName);
-    print(rechargevalues._Email);
-    print(rechargevalues._contactNo);
-    print(rechargevalues._channelId);
-    print(rechargevalues._pass);
-    print(rechargevalues._amt);
-    print(rechargevalues._firstName);
-    print(rechargevalues._usern);
-    print(rechargevalues._txnId);
-    print(rechargevalues._lstName);
+    print(rechargevalues!._clientName);
+    print(rechargevalues!._Email);
+    print(rechargevalues!._contactNo);
+    print(rechargevalues!._channelId);
+    print(rechargevalues!._pass);
+    print(rechargevalues!._amt);
+    print(rechargevalues!._firstName);
+    print(rechargevalues!._usern);
+    print(rechargevalues!._txnId);
+    print(rechargevalues!._lstName);
 
     return Scaffold(
       body: Center(
@@ -71,7 +69,7 @@ class PaymentProcess extends StatelessWidget {
 }
 
 class PaymentGetwayPage extends StatefulWidget {
-  final RechargeValues rechargevalues;
+  final RechargeValues? rechargevalues;
 
   const PaymentGetwayPage({this.rechargevalues});
   @override
@@ -93,8 +91,8 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
   String _webViewURL = "";
   bool _loader = true;
 
-  final RechargeValues rechargevalues;
-  Future<Recharge> futureAlbum;
+  final RechargeValues? rechargevalues;
+  Future<Recharge>? futureAlbum;
   _PaymentGetwayPageState({this.rechargevalues});
 
   final Completer<WebViewController> _controller =
@@ -111,7 +109,7 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
   void getUrlString(postData) {
     String queryString = "";
     var _list = jsonEncode(postData);
-    Map<String, dynamic> myMap = json.decode(_list);
+    Map<String, dynamic>? myMap = json.decode(_list);
     var data = postData;
 
     var urlQueryString = "clientName=" +
@@ -202,7 +200,7 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
       body: Center(
         child: FutureBuilder<Recharge>(
           builder: (context, snapshot) {
-            if ('$_webViewURL' != null && !_loader) {
+            if (!_loader) {
               print(_webViewURL);
 
               return Container();
@@ -284,7 +282,7 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
 }
 
 class PaymentSuccessPage extends StatefulWidget {
-  final ProcessComplete processcomplete;
+  final ProcessComplete? processcomplete;
 
   const PaymentSuccessPage({this.processcomplete});
   @override
@@ -293,7 +291,7 @@ class PaymentSuccessPage extends StatefulWidget {
 }
 
 class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
-  final ProcessComplete processcomplete;
+  final ProcessComplete? processcomplete;
   _PaymentSuccessPageState({this.processcomplete});
   @override
   Widget build(BuildContext context) {
@@ -306,7 +304,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
           textDirection: TextDirection.ltr,
           children: <Widget>[
             Text(
-              processcomplete.reMsg.replaceAll("%20", ' '),
+              processcomplete!.reMsg!.replaceAll("%20", ' '),
               style:
                   TextStyle(fontWeight: FontWeight.bold, color: Colors.green),
             ),
@@ -315,7 +313,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
             ),
             Text(
               'SabPaisaTxId: ' +
-                  processcomplete.SabPaisaTxId.replaceAll("%20", ' '),
+                  processcomplete!.SabPaisaTxId!.replaceAll("%20", ' '),
               textAlign: TextAlign.left,
             ),
             SizedBox(
@@ -323,21 +321,21 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
             ),
             Text(
               'ClientTxnId: ' +
-                  processcomplete.clientTxnId.replaceAll("%20", ' '),
+                  processcomplete!.clientTxnId!.replaceAll("%20", ' '),
               textAlign: TextAlign.left,
             ),
             SizedBox(
               height: 15.0,
             ),
             Text(
-              'Payment Mode: ' + processcomplete.payMode.replaceAll("%20", ' '),
+              'Payment Mode: ' + processcomplete!.payMode!.replaceAll("%20", ' '),
               textAlign: TextAlign.left,
             ),
             SizedBox(
               height: 15.0,
             ),
             Text(
-              'Amount: ' + processcomplete.amount.replaceAll("%20", ' '),
+              'Amount: ' + processcomplete!.amount!.replaceAll("%20", ' '),
               textAlign: TextAlign.left,
             ),
             SizedBox(
@@ -345,7 +343,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
             ),
             Text(
               'Transaction Date: ' +
-                  processcomplete.transDate.replaceAll("%20", ' '),
+                  processcomplete!.transDate!.replaceAll("%20", ' '),
               textAlign: TextAlign.left,
             ),
             SizedBox(
@@ -370,7 +368,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
 }
 
 class PaymentFailurePage extends StatefulWidget {
-  final ProcessComplete processcomplete;
+  final ProcessComplete? processcomplete;
 
   const PaymentFailurePage({this.processcomplete});
   @override
@@ -379,7 +377,7 @@ class PaymentFailurePage extends StatefulWidget {
 }
 
 class _PaymentFailurePageState extends State<PaymentFailurePage> {
-  final ProcessComplete processcomplete;
+  final ProcessComplete? processcomplete;
   _PaymentFailurePageState({this.processcomplete});
   @override
   Widget build(BuildContext context) {
@@ -392,7 +390,7 @@ class _PaymentFailurePageState extends State<PaymentFailurePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Text(
-              processcomplete.reMsg.replaceAll("%20", ' '),
+              processcomplete!.reMsg!.replaceAll("%20", ' '),
               style: TextStyle(
                   fontWeight: FontWeight.bold, color: Colors.redAccent),
             ),
@@ -419,62 +417,62 @@ class _PaymentFailurePageState extends State<PaymentFailurePage> {
 
 class RechargeValues {
   // usern
-  String _Add;
-  String _Email;
-  String _amountType;
-  String _channelId;
-  String _contactNo;
-  String _failureURL;
-  String _firstName;
-  String _grNumber;
-  String _lstName;
-  String _midName;
-  String _param1;
-  String _param2;
-  String _param3;
-  String _param4;
-  String _pass;
-  String _programId;
-  String _ru;
-  String _sem;
-  String _studentUin;
-  String _txnId;
-  String _udf10;
-  String _udf11;
-  String _udf12;
-  String _udf13;
-  String _udf14;
-  String _udf15;
-  String _udf16;
-  String _udf17;
-  String _udf18;
-  String _udf19;
-  String _udf20;
-  String _udf5;
-  String _udf6;
-  String _udf7;
-  String _udf8;
-  String _udf9;
-  String _usern;
-  String _clientName;
-  String _amt;
+  String? _Add;
+  String? _Email;
+  String? _amountType;
+  String? _channelId;
+  String? _contactNo;
+  String? _failureURL;
+  String? _firstName;
+  String? _grNumber;
+  String? _lstName;
+  String? _midName;
+  String? _param1;
+  String? _param2;
+  String? _param3;
+  String? _param4;
+  String? _pass;
+  String? _programId;
+  String? _ru;
+  String? _sem;
+  String? _studentUin;
+  String? _txnId;
+  String? _udf10;
+  String? _udf11;
+  String? _udf12;
+  String? _udf13;
+  String? _udf14;
+  String? _udf15;
+  String? _udf16;
+  String? _udf17;
+  String? _udf18;
+  String? _udf19;
+  String? _udf20;
+  String? _udf5;
+  String? _udf6;
+  String? _udf7;
+  String? _udf8;
+  String? _udf9;
+  String? _usern;
+  String? _clientName;
+  String? _amt;
 
   RechargeValues(
       {@required String Add = "",
-      String Email = "",
+      String? Email = "",
       String amountType = "",
       String channelId = "",
       String contactNo = "",
       String failureURL = Constants.PAYMENT_FAILURE_URL,
-      String firstName = "",
+      String? firstName = "",
       String grNumber = "",
-      String lstName = "",
+      String? lstName = "",
       String midName = "",
       String param1 = "",
       String param2 = "",
       String param3 = "",
       String param4 = "",
-      String pass = "",
+      String? pass = "",
       String programId = "",
       String ru = Constants.PAYMENT_SUCCESS_URL,
       String sem = "",
@@ -496,8 +494,8 @@ class RechargeValues {
       String udf7 = "",
       String udf8 = "",
       String udf9 = "",
-      String usern = "",
-      String clientName = "",
+      String? usern = "",
+      String? clientName = "",
       String amt = ""})
       : _Add = Add,
         _Email = Email,
@@ -627,12 +625,12 @@ class RechargeValues {
 
 class ProcessComplete {
   // usern
-  String SabPaisaTxId;
-  String amount;
-  String clientTxnId;
-  String payMode;
-  String transDate;
-  String reMsg;
+  String? SabPaisaTxId;
+  String? amount;
+  String? clientTxnId;
+  String? payMode;
+  String? transDate;
+  String? reMsg;
 
   ProcessComplete(
       {@required String SabPaisaTxId = "",

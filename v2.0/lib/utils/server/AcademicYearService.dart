@@ -11,18 +11,18 @@ import '../Utils.dart';
 import '../model/AcademicYear.dart';
 
 class AcademicService {
-  int _id;
-  String token;
-  String schoolId;
+  int? _id;
+  String? token;
+  String? schoolId;
 
   AcademicService({this.schoolId, this.token});
   List<AcademicYearElement> acadMap = [];
   // List<double> totalMap = [];
 
-  bool isNullOrEmpty(Object o) => o == null || "" == o;
+  bool isNullOrEmpty(Object o) => "" == o;
   @override
   Future<List<AcademicYearElement>> fetchAcademicYear(
-      String _schoolId, String _token, int cnt) async {
+      String? _schoolId, String? _token, int cnt) async {
     try {
       acadMap.clear();
       print("Token");
@@ -37,10 +37,10 @@ class AcademicService {
 
       var jsonData = json.decode(response.body);
       print(jsonData);
-      bool isSuccess = jsonData['success'];
+      bool? isSuccess = jsonData['success'];
       var data = acadFromJson(response.body);
       if (isSuccess == true && response.statusCode == 200) {
-        for (var acad in data.data.acad) {
+        for (var acad in data.data!.acad!) {
           acadMap.add(AcademicYearElement(
             title: acad.title,
             id: acad.id,
@@ -81,8 +81,10 @@ class AcademicService {
         print(acadMap);
         return acadMap;
       }
+      return [];
     } catch (e) {
       print(e);
+      return [];
     }
   }
 }

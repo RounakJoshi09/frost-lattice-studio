@@ -1,5 +1,5 @@
 class ClassExamName{
-  String examName;
+  String? examName;
   dynamic examId;
 
   ClassExamName({this.examName, this.examId});

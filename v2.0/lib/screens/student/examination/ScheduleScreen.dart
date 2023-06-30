@@ -31,12 +31,12 @@ class ScheduleScreen extends StatefulWidget {
 class _ScheduleScreenState extends State<ScheduleScreen> {
   var _selected;
 
-  Future<ClassExamList> exams;
-  Future<classExamScheduleList> examlist;
+  Future<ClassExamList>? exams;
+  Future<classExamScheduleList>? examlist;
   var id;
   dynamic code;
-  String schoolId;
-  String _token;
+  String? schoolId;
+  String? _token;
 
   _ScheduleScreenState({this.id, this.schoolId});
 
@@ -56,7 +56,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         id = id != null ? id : value;
         exams = getAllClassExam(id, schoolId);
         examlist = getAllClassExamSchedule(id, code, schoolId);
-        exams.then((val) {
+        exams!.then((val) {
           _selected = val.exams.length != 0 ? val.exams[0].examName : '';
           code = val.exams.length != 0 ? val.exams[0].examId : 0;
           examlist = getAllClassExamSchedule(id, code, schoolId);
@@ -82,10 +82,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           future: exams,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if (snapshot.data.exams.length > 0) {
+              if (snapshot.data!.exams.length > 0) {
                 return Column(
                   children: <Widget>[
-                    getDropdown(snapshot.data.exams),
+                    getDropdown(snapshot.data!.exams),
                     SizedBox(
                       height: 15.0,
                     ),
@@ -117,13 +117,13 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           return DropdownMenuItem<String>(
             value: item.examName,
             child: Text(
-              item.examName,
-              style: Theme.of(context).textTheme.subtitle1.copyWith(),
+              item.examName!,
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headline4.copyWith(fontSize: 15.0),
-        onChanged: (value) {
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        onChanged: (dynamic value) {
           setState(() {
             _selected = value;
 
@@ -146,14 +146,14 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       future: examlist,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          snapshot.data.exams.sort((a, b) =>
-              DateTime.parse(a.date).compareTo(DateTime.parse(b.date)));
+          snapshot.data!.exams.sort((a, b) =>
+              DateTime.parse(a.date!).compareTo(DateTime.parse(b.date!)));
 
           return ListView.builder(
-            itemCount: snapshot.data.exams.length,
+            itemCount: snapshot.data!.exams.length,
             shrinkWrap: true,
             itemBuilder: (context, index) {
-              return StudentExamRow(snapshot.data.exams[index]);
+              return StudentExamRow(snapshot.data!.exams[index]);
             },
           );
         } else {
@@ -165,8 +165,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     );
   }
 
-  int getExamCode(List<ClassExamName> exams, String title) {
-    int code;
+  int? getExamCode(List<ClassExamName> exams, String? title) {
+    int? code;
 
     for (ClassExamName exam in exams) {
       if (exam.examName == title) {
@@ -177,7 +177,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     return code;
   }
 
-  Future<ClassExamList> getAllClassExam(var id, String schoolId) async {
+  Future<ClassExamList> getAllClassExam(var id, String? schoolId) async {
     print(InfixApi.getStudentClassExamName(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getStudentClassExamName(id, schoolId)),
@@ -193,7 +193,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   Future<classExamScheduleList> getAllClassExamSchedule(
-      var id, dynamic code, String schoolId) async {
+      var id, dynamic code, String? schoolId) async {
     print('ID: $id code $code');
     print(InfixApi.getStudentClsExamShedule(id, code, schoolId));
     final response = await http.get(

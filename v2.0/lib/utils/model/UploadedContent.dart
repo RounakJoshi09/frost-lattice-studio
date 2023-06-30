@@ -6,10 +6,10 @@ class UploadedContent {
     this.uploadFile,
   });
 
-  String contentTitle;
-  String uploadDate;
-  String description;
-  String uploadFile;
+  String? contentTitle;
+  String? uploadDate;
+  String? description;
+  String? uploadFile;
 
   factory UploadedContent.fromJson(Map<String, dynamic> json) => UploadedContent(
     contentTitle: json["content_title"],

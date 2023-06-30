@@ -18,10 +18,10 @@ import 'package:infixedu/utils/model/AttendanceListModel.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
 
 class StudentAttendanceList extends StatefulWidget {
-  final String classCode;
+  final String? classCode;
 
-  final String date;
-  final String token;
+  final String? date;
+  final String? token;
   final dynamic All_Classes;
   final dynamic schoolId;
 
@@ -32,24 +32,24 @@ class StudentAttendanceList extends StatefulWidget {
 }
 
 class _StudentAttendanceListState extends State<StudentAttendanceList> {
-  String date;
-  bool isResponse;
-  int classId;
-  String classname;
-  String section;
+  String? date;
+  bool? isResponse;
+  int? classId;
+  String? classname;
+  String? section;
   int total = 0;
   int present = 0;
   int absentno = 0;
   int totalStudent = 0;
   var function = GlobalDatae();
   GlobalKey _key = GlobalKey();
-  String token;
+  String? token;
   bool attendanceDone = false;
-  Future<ReportsList> studentAttendance;
-  ReportsList studentAttendanceReportList;
+  late Future<ReportsList> studentAttendance;
+  late ReportsList studentAttendanceReportList;
   final List<dynamic> attendanceList = [];
   final Map<String, dynamic> attendances = {};
-  String attendanceType;
+  String? attendanceType;
 
   @override
   void initState() {
@@ -122,7 +122,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                             "Fetching Attendance  of ${widget.classCode}",
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(16)))),
                   ],
                 )
@@ -136,7 +136,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                           Text("Class",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontSize: ScreenUtil().setSp(16))),
                         ],
                       )),
@@ -146,7 +146,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                           Text("Section",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontSize: ScreenUtil().setSp(16))),
                         ],
                       )),
@@ -156,7 +156,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                           Text("Total",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium!
                                   .copyWith(fontSize: ScreenUtil().setSp(16))),
                         ],
                       )),
@@ -167,7 +167,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                             "Present",
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(16)),
                           ),
                         ],
@@ -179,7 +179,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                             "Absent",
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(fontSize: ScreenUtil().setSp(16)),
                           ),
                         ],
@@ -215,7 +215,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
   }
 
   buildAttendenceReportRow(
-      {BuildContext context, className, section, present, total, absent}) {
+      {required BuildContext context, className, section, present, total, absent}) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0),
@@ -272,7 +272,7 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
   }
 
   Future<ReportsList> getAttendance(
-      String attendancedate, dynamic schoolId, String classId) async {
+      String? attendancedate, dynamic schoolId, String? classId) async {
     print(InfixApi.getClassDetailsReport(attendancedate, schoolId, classId));
     final response = await http.get(
         Uri.parse(

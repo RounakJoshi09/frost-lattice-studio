@@ -23,8 +23,8 @@ class BookListScreen extends StatefulWidget {
 }
 
 class _BookListState extends State<BookListScreen> {
-  Future<BookList> books;
-  String _token;
+  Future<BookList>? books;
+  String? _token;
   String searchText = "";
   TextEditingController _textController = TextEditingController();
   @override
@@ -80,10 +80,10 @@ class _BookListState extends State<BookListScreen> {
                   future: books,
                   builder: (context, snapshot) {
                     if (snapshot.hasData) {
-                      if (snapshot.data.books.length > 0) {
+                      if (snapshot.data!.books.length > 0) {
                         int f = 0;
                         return ListView.builder(
-                          itemCount: snapshot.data.books.length,
+                          itemCount: snapshot.data!.books.length,
                           itemBuilder: (context, index) {
                             if (searchText == "" && f == 0) {
                               f = 1;
@@ -96,16 +96,17 @@ class _BookListState extends State<BookListScreen> {
                                         color: Color(0xFF415094),
                                       )));
                             } else if (f == 0) {
-                              if (snapshot.data.books[index].title
+                              if (snapshot.data!.books[index].title!
                                   .toLowerCase()
                                   .contains(searchText)) {
-                                return BookListRow(snapshot.data.books[index]);
+                                return BookListRow(snapshot.data!.books[index]);
                               } else {
                                 return Container(
                                   width: 2,
                                 );
                               }
                             }
+                            return Container();
                           },
                         );
                       } else {
@@ -124,7 +125,7 @@ class _BookListState extends State<BookListScreen> {
     );
   }
 
-  Future<BookList> getAllBooks(String schoolId) async {
+  Future<BookList> getAllBooks(String? schoolId) async {
     print(Uri.parse(InfixApi.bookList(schoolId)));
     final response = await http.get(Uri.parse(InfixApi.bookList(schoolId)),
         headers: Utils.setHeader(_token.toString()));

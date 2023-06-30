@@ -22,12 +22,12 @@ class AdminSettings extends StatefulWidget {
 }
 
 class _AdminSettingsState extends State<AdminSettings> {
-  Response response;
+  late Response response;
   Dio dio = Dio();
   dynamic id;
   dynamic perm;
   GlobalKey _scaffold = GlobalKey();
-  String _token;
+  String? _token;
 
   @override
   void initState() {
@@ -36,7 +36,7 @@ class _AdminSettingsState extends State<AdminSettings> {
       Utils.getStringValue('token').then((value) {
         _token = value;
       });
-      id = int.parse(value);
+      id = int.parse(value!);
       About.phonePermission(_token).then((val) {
         setState(() {
           perm = val;
@@ -76,11 +76,11 @@ class _AdminSettingsState extends State<AdminSettings> {
               ),
               title: Text(
                 'Phone Number',
-                style: Theme.of(context).textTheme.headline6,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
               trailing: GestureDetector(
                 onTap: () {
-                  showAlertDialog(_scaffold.currentContext);
+                  showAlertDialog(_scaffold.currentContext!);
                 },
                 child: Container(
                     decoration: BoxDecoration(
@@ -92,7 +92,7 @@ class _AdminSettingsState extends State<AdminSettings> {
                         perm == 1 ? 'Enable' : 'Disable',
                         style: Theme.of(context)
                             .textTheme
-                            .headline6
+                            .titleLarge!
                             .copyWith(color: Colors.white),
                       ),
                     )),
@@ -114,11 +114,11 @@ class _AdminSettingsState extends State<AdminSettings> {
               ),
               title: Text(
                 'Change Language',
-                style: Theme.of(context).textTheme.headline6,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
               trailing: GestureDetector(
                 onTap: () {
-                  showChangeLanguageAlert(_scaffold.currentContext);
+                  showChangeLanguageAlert(_scaffold.currentContext!);
                 },
                 child: Container(
                     decoration: BoxDecoration(
@@ -130,7 +130,7 @@ class _AdminSettingsState extends State<AdminSettings> {
                         'Language',
                         style: Theme.of(context)
                             .textTheme
-                            .headline6
+                            .titleLarge!
                             .copyWith(color: Colors.white),
                       ),
                     )),
@@ -176,7 +176,7 @@ class _AdminSettingsState extends State<AdminSettings> {
                               },
                               child: Text(
                                 languagesList[index],
-                                style: Theme.of(context).textTheme.headline5,
+                                style: Theme.of(context).textTheme.headlineSmall,
                               ),
                             ),
                             BottomLine(),
@@ -211,7 +211,7 @@ class _AdminSettingsState extends State<AdminSettings> {
     AlertDialog alert = AlertDialog(
       title: Text(
         "Number permission",
-        style: Theme.of(context).textTheme.headline5,
+        style: Theme.of(context).textTheme.headlineSmall,
       ),
       content: Text("Would you like to change permission?"),
       actions: [

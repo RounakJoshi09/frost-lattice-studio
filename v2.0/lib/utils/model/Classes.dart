@@ -1,7 +1,7 @@
 class Classes {
-  String className;
+  String? className;
   dynamic classId;
-  String sectionName;
+  String? sectionName;
   dynamic sectionId;
   dynamic coScholasticGrade;
 

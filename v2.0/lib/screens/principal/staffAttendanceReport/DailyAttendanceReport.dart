@@ -25,25 +25,25 @@ class DailyAttendanceReport extends StatefulWidget {
 }
 
 class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
-  String _id;
+  String? _id;
 
-  String day, year, month;
-  String messageToaster;
-  String maxDateTime;
+  String? day, year, month;
+  String? messageToaster;
+  late String maxDateTime;
   String minDateTime = '2019-01-01';
-  String _format;
+  String? _format;
   DateTimePickerLocale _locale = DateTimePickerLocale.en_us;
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   bool showLoader = true;
   bool _onlyAbsent = false;
-  Future<DailyAttendanceReportModelList> dailyAttendanceReportList;
+  Future<DailyAttendanceReportModelList>? dailyAttendanceReportList;
   DateTime date = DateTime.now();
-  String _selectedDate;
+  String? _selectedDate;
   TextEditingController searchController = new TextEditingController(text: '');
   String _searchString = '';
   List<String> staffType = ['Teaching', 'Non-Teaching'];
-  String _selectedStaffType = 'Teaching';
+  String? _selectedStaffType = 'Teaching';
   @override
   void initState() {
     super.initState();
@@ -149,7 +149,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                 : "$day-$month-$year",
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium!
                                 .copyWith(
                                     fontSize: ScreenUtil().setSp(16),
                                     fontWeight: FontWeight.w500,
@@ -159,7 +159,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                       ),
                       Icon(
                         Icons.calendar_today,
-                        color: Theme.of(context).textTheme.subtitle1.color,
+                        color: Theme.of(context).textTheme.titleMedium!.color,
                         size: 20.0,
                       ),
                     ],
@@ -180,13 +180,13 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                               });
                             },
                             keyboardType: TextInputType.text,
-                            style: Theme.of(context).textTheme.headline4,
+                            style: Theme.of(context).textTheme.headlineMedium,
                             controller: searchController,
                             decoration: InputDecoration(
                                 hintText: "Search By Name",
                                 labelText: "Search By Name",
                                 labelStyle:
-                                    Theme.of(context).textTheme.headline4,
+                                    Theme.of(context).textTheme.headlineMedium,
                                 errorStyle: TextStyle(
                                     color: Colors.pinkAccent, fontSize: 15.0),
                                 border: OutlineInputBorder(
@@ -239,31 +239,31 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                 if (snapshot.hasData && showLoader == false) {
                                   return ListView.builder(
                                     itemCount: snapshot
-                                        .data.dailyAttendanceReportList.length,
+                                        .data!.dailyAttendanceReportList.length,
                                     itemBuilder: (context, index) {
                                       if (_selectedStaffType == 'Teaching') {
                                         return snapshot
-                                                        .data
+                                                        .data!
                                                         .dailyAttendanceReportList[
                                                             index]
                                                         .roleId ==
                                                     '4' ||
                                                 snapshot
-                                                        .data
+                                                        .data!
                                                         .dailyAttendanceReportList[
                                                             index]
                                                         .roleId ==
                                                     '9'
                                             ? snapshot
-                                                    .data
+                                                    .data!
                                                     .dailyAttendanceReportList[
                                                         index]
-                                                    .fullName
+                                                    .fullName!
                                                     .toLowerCase()
                                                     .contains(_searchString
                                                         .toLowerCase())
                                                 ? DailyStaffAttendanceReportRow(
-                                                    snapshot.data
+                                                    snapshot.data!
                                                             .dailyAttendanceReportList[
                                                         index],
                                                     _token,
@@ -272,27 +272,27 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                             : Container();
                                       } else {
                                         return snapshot
-                                                        .data
+                                                        .data!
                                                         .dailyAttendanceReportList[
                                                             index]
                                                         .roleId !=
                                                     '4' &&
                                                 snapshot
-                                                        .data
+                                                        .data!
                                                         .dailyAttendanceReportList[
                                                             index]
                                                         .roleId !=
                                                     '9'
                                             ? snapshot
-                                                    .data
+                                                    .data!
                                                     .dailyAttendanceReportList[
                                                         index]
-                                                    .fullName
+                                                    .fullName!
                                                     .toLowerCase()
                                                     .contains(_searchString
                                                         .toLowerCase())
                                                 ? DailyStaffAttendanceReportRow(
-                                                    snapshot.data
+                                                    snapshot.data!
                                                             .dailyAttendanceReportList[
                                                         index],
                                                     _token,
@@ -334,16 +334,16 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
                   item,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             );
           }).toList(),
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium!
               .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (value) {
+          onChanged: (dynamic value) {
             setState(() {
               _selectedStaffType = value;
             });
@@ -359,7 +359,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
   }
 
   Future<DailyAttendanceReportModelList> getDailyAttendanceReport(
-      dynamic schoolId, String date) async {
+      dynamic schoolId, String? date) async {
     print(InfixApi.getDailyAttendanceReport(schoolId, date));
     final response = await http.get(
         Uri.parse(InfixApi.getDailyAttendanceReport(schoolId, date)),
@@ -371,12 +371,12 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
       print(jsonData);
       showLoader = false;
       messageToaster = jsonData['message'];
-      if (messageToaster != null) {
-        Utils.showToast(messageToaster);
-      }
+      Utils.showToast(messageToaster!);
       return DailyAttendanceReportModelList.fromJson(jsonData['data']);
     } else {
       Utils.showToast('Something Went Wrong');
+      return DailyAttendanceReportModelList([]);
+
     }
   }
 }

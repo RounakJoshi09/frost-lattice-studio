@@ -20,8 +20,8 @@ class AboutScreen extends StatefulWidget {
 class _AboutScreenState extends State<AboutScreen> {
   About about = About();
 
-  String _token;
-  String _schoolId;
+  String? _token;
+  String? _schoolId;
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -70,22 +70,22 @@ class _AboutScreenState extends State<AboutScreen> {
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    '${snapshot.data[1].value}',
-                    style: Theme.of(context).textTheme.headline4.copyWith(
+                    '${snapshot.data![1].value}',
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         fontSize: ScreenUtil().setSp(15),
                         color: Colors.deepPurple),
                   ),
                 ),
                 Expanded(
                   child: ListView.builder(
-                    itemCount: snapshot.data.length - 1,
+                    itemCount: snapshot.data!.length - 1,
                     itemBuilder: (context, index) {
-                      if (snapshot.data[index + 1].key != "SchoolId" &&
-                          snapshot.data[index + 1].key != "SessionId" &&
-                          snapshot.data[index + 1].key != "Logo" &&
-                          snapshot.data[index + 1].key != "CopyrightText") {
-                        return ProfileRowList(snapshot.data[index + 1].key,
-                            snapshot.data[index + 1].value);
+                      if (snapshot.data![index + 1].key != "SchoolId" &&
+                          snapshot.data![index + 1].key != "SessionId" &&
+                          snapshot.data![index + 1].key != "Logo" &&
+                          snapshot.data![index + 1].key != "CopyrightText") {
+                        return ProfileRowList(snapshot.data![index + 1].key,
+                            snapshot.data![index + 1].value);
                       }
                       return Container();
                     },
