@@ -203,7 +203,9 @@ class _ContentRowState extends State<ContentRow> {
                                   : widget.content.type == "assignment"
                                       ? "Assignment"
                                       : widget.content.type == "syllabus"
-                                          ? "Syllabus"
+                                          ? "Syllabus": 
+                                          widget.content.type == "study"
+                                          ? "Study Material"
                                           :"Class Notes",
                               // : AppFunction.getContentType(content.type),
                               maxLines: 1,
@@ -383,7 +385,7 @@ class _ContentRowState extends State<ContentRow> {
 
     String dirloc = "";
     if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
+      dirloc = (await getApplicationDocumentsDirectory()).path;
     } else {
       dirloc = (await getApplicationDocumentsDirectory()).path;
     }
@@ -404,8 +406,8 @@ class _ContentRowState extends State<ContentRow> {
         });
         if (received == 100.0) {
           if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
             Navigator.push(
                 context,
                 ScaleRoute(
@@ -416,8 +418,8 @@ class _ContentRowState extends State<ContentRow> {
                 await DefaultCacheManager().getSingleFile(InfixApi.root + url);
             OpenFile.open(file.path);
 
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
           }
         }
       });

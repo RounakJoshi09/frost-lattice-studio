@@ -617,7 +617,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
       "available_for": 'student',
       "description": descriptionController.text,
       // "created_by": '$_id',
-      "all_classes": 1,
+      // "all_classes": Null,
       "content_title": titleController.text,
       "content_type": contentType,
       "content_file":

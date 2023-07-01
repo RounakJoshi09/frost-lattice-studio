@@ -612,7 +612,8 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
 
     String dirloc = "";
     if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
+      dirloc = (await getApplicationDocumentsDirectory()).path;
+    
     } else {
       dirloc = (await getApplicationDocumentsDirectory()).path;
     }
@@ -633,8 +634,8 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
         });
         if (received == 100.0) {
           if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
             Navigator.push(
                 context,
                 ScaleRoute(
@@ -645,8 +646,8 @@ class _StudentHomeworkRowState extends State<StudentHomeworkRow> {
                 await DefaultCacheManager().getSingleFile(InfixApi.root + url);
             OpenFile.open(file.path);
 
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
           }
         }
       });

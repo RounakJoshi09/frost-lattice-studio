@@ -127,7 +127,7 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                       Utils.showToast(res);
                     },
                     child: Text(
-                      "Mark as Readed",
+                      "Mark as Read",
                       style: TextStyle(
                           color: Colors.white, fontWeight: FontWeight.w700),
                     ),

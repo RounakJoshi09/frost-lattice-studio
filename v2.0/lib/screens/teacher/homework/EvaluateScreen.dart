@@ -78,7 +78,7 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
       'files': widget.files,
       'totalMarkse': widget.totalMarks
     });
-    marksController.text = widget.marks!;
+    marksController.text = widget.marks != null ? widget.marks! :'N/A' ;
     print(marksController.text);
     selectedComment = widget.teacherComment;
     selectedStatus = widget.status;

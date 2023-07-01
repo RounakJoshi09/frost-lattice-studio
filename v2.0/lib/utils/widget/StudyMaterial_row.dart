@@ -261,7 +261,7 @@ class StudyMaterialListRow extends StatelessWidget {
 
     String dirloc = "";
     if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
+      dirloc = (await getApplicationDocumentsDirectory()).path;
     } else {
       dirloc = (await getApplicationDocumentsDirectory()).path;
     }
@@ -280,8 +280,8 @@ class StudyMaterialListRow extends StatelessWidget {
             ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
         if (received == 100.0) {
           if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
             Navigator.push(
                 context,
                 ScaleRoute(
@@ -292,8 +292,8 @@ class StudyMaterialListRow extends StatelessWidget {
                 await DefaultCacheManager().getSingleFile(InfixApi.root + url);
             OpenFile.open(file.path);
 
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
 
             // await canLaunch(InfixApi.root + url)
             //     ? await launch(InfixApi.root + url)
