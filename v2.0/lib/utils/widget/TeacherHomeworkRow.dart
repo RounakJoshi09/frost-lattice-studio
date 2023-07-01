@@ -85,29 +85,29 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                       maxLines: 1,
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(
-                          builder: (context) => UploadHomeworkScreen(
-                                classId: widget.homework.classId,
-                                sectionId: widget.homework.sectionId,
-                                subjectId: widget.homework.subjectId,
-                                description: widget.homework.description,
-                                marks: widget.homework.marks,
-                                homeworkId: widget.homework.id,
-                                subjectName: widget.homework.subjectName,
-                                homeworkDate: widget.homework.homeworkDate,
-                                submissionDate: widget.homework.submissionDate,
-                              )));
-                    },
-                    child: Text(
-                      'Update',
-                      textAlign: TextAlign.end,
-                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                          color: Colors.deepPurpleAccent,
-                          decoration: TextDecoration.underline),
-                    ),
-                  )
+                  // InkWell(
+                  //   onTap: () {
+                  //     Navigator.of(context).push(MaterialPageRoute(
+                  //         builder: (context) => UploadHomeworkScreen(
+                  //               classId: widget.homework.classId,
+                  //               sectionId: widget.homework.sectionId,
+                  //               subjectId: widget.homework.subjectId,
+                  //               description: widget.homework.description,
+                  //               marks: widget.homework.marks,
+                  //               homeworkId: widget.homework.id,
+                  //               subjectName: widget.homework.subjectName,
+                  //               homeworkDate: widget.homework.homeworkDate,
+                  //               submissionDate: widget.homework.submissionDate,
+                  //             )));
+                  //   },
+                  //   child: Text(
+                  //     'Update',
+                  //     textAlign: TextAlign.end,
+                  //     style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                  //         color: Colors.deepPurpleAccent,
+                  //         decoration: TextDecoration.underline),
+                  //   ),
+                  // )
                 ],
               ),
               Padding(

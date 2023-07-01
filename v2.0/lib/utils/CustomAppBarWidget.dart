@@ -350,7 +350,6 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
       ),
       onPressed: () async {
         Utils.clearAllValue();
-        Utils.saveIntValue('locale', rtlValue!);
         Route route = MaterialPageRoute(builder: (context) => MyApp());
         Navigator.pushAndRemoveUntil(context, route, ModalRoute.withName('/'));
 

@@ -85,7 +85,7 @@ class _HomeState extends State<Home> {
   String? _schoolId;
   String? isAdministrator;
   List<String> _titles;
-  var _images;
+  List<String> _images;
   var _token;
   FirebaseMessaging messaging = FirebaseMessaging.instance;
 
@@ -108,6 +108,7 @@ class _HomeState extends State<Home> {
   void initState() {
     
     super.initState();
+    List<int> indexes = [];
     _titles = _titles.where((title) {
       if(widget.showFunctions[title] == null)
       {
@@ -117,8 +118,21 @@ class _HomeState extends State<Home> {
       {
         return true;
       }
+      indexes.add(_titles.indexOf(title));
       return false;
-    }).toList() ;
+    }).toList();
+    List<String> finalImages = [];
+    for(int i=0;i<_images.length;i++)
+    {
+      if(indexes.contains(i) == false)
+      {
+        finalImages.add(_images[i]);
+      }
+    }
+    setState(() {
+      _images = finalImages;
+    });
+
     Utils.getStringValue('token').then((value) {
       _token = value;
     });

@@ -730,7 +730,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     print("Section : $sectionId");
     print("Subject : $subjectId");
     print("Assign Date : $_selectedaAssignDate");
-    print("Submisiion Date :  $_selectedSubmissionDate");
+    print("Submision Date :  $_selectedSubmissionDate");
     print("Description ${descriptionController.text}");
     print("created_by: $_id");
     print("marks: ${markController.text}");

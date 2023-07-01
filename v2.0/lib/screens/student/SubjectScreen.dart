@@ -96,26 +96,28 @@ class _SubjectScreenState extends State<SubjectScreen> {
                   ],
                 ),
               ),
-              FutureBuilder<SubjectList>(
-                future: subjects,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    if (snapshot.data!.subjects.length > 0) {
-                      return ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: snapshot.data!.subjects.length,
-                        itemBuilder: (context, index) {
-                          return SubjectRowLayout(
-                              snapshot.data!.subjects[index]);
-                        },
-                      );
+              Expanded(
+                child: FutureBuilder<SubjectList>(
+                  future: subjects,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      if (snapshot.data!.subjects.length > 0) {
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: snapshot.data!.subjects.length,
+                          itemBuilder: (context, index) {
+                            return SubjectRowLayout(
+                                snapshot.data!.subjects[index]);
+                          },
+                        );
+                      } else {
+                        return Utils.noDataWidget();
+                      }
                     } else {
-                      return Utils.noDataWidget();
+                      return Center(child: CupertinoActivityIndicator());
                     }
-                  } else {
-                    return Center(child: CupertinoActivityIndicator());
-                  }
-                },
+                  },
+                ),
               ),
             ],
           ),

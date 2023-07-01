@@ -159,7 +159,7 @@ class Login {
           showFunctions.addAll({'Profile':(user2['data']['show_profile'] !=null && user2['data']['show_profile'] == 0) ? false : true});
           showFunctions.addAll({'Routine':(user2['data']['show_routine'] !=null && user2['data']['show_routine'] == 0) ? false : true});
           showFunctions.addAll({'Homework':(user2['data']['show_homework']!=null && user2['data']['show_homework'] == 0) ? false : true});
-          showFunctions.addAll({'Study Materials':(user2['data']['show_materials'] !=null && user2['data']['show_materials'] == 0) ? false : true});
+          showFunctions.addAll({'Study Materials':(user2['data']['study_materials'] !=null && user2['data']['study_materials'] == 0) ? false : true});
           showFunctions.addAll({'Timeline':(user2['data']['show_timeline'] !=null && user2['data']['show_timeline'] == 0) ? false : true});
           showFunctions.addAll({'Attendance':(user2['data']['show_attendance'] !=null && user2['data']['show_attendance'] == 0) ? false : true});
           showFunctions.addAll({'Examination':(user2['data']['show_examination'] !=null && user2['data']['show_examination'] == 0) ? false : true});

@@ -31,15 +31,21 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
 
 
   void getFunctions()
-  {
-    Map<String,bool> functions = {};
-    AppFunction.students2.forEach((element) async { 
-      functions.addAll({element:await Utils.getBooleanValue(element)});
-    });
-    setState(() {
-      showFunctions = functions;
-    });
-  }
+   {
+    AppFunction.students2.forEach((element) async {
+      showFunctions.addAll({element:await Utils.getBooleanValue(element)});
+     });
+    AppFunction.teachers.forEach((element) async {
+      showFunctions.addAll({element:await Utils.getBooleanValue(element)});
+     });
+    AppFunction.principal.forEach((element) async {
+      showFunctions.addAll({element:await Utils.getBooleanValue(element)});
+      });  
+      AppFunction.receptionist.forEach((element) async {
+      showFunctions.addAll({element:await Utils.getBooleanValue(element)});
+      });
+
+   }
 
   @override
   void initState() {
@@ -47,6 +53,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     _newLocaleDelegate = AppTranslationsDelegate(newLocale: null);
     application.onLocaleChanged = onLocaleChange;
      getFunctions();
+     print('Show Fuctions ${showFunctions}');
      //getting language code from memory and using this code we fetch translated data from asset/locale
     Utils.getStringValue('lang').then((value) {
       _newLocaleDelegate = AppTranslationsDelegate(newLocale: Locale(value!));

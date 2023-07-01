@@ -200,11 +200,11 @@ class _ContentRowState extends State<ContentRow> {
                             Text(
                               widget.content.type == null
                                   ? 'not assigned'
-                                  : widget.content.type == "as"
+                                  : widget.content.type == "assignment"
                                       ? "Assignment"
-                                      : widget.content.type == "cn"
-                                          ? "Class Notes"
-                                          : "Syllabus",
+                                      : widget.content.type == "syllabus"
+                                          ? "Syllabus"
+                                          :"Class Notes",
                               // : AppFunction.getContentType(content.type),
                               maxLines: 1,
                               style: Theme.of(context).textTheme.headlineMedium,
