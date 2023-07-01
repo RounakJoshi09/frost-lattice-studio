@@ -99,8 +99,8 @@ class _StudentSearchState extends State<StudentSearch> {
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: status == 'attendance'
-            ? CustomAppBarWidget(title: 'Attendance search')
-            : CustomAppBarWidget(title: 'Student search'),
+            ? CustomAppBarWidget(title: 'Attendance Search')
+            : CustomAppBarWidget(title: 'Student Search'),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
         body: Center(

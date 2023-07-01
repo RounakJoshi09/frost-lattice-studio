@@ -1,6 +1,6 @@
 class InfixApi {
- // static String root = "http://192.168.29.50:8000" + '/';
-  static String root = "https://eduwhiz.in" + '/';
+  static String root = "http://192.168.186.18:8000" + '/';
+//  static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 

@@ -15,7 +15,6 @@ import 'package:url_launcher/url_launcher.dart';
 class Utils {
   static Future<bool> saveBooleanValue(String key, bool value) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-
     return prefs.setBool(key, value);
   }
 

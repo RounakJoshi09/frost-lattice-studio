@@ -217,7 +217,7 @@ class AppFunction {
     'Academic',
     'Attendance',
     'Examination'
-        'Leave',
+    'Leave',
     'Contents',
     'Notice',
     'Library',
@@ -534,69 +534,69 @@ class AppFunction {
   static var staffAttendanceReportIcons = [
     'assets/images/schedule.png',
   ];
-  static void getFunctions(BuildContext context, String? rule, String? zoom) {
+  static void getFunctions(BuildContext context, String? rule, String? zoom,Map<String,bool?> showFunctions) {
     Route route;
 
     switch (rule) {
       case '1':
         if (zoom == '1') {
           route =
-              MaterialPageRoute(builder: (context) => Home(admins, adminIcons));
+              MaterialPageRoute(builder: (context) => Home(admins, adminIcons,showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(admins2, adminIcons2));
+              builder: (context) => Home(admins2, adminIcons2,showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '2':
         if (zoom == '1') {
           route = MaterialPageRoute(
-              builder: (context) => Home(students, studentIcons));
+              builder: (context) => Home(students, studentIcons,showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(students2, studentIcons2));
+              builder: (context) => Home(students2, studentIcons2,showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '3':
         if (zoom == '1') {
           route = MaterialPageRoute(
-              builder: (context) => Home(parent, parentIcons));
+              builder: (context) => Home(parent, parentIcons,showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(parent2, parentIcons2));
+              builder: (context) => Home(parent2, parentIcons2,showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '4':
         if (zoom == '1') {
           route = MaterialPageRoute(
-              builder: (context) => Home(teachers, teachersIcons));
+              builder: (context) => Home(teachers, teachersIcons,showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(teachers2, teachersIcons2));
+              builder: (context) => Home(teachers2, teachersIcons2,showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '5':
         route = MaterialPageRoute(
-            builder: (context) => Home(students, studentIcons));
+            builder: (context) => Home(students, studentIcons,showFunctions));
         Navigator.pushReplacement(context, route);
 
         break;
       case '7':
         route = MaterialPageRoute(
-            builder: (context) => Home(receptionist, receptionistIcons));
+            builder: (context) => Home(receptionist, receptionistIcons,showFunctions));
         Navigator.pushReplacement(context, route);
 
         break;
       case '9':
         route = MaterialPageRoute(
-            builder: (context) => Home(principal, principalIcons));
+            builder: (context) => Home(principal, principalIcons,showFunctions));
         Navigator.pushReplacement(context, route);
 
         break;

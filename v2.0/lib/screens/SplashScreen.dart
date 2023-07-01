@@ -26,14 +26,28 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
   AppTranslations? appTranslations;
   late Animation animation;
   late AnimationController controller;
+  Map<String,bool> showFunctions = {};
+  
+
+
+  void getFunctions()
+  {
+    Map<String,bool> functions = {};
+    AppFunction.students2.forEach((element) async { 
+      functions.addAll({element:await Utils.getBooleanValue(element)});
+    });
+    setState(() {
+      showFunctions = functions;
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     _newLocaleDelegate = AppTranslationsDelegate(newLocale: null);
     application.onLocaleChanged = onLocaleChange;
-
-    //getting language code from memory and using this code we fetch translated data from asset/locale
+     getFunctions();
+     //getting language code from memory and using this code we fetch translated data from asset/locale
     Utils.getStringValue('lang').then((value) {
       _newLocaleDelegate = AppTranslationsDelegate(newLocale: Locale(value!));
       _newLocaleDelegate.load(Locale(value)).then((val) {
@@ -49,13 +63,13 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
         AnimationController(duration: Duration(seconds: 3), vsync: this);
     animation = Tween(begin: 30.0, end: 90.0).animate(controller);
     controller.forward();
-
+   
     Future.delayed(Duration(seconds: 3), () {
       getBooleanValue('isLogged').then((value) {
         if (value) {
           Utils.getStringValue('rule').then((rule) {
             Utils.getStringValue('zoom').then((zoom) {
-              AppFunction.getFunctions(context, rule, zoom);
+              AppFunction.getFunctions(context, rule, zoom,showFunctions);
             });
           });
         } else {

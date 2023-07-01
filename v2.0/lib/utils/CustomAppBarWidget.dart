@@ -771,11 +771,12 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
             });
           }
           return PreferredSize(
-            preferredSize: Size.fromHeight(72.h),
+            preferredSize: Size.fromHeight(80.h),
             child: AppBar(
               centerTitle: false,
               automaticallyImplyLeading: false,
               flexibleSpace: Container(
+                height: 80.h,
                 decoration: BoxDecoration(
                   image: DecorationImage(
                     image: AssetImage(AppConfig.appToolbarBackground),
@@ -787,15 +788,6 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 0.0),
-                      child: Text(
-                        schoolName!,
-                        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                            fontSize: ScreenUtil().setSp(20),
-                            color: Colors.black),
-                      ),
-                    ),
                     Expanded(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -1132,6 +1124,15 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                         ],
                       ),
                     ),
+                     Padding(
+                    padding: const EdgeInsets.only(left: 0.0),
+                    child: Text(
+                      schoolName!,
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontSize: ScreenUtil().setSp(20),
+                          color: Colors.black),
+                    ),
+                  ),
                   ],
                 ),
               ),

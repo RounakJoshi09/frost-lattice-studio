@@ -67,8 +67,8 @@ const AndroidNotificationChannel channel = AndroidNotificationChannel(
 class Home extends StatefulWidget {
   var _titles;
   var _images;
-
-  Home(this._titles, this._images);
+  Map<String,bool?> showFunctions;
+  Home(this._titles, this._images,this.showFunctions);
 
   @override
   _HomeState createState() => _HomeState(_titles, _images);
@@ -84,7 +84,7 @@ class _HomeState extends State<Home> {
   String? _id;
   String? _schoolId;
   String? isAdministrator;
-  var _titles;
+  List<String> _titles;
   var _images;
   var _token;
   FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -106,7 +106,19 @@ class _HomeState extends State<Home> {
 
   @override
   void initState() {
+    
     super.initState();
+    _titles = _titles.where((title) {
+      if(widget.showFunctions[title] == null)
+      {
+        return true;
+      }
+      if((widget.showFunctions[title] == true))
+      {
+        return true;
+      }
+      return false;
+    }).toList() ;
     Utils.getStringValue('token').then((value) {
       _token = value;
     });
@@ -285,11 +297,11 @@ class _HomeState extends State<Home> {
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60.h),
+          preferredSize: Size.fromHeight(80.h),
           child: AppBar(
             centerTitle: false,
             flexibleSpace: Container(
-              height: 70.h,
+              height: 80.h,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(AppConfig.appToolbarBackground),
@@ -301,15 +313,6 @@ class _HomeState extends State<Home> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(left: 0.0),
-                    child: Text(
-                      schoolName!,
-                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                          fontSize: ScreenUtil().setSp(20),
-                          color: Colors.black),
-                    ),
-                  ),
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -608,6 +611,15 @@ class _HomeState extends State<Home> {
                       ],
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 0.0),
+                    child: Text(
+                      schoolName!,
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontSize: ScreenUtil().setSp(20),
+                          color: Colors.black),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -623,8 +635,9 @@ class _HomeState extends State<Home> {
                   itemCount: _titles.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3),
+                      
                   itemBuilder: (context, index) {
-                    return CustomWidget(
+                      return CustomWidget(
                       index: index,
                       isSelected: currentSelectedIndex == index,
                       onSelect: () {
@@ -660,7 +673,7 @@ class _HomeState extends State<Home> {
                       headline: _titles[index],
                       icon: _images[index],
                     );
-                  },
+                                     },
                 ),
               ),
         // body: Container(
@@ -983,7 +996,7 @@ class _HomeState extends State<Home> {
       ),
       onPressed: () async {
         Utils.clearAllValue();
-        Utils.saveIntValue('locale', rtlValue!);
+        // Utils.saveIntValue('locale', rtlValue!);
         Route route = MaterialPageRoute(builder: (context) => MyApp());
         Navigator.pushAndRemoveUntil(context, route, ModalRoute.withName('/'));
 
