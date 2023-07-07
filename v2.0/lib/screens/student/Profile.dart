@@ -841,7 +841,7 @@ class _ProfileState extends State<Profile> {
   // ignore: missing_return
   String buildGuardianPhoto(UserDetails userDetails) {
     if (userDetails.relation == 'Father') {
-      if (userDetails.fathersPhoto == '') {
+      if (userDetails.fathersPhoto == '' || userDetails.fathersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.fathersPhoto!;

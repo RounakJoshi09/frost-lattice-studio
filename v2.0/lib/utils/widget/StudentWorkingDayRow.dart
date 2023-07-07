@@ -27,7 +27,7 @@ class _StudentWorkingDayRowState extends State<StudentWorkingDayRow> {
 
   @override
   Widget build(BuildContext context) {
-    String image = widget.workingDayStudent!.photo == ''
+    String image = widget.workingDayStudent!.photo == '' || widget.workingDayStudent!.photo == null
         ? 'http://saskolhmg.com/images/studentprofile.png'
         : InfixApi.root + widget.workingDayStudent!.photo!;
 

@@ -147,7 +147,7 @@ class _ChildHomeState extends State<ChildHome> {
                       itemBuilder: (context, index) {
                         print("XYZ");
                         Child child = snapshot.data!.students[index];
-                        String image = child.photo == ""
+                        String image = child.photo == "" || child.photo == null
                             ? "http://saskolhmg.com/images/studentprofile.png"
                             : InfixApi.root + child.photo!;
                         print(child.name);

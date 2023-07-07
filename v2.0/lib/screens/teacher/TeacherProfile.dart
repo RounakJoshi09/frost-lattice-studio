@@ -264,19 +264,19 @@ class _TeacherProfileState extends State<TeacherProfile> {
   // ignore: missing_return
   String buildGuardianPhoto(UserDetails userDetails) {
     if (userDetails.relation == 'Father') {
-      if (userDetails.fathersPhoto == '') {
+      if (userDetails.fathersPhoto == '' || userDetails.fathersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.fathersPhoto!;
       }
     } else if (userDetails.relation == 'Mother') {
-      if (userDetails.mothersPhoto == '') {
+      if (userDetails.mothersPhoto == '' || userDetails.mothersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == '') {
+      if (userDetails.guardiansPhoto == '' || userDetails.guardiansPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.guardiansPhoto!;

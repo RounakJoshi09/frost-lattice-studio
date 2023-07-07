@@ -54,7 +54,7 @@ class _StaffDetailsScreenState extends State<StaffDetailsScreen> {
                           child: CircleAvatar(
                             radius: 70.0,
                             backgroundImage:
-                            widget.staff.photo == "" ? NetworkImage(InfixApi.root + "public/uploads/staff/demo/staff.jpg") : NetworkImage(InfixApi.root + widget.staff.photo!),
+                            widget.staff.photo == ""  || widget.staff.photo == null? NetworkImage(InfixApi.root + "public/uploads/staff/demo/staff.jpg") : NetworkImage(InfixApi.root + widget.staff.photo!),
                             backgroundColor: Colors.transparent,
                           ),
                         ),
