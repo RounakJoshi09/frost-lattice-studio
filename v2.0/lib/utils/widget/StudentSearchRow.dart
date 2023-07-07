@@ -38,7 +38,7 @@ class _StudentRowState extends State<StudentRow> {
 
   @override
   Widget build(BuildContext context) {
-    String image = student.photo == ''
+    String image = student.photo == '' || student.photo == null
         ? 'http://saskolhmg.com/images/studentprofile.png'
         : InfixApi.root + student.photo!;
     return InkWell(
@@ -82,11 +82,11 @@ class _StudentRowState extends State<StudentRow> {
               backgroundColor: Colors.grey,
             ),
             title: Text(
-              student.name!,
+              student.name != null ? student.name! : "" ,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             subtitle: Text(
-                'Class : ${student.className} | Section : ${student.sectionName}',
+                'Class : ${student.className != null ? student.className : "" } | Section : ${student.sectionName != null ? student.sectionName : "" }',
                 style: TextStyle(
                     color: Colors.blueGrey,
                     fontWeight: FontWeight.w400,
