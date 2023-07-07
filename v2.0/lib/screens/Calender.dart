@@ -1,5 +1,5 @@
-// Dart imports:
 import 'dart:convert';
+// Dart imports:
 
 // Flutter imports:
 import 'package:flutter/material.dart';
@@ -39,9 +39,10 @@ class _CalendarState extends State<Calendar> {
   Future<EventDayList>? events;
   Future<HolidayList>? holidays;
   Future<List<dynamic>>? eventsAndHolidays;
-  String holidayName = "";
-  String eventName = "";
-  String eventDescription = "";
+  List<String> holidayName = [];
+  List<String> eventName = [];
+  List<String> eventDescription = [];
+  List<String> holidayDescription = [];
   _CalendarState({this.id, this.token, this.schoolId});
   DateTime _currentDate = DateTime.now();
 
@@ -80,10 +81,10 @@ class _CalendarState extends State<Calendar> {
               holidays = value[0];
               getEventName().then((value) {
                 setState(() {
-                  eventName = value['event'] ?? "";
-                  holidayName = value['holiday'] ?? "";
-                  eventDescription = value['description'] ?? "";
-                  print('${eventName} ${holidayName} Event and Holiday');
+                  eventName = value['event'] ?? [];
+                  holidayName = value['holiday'] ?? [];
+                  eventDescription = value['eventDescription'] ?? [];
+                  holidayDescription = value['holidayDescription'] ?? [];
                 });
               });
             });
@@ -110,16 +111,17 @@ class _CalendarState extends State<Calendar> {
         body: Column(
           children: <Widget>[
             Expanded(
+              flex: 7,
               child: CalendarCarousel<Event>(
-                  // height: MediaQuery.of(context).size.height * 0.5,
+                  // height: MediaQuery.of(context).size.height ,
                   weekDayPadding: EdgeInsets.zero,
                   onDayPressed: (DateTime date, List<Event> events) async {
                     print('Hello World');
                     setState(() {
                       print(date);
                       _currentDate = date;
-                      });
-                    Map<String, String> value = await getEventName();
+                    });
+                    Map<String, List<String>> value = await getEventName();
                     print(
                           '${eventName} ${holidayName} ${eventDescription} Event and Holiday');
                     
@@ -295,30 +297,82 @@ class _CalendarState extends State<Calendar> {
                       .headlineMedium!
                       .copyWith(color: Colors.white)),
             ),
-            Container(
-              margin: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-              child: Column(
-                // physics: NeverScrollableScrollPhysics(),
-                children: <Widget>[
-                  bottomDesign('Event', 'E', Colors.purpleAccent),
-                  bottomDesign('Holiday', 'H', Colors.deepPurpleAccent),
-                  Text(
-                    holidayName,
-                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                        color: Colors.black45, fontWeight: FontWeight.w500),
-                  ),
-                  Text(
-                    eventName,
-                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                        color: Colors.black45, fontWeight: FontWeight.w500),
-                  ),
-                  Text(
-                    eventDescription,
-                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                        color: Color.fromARGB(255, 255, 190, 0),
-                        fontWeight: FontWeight.w500),
-                  )
-                ],
+            Expanded(
+              flex: 3,
+              child: Container(
+                margin: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+                child: ListView(
+                  children: <Widget>[
+                    bottomDesign('Event', 'E', Colors.purpleAccent),
+                    ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: eventName.length,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                eventName[index],
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall!
+                                    .copyWith(
+                                        color: Colors.purpleAccent,
+                                        fontWeight: FontWeight.w500),
+                              ),
+                              SizedBox(
+                                width: 10.h,
+                              ),
+                              Text(
+                                eventDescription[index],
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall!
+                                    .copyWith(
+                                        color: Color.fromARGB(255, 255, 190, 0),
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14.0),
+                              )
+                            ],
+                          );
+                        }),
+                    bottomDesign('Holiday', 'H', Colors.deepPurpleAccent),
+                    ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: holidayName.length,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                holidayName[index],
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall!
+                                    .copyWith(
+                                        color: Colors.deepPurpleAccent,
+                                        fontWeight: FontWeight.w500),
+                              ),
+                              SizedBox(
+                                width: 10.h,
+                              ),
+                              Text(
+                                holidayDescription[index],
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall!
+                                    .copyWith(
+                                        color: Color.fromARGB(255, 255, 190, 0),
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14.0),
+                              )
+                            ],
+                          );
+                        }),
+                  ],
+                ),
               ),
             ),
           ],
@@ -327,37 +381,37 @@ class _CalendarState extends State<Calendar> {
     );
   }
 
-  Future<Map<String, String>> getEventName() async {
-    String event = "";
-    String holiday = "";
-    String description = "";
+  Future<Map<String, List<String>>> getEventName() async {
+    List<String> event = [];
+    List<String> holiday = [];
+    List<String> holidayDes = [];
+    List<String> eventDes = [];
     List<dynamic>? eventsAndHolidaysList = await eventsAndHolidays;
     List<EventDay> eventList = eventsAndHolidaysList?[1].eventList;
     List<Holiday> holidayList = eventsAndHolidaysList?[0].holidayList;
     for (int a = 0; a < holidayList.length; a++) {
-      if (DateTime.parse(holidayList[a].fromDate) == _currentDate) {
-        holiday = holidayList[a].holidayTitle;
-        description = holidayList[a].details;
-        break;
+      if (DateTime.parse(holidayList[a].fromDate).compareTo(_currentDate) <= 0  && DateTime.parse(holidayList[a].toDate).compareTo(_currentDate) >= 0) {
+        holiday.add(holidayList[a].holidayTitle);
+        holidayDes.add(holidayList[a].details);
       }
     }
     for (int a = 0; a < eventList.length; a++) {
-      if (DateTime.parse(eventList[a].fromDate) == _currentDate) {
-        event = eventList[a].eventTitle;
-        description = eventList[a].eventDes;
-        print('EventName ${event}');
-        break;
+      if (DateTime.parse(eventList[a].fromDate).compareTo(_currentDate) <= 0  && DateTime.parse(eventList[a].toDate).compareTo(_currentDate) >= 0   ) {
+        event.add(eventList[a].eventTitle);
+        eventDes.add(eventList[a].eventDes);
       }
     }
     setState(() {
       eventName = event;
       holidayName = holiday;
-      eventDescription = description;
+      eventDescription = eventDes;
+      holidayDescription = holidayDes;
     });
     return {
       'event': event,
       'holiday': holiday,
-      'description': description
+      'eventDescription': eventDes,
+      'holidayDescription': holidayDes
     };
   }
 
@@ -452,16 +506,15 @@ class _CalendarState extends State<Calendar> {
     List<EventDay> eventList = eventsAndHoliday[1].eventList;
     List<Holiday> holidayList = eventsAndHoliday[0].holidayList;
     for (int a = 0; a < eventList.length; a++) {
-      if (DateTime.parse(eventList[a].fromDate) == date) {
+      if (DateTime.parse(eventList[a].fromDate).compareTo(date) <= 0  && DateTime.parse(eventList[a].toDate).compareTo(date) >= 0   ) {
         status.addAll({'type': 'E'});
         status.addAll({'name': eventList[a].eventTitle});
         break;
       }
     }
     for (int a = 0; a < holidayList.length; a++) {
-      if (DateTime.parse(holidayList[a].fromDate) == date) {
+      if (DateTime.parse(holidayList[a].fromDate).compareTo(date) <= 0  && DateTime.parse(holidayList[a].toDate).compareTo(date) >= 0) {
         status.addAll({'type': 'H'});
-        ;
         status.addAll({'name': holidayList[a].holidayTitle});
         break;
       }
@@ -473,10 +526,10 @@ class _CalendarState extends State<Calendar> {
     switch (status) {
       case 'E':
         return Colors.purpleAccent;
-        break;
+        
       case 'H':
         return Colors.deepPurple;
-        break;
+        
     }
   }
 }
