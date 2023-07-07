@@ -1,6 +1,6 @@
 class InfixApi {
-  //  static String root = "http://192.168.186.18:8000" + '/';
-  static String root = "https://eduwhiz.in" + '/';
+    static String root = "http://192.168.29.22:8000" + '/';
+  // static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -766,4 +766,10 @@ class InfixApi {
     return baseApi +
         "school/$schoolId/student-attendance-report?attendance_date=$attendancedate/class=$classId";
   }
+  static String getAllEvents(
+      var id, dynamic schoolId) {
+    return baseApi +
+        "school/$schoolId/holiday-event/$id";
+  }
+
 }

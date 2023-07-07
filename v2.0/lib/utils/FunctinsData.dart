@@ -91,6 +91,7 @@ import 'package:infixedu/screens/teacher/notice_board/NoticeBoardHomeTeacher.dar
 import 'package:infixedu/screens/teacher/students/StudentSearch.dart';
 import 'package:infixedu/screens/zoom/virtual_class.dart';
 import 'package:infixedu/screens/zoom/virtual_meeting.dart';
+import 'package:infixedu/screens/Calender.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 class AppFunction {
@@ -107,6 +108,7 @@ class AppFunction {
     'Leave',
     'Notice',
     'Subjects',
+    'Calendar',
     'Teacher',
     'Library',
     'Transport',
@@ -128,6 +130,7 @@ class AppFunction {
     'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
+    'assets/images/classattendane.png',
     'assets/images/teacher.png',
     'assets/images/library.png',
     'assets/images/transport.png',
@@ -149,6 +152,7 @@ class AppFunction {
     'Leave',
     'Notice',
     'Subjects',
+    'Calendar',
     'Teacher',
     'Library',
     'Transport',
@@ -169,6 +173,7 @@ class AppFunction {
     'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
+    'assets/images/classattendane.png',
     'assets/images/teacher.png',
     'assets/images/library.png',
     'assets/images/transport.png',
@@ -186,6 +191,7 @@ class AppFunction {
     'Leave',
     'Contents',
     'Notice',
+    'Calendar',
     'Library',
     'Homework',
     'Zoom',
@@ -203,6 +209,7 @@ class AppFunction {
     'assets/images/leave.png',
     'assets/images/contents.png',
     'assets/images/notice.png',
+    'assets/images/classattendane.png',
     'assets/images/library.png',
     'assets/images/homework.png',
     'assets/images/zoom.png',
@@ -217,9 +224,10 @@ class AppFunction {
     'Academic',
     'Attendance',
     'Examination'
-    'Leave',
+        'Leave',
     'Contents',
     'Notice',
+    'Calendar',
     'Library',
     'Homework',
     'About',
@@ -236,6 +244,7 @@ class AppFunction {
     'assets/images/leave.png',
     'assets/images/contents.png',
     'assets/images/notice.png',
+    'assets/images/classattendane.png',
     'assets/images/library.png',
     'assets/images/homework.png',
     'assets/images/about.png',
@@ -246,21 +255,25 @@ class AppFunction {
     'Visitors Book',
     'Admission Enquiry',
     'Gate Pass',
+    'Calendar',
   ];
   static var receptionistIcons = [
     'assets/images/profile.png',
     'assets/images/students.png',
     'assets/images/academics.png',
+    'assets/images/classattendane.png',
   ];
   static var principal = [
     'Attendance Report',
     'Notice Board',
     'Notifications',
+    'Calendar',
   ];
   static var principalIcons = [
     'assets/images/attendance.png',
     'assets/images/notice.png',
     'assets/images/classroutine1.png',
+    'assets/images/classattendane.png',
   ];
 
   static var admins = [
@@ -534,69 +547,76 @@ class AppFunction {
   static var staffAttendanceReportIcons = [
     'assets/images/schedule.png',
   ];
-  static void getFunctions(BuildContext context, String? rule, String? zoom,Map<String,bool?> showFunctions) {
+  static void getFunctions(BuildContext context, String? rule, String? zoom,
+      Map<String, bool?> showFunctions) {
     Route route;
 
     switch (rule) {
       case '1':
         if (zoom == '1') {
-          route =
-              MaterialPageRoute(builder: (context) => Home(admins, adminIcons,showFunctions));
+          route = MaterialPageRoute(
+              builder: (context) => Home(admins, adminIcons, showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(admins2, adminIcons2,showFunctions));
+              builder: (context) => Home(admins2, adminIcons2, showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '2':
         if (zoom == '1') {
           route = MaterialPageRoute(
-              builder: (context) => Home(students, studentIcons,showFunctions));
+              builder: (context) =>
+                  Home(students, studentIcons, showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(students2, studentIcons2,showFunctions));
+              builder: (context) =>
+                  Home(students2, studentIcons2, showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '3':
         if (zoom == '1') {
           route = MaterialPageRoute(
-              builder: (context) => Home(parent, parentIcons,showFunctions));
+              builder: (context) => Home(parent, parentIcons, showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(parent2, parentIcons2,showFunctions));
+              builder: (context) => Home(parent2, parentIcons2, showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '4':
         if (zoom == '1') {
           route = MaterialPageRoute(
-              builder: (context) => Home(teachers, teachersIcons,showFunctions));
+              builder: (context) =>
+                  Home(teachers, teachersIcons, showFunctions));
           Navigator.pushReplacement(context, route);
         } else {
           route = MaterialPageRoute(
-              builder: (context) => Home(teachers2, teachersIcons2,showFunctions));
+              builder: (context) =>
+                  Home(teachers2, teachersIcons2, showFunctions));
           Navigator.pushReplacement(context, route);
         }
         break;
       case '5':
         route = MaterialPageRoute(
-            builder: (context) => Home(students, studentIcons,showFunctions));
+            builder: (context) => Home(students, studentIcons, showFunctions));
         Navigator.pushReplacement(context, route);
 
         break;
       case '7':
         route = MaterialPageRoute(
-            builder: (context) => Home(receptionist, receptionistIcons,showFunctions));
+            builder: (context) =>
+                Home(receptionist, receptionistIcons, showFunctions));
         Navigator.pushReplacement(context, route);
 
         break;
       case '9':
         route = MaterialPageRoute(
-            builder: (context) => Home(principal, principalIcons,showFunctions));
+            builder: (context) =>
+                Home(principal, principalIcons, showFunctions));
         Navigator.pushReplacement(context, route);
 
         break;
@@ -712,6 +732,16 @@ class AppFunction {
       //               onlineExaminations, onlineExaminationIcons,
       //               id: id, schoolId: schoolId)));
       //   break;
+      case 'Calendar':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: Calendar(
+              id: id,
+              token: token,
+              schoolId: schoolId,
+            )));
+        break;
       case 'Attendance':
         Navigator.push(
             context,
@@ -1001,6 +1031,15 @@ class AppFunction {
         Navigator.push(context,
             ScaleRoute(page: HomeworkHomeScreen(homework, homeworkIcons)));
         break;
+      case 'Calendar':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: Calendar(
+              id: uid,
+              schoolId: schoolId,
+            )));
+        break;
       case 'Contents':
         Navigator.push(context,
             ScaleRoute(page: ContentHomeScreen(contents, contentsIcons)));
@@ -1056,6 +1095,14 @@ class AppFunction {
       case 'Settings':
         Navigator.push(context, ScaleRoute(page: SettingScreen()));
         break;
+      case 'Calendar':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: Calendar(
+              id: uid,
+            )));
+        break;
       case 'Zoom':
         Navigator.push(
             context,
@@ -1090,6 +1137,15 @@ class AppFunction {
             ScaleRoute(
                 page: NotificationsScreen(
               id: uid,
+            )));
+        break;
+      case 'Calendar':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: Calendar(
+              id: uid,
+              schoolId: schoolId,
             )));
         break;
       case 'Settings':
@@ -1131,7 +1187,8 @@ class AppFunction {
     }
   }
 
-  static void getAttendanceReportDashboard(BuildContext context, String? title) {
+  static void getAttendanceReportDashboard(
+      BuildContext context, String? title) {
     switch (title) {
       case 'Class':
         Navigator.push(context, ScaleRoute(page: StudentAttendanceReport()));

@@ -182,6 +182,7 @@ class Login {
           showFunctions.addAll({'Attendance Report':(user2['data']['show_attendance_report'] !=null && user2['data']['show_attendance_report'] == 0) ? false : true});
           showFunctions.addAll({'Notice Board':(user2['data']['show_notice_board'] !=null && user2['data']['show_notice_board'] == 0) ? false : true});
           showFunctions.addAll({'Notification':(user2['data']['show_notification'] !=null && user2['data']['show_notification'] == 0) ? false : true});
+          showFunctions.addAll({'Calendar':(user2['data']['show_calendar'] !=null && user2['data']['show_calendar'] == 0) ? false : true});
           
         
           showFunctions.forEach((key, value) {

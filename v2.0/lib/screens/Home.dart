@@ -315,7 +315,7 @@ class _HomeState extends State<Home> {
           child: AppBar(
             centerTitle: false,
             flexibleSpace: Container(
-              height: 80.h,
+              height: 90.h,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(AppConfig.appToolbarBackground),
