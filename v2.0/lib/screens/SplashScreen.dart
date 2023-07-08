@@ -15,6 +15,7 @@ import 'package:infixedu/localization/application.dart';
 import 'package:infixedu/screens/Login.dart';
 import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
+import 'package:in_app_update/in_app_update.dart';
 
 class Splash extends StatefulWidget {
   @override
@@ -70,7 +71,26 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
         AnimationController(duration: Duration(seconds: 3), vsync: this);
     animation = Tween(begin: 30.0, end: 90.0).animate(controller);
     controller.forward();
-   
+   InAppUpdate.checkForUpdate().then((updateInfo) {
+  if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+      if (updateInfo.immediateUpdateAllowed) {
+          // Perform immediate update
+          InAppUpdate.performImmediateUpdate().then((appUpdateResult) {
+              if (appUpdateResult == AppUpdateResult.success) {
+                   Utils.showToast('App Updated Successfully');
+              }
+          });
+      } else if (updateInfo.flexibleUpdateAllowed) {
+        //Perform flexible update
+        InAppUpdate.startFlexibleUpdate().then((appUpdateResult) {
+              if (appUpdateResult == AppUpdateResult.success) {
+                Utils.showToast('App Updated Successfully');
+                InAppUpdate.completeFlexibleUpdate();
+              }
+          });
+      }
+  }
+});
     Future.delayed(Duration(seconds: 3), () {
       getBooleanValue('isLogged').then((value) {
         if (value) {

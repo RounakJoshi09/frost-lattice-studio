@@ -118,8 +118,10 @@ class Login {
       DIO.Dio dio = DIO.Dio();
       DIO.Response response =
           await dio.get(InfixApi.login(email, password)).catchError((e) {
-        // message = DioExceptions.fromDioError(e).toString();
-        print('DIO ERROR: $message');
+            print(e.toString());
+        message = getErrorString(e);
+        print('DIO ERROR Login: $message');
+        Utils.showToast(message);
       });
       print("Response $response");
       if (response.statusCode == 200) {
@@ -136,7 +138,8 @@ class Login {
             .get(Uri.parse(InfixApi.generalSetting(schoolId)),
                 headers: Utils.setHeader(token.toString()))
             .catchError((e) {
-          // message = DioExceptions.fromDioError(e).toString();
+          message = getErrorString(e);
+          // Utils.showToast(message);
           print('DIO ERROR: $message');
         });
         if (response2.statusCode == 200) {
@@ -186,8 +189,6 @@ class Login {
           
         
           showFunctions.forEach((key, value) {
-            print('Key ${key}');
-            print('Value ${value}'); 
             saveBooleanValue(key, value == null ? true : value);
           });
 
@@ -243,7 +244,13 @@ class Login {
         }
         return message;
       }
+      else
+      {
+        return response.data['message'];
+      }
     } catch (e) {
+      message = getErrorString(e);
+      // Utils.showToast(message);
       print(e);
       print(message);
     }
@@ -261,4 +268,31 @@ class Login {
 
     return prefs.setString(key, value);
   }
+
+  String getErrorString(e)
+  {
+     if (e is DIO.DioException ) {
+    if (e.type == DIO.DioExceptionType.connectionTimeout) {
+      return "Connection Timeout";
+    } else if (e.type == DIO.DioExceptionType.sendTimeout) {
+      return "Send Timeout";
+    } 
+    else if (e.type == DIO.DioExceptionType.receiveTimeout) {
+      return "Recieve Timeout";
+    } else if (e.type == DIO.DioExceptionType.badResponse) {
+      if(e.response != null)
+      {
+        return e.response!.data['message'];
+      }
+
+    } else if (e.type == DIO.DioExceptionType.connectionError) {
+      return "Connection Error";
+      // Handle other DioError exceptions
+    }else {
+      return "Something Went Wrong";
+    }
+  }
+     return "Something Went Wrong";
+
+}
 }

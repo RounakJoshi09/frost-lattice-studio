@@ -115,8 +115,8 @@ class _CalendarState extends State<Calendar> {
               child: CalendarCarousel<Event>(
                   // height: MediaQuery.of(context).size.height ,
                   weekDayPadding: EdgeInsets.zero,
+                  childAspectRatio: 1.1,
                   onDayPressed: (DateTime date, List<Event> events) async {
-                    print('Hello World');
                     setState(() {
                       print(date);
                       _currentDate = date;
@@ -146,6 +146,7 @@ class _CalendarState extends State<Calendar> {
                       .copyWith(
                           fontSize: ScreenUtil().setSp(15.0),
                           fontWeight: FontWeight.w500),
+                          headerMargin: EdgeInsets.only(bottom: 0,top: 1),
                   customDayBuilder: (
                     /// you can provide your own build function to make custom day containers
                     bool isSelectable,
@@ -161,7 +162,7 @@ class _CalendarState extends State<Calendar> {
                     return FutureBuilder<List<dynamic>>(
                       future: eventsAndHolidays,
                       builder: (context, snapshot) {
-                        if (snapshot.hasData) {
+                        if (snapshot.hasData && snapshot.data!.length >=2) {
                           //Utils.showToast(getAttendanceStatus(day.day, snapshot.data.attendances));
 
                           Map<String, String> status =
@@ -298,7 +299,7 @@ class _CalendarState extends State<Calendar> {
                       .copyWith(color: Colors.white)),
             ),
             Expanded(
-              flex: 3,
+              flex: 5,
               child: Container(
                 margin: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
                 child: ListView(
