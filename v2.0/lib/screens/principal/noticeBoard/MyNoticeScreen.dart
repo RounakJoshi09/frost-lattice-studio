@@ -114,7 +114,7 @@ class _MyNoticeScreenState extends State<MyNoticeScreen> {
                             refresh: refresh,
                             refreshNotice: initState,
                             noticeFrom:
-                                role_id == '9' ? 'principal' : 'teacher',
+                                (role_id == '9' || role_id == '7')  ? 'principal' : 'teacher',
                           );
                         },
                       ),

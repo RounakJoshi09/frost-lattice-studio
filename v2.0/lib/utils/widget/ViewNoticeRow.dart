@@ -123,7 +123,7 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                   ),
                   TextButton(
                     onPressed: () async {
-                      String res = await (markAsRead() as FutureOr<String>);
+                      String res = await (markAsRead());
                       Utils.showToast(res);
                     },
                     child: Text(

@@ -70,28 +70,21 @@ class _CalendarState extends State<Calendar> {
     if (id != null && token != null && schoolId != null) {
       DateTime date = DateTime.now();
       eventsAndHolidays = getAllEvents(id, token ?? '', schoolId ?? '');
+      getCurrentDayEvent();
     } else {
       Utils.getStringValue('id').then((id) {
         Utils.getStringValue('token').then((token) {
           Utils.getStringValue('schoolId').then((schoolId) {
-            Future<List<dynamic>> eventsAndHolidays =
-                getAllEvents(id, token ?? '', schoolId ?? '');
-            eventsAndHolidays.then((value) {
-              events = value[1];
-              holidays = value[0];
-              getEventName().then((value) {
-                setState(() {
-                  eventName = value['event'] ?? [];
-                  holidayName = value['holiday'] ?? [];
-                  eventDescription = value['eventDescription'] ?? [];
-                  holidayDescription = value['holidayDescription'] ?? [];
-                });
-              });
-            });
+              eventsAndHolidays = getAllEvents(id, token ?? '', schoolId ?? '');
+              getCurrentDayEvent();
           });
         });
       });
     }
+  }
+  void getCurrentDayEvent() async {
+     Map<String, List<String>> value = await getEventName();
+                    
   }
 
   @override

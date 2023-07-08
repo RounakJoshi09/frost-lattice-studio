@@ -256,12 +256,14 @@ class AppFunction {
     'Admission Enquiry',
     'Gate Pass',
     'Calendar',
+    'Notice Board',
   ];
   static var receptionistIcons = [
     'assets/images/profile.png',
     'assets/images/students.png',
     'assets/images/academics.png',
     'assets/images/classattendane.png',
+    'assets/images/notice.png',
   ];
   static var principal = [
     'Attendance Report',
@@ -787,6 +789,21 @@ class AppFunction {
       case 'Gate Pass':
         Navigator.push(context,
             ScaleRoute(page: GatePassHome(gatePassHome, gatePassHomeIcons)));
+        break;
+      case 'Calendar':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: Calendar(
+              id: uid,
+            )));
+        break;
+      case 'Notice Board':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: NoticeBoardHomePrincipal(
+                    noticeBoardPrincipal, noticeBoardPrincipalIcons)));
         break;
     }
   }
