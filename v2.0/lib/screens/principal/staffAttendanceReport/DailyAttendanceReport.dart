@@ -263,9 +263,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                                     .contains(_searchString
                                                         .toLowerCase())
                                                 ? DailyStaffAttendanceReportRow(
-                                                    snapshot.data!
-                                                            .dailyAttendanceReportList[
-                                                        index],
+                                                    snapshot.data!.dailyAttendanceReportList[index],
                                                     _token,
                                                     _schoolId)
                                                 : Container()
@@ -303,6 +301,9 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                     },
                                   );
                                 } else {
+                                  // print('Here Loading');
+                                  // print(snapshot.data?.dailyAttendanceReportList.length);
+                                  // print(showLoader);
                                   return Center(
                                       child: CupertinoActivityIndicator());
                                 }
@@ -360,6 +361,7 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
 
   Future<DailyAttendanceReportModelList> getDailyAttendanceReport(
       dynamic schoolId, String? date) async {
+        print(_token.toString());
     print(InfixApi.getDailyAttendanceReport(schoolId, date));
     final response = await http.get(
         Uri.parse(InfixApi.getDailyAttendanceReport(schoolId, date)),
@@ -370,8 +372,8 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
       var jsonData = jsonDecode(response.body);
       print(jsonData);
       showLoader = false;
-      messageToaster = jsonData['message'];
-      Utils.showToast(messageToaster!);
+      // messageToaster = jsonData['message'];
+      // Utils.showToast(messageToaster!);
       return DailyAttendanceReportModelList.fromJson(jsonData['data']);
     } else {
       Utils.showToast('Something Went Wrong');

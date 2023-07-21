@@ -7,7 +7,7 @@ class AttendanceReport {
   int? late;
   String? attendanceType;
   int? total;
-  int? percent;
+  String? percent;
 
   AttendanceReport(
       {this.section,

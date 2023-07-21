@@ -188,7 +188,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                                       SizedBox(
                                         width: 1.5,
                                       ),
-                                      Container(
+                                       (day.compareTo(DateTime.now()) < 0) ?  Container(
                                         width: 8.0,
                                         height: 8.0,
                                         decoration: BoxDecoration(
@@ -196,7 +196,7 @@ class _MonthlyAttendanceReportState extends State<MonthlyAttendanceReport> {
                                           borderRadius:
                                               BorderRadius.circular(5.0),
                                         ),
-                                      ),
+                                      ):Container(),
                                     ],
                                   ),
                                 ),

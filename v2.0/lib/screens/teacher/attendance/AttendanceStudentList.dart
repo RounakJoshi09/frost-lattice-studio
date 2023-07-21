@@ -370,6 +370,10 @@ class _StudentListAttendanceState extends State<StudentListAttendance> {
           attendanceDone = true;
         });
       }
+      else
+      {
+        Utils.showToast(jsonData['message']);
+      }
 
       return AttendanceList.fromJson(jsonData['data']);
     } else {
