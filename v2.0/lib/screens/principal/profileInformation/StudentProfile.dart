@@ -18,6 +18,8 @@ import 'package:infixedu/utils/model/AllClass.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
+
+import '../../teacher/students/StudentListScreen.dart';
 // import 'StudentListScreen.dart';
 
 // ignore: must_be_immutable
@@ -206,81 +208,81 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
             String admission = admissionController.text;
             if (name.isNotEmpty) {
               url = InfixApi.getStudentByName(name, _schoolId);
-              // Navigator.push(
-              //     context,
-              //     ScaleRoute(
-              //         page: StudentListScreen(
-              //       classCode: classId,
-              //       sectionCode: sectionId,
-              //       url: url,
-              //       status: status,
-              //       token: _token,
-              //     )));
+              Navigator.push(
+                  context,
+                  ScaleRoute(
+                      page: StudentListScreen(
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
             } else if (roll.isNotEmpty) {
               url = InfixApi.getStudentByRoll(roll, _schoolId);
-              // Navigator.push(
-              //     context,
-              //     ScaleRoute(
-              //         page: StudentListScreen(
-              //       classCode: classId,
-              //       sectionCode: sectionId,
-              //       url: url,
-              //       status: status,
-              //       token: _token,
-              //     )));
+              Navigator.push(
+                  context,
+                  ScaleRoute(
+                      page: StudentListScreen(
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
             } else if (admission.isNotEmpty) {
               url = InfixApi.getStudentByAdmission(admission, _schoolId);
-              // Navigator.push(
-              //     context,
-              //     ScaleRoute(
-              //         page: StudentListScreen(
-              //       classCode: classId,
-              //       sectionCode: sectionId,
-              //       url: url,
-              //       status: status,
-              //       token: _token,
-              //     )));
+              Navigator.push(
+                  context,
+                  ScaleRoute(
+                      page: StudentListScreen(
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
             } else {
               url = InfixApi.getStudentByClassAndSection(
                   classId, sectionId, _schoolId);
               print('URL: $url');
-              // Navigator.push(
-              //     context,
-              //     ScaleRoute(
-              //         page: StudentListScreen(
-              //       classCode: classId,
-              //       sectionCode: sectionId,
-              //       url: url,
-              //       status: status,
-              //       token: _token,
-              //     )));
+              Navigator.push(
+                  context,
+                  ScaleRoute(
+                      page: StudentListScreen(
+                    classCode: classId,
+                    sectionCode: sectionId,
+                    url: url,
+                    status: status,
+                    token: _token,
+                  )));
             }
-//
-//                          if (!name.isEmpty) {
-//                            Utils.showToast('$name');
-//                            Navigator.push(
-//                                context,
-//                                ScaleRoute(
-//                                    page: StudentListScreen(
-//                                  name: name,
-//                                )));
-//                          } else if (!roll.isEmpty) {
-//                            Utils.showToast('$roll');
-//                            Navigator.push(
-//                                context,
-//                                ScaleRoute(
-//                                    page: StudentListScreen(
-//                                  roll: roll,
-//                                )));
-//                          } else {
-//                            Navigator.push(
-//                                context,
-//                                ScaleRoute(
-//                                    page: StudentListScreen(
-//                                  classCode: classId,
-//                                  sectionCode: sectionId,
-//                                )));
-//                          }
+
+                        //  if (!name.isEmpty) {
+                        //    Utils.showToast('$name');
+                        //    Navigator.push(
+                        //        context,
+                        //        ScaleRoute(
+                        //            page: StudentListScreen(
+                        //          name: name,
+                        //        )));
+                        //  } else if (!roll.isEmpty) {
+                        //    Utils.showToast('$roll');
+                        //    Navigator.push(
+                        //        context,
+                        //        ScaleRoute(
+                        //            page: StudentListScreen(
+                        //          roll: roll,
+                        //        )));
+                        //  } else {
+                        //    Navigator.push(
+                        //        context,
+                        //        ScaleRoute(
+                        //            page: StudentListScreen(
+                        //          classCode: classId,
+                        //          sectionCode: sectionId,
+                        //        )));
+                        //  }
           },
         ),
       ),
@@ -324,7 +326,7 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
               sections!.then((sectionValue) {
                   setState(() {
                     _selectedSection = sectionValue.sections[0].name;
-                    sectionId = sectionValue.sections[0].name;
+                    sectionId = sectionValue.sections[0].id;
                 url = InfixApi.getStudentByClassAndSection(
                     classId, sectionId, _schoolId.toString());
                   });
@@ -367,8 +369,6 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
             sectionId = getSectionCode(sectionlist, value);
             // sections =
             //     getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-
-            debugPrint('User select section $sectionId');
           });
         },
         value: _selectedSection,
