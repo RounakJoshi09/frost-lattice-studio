@@ -166,8 +166,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                           alignment: Alignment.bottomRight,
                           child: CircleAvatar(
                             radius: 25.0,
-                            backgroundImage: NetworkImage(
-                                'http://saskolhmg.com/images/studentprofile.png'),
+                            backgroundImage: AssetImage('assets/images/students.png'),
                             backgroundColor: Colors.transparent,
                           ),
                         );

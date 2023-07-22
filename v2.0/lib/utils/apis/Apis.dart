@@ -776,4 +776,10 @@ class InfixApi {
         "school/$schoolId/holiday-event/$id";
   }
 
+  static String getAllStaffAPI(
+      dynamic schoolId) {
+    return baseApi +
+        "school/$schoolId/staff-directory";
+  }
+
 }

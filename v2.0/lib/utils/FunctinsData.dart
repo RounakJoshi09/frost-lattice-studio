@@ -95,6 +95,7 @@ import 'package:infixedu/screens/Calender.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 import '../screens/principal/profileInformation/ProfileDashboard.dart';
+import '../screens/principal/profileInformation/StaffProfileSearch.dart';
 import '../screens/principal/profileInformation/StudentProfile.dart';
 
 class AppFunction {
@@ -1258,7 +1259,7 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: StudentProfileSearch(status: 'search')));
         break;
       case 'Staff':
-        Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
+        Navigator.push(context, ScaleRoute(page: StaffProfileSearch()));
         break;
     }
   }
