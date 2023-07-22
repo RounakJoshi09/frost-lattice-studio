@@ -25,6 +25,7 @@ class StudentAttendanceReport extends StatefulWidget {
 
 class _StudentAttendanceReport extends State<StudentAttendanceReport> {
   String? className;
+  String? classId;
   Future<AtClassList>? allclasses;
   DateTime? date;
   String? day, year, month;
@@ -59,13 +60,12 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
             _selectedDate =
                 '${date!.year}-${getAbsoluteDate(date!.month)}-${getAbsoluteDate(date!.day)}';
             allclasses = getClass(int.parse(_schoolId!), className);
-            print(allclasses);
-
             allclasses!.then((value) {
               final uniqueClass = Set();
               value.classat
                   .retainWhere((element) => uniqueClass.add(element.Id));
-              className = value.classat[0].Id.toString();
+              className = value.classat[0].className.toString();
+              classId = value.classat[0].Id.toString();
             });
           });
         });
@@ -201,42 +201,21 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
           ),
           onTap: () {
             if (_selectedOption != null) {
-              print('CLASS: $className');
-              print('DATE: $year-$month-$day');
               var passedDate =
                   _selectedDate == null ? "$year-$month-$day" : _selectedDate;
-              print('Passed Date: $passedDate');
-              print(className);
               Navigator.push(
                   context,
                   ScaleRoute(
                       page: StudentAttendanceList(
                     date: passedDate,
                     token: _token,
-                    classCode: (className ?? "All Classes"),
+                    classCode: classId,
                     All_Classes: allClasses,
                     schoolId: _schoolId,
                   )));
 
-              print("$_schoolId");
-              print(" $date");
             } else {
-              setState(() {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                  content: Container(
-                      height: 30,
-                      decoration: BoxDecoration(
-                          color: Colors.black45,
-                          borderRadius: BorderRadius.all(Radius.circular(20))),
-                      child: Center(
-                        child: Text(
-                            ErrorMessage = "Please select Class and Date !"),
-                      )),
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                ));
-              });
+              Utils.showToast('Please Select Class');
             }
             Text(ErrorMessage,
                 style: Theme.of(context)
@@ -264,8 +243,14 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
         onChanged: (dynamic newvalue) {
           setState(() {
             _selectedOption = newvalue;
-
-            className = getClassCode(classes, newvalue);
+            if(newvalue == 'All Classes')
+            {
+              classId = null;
+            }
+            else
+            {
+            classId = getClassCode(classes, newvalue);
+            }
           });
         },
         elevation: 0,
@@ -302,7 +287,7 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
     String? code;
     for (var cls in t ) {
       if (cls.className == title) {
-        code = cls.className;
+        code = cls.Id.toString();
         break;
       }
     }

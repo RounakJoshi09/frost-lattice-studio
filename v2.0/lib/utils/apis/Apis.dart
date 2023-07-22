@@ -152,6 +152,10 @@ class InfixApi {
     return baseApi +
         "school/$schoolId/teacher-section-list?id=$id&class=$classId";
   }
+  static String getClassSectionById(dynamic id, dynamic classId, dynamic schoolId) {
+    return baseApi +
+        "school/$schoolId/section-list?class=$classId";
+  }
 
   static String getExamType(int? classId, String? schoolId) {
     return baseApi + "school/$schoolId/classExamList/$classId";
@@ -759,12 +763,12 @@ class InfixApi {
 
   static String getClassDetailsReport(
       String? attendancedate, dynamic schoolId, dynamic classId) {
-    if (classId == "All Classes") {
+    if (classId == null) {
       return baseApi +
           "school/$schoolId/student-attendance-report?attendance_date=$attendancedate";
     }
     return baseApi +
-        "school/$schoolId/student-attendance-report?attendance_date=$attendancedate/class=$classId";
+        "school/$schoolId/student-attendance-report?attendance_date=$attendancedate&class=$classId";
   }
   static String getAllEvents(
       var id, dynamic schoolId) {

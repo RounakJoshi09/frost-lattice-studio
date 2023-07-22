@@ -28,7 +28,7 @@ class AttendanceReport {
     absent = json['absent'];
     late = json['late'];
     total = json['total'];
-    percent = json['percent'];
+    percent = json['percent'].toString();
     attendanceType = json['attendance'];
   }
 

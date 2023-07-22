@@ -94,6 +94,9 @@ import 'package:infixedu/screens/zoom/virtual_meeting.dart';
 import 'package:infixedu/screens/Calender.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
+import '../screens/principal/profileInformation/ProfileDashboard.dart';
+import '../screens/principal/profileInformation/StudentProfile.dart';
+
 class AppFunction {
   static var students = [
     'Profile',
@@ -266,12 +269,14 @@ class AppFunction {
     'assets/images/notice.png',
   ];
   static var principal = [
+    'Profile',
     'Attendance Report',
     'Notice Board',
     'Notifications',
     'Calendar',
   ];
   static var principalIcons = [
+    'assets/images/profile.png',
     'assets/images/attendance.png',
     'assets/images/notice.png',
     'assets/images/classroutine1.png',
@@ -539,6 +544,14 @@ class AppFunction {
     'Staff',
   ];
   static var attendanceReportIcons = [
+    'assets/images/students.png',
+    'assets/images/classattendance.png',
+  ];
+  static var principalProfile = [
+    'Student',
+    'Staff',
+  ];
+  static var principalProfileIcons = [
     'assets/images/students.png',
     'assets/images/classattendance.png',
   ];
@@ -1141,6 +1154,13 @@ class AppFunction {
                 page: AttendanceReportHome(
                     attendanceReport, attendanceReportIcons)));
         break;
+      case 'Profile':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: ProfileDashboard(
+                    principalProfile, principalProfileIcons)));
+        break;
       case 'Notice Board':
         Navigator.push(
             context,
@@ -1227,6 +1247,18 @@ class AppFunction {
         break;
       case 'View Notice':
         Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
+        break;
+    }
+  }
+
+  static void getPrincipalProfileDashboard(
+      BuildContext context, String? title) {
+    switch (title) {
+      case 'Student':
+        Navigator.push(context, ScaleRoute(page: StudentProfileSearch(status: 'search')));
+        break;
+      case 'Staff':
+        Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
         break;
     }
   }
