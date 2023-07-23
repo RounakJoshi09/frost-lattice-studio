@@ -478,12 +478,12 @@ class AppFunction {
 
   static var academics = [
     'My Routine',
-    // 'Class Routine',
+    'Class Routine',
     'Subjects',
   ];
   static var academicsIcons = [
     'assets/images/teacherroutine.png',
-    // 'assets/images/classroutine.png',
+    'assets/images/classroutine.png',
     'assets/images/subjects.png',
   ];
 

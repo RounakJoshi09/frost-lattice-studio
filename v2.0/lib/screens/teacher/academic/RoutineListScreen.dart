@@ -80,7 +80,6 @@ void initState() {
                 builder: (context,snapshot) {
                   if(snapshot.hasData)
                   {
-                    
                   return RoutineRow(
                     title: weeks[index],
                     id: id,
@@ -115,7 +114,7 @@ void initState() {
       var jsonData = json.decode(response.body);
       print(jsonData);
       // If server returns an OK response, parse the JSON.
-      return ScheduleList.fromJson(jsonData['class_routines']);
+      return ScheduleList.fromJson(jsonData['data']['class_routine']);
     } else {
       // If that response was not OK, throw an error.
       throw Exception('Failed to load post');

@@ -41,8 +41,35 @@ class _ClassRoutineState extends State<RoutineRow> {
 
   _ClassRoutineState(this.title, this.classCode, this.sectionCode,this.classRoutine);
 
- 
+  void initState() {
+    classRoutine.sort(((a, b) =>  _parseTime(a.startTime).compareTo(_parseTime(b.startTime))));
+  //   classRoutine.forEach((timeSlot) {
+  //   print("Start Time: ${timeSlot.startTime}, End Time: ${timeSlot.endTime}");
+  // });
+    super.initState();
+  }
+  // Function to parse time strings in the format "hh:mm AM/PM" to DateTime
+  DateTime _parseTime(String? timeString) {
+    if(timeString == null)
+    {
+      return DateTime.now();
+    }
+  List<String> timeParts = timeString.split(' ');
+  String time = timeParts[0];
+  String amPm = timeParts[1];
 
+  List<String> timeValues = time.split(':');
+  int hour = int.parse(timeValues[0]);
+  int minute = int.parse(timeValues[1]);
+
+  if (amPm == 'PM' && hour != 12) {
+    hour += 12;
+  } else if (amPm == 'AM' && hour == 12) {
+    hour = 0;
+  }
+
+  return DateTime(0, 1, 1, hour, minute);
+}
   @override
   Widget build(BuildContext context) {
     return Column(

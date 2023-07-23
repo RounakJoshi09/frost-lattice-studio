@@ -14,6 +14,8 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
+import 'package:infixedu/utils/model/Classes.dart';
+import 'package:infixedu/utils/model/Section.dart';
 import 'package:infixedu/utils/model/SubjectClasses.dart';
 import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
@@ -30,13 +32,14 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
   int? sectionId;
   String? _selectedClass;
   String? _selectedSection;
-  Future<SubjectClassList>? classes;
-  Future<SubjectSectionList>? sections;
-  String? _token;
+   Future<ClassList>? classes;
+  Future<ClassList>? sections;
+   String? _token;
   String? _schoolId;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
@@ -46,22 +49,25 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
         Utils.getStringValue('schoolId').then((value) {
           setState(() {
             _schoolId = value;
+
             classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+
             classes!.then((value) {
-              _selectedClass = value.classes[0].name;
-              classId = value.classes[0].id;
-              sections =
-                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              final uniqueClass = Set();
+              value.classes
+                  .retainWhere((element) => uniqueClass.add(element.className));
+              _selectedClass = value.classes[0].className;
+              classId = value.classes[0].classId;
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
               sections!.then((sectionValue) {
-                sectionValue.sections = sectionValue.sections
+                sectionValue.classes = sectionValue.classes
                     .where((sec) => sec.classId == classId)
                     .toList();
-
-                final name = Set();
-                sectionValue.sections
-                    .retainWhere((element) => name.add(element.sectionName));
-                _selectedSection = sectionValue.sections[0].sectionName;
-                sectionId = sectionValue.sections[0].sectionId;
+                final set = Set();
+                sectionValue.classes
+                    .retainWhere((element) => set.add(element.sectionName));
+                _selectedSection = sectionValue.classes[0].sectionName;
+                sectionId = sectionValue.classes[0].sectionId;
               });
             });
           });
@@ -85,18 +91,18 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(8.0),
-            child: FutureBuilder<SubjectClassList>(
+            child: FutureBuilder<ClassList>(
               future: classes,
               builder: (context, snapshot) {
                 if (snapshot.hasData) {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(snapshot.data!.classes),
-                      FutureBuilder<SubjectSectionList>(
+                      FutureBuilder<ClassList>(
                         future: sections,
                         builder: (context, secSnap) {
                           if (secSnap.hasData) {
-                            return getSectionDropdown(secSnap.data!.sections);
+                            return getSectionDropdown(secSnap.data!.classes);
                           } else {
                             return Center(child: CupertinoActivityIndicator());
                           }
@@ -135,61 +141,61 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
     );
   }
 
-  Widget getClassDropdown(List<SubjectClasses> classes) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
-      child: DropdownButton(
-        elevation: 0,
-        isExpanded: true,
-        items: classes.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.name,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Text(
-                item.name!,
-                style: Theme.of(context).textTheme.headlineMedium,
+  Widget getClassDropdown(List<Classes> classes) {
+    return Builder(builder: (context) {
+      return Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 10.0),
+        child: DropdownButton(
+          elevation: 0,
+          isExpanded: true,
+          items: classes.map((item) {
+            return DropdownMenuItem<String>(
+              value: item.className,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8.0),
+                child: Text(
+                  item.className!,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
               ),
-            ),
-          );
-        }).toList(),
-        style: Theme.of(context)
-            .textTheme
-            .headlineMedium!
-            .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (dynamic value) {
-          setState(() {
-            _selectedClass = value;
+            );
+          }).toList(),
+          style: Theme.of(context)
+              .textTheme
+              .headlineMedium!
+              .copyWith(fontSize: ScreenUtil().setSp(15)),
+          onChanged: (dynamic value) {
+            setState(() {
+              _selectedClass = value;
+              classId = getClassCode(classes, value);
+              print("CLass Id $classId");
+              // final uniqueClass = Set();
+              // value.classes
+              //     .retainWhere((element) => uniqueClass.add(element.name));
 
-            classId = getClassCode(classes, value);
-            sections =
-                getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
-            sections!.then((sectionValue) {
-              sectionValue.sections = sectionValue.sections
-                  .where((sec) => sec.classId == classId)
-                  .toList();
-
-              final name = Set();
-              sectionValue.sections
-                  .retainWhere((element) => name.add(element.sectionName));
-              _selectedSection = sectionValue.sections[0].sectionName;
-              sectionId = sectionValue.sections[0].sectionId;
-              // sectionValue.sections.forEach((element) {
-              //   if (element.classId == classId) {
-
-              //   }
-              // });
+              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+              sections!.then((sectionValue) {
+                sectionValue.classes = sectionValue.classes
+                    .where((sec) => sec.classId == classId)
+                    .toList();
+                final set = Set();
+                sectionValue.classes
+                    .retainWhere((element) => set.add(element.sectionName));
+                _selectedSection = sectionValue.classes[0].sectionName;
+                sectionId = sectionValue.classes[0].sectionId;
+             
+              });
+              debugPrint('User select class $classId');
             });
-            debugPrint('User select $classId');
-          });
-        },
-        value: _selectedClass,
-      ),
-    );
+          },
+          value: _selectedClass,
+        ),
+      );
+    });
   }
 
-  Widget getSectionDropdown(List<SubjectSection> sectionlist) {
+  Widget getSectionDropdown(List<Classes> sectionlist) {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(horizontal: 10.0),
@@ -201,8 +207,10 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
             value: item.sectionName,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0),
-              child: Text(item.sectionName!,
-                  style: Theme.of(context).textTheme.headlineMedium),
+              child: Text(
+                item.sectionName ?? "",
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
@@ -214,9 +222,12 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
           setState(() {
             _selectedSection = value;
 
-            sectionId = getCode(sectionlist, value);
+            sectionId = getSectionCode(sectionlist, value);
 
-            debugPrint('User select $sectionId');
+            // sections =
+            //     getAllSection(int.parse(_id), classId, int.parse(_schoolId));
+
+            debugPrint('User select section $sectionId');
           });
         },
         value: _selectedSection,
@@ -224,20 +235,9 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
     );
   }
 
-  getClassCode<T>(T t, String? title) {
+  int? getSectionCode<T>(T t, String? title) {
     int? code;
-    for (var cls in t as Iterable<SubjectClasses>) {
-      if (cls.name == title) {
-        code = cls.id;
-        break;
-      }
-    }
-    return code;
-  }
-
-  int? getCode<T>(T t, String? title) {
-    int? code;
-    for (var cls in t as Iterable<SubjectSection>) {
+    for (var cls in t as Iterable<Classes>) {
       if (cls.sectionName == title) {
         code = cls.sectionId;
         break;
@@ -246,34 +246,45 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
     return code;
   }
 
-  Future<SubjectClassList> getAllClass(int id, int schoolId) async {
-    print(InfixApi.getSubjectClassesById(id, schoolId));
-    final response = await http.get(
-        Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
-        headers: Utils.setHeader(_token.toString()));
+  int? getClassCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<Classes>) {
+      if (cls.className == title) {
+        code = cls.classId;
+        break;
+      }
+    }
+    return code;
+  }
+
+  Future<ClassList> getAllClass(int id, int schoolId) async {
+    dynamic response;
+      print(InfixApi.getClassById(id, schoolId));
+      response = await http.get(Uri.parse(InfixApi.getClassById(id, schoolId)),
+          headers: Utils.setHeader(_token.toString()));
+    
+
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData);
-      return SubjectClassList.fromJson(
-          jsonData['data']['teacher_subject_classes']);
+      return ClassList.fromJson(jsonData['data']['teacher_classes']);
     } else {
       throw Exception('Failed to load');
     }
   }
 
-  Future<SubjectSectionList> getAllSection(
-      int id, int? classId, int schoolId) async {
-    print(InfixApi.getSubjectClassesById(id, schoolId));
+  Future<SectionList> getAllSection(int id, int classId, int schoolId) async {
+    print(InfixApi.getSectionById(id, classId, schoolId));
     final response = await http.get(
-        Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
+        Uri.parse(InfixApi.getSectionById(id, classId, schoolId)),
         headers: Utils.setHeader(_token.toString()));
+
     print(response.statusCode);
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData);
-      return SubjectSectionList.fromJson(
-          jsonData['data']['teacher_subject_classes']);
+      return SectionList.fromJson(jsonData['data']['teacher_sections']);
     } else {
       throw Exception('Failed to load');
     }
