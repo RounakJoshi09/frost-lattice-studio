@@ -20,25 +20,26 @@ class StudentRoutineRowDesign extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Expanded(
-              child: Text(time, style: Theme.of(context).textTheme.headlineMedium),
+              child: Text(time, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16,fontWeight: FontWeight.w600), textAlign: TextAlign.center,),
             ),
             Expanded(
               child: Text(
                 subject!,
                 style: Theme.of(context).textTheme.headlineMedium,
+                textAlign: TextAlign.center,
               ),
             ),
             Expanded(
               child: Text(teacherName!,
                   style: Theme.of(context).textTheme.headlineMedium),
             ),
-            Expanded(
-              child: Text(
-                room!,
-                style: Theme.of(context).textTheme.headlineMedium,
-                textAlign: TextAlign.center,
-              ),
-            ),
+            // Expanded(
+            //   child: Text(
+            //     room!,
+            //     style: Theme.of(context).textTheme.headlineMedium,
+            //     textAlign: TextAlign.center,
+            //   ),
+            // ),
           ],
         ),
       ),
