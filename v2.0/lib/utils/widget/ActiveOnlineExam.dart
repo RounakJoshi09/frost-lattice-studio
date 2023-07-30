@@ -258,7 +258,7 @@ class ActiveOnlineExamRow extends StatelessWidget {
     } else {
       return InkWell(
         onTap: () {
-            Navigator.push(context, ScaleRoute(page: OnlineExamStartScreen(exam)));
+            Navigator.pushReplacement(context, ScaleRoute(page: OnlineExamStartScreen(exam)));
         },
         child: Container(
           width: MediaQuery.of(context).size.width,

@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:convert';
+import 'dart:math';
 
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
@@ -92,29 +93,39 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 8),
-              Text(
-                widget.exam.instruction,
-                style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(fontWeight: FontWeight.w500),
+              Container(
+              decoration: BoxDecoration(border: Border.all(width: 1,color: Colors.purple)
+              ),
+                height: min(130.h, ((widget.exam.instruction.length / 30) * 20.h)),
+                child: Padding(
+                  padding: const EdgeInsets.all(4.0),
+                  child: SingleChildScrollView(
+                    child: Text(
+                      widget.exam.instruction,
+                      style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium!
+                                    .copyWith(fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                ),
               ),
               SizedBox(height: 16),
-              (DateTime.now().compareTo(widget.exam.startTime) < 0) ? Text(
+              (_currentTime.compareTo(widget.exam.startTime) < 0) ? Text(
                 'Time Remaining to Start Exam:',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ) : Text(
                 'Time Remaining to End Exam:',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-              (DateTime.now().compareTo(widget.exam.startTime) < 0) ? Text(
-                '$hoursStartRemaining hourssss, $minutesStartRemaining minutes, $secondsStartRemaining seconds',
+              (_currentTime.compareTo(widget.exam.startTime) < 0) ? Text(
+                '$hoursStartRemaining hours, $minutesStartRemaining minutes, $secondsStartRemaining seconds',
                 style: Theme.of(context)
                               .textTheme
                               .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500,color: Colors.green),
               ):Text(
-                '$hoursRemaining hourssss, $minutesRemaining minutes, $secondsRemaining seconds',
+                '$hoursRemaining hours, $minutesRemaining minutes, $secondsRemaining seconds',
                 style: Theme.of(context)
                               .textTheme
                               .headlineMedium!
@@ -173,7 +184,9 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
               ),
             ),
           ),
-          onTap: () {},
+          onTap: () {
+
+          },
         ),
       ),
     );

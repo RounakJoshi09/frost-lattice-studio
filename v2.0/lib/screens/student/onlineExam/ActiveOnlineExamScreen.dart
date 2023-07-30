@@ -56,6 +56,13 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
 
       Future.delayed(Duration(minutes: 2),() => updateExam(id,schoolId));
   }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+
+  }
   
 
   @override
