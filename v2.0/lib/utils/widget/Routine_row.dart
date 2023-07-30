@@ -93,6 +93,14 @@ class _ClassRoutineState extends State<RoutineRow> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Expanded(
+                              child: Text('Period',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall!
+                                      .copyWith(),
+                                       textAlign: TextAlign.center),
+                            ),
+                            Expanded(
                               child: Text('Time',
                                   style: Theme.of(context)
                                       .textTheme
@@ -134,6 +142,7 @@ class _ClassRoutineState extends State<RoutineRow> {
                         shrinkWrap: true,
                         itemBuilder: (context, index) {
                           return StudentRoutineRowDesign(
+                            classRoutine[index].period,
                             classRoutine[index].startTime! +
                                 '-' +
                                 classRoutine[index].endTime!,

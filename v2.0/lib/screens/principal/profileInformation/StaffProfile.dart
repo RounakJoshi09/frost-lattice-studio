@@ -101,86 +101,44 @@ class _StaffProfileState extends State<StaffProfile> {
               width: MediaQuery.of(context).size.width,
               padding:
                   EdgeInsets.only(left: 18, top: 40, right: 18, bottom: 30),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: <Widget>[
-                  FutureBuilder(
-                    future: Utils.getStringValue('image'),
-                    builder:
-                        (BuildContext context, AsyncSnapshot<String?> snapshot) {
-                      if (snapshot.hasData) {
-                        return Container(
-                          alignment: Alignment.center,
-                          child: CircleAvatar(
-                            radius: ScreenUtil().setSp(25),
-                            child: CachedNetworkImage(
-                              imageUrl: image == null
-                                  ? InfixApi.root + snapshot.data!
-                                  : image!,
-                              imageBuilder: (context, imageProvider) =>
-                                  Container(
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                    image: imageProvider,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(50)),
-                                ),
-                              ),
-                              placeholder: (context, url) =>
-                                  CupertinoActivityIndicator(),
-                              errorWidget: (context, url, error) =>
-                                  CachedNetworkImage(
-                                imageUrl: InfixApi.root +
-                                    'public/uploads/staff/demo/staff.jpg',
-                                imageBuilder: (context, imageProvider) =>
-                                    Container(
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image: imageProvider,
-                                      fit: BoxFit.cover,
-                                    ),
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(50)),
-                                  ),
-                                ),
-                                placeholder: (context, url) =>
-                                    CupertinoActivityIndicator(),
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.error),
-                              ),
-                            ),
-                          ),
-                        );
-                        // return Align(
-                        //   child: CircleAvatar(
-                        //     radius: ScreenUtil().setSp(25.0),
-                        //     backgroundImage: NetworkImage(image == null
-                        //         ? InfixApi.root + snapshot.data
-                        //         : image),
-                        //     backgroundColor: Colors.transparent,
-                        //   ),
-                        // );
-                      } else {
-                        return Align(
-                          alignment: Alignment.bottomRight,
-                          child: CircleAvatar(
-                            radius: 25.0,
-                            backgroundImage: AssetImage('assets/images/students.png'),
-                            backgroundColor: Colors.transparent,
-                          ),
-                        );
-                      }
-                    },
-                  ),
-                  SizedBox(
-                    width: 15.0,
-                  ),
-                  Expanded(child: getProfileHeader(schoolId)),
-                ],
-              ),
+              child:  getProfileHeader(schoolId),
+              //  Row(
+              //   crossAxisAlignment: CrossAxisAlignment.start,
+              //   mainAxisAlignment: MainAxisAlignment.start,
+              //   children: <Widget>[
+              //     FutureBuilder(
+              //       future: Utils.getStringValue('image'),
+              //       builder:
+              //           (BuildContext context, AsyncSnapshot<String?> snapshot) {
+              //         if (snapshot.hasData) {
+              //           return 
+              //           // return Align(
+              //           //   child: CircleAvatar(
+              //           //     radius: ScreenUtil().setSp(25.0),
+              //           //     backgroundImage: NetworkImage(image == null
+              //           //         ? InfixApi.root + snapshot.data
+              //           //         : image),
+              //           //     backgroundColor: Colors.transparent,
+              //           //   ),
+              //           // );
+              //         } else {
+              //           return Align(
+              //             alignment: Alignment.bottomRight,
+              //             child: CircleAvatar(
+              //               radius: 25.0,
+              //               backgroundImage: AssetImage('assets/images/students.png'),
+              //               backgroundColor: Colors.transparent,
+              //             ),
+              //           );
+              //         }
+              //       },
+              //     ),
+              //     SizedBox(
+              //       width: 15.0,
+              //     ),
+                 
+              //   ],
+              // ),
             ),
             Expanded(
               child: PreferredSize(
@@ -327,47 +285,100 @@ class _StaffProfileState extends State<StaffProfile> {
         future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
           profileService = ProfileServiceTeacher(userId: widget.userId, token: _token);
-
           return FutureBuilder(
             future: profileService.fetchPersonalServices(4),
             builder: (context, snapshot1) {
               if (snapshot1.hasData) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      (snapshot1.data as Iterable).elementAt(0).value,
-                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: ScreenUtil().setSp(14),
+                return Row(
+                  children: [
+                    Container(
+                          alignment: Alignment.center,
+                          child: CircleAvatar(
+                            radius: ScreenUtil().setSp(25),
+                            child: CachedNetworkImage(
+                              // imageUrl: image == null
+                              //     ? InfixApi.root + (snapshot1.data as Iterable).elementAt(1).value
+                              //     : image!,
+                              imageUrl:(snapshot1.data as Iterable).elementAt(2).value != null || (snapshot1.data as Iterable).elementAt(2).value != '' ? InfixApi.root + (snapshot1.data as Iterable).elementAt(2).value : 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg',
+                              imageBuilder: (context, imageProvider) =>
+                                  Container(
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                    image: imageProvider,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(50)),
+                                ),
+                              ),
+                              placeholder: (context, url) =>
+                                  CupertinoActivityIndicator(),
+                              errorWidget: (context, url, error) =>
+                                  CachedNetworkImage(
+                                imageUrl: InfixApi.root +
+                                    'public/uploads/staff/demo/staff.jpg',
+                                imageBuilder: (context, imageProvider) =>
+                                    Container(
+                                  decoration: BoxDecoration(
+                                    image: DecorationImage(
+                                      image: imageProvider,
+                                      fit: BoxFit.cover,
+                                    ),
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(50)),
+                                  ),
+                                ),
+                                placeholder: (context, url) =>
+                                    CupertinoActivityIndicator(),
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.error),
+                              ),
+                            ),
                           ),
-                    ),
-                    SizedBox(
-                      height: 10.h,
-                    ),
-                    Text(
-                      'Staff Number | ' + (snapshot1.data as Iterable).elementAt(1).value,
-                      
-                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                            color: Color(0xFF727FC8),
-                            fontWeight: FontWeight.normal,
-                            fontSize: ScreenUtil().setSp(14),
+                        ),
+                        SizedBox(
+                    width: 15.0,
+                  ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            (snapshot1.data as Iterable).elementAt(0).value,
+                            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: ScreenUtil().setSp(14),
+                                ),
                           ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Text(
+                            'Staff Number | ' + (snapshot1.data as Iterable).elementAt(1).value,
+                            
+                            style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                                  color: Color(0xFF727FC8),
+                                  fontWeight: FontWeight.normal,
+                                  fontSize: ScreenUtil().setSp(14),
+                                ),
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          // Text(
+                          //   'Roll : ' +
+                          //       snapshot1.data[3].value.toString() +
+                          //       ' | Admission : ' +
+                          //       snapshot1.data[4].value.toString(),
+                          //   style: Theme.of(context).textTheme.headline6.copyWith(
+                          //         color: Color(0xFF727FC8),
+                          //         fontWeight: FontWeight.normal,
+                          //         fontSize: ScreenUtil().setSp(12),
+                          //       ),
+                          // ),
+                        ],
+                      ),
                     ),
-                    SizedBox(
-                      height: 10.h,
-                    ),
-                    // Text(
-                    //   'Roll : ' +
-                    //       snapshot1.data[3].value.toString() +
-                    //       ' | Admission : ' +
-                    //       snapshot1.data[4].value.toString(),
-                    //   style: Theme.of(context).textTheme.headline6.copyWith(
-                    //         color: Color(0xFF727FC8),
-                    //         fontWeight: FontWeight.normal,
-                    //         fontSize: ScreenUtil().setSp(12),
-                    //       ),
-                    // ),
                   ],
                 );
               } else {
@@ -385,132 +396,6 @@ class _StaffProfileState extends State<StaffProfile> {
     Navigator.pop(context);
   }
 
-  showDownloadAlertDialog(BuildContext context, String title, String fileUrl) {
-    // set up the buttons
-    Widget cancelButton = TextButton(
-      child: Text("No"),
-      onPressed: () {
-        Navigator.of(context, rootNavigator: true).pop('dialog');
-      },
-    );
-    Widget yesButton = TextButton(
-      child: Text("Download"),
-      onPressed: () {
-        downloadFile(fileUrl, context, title);
-        Navigator.of(context, rootNavigator: true).pop('dialog');
-      },
-    );
-
-    // set up the AlertDialog
-    AlertDialog alert = AlertDialog(
-      title: Text(
-        "Download",
-        style: Theme.of(context).textTheme.headlineSmall,
-      ),
-      content: Text("Would you like to download the file?"),
-      actions: [
-        cancelButton,
-        yesButton,
-      ],
-    );
-
-    // show the dialog
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return alert;
-      },
-    );
-  }
-
-  Future<void> downloadFile(
-      String url, BuildContext context, String title) async {
-    Dio dio = Dio();
-
-    String dirloc = "";
-    if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
-    } else {
-      dirloc = (await getApplicationDocumentsDirectory()).path;
-    }
-    Utils.showToast(dirloc);
-
-    try {
-      FileUtils.mkdir([dirloc]);
-      Utils.showToast("Downloading...");
-
-      await dio.download(
-          InfixApi.root + url, dirloc + AppFunction.getExtention(url),
-          options: Options(headers: {HttpHeaders.acceptEncodingHeader: "*"}),
-          onReceiveProgress: (receivedBytes, totalBytes) async {
-        received = ((receivedBytes / totalBytes) * 100);
-        progress =
-            ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
-        if (received == 100.0) {
-          if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-            Navigator.push(
-                context,
-                ScaleRoute(
-                    page: DownloadViewer(
-                        title: title, filePath: InfixApi.root + url)));
-          } else {
-            await canLaunch(InfixApi.root + url)
-                ? await launch(InfixApi.root + url)
-                : throw 'Could not launch ${InfixApi.root + url}';
-          }
-          Utils.showToast(
-              "Download Completed. File is also available in your download folder.");
-        }
-      });
-    } catch (e) {
-      print(e);
-    }
-    progress = "Download Completed.Go to the download folder to find the file";
-  }
-
- Future<void> checkPermissions(BuildContext context) async {
-    // await Permission.manageExternalStorage.request();
-    PermissionStatus permissionStatus = await Permission.storage.status;
-    if (permissionStatus != PermissionStatus.granted) {
-      try {
-        openAppSettings();
-        await Permission.storage.request();
-        permissionStatus = await Permission.storage.status;
-      } on Exception {
-        debugPrint("Error");
-      }
-
-      if (permissionStatus == PermissionStatus.granted)
-        print("write  permission ok");
-      else
-        permissionsDenied(context);
-    } else {
-      print("write permission ok");
-    }
-  }
-
-
-  void permissionsDenied(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (BuildContext _context) {
-          return SimpleDialog(
-            title: const Text("Permission denied"),
-            children: <Widget>[
-              Container(
-                padding:
-                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
-                child: const Text(
-                  "You must grant all permission to use this application",
-                  style: TextStyle(fontSize: 18, color: Colors.black54),
-                ),
-              )
-            ],
-          );
-        });
-  }
 }
 
 class ProfileDetailsRow extends StatelessWidget {

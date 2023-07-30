@@ -97,6 +97,7 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import '../screens/principal/profileInformation/ProfileDashboard.dart';
 import '../screens/principal/profileInformation/StaffProfileSearch.dart';
 import '../screens/principal/profileInformation/StudentProfile.dart';
+import '../screens/student/onlineExam/OnlineExamScreen.dart';
 
 class AppFunction {
   static var students = [
@@ -108,7 +109,7 @@ class AppFunction {
     // 'Timeline',
     'Attendance',
     'Examination',
-    // 'Online Exam',
+    'Online Exam',
     'Leave',
     'Notice',
     'Subjects',
@@ -130,7 +131,7 @@ class AppFunction {
     // 'assets/images/timeline.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-    // 'assets/images/onlineexam.png',
+     'assets/images/onlineexam.png',
     'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
@@ -152,7 +153,7 @@ class AppFunction {
     // 'Timeline',
     'Attendance',
     'Examination',
-    //  'Online Exam',
+     'Online Exam',
     'Leave',
     'Notice',
     'Subjects',
@@ -173,7 +174,7 @@ class AppFunction {
     // 'assets/images/timeline.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-    //   'assets/images/onlineexam.png',
+    'assets/images/onlineexam.png',
     'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
@@ -411,14 +412,14 @@ class AppFunction {
     //'assets/images/examresult.png',
   ];
 
-  // static var onlineExaminations = [
-  //   'Active Exam',
-  //   'Exam Result',
-  // ];
-  // static var onlineExaminationIcons = [
-  //   'assets/images/activeexam.png',
-  //   'assets/images/examresult.png',
-  // ];
+  static var onlineExaminations = [
+    'Active Exam',
+    'Exam Result',
+  ];
+  static var onlineExaminationIcons = [
+    'assets/images/activeexam.png',
+    'assets/images/examresult.png',
+  ];
 
   static var homework = [
     'Add HW',
@@ -740,14 +741,14 @@ class AppFunction {
               schoolId: schoolId,
             )));
         break;
-      // case 'Online Exam':
-      //   Navigator.push(
-      //       context,
-      //       ScaleRoute(
-      //           page: OnlineExaminationHome(
-      //               onlineExaminations, onlineExaminationIcons,
-      //               id: id, schoolId: schoolId)));
-      //   break;
+      case 'Online Exam':
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: OnlineExaminationHome(
+                    onlineExaminations, onlineExaminationIcons,
+                    id: id, schoolId: schoolId)));
+        break;
       case 'Calendar':
         Navigator.push(
             context,
@@ -1498,7 +1499,7 @@ class AppFunction {
     'Thursday',
     'Friday',
     'Saturday',
-    'Sunday',
+    // 'Sunday',
   ];
 
   //formet time

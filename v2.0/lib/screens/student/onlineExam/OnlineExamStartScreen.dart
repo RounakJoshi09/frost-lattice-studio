@@ -1,0 +1,181 @@
+// Dart imports:
+import 'dart:convert';
+
+// Flutter imports:
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+// Package imports:
+import 'package:http/http.dart' as http;
+
+// Project imports:
+import 'package:infixedu/utils/CustomAppBarWidget.dart';
+import 'package:infixedu/utils/Utils.dart';
+import 'package:intl/intl.dart';
+
+import '../../../utils/model/ActiveOnlineExam.dart';
+
+class OnlineExamStartScreen extends StatefulWidget {
+  ActiveOnlineExam exam;
+  OnlineExamStartScreen(this.exam);
+
+  @override
+  State<OnlineExamStartScreen> createState() => _OnlineExamStartScreenState();
+}
+
+class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
+  late DateTime _currentTime;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateTime();
+  }
+
+  void _updateTime() {
+    setState(() {
+      _currentTime = DateTime.now();
+    });
+    Future.delayed(Duration(seconds: 1), _updateTime);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final double statusBarHeight = MediaQuery.of(context).padding.top;
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+    ));
+    int timeRemainingSeconds =
+        widget.exam.endTime.difference(_currentTime).inSeconds;
+    int timeRemainingStartSeconds =
+        widget.exam.startTime.difference(_currentTime).inSeconds;
+    int hoursStartRemaining = timeRemainingStartSeconds ~/3600 ;
+    int minutesStartRemaining = (timeRemainingStartSeconds % 3600) ~/ 60;
+    int secondsStartRemaining = (timeRemainingStartSeconds % 60);  
+    int hoursRemaining = timeRemainingSeconds ~/ 3600;
+    int minutesRemaining = (timeRemainingSeconds % 3600) ~/ 60;
+    int secondsRemaining = timeRemainingSeconds % 60;
+    int totalDurationMinutes =
+        widget.exam.endTime.difference(widget.exam.startTime).inMinutes;
+    String formattedStartTime =
+        DateFormat('hh:mm a').format(widget.exam.startTime);
+    String formattedTotalDuration =
+        '${totalDurationMinutes ~/ 60} hours ${totalDurationMinutes % 60} minutes';
+    return Padding(
+      padding: EdgeInsets.only(top: statusBarHeight),
+      child: Scaffold(
+        appBar: CustomAppBarWidget(title: widget.exam.title),
+        backgroundColor: Colors.white,
+        body: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${widget.exam.title}',
+                style:Theme.of(context).textTheme.titleLarge!.copyWith(
+                          fontSize: ScreenUtil().setSp(20),
+                          fontWeight: FontWeight.w600,
+                          color: Color.fromARGB(255, 255, 190, 0),
+                        ),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'Exam Instructions:',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 8),
+              Text(
+                widget.exam.instruction,
+                style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontWeight: FontWeight.w500),
+              ),
+              SizedBox(height: 16),
+              (DateTime.now().compareTo(widget.exam.startTime) < 0) ? Text(
+                'Time Remaining to Start Exam:',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ) : Text(
+                'Time Remaining to End Exam:',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              (DateTime.now().compareTo(widget.exam.startTime) < 0) ? Text(
+                '$hoursStartRemaining hourssss, $minutesStartRemaining minutes, $secondsStartRemaining seconds',
+                style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontWeight: FontWeight.w500,color: Colors.green),
+              ):Text(
+                '$hoursRemaining hourssss, $minutesRemaining minutes, $secondsRemaining seconds',
+                style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontWeight: FontWeight.w500,color: Colors.red),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'Total Duration of Exam:',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                formattedTotalDuration,
+                style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontWeight: FontWeight.w500),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'Total Marks:',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                '${widget.exam.totalMarks}',
+                style: TextStyle(fontSize: 16),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'Minimum Marks:',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                '${widget.exam.percentage}',
+                style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontSize: 16, fontWeight: FontWeight.w500,color: Colors.redAccent),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+        bottomNavigationBar: GestureDetector(
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: Container(
+              alignment: Alignment.center,
+              width: MediaQuery.of(context).size.width,
+              height: 50.0,
+              decoration: Utils.gradientBtnDecoration,
+              child: Text(
+                "Start",
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    color: Colors.white, fontSize: ScreenUtil().setSp(16)),
+              ),
+            ),
+          ),
+          onTap: () {},
+        ),
+      ),
+    );
+  }
+}

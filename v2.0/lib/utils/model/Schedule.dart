@@ -26,6 +26,7 @@ class ClassRoutine {
         subject: json['subject'],
         room: json['room'],
         teacher: json["teacher"],
+        period: json['period'],
         isBreak: json["break"]);
   }
 }

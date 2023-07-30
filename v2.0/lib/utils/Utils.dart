@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 // Package imports:
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -177,4 +178,11 @@ class Utils {
 //   }
 // }
   }
+
+  static String formatTimeToAMPM(DateTime dateTime) {
+  return DateFormat('hh:mm a').format(dateTime);
+}
+  static String formatDate(DateTime date) {
+  return DateFormat('dd-mm-yyyy').format(date);
+}
 }
