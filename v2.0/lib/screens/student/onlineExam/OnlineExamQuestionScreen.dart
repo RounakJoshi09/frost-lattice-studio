@@ -75,23 +75,23 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
                     );
                   }
                 }))),
-        bottomNavigationBar: GestureDetector(
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Container(
-              alignment: Alignment.center,
-              width: MediaQuery.of(context).size.width,
-              height: 50.0,
-              decoration: Utils.gradientBtnDecoration,
-              child: Text(
-                "Start",
-                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                    color: Colors.white, fontSize: ScreenUtil().setSp(16)),
-              ),
-            ),
-          ),
-          onTap: () {},
-        ),
+        // bottomNavigationBar: GestureDetector(
+        //   child: Padding(
+        //     padding: EdgeInsets.all(20),
+        //     child: Container(
+        //       alignment: Alignment.center,
+        //       width: MediaQuery.of(context).size.width,
+        //       height: 50.0,
+        //       decoration: Utils.gradientBtnDecoration,
+        //       child: Text(
+        //         "Start",
+        //         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        //             color: Colors.white, fontSize: ScreenUtil().setSp(16)),
+        //       ),
+        //     ),
+        //   ),
+        //   onTap: () {},
+        // ),
       ),
     );
   }

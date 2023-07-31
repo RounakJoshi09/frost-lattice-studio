@@ -98,6 +98,22 @@ class Utils {
           Color.fromARGB(255, 125, 139, 230),
         ],
       ));
+    static BoxDecoration gradientBtnPrev = BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: LinearGradient(
+        colors: [
+          Color.fromARGB(255, 71, 62, 151),
+          Color.fromARGB(255, 125, 139, 230),
+        ],
+      ));
+   static BoxDecoration markForReview = BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: LinearGradient(
+        colors: [
+          Color.fromARGB(255, 224, 91, 2),
+          Color.fromARGB(61, 190, 108, 31),
+        ],
+      ));   
 
   static BoxDecoration gradientBtnDisable = BoxDecoration(
     borderRadius: BorderRadius.circular(25.0),

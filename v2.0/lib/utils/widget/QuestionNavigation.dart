@@ -9,10 +9,14 @@ class QuestionNavigation extends StatefulWidget {
    List<Question> questionList;
    int currentQuestionIndex;
    Function(int) changeQuestionIndex;
+   Set<int> attemptedQuestions;
+   Map<int, dynamic> answers;
   QuestionNavigation(
       {required this.questionList,
       required this.changeQuestionIndex,
-      required this.currentQuestionIndex});
+      required this.currentQuestionIndex,
+      required this.attemptedQuestions,
+      required this.answers});
 
   @override
   State<QuestionNavigation> createState() => _QuestionNavigationState();

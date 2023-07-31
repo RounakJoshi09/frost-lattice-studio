@@ -10,8 +10,18 @@ import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 class QuestionWidget extends StatefulWidget {
   Question question;
   int currentIndex;
-  QuestionWidget({required this.question, required this.currentIndex});
-
+  Map<int, dynamic> answers;
+  Set<int> attemptedQuestions;
+  Function(String, dynamic, Question) addAnswer;
+  Function(int) addAttemptQuestion;
+  QuestionWidget(
+      {required this.question,
+      required this.currentIndex,
+      required this.addAnswer,
+      required this.answers,
+      required this.attemptedQuestions,
+      required this.addAttemptQuestion,
+      });
   @override
   State<QuestionWidget> createState() => _QuestionWidgetState();
 }
@@ -27,7 +37,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top:8.0),
+            padding: const EdgeInsets.only(top: 8.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -51,7 +61,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 8.0,bottom: 4.0),
+            padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
             child: HtmlWidget(
               question.question,
               enableCaching: true,
@@ -71,11 +81,12 @@ class _QuestionWidgetState extends State<QuestionWidget> {
     Question question = widget.question;
     if (question.type == 'M') {
       if (question.options != null) {
-        int selectedOptionIndex = 2;
         return Column(
             children: List.generate(question.options!.length, (index) {
           return RadioListTile<int>(
-            contentPadding: EdgeInsets.symmetric(horizontal: 4.0,),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 4.0,
+            ),
             title: Text(
               question.options![index].title,
               style: TextStyle(
@@ -86,9 +97,11 @@ class _QuestionWidgetState extends State<QuestionWidget> {
             ),
             activeColor: Colors.blue,
             value: index,
-            groupValue: selectedOptionIndex,
+            groupValue: widget.answers.containsKey(question.id)
+                ? question.options!.indexOf(widget.answers[question.id])
+                : null,
             onChanged: (int? value) {
-              print(value);
+              widget.addAnswer('M', question.options![index], question);
             },
             controlAffinity: ListTileControlAffinity.trailing,
             tileColor: Colors.transparent,
@@ -97,9 +110,91 @@ class _QuestionWidgetState extends State<QuestionWidget> {
       }
       return Container();
     } else if (question.type == 'T') {
-      return Container();
+      return Column(
+        children: [
+          RadioListTile<int>(
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 4.0,
+            ),
+            title: Text(
+              'True',
+              style: TextStyle(
+                fontSize: 18.0,
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            activeColor: Colors.blue,
+            value: 1,
+            groupValue: widget.answers.containsKey(question.id) ? widget.answers[question.id] == 'T' ? 1 : 0 : null,
+            onChanged: (int? value) {
+              widget.addAnswer('T', 'T', question);
+            },
+            controlAffinity: ListTileControlAffinity.trailing,
+            tileColor: Colors.transparent,
+          ),
+          RadioListTile<int>(
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 4.0,
+            ),
+            title: Text(
+              'False',
+              style: TextStyle(
+                fontSize: 18.0,
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            activeColor: Colors.blue,
+            value: 0,
+            groupValue:  widget.answers.containsKey(question.id) ? widget.answers[question.id] == 'T' ? 1 : 0 : null,
+            onChanged: (int? value) {
+              widget.addAnswer('T', 'F', question);
+            },
+            controlAffinity: ListTileControlAffinity.trailing,
+            tileColor: Colors.transparent,
+          ),
+        ],
+      );
     } else {
-      return Container();
+      print(question.id);
+      print(widget.answers[question.id]);
+      TextEditingController textEditingController = new TextEditingController(text: widget.answers[question.id]);
+      return Padding(
+        padding: const EdgeInsets.only(top:16.0),
+        child: TextFormField(
+          controller: textEditingController,
+          onEditingComplete: () {
+            
+          widget.addAnswer('F',textEditingController.text,question);
+          },
+          onTapOutside: (event) {
+            widget.addAnswer('F',textEditingController.text,question);
+          },
+          onFieldSubmitted: (value) {
+            widget.addAnswer('F',textEditingController.text,question);
+          },
+          onSaved: (newValue) {
+            widget.addAnswer('F',textEditingController.text,question);
+          },
+          cursorColor: Colors.blue,
+        decoration: InputDecoration(
+          hintText: 'Enter Your Answer',
+          hintStyle: TextStyle(color: Colors.grey[400]),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12.0),
+            borderSide: BorderSide(color: Colors.blue, width: 2.0),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12.0),
+            borderSide: BorderSide(color: Colors.blue, width: 2.0),
+          ),
+          filled: true,
+          fillColor: Colors.grey[200],
+          contentPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        )),
+      );
+      
     }
   }
 }
