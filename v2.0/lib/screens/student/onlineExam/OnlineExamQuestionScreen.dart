@@ -55,18 +55,17 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
       statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
     ));
     return Padding(
-      padding: EdgeInsets.only(top: statusBarHeight),
+      padding: EdgeInsets.only(top: statusBarHeight ),
       child: Scaffold(
-        appBar: ExamAppBar(title: widget.exam.title),
+        appBar: ExamAppBar(title: widget.exam.title,activeOnlineExam:widget.exam),
         backgroundColor: Colors.white,
         body: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(horizontal:8.0,vertical: 0),
             child: FutureBuilder<QuestionList>(
                 future: questionList,
                 builder: ((context, snapshot) {
                   if (snapshot.hasData) {
-                    
-                    return    OnlineExamAttemptScreen(
+                    return OnlineExamAttemptScreen(
                           questionList: snapshot.data!.questions,
                           exam: widget.exam,)
                      ;

@@ -5,78 +5,130 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/config/app_config.dart';
 
-class ExamAppBar extends StatelessWidget  implements PreferredSizeWidget {
+import '../model/ActiveOnlineExam.dart';
+
+class ExamAppBar extends StatefulWidget implements PreferredSizeWidget {
   String title;
-  ExamAppBar({required this.title});
+  ActiveOnlineExam activeOnlineExam;
+  ExamAppBar({required this.title, required this.activeOnlineExam});
+
+  Size get preferredSize => Size.fromHeight(60);
   @override
-  Size get preferredSize => Size.fromHeight(100);
-void navigateToPreviousPage(BuildContext context) {
+  State<ExamAppBar> createState() => _ExamAppBarState();
+}
+
+class _ExamAppBarState extends State<ExamAppBar> {
+  late DateTime _currentTime;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateTime();
+  }
+
+  void _updateTime() {
+    if (mounted) {
+      setState(() {
+        _currentTime = DateTime.now();
+      });
+      Future.delayed(Duration(seconds: 1), _updateTime);
+    }
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+  }
+
+  void navigateToPreviousPage(BuildContext context) {
     Navigator.pop(context);
   }
+
   @override
   Widget build(BuildContext context) {
+    int timeRemainingSeconds =
+        widget.activeOnlineExam.endTime.difference(_currentTime).inSeconds;
+    int hoursRemaining = timeRemainingSeconds ~/ 3600;
+    String hours = hoursRemaining.toString().padLeft(2,'0');
+    int minutesRemaining = (timeRemainingSeconds % 3600) ~/ 60;
+    String minutes = minutesRemaining.toString().padLeft(2,'0');
+    
+    int secondsRemaining = timeRemainingSeconds % 60;
+    String second = secondsRemaining.toString().padLeft(2,'0');
     return PreferredSize(
-            preferredSize: Size.fromHeight(80.h),
-            child: AppBar(
-              centerTitle: false,
-              automaticallyImplyLeading: false,
-              flexibleSpace: Container(
-                height: 80.h,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(AppConfig.appToolbarBackground),
-                    //fit: BoxFit.fill,
-                    opacity: 0.05,
-                  ),
-                  color: Color.fromARGB(255, 255, 190, 0),
-                ),
-                child: Column(
+      preferredSize: Size.fromHeight(60.h),
+      child: AppBar(
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        flexibleSpace: Container(
+            height: 60.h,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(AppConfig.appToolbarBackground),
+                //fit: BoxFit.fill,
+                opacity: 0.05,
+              ),
+              color: Color.fromARGB(255, 255, 190, 0),
+            ),
+            child:
+                Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+              Expanded(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        //mainAxisSize: MainAxisSize.max,
-                        children: <Widget>[ 
-                          Material(
-                                  color: Colors.transparent,
-                                  child: Container(
-                                    height: 70.h,
-                                    width: 70.w,
-                                    child: IconButton(
-                                        tooltip: 'Back',
-                                        icon: Icon(
-                                          Icons.arrow_back,
-                                          size: ScreenUtil().setSp(20),
-                                        ),
-                                        onPressed: () {
-                                      navigateToPreviousPage(context);
-                                        }),
-                                  ),
-                                ),
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 0.0),
-                              child: Text(
-                                title,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium!
-                                    .copyWith(
-                                        fontSize: ScreenUtil().setSp(20),
-                                        color: Colors.black),
-                              ),
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  //mainAxisSize: MainAxisSize.max,
+                  children: <Widget>[
+                    Material(
+                      color: Colors.transparent,
+                      child: Container(
+                        height: 70.h,
+                        width: 70.w,
+                        child: IconButton(
+                            tooltip: 'Back',
+                            icon: Icon(
+                              Icons.arrow_back,
+                              size: ScreenUtil().setSp(20),
                             ),
-                          ),
+                            onPressed: () {
+                              navigateToPreviousPage(context);
+                            }),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 0.0),
+                        child: Text(
+                          widget.title,
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium!
+                              .copyWith(
+                                  fontSize: ScreenUtil().setSp(20),
+                                  color: Colors.black),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 10.0),
+                      child: Text(
+                        '$hours:$minutes:$second',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(
+                              fontSize: 22,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.red),
+                      ),
+                    ),
                   ],
                 ),
-              ),]
-              )
               ),
-              backgroundColor: Colors.transparent,
-              elevation: 0.0,
-            ),
-          );
+            ])),
+        backgroundColor: Colors.transparent,
+        elevation: 0.0,
+      ),
+    );
   }
 }

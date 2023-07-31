@@ -54,7 +54,6 @@ class _QuestionNavigationState extends State<QuestionNavigation> {
     // widget.questionList = [...widget.questionList,...widget.questionList];
     print(widget.questionList.length);
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 4.0,vertical: 0),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         controller: _scrollController,

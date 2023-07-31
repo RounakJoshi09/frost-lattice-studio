@@ -6,6 +6,8 @@ import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 import 'package:infixedu/utils/widget/QuestionNavigation.dart';
 
+import '../../../utils/widget/QuestionWidget.dart';
+
 class OnlineExamAttemptScreen extends StatefulWidget {
  ActiveOnlineExam exam;
  List<Question> questionList;
@@ -27,10 +29,16 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        QuestionNavigation(questionList: widget.questionList, changeQuestionIndex: changeQuestionIndex, currentQuestionIndex: currentQuestionIndex)
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4.0,vertical: 0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          QuestionNavigation(questionList: widget.questionList, changeQuestionIndex: changeQuestionIndex, currentQuestionIndex: currentQuestionIndex),
+          QuestionWidget(question: widget.questionList[currentQuestionIndex],currentIndex: currentQuestionIndex,),
+        ],
+      ),
     );
   }
 }
