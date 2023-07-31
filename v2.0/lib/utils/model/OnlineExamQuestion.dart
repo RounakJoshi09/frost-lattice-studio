@@ -3,10 +3,10 @@ class Question {
   String type;
   String question;
   int marks;
-  int? trueFalse;
+  String? trueFalse;
   String? suitableWords;
-  String numberOfOption;
-  List<Option> options;
+  String? numberOfOption;
+  List<Option>? options;
 
   Question({
     required this.id,
@@ -15,8 +15,8 @@ class Question {
     required this.marks,
     this.trueFalse,
     this.suitableWords,
-    required this.numberOfOption,
-    required this.options,
+    this.numberOfOption,
+    this.options,
   });
 
   factory Question.fromJson(Map<String, dynamic> json) {
@@ -28,7 +28,7 @@ class Question {
       trueFalse: json['trueFalse'],
       suitableWords: json['suitable_words'],
       numberOfOption: json['number_of_option'],
-      options: List<Option>.from(json['options'].map((option) => Option.fromJson(option))),
+      options: json['options'] != null ? List<Option>.from(json['options'].map((option) => Option.fromJson(option))) : null,
     );
   }
 }

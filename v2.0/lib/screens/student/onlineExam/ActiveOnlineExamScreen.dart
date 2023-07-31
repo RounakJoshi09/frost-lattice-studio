@@ -50,11 +50,12 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
   }
   updateExam(id,schoolId)
   {
+    if(mounted){
       setState(() {
         exams = getAllActiveExam(id, schoolId);
       });
-
       Future.delayed(Duration(minutes: 2),() => updateExam(id,schoolId));
+}
   }
 
   @override

@@ -1,6 +1,6 @@
 class InfixApi {
-          static String root = "http://192.168.29.22:8000" + '/';
-      // static String root = "https://eduwhiz.in" + '/';
+            static String root = "http://192.168.29.22:8000" + '/';
+        // static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -291,6 +291,10 @@ class InfixApi {
 
   static String getStudentOnlineActiveExam(var id, String? schoolId) {
     return baseApi + "school/$schoolId/student-online-exam/$id";
+  }
+
+  static String getOnlineExamQuestions(var exam_id, String? schoolId) {
+    return baseApi + "school/$schoolId/student-online-exam-question/$exam_id";
   }
 
   static String getStudentOnlineActiveExamName(var id, var schoolId) {

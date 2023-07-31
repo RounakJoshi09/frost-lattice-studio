@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
+import 'package:infixedu/screens/student/onlineExam/OnlineExamQuestionScreen.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -17,6 +18,7 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:intl/intl.dart';
 
 import '../../../utils/model/ActiveOnlineExam.dart';
+import '../../../utils/widget/ScaleRoute.dart';
 
 class OnlineExamStartScreen extends StatefulWidget {
   ActiveOnlineExam exam;
@@ -36,10 +38,18 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
   }
 
   void _updateTime() {
+    if(mounted)
+    {
     setState(() {
       _currentTime = DateTime.now();
     });
     Future.delayed(Duration(seconds: 1), _updateTime);
+    }
+  }
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
   }
 
   @override
@@ -185,7 +195,15 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
             ),
           ),
           onTap: () {
-
+            if(DateTime.now().compareTo(widget.exam.startTime) < 0 )
+            {
+              Utils.showToast('Exam Not Started Yet');
+            }
+            else
+            {
+            Navigator.pushReplacement(context, ScaleRoute(page: OnlineExamQuestionScreen(widget.exam)));
+            }
+  
           },
         ),
       ),
