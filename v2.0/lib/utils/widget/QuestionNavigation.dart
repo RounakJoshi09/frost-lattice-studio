@@ -57,24 +57,27 @@ class _QuestionNavigationState extends State<QuestionNavigation> {
   Widget build(BuildContext context) {
     // widget.questionList = [...widget.questionList,...widget.questionList];
     print(widget.questionList.length);
-    return Container(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        controller: _scrollController,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Text(
-            //   'Question ${currentQuestionIndex + 1} of ${questionList.length}',
-            //   style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
-            // ),
-            Row(
-              children: List.generate(
-                widget.questionList.length,
-                (index) => _buildNavItem(index, context),
+    return Padding(
+      padding: const EdgeInsets.only(top:4.0),
+      child: Container(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          controller: _scrollController,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Text(
+              //   'Question ${currentQuestionIndex + 1} of ${questionList.length}',
+              //   style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+              // ),
+              Row(
+                children: List.generate(
+                  widget.questionList.length,
+                  (index) => _buildNavItem(index, context),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -88,10 +91,10 @@ class _QuestionNavigationState extends State<QuestionNavigation> {
         GestureDetector(
           onTap: () => widget.changeQuestionIndex(index),
           child: Container(
-            padding: EdgeInsets.all(6.0),
+            padding: EdgeInsets.all(8.0),
             // margin: EdgeInsets.all(4.0),
-            height: 35,
-            width: 35,
+            height: 40,
+            width: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(

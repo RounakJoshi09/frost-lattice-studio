@@ -117,7 +117,7 @@ class _ExamAppBarState extends State<ExamAppBar> {
                             .textTheme
                             .headlineMedium!
                             .copyWith(
-                              fontSize: 22,
+                              fontSize: 16,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.red),
                       ),

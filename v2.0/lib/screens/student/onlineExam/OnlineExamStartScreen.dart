@@ -120,7 +120,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 12),
               (_currentTime.compareTo(widget.exam.startTime) < 0) ? Text(
                 'Time Remaining to Start Exam:',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -141,7 +141,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
                               .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500,color: Colors.red),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 12),
               Text(
                 'Total Duration of Exam:',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -153,7 +153,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
                               .headlineMedium!
                               .copyWith(fontWeight: FontWeight.w500),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 12),
               Text(
                 'Total Marks:',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),

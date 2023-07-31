@@ -14,14 +14,14 @@ class QuestionWidget extends StatefulWidget {
   Set<int> attemptedQuestions;
   Function(String, dynamic, Question) addAnswer;
   Function(int) addAttemptQuestion;
-  QuestionWidget(
-      {required this.question,
-      required this.currentIndex,
-      required this.addAnswer,
-      required this.answers,
-      required this.attemptedQuestions,
-      required this.addAttemptQuestion,
-      });
+  QuestionWidget({
+    required this.question,
+    required this.currentIndex,
+    required this.addAnswer,
+    required this.answers,
+    required this.attemptedQuestions,
+    required this.addAttemptQuestion,
+  });
   @override
   State<QuestionWidget> createState() => _QuestionWidgetState();
 }
@@ -62,13 +62,36 @@ class _QuestionWidgetState extends State<QuestionWidget> {
           ),
           Padding(
             padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
-            child: HtmlWidget(
-              question.question,
-              enableCaching: true,
-              textStyle: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                    fontSize: ScreenUtil().setSp(20),
-                    fontWeight: FontWeight.w600,
-                  ),
+            child: Container(
+              constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(context).size.height / 3.4),
+              child: Scrollbar(
+                thickness: 10, //width of scrollbar
+                radius: Radius.circular(20), //corner radius of scrollbar
+                scrollbarOrientation: ScrollbarOrientation.right,
+                trackVisibility: true,
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                    child: HtmlWidget(
+                  question.question,
+                  enableCaching: true,
+                  textStyle:
+                      Theme.of(context).textTheme.headlineLarge!.copyWith(
+                            fontSize: ScreenUtil().setSp(16),
+                            fontWeight: FontWeight.w400,
+                          ),
+                )),
+              ),
+            ),
+          ),
+          Container(
+            height: 0.5,
+            margin: EdgeInsets.only(top: 10.0),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  begin: Alignment.centerRight,
+                  end: Alignment.centerLeft,
+                  colors: [Colors.purple, Colors.deepPurple]),
             ),
           ),
           getOptions()
@@ -81,120 +104,148 @@ class _QuestionWidgetState extends State<QuestionWidget> {
     Question question = widget.question;
     if (question.type == 'M') {
       if (question.options != null) {
-        return Column(
-            children: List.generate(question.options!.length, (index) {
-          return RadioListTile<int>(
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 4.0,
+        return Container(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height / 3.2),
+          child: Scrollbar(
+               isAlwaysShown: true, 
+            child: SingleChildScrollView(
+              child: Column(
+                  children: List.generate(question.options!.length, (index) {
+                return RadioListTile<int>(
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 4.0,
+                  ),
+                  title: Text(
+                    question.options![index].title,
+                    style: TextStyle(
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  activeColor: Colors.blue,
+                  value: index,
+                  groupValue: widget.answers.containsKey(question.id)
+                      ? question.options!.indexOf(widget.answers[question.id])
+                      : null,
+                  onChanged: (int? value) {
+                    widget.addAnswer('M', question.options![index], question);
+                  },
+                  controlAffinity: ListTileControlAffinity.trailing,
+                  tileColor: Colors.transparent,
+                );
+              })),
             ),
-            title: Text(
-              question.options![index].title,
-              style: TextStyle(
-                fontSize: 18.0,
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            activeColor: Colors.blue,
-            value: index,
-            groupValue: widget.answers.containsKey(question.id)
-                ? question.options!.indexOf(widget.answers[question.id])
-                : null,
-            onChanged: (int? value) {
-              widget.addAnswer('M', question.options![index], question);
-            },
-            controlAffinity: ListTileControlAffinity.trailing,
-            tileColor: Colors.transparent,
-          );
-        }));
+          ),
+        );
       }
       return Container();
     } else if (question.type == 'T') {
-      return Column(
-        children: [
-          RadioListTile<int>(
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 4.0,
-            ),
-            title: Text(
-              'True',
-              style: TextStyle(
-                fontSize: 18.0,
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
+      return Container(
+      height: 120.h,  
+      child: Column(
+          children: [
+            RadioListTile<int>(
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 4.0,
               ),
-            ),
-            activeColor: Colors.blue,
-            value: 1,
-            groupValue: widget.answers.containsKey(question.id) ? widget.answers[question.id] == 'T' ? 1 : 0 : null,
-            onChanged: (int? value) {
-              widget.addAnswer('T', 'T', question);
-            },
-            controlAffinity: ListTileControlAffinity.trailing,
-            tileColor: Colors.transparent,
-          ),
-          RadioListTile<int>(
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 4.0,
-            ),
-            title: Text(
-              'False',
-              style: TextStyle(
-                fontSize: 18.0,
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
+              title: Text(
+                'True',
+                style: TextStyle(
+                  fontSize: 16.0,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
+              activeColor: Colors.blue,
+              value: 1,
+              groupValue: widget.answers.containsKey(question.id)
+                  ? widget.answers[question.id] == 'T'
+                      ? 1
+                      : 0
+                  : null,
+              onChanged: (int? value) {
+                widget.addAnswer('T', 'T', question);
+              },
+              controlAffinity: ListTileControlAffinity.trailing,
+              tileColor: Colors.transparent,
             ),
-            activeColor: Colors.blue,
-            value: 0,
-            groupValue:  widget.answers.containsKey(question.id) ? widget.answers[question.id] == 'T' ? 1 : 0 : null,
-            onChanged: (int? value) {
-              widget.addAnswer('T', 'F', question);
-            },
-            controlAffinity: ListTileControlAffinity.trailing,
-            tileColor: Colors.transparent,
-          ),
-        ],
+            RadioListTile<int>(
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 4.0,
+              ),
+              title: Text(
+                'False',
+                style: TextStyle(
+                  fontSize: 18.0,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              activeColor: Colors.blue,
+              value: 0,
+              groupValue: widget.answers.containsKey(question.id)
+                  ? widget.answers[question.id] == 'T'
+                      ? 1
+                      : 0
+                  : null,
+              onChanged: (int? value) {
+                widget.addAnswer('T', 'F', question);
+              },
+              controlAffinity: ListTileControlAffinity.trailing,
+              tileColor: Colors.transparent,
+            ),
+          ],
+        ),
       );
     } else {
-      print(question.id);
-      print(widget.answers[question.id]);
-      TextEditingController textEditingController = new TextEditingController(text: widget.answers[question.id]);
-      return Padding(
-        padding: const EdgeInsets.only(top:16.0),
-        child: TextFormField(
-          controller: textEditingController,
-          onEditingComplete: () {
-            
-          widget.addAnswer('F',textEditingController.text,question);
-          },
-          onTapOutside: (event) {
-            widget.addAnswer('F',textEditingController.text,question);
-          },
-          onFieldSubmitted: (value) {
-            widget.addAnswer('F',textEditingController.text,question);
-          },
-          onSaved: (newValue) {
-            widget.addAnswer('F',textEditingController.text,question);
-          },
-          cursorColor: Colors.blue,
-        decoration: InputDecoration(
-          hintText: 'Enter Your Answer',
-          hintStyle: TextStyle(color: Colors.grey[400]),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12.0),
-            borderSide: BorderSide(color: Colors.blue, width: 2.0),
+      // TextEditingController textEditingController =
+          // new TextEditingController(text: widget.answers[question.id]);
+      return Container(
+        height: 100.h,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 16.0),
+            child: TextFormField(
+              enableSuggestions: true,
+              mouseCursor: MouseCursor.defer,
+                initialValue: widget.answers[question.id] ?? "",
+                // onEditingComplete: () {
+                //   widget.addAnswer('F', textEditingController.text, question);
+                // },
+                // onTapOutside: (event) {
+                //   widget.addAnswer('F', textEditingController.text, question);
+                // },
+                // onFieldSubmitted: (value) {
+                //   widget.addAnswer('F', textEditingController.text, question);
+                // },
+                // onSaved: (newValue) {
+                //   widget.addAnswer('F', textEditingController.text, question);
+                // },
+                onChanged: ((value) {
+                   widget.addAnswer('F', value, question);
+                }),
+                cursorColor: Colors.blue,
+                decoration: InputDecoration(
+                  hintText: 'Enter Your Answer',
+                  hintStyle: TextStyle(color: Colors.grey[400]),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                    borderSide: BorderSide(color: Colors.blue, width: 2.0),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                    borderSide: BorderSide(color: Colors.blue, width: 2.0),
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[200],
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                )),
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12.0),
-            borderSide: BorderSide(color: Colors.blue, width: 2.0),
-          ),
-          filled: true,
-          fillColor: Colors.grey[200],
-          contentPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-        )),
+        ),
       );
-      
     }
   }
 }

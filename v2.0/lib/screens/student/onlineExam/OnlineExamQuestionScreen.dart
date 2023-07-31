@@ -54,44 +54,27 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
     ));
-    return Padding(
-      padding: EdgeInsets.only(top: statusBarHeight ),
-      child: Scaffold(
+    return Scaffold(
         appBar: ExamAppBar(title: widget.exam.title,activeOnlineExam:widget.exam),
         backgroundColor: Colors.white,
-        body: Padding(
-            padding: const EdgeInsets.symmetric(horizontal:8.0,vertical: 0),
-            child: FutureBuilder<QuestionList>(
-                future: questionList,
-                builder: ((context, snapshot) {
-                  if (snapshot.hasData) {
-                    return OnlineExamAttemptScreen(
-                          questionList: snapshot.data!.questions,
-                          exam: widget.exam,)
-                     ;
-                  } else {
-                    return Center(
-                      child: CupertinoActivityIndicator(),
-                    );
-                  }
-                }))),
-        // bottomNavigationBar: GestureDetector(
-        //   child: Padding(
-        //     padding: EdgeInsets.all(20),
-        //     child: Container(
-        //       alignment: Alignment.center,
-        //       width: MediaQuery.of(context).size.width,
-        //       height: 50.0,
-        //       decoration: Utils.gradientBtnDecoration,
-        //       child: Text(
-        //         "Start",
-        //         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        //             color: Colors.white, fontSize: ScreenUtil().setSp(16)),
-        //       ),
-        //     ),
-        //   ),
-        //   onTap: () {},
-        // ),
+
+      body: Padding(
+        padding: EdgeInsets.only(top: statusBarHeight ),
+        child: FutureBuilder<QuestionList>(
+            future: questionList,
+            builder: ((context, snapshot) {
+              if (snapshot.hasData) {
+                return OnlineExamAttemptScreen(
+                      questionList: snapshot.data!.questions,
+                      exam: widget.exam,)
+                 ;
+              } else {
+                return Center(
+                  child: CupertinoActivityIndicator(),
+                );
+              }
+            })),
+        
       ),
     );
   }
