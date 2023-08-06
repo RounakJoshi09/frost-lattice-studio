@@ -64,7 +64,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
             padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
             child: Container(
               constraints: BoxConstraints(
-                  maxHeight: MediaQuery.of(context).size.height / 3.4),
+                  maxHeight: MediaQuery.of(context).size.height / 3),
               child: Scrollbar(
                 thickness: 10, //width of scrollbar
                 radius: Radius.circular(20), //corner radius of scrollbar

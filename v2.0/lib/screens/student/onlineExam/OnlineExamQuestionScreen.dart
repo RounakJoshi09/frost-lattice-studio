@@ -52,15 +52,15 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
-    return Scaffold(
-        appBar: ExamAppBar(title: widget.exam.title,activeOnlineExam:widget.exam),
-        backgroundColor: Colors.white,
-
-      body: Padding(
-        padding: EdgeInsets.only(top: statusBarHeight ),
-        child: FutureBuilder<QuestionList>(
+    return SafeArea(
+      child: Scaffold(
+        resizeToAvoidBottomInset:false,
+          appBar: ExamAppBar(title: widget.exam.title,activeOnlineExam:widget.exam),
+          backgroundColor: Colors.white,
+    
+        body: FutureBuilder<QuestionList>(
             future: questionList,
             builder: ((context, snapshot) {
               if (snapshot.hasData) {
@@ -74,7 +74,6 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
                 );
               }
             })),
-        
       ),
     );
   }
