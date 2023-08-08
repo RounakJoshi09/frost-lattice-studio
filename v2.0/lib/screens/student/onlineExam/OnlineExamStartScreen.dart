@@ -242,7 +242,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
               {
               Utils.showToast(response.message);
               Navigator.pushReplacement(context,
-                  ScaleRoute(page: OnlineExamQuestionScreen(widget.exam)));
+                  ScaleRoute(page: OnlineExamQuestionScreen(widget.exam,userId)));
               }
               else
               {

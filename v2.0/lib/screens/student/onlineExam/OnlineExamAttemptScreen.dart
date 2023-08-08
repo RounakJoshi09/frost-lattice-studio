@@ -10,10 +10,12 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:infixedu/screens/student/onlineExam/ExamSubmissionScreen.dart';
 import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 import 'package:infixedu/utils/model/Response.dart';
 import 'package:infixedu/utils/widget/QuestionNavigation.dart';
+import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 import '../../../utils/Utils.dart';
 import '../../../utils/apis/Apis.dart';
@@ -24,12 +26,16 @@ class OnlineExamAttemptScreen extends StatefulWidget {
   ActiveOnlineExam exam;
   List<Question> questionList;
   String? token;
+  String? userId;
   OnlineExamAttemptScreen(
-      {required this.exam, required this.questionList, this.token});
+      {required this.exam,
+      required this.questionList,
+      this.token,
+      this.userId});
 
   @override
   State<OnlineExamAttemptScreen> createState() =>
-      _OnlineExamAttemptScreenState(token);
+      _OnlineExamAttemptScreenState(token, userId);
 }
 
 class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
@@ -39,14 +45,18 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   Set<int> markForReviewQuestions = new Set();
   String? _token;
   String? id;
+  bool showLoader = false;
+
   bool isQuestionEdited = false;
-  _OnlineExamAttemptScreenState(this._token);
+  _OnlineExamAttemptScreenState(this._token, this.id);
   Future<void> secureScreen() async {
-    await FlutterWindowManager.addFlags(FlutterWindowManager.FLAG_SECURE); 
+    await FlutterWindowManager.addFlags(FlutterWindowManager.FLAG_SECURE);
   }
+
   Future<void> removeSecurity() async {
-    await FlutterWindowManager.clearFlags(FlutterWindowManager.FLAG_SECURE); 
+    await FlutterWindowManager.clearFlags(FlutterWindowManager.FLAG_SECURE);
   }
+
   @override
   void initState() {
     secureScreen();
@@ -55,16 +65,19 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
         _token = value;
       });
     }
-    Utils.getStringValue('id').then((value) {
-      id = value;
-    });
+    if (id == null) {
+      Utils.getStringValue('id').then((value) {
+        id = value;
+      });
+    }
     super.initState();
   }
-   @override
-   void dispose() {
+
+  @override
+  void dispose() {
     removeSecurity();
     super.dispose();
-   }
+  }
 
   questionEdited() {
     setState(() {
@@ -79,7 +92,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   }
 
   changeQuestionIndex(index) {
-    if (isQuestionEdited == true ) {
+    if (isQuestionEdited == true) {
       submitAnswer(widget.questionList[currentQuestionIndex],
           answers[widget.questionList[currentQuestionIndex].id]);
       resetQuestion();
@@ -139,98 +152,106 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: bottomNavigationButton(context) ,
+      bottomNavigationBar: bottomNavigationButton(context),
     );
   }
-  Widget bottomNavigationButton(context)
-  {
-    return  currentQuestionIndex == widget.questionList.length - 1 ? GestureDetector(
-          child: Padding(
-            padding: EdgeInsets.all(10),
-            child: Container(
-              alignment: Alignment.center,
-              width: MediaQuery.of(context).size.width,
-              height: 50.0,
-              decoration: Utils.gradientBtnDecoration,
-              child: Text(
-                "Submit",
-                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                    color: Colors.white, fontSize: ScreenUtil().setSp(14)),
-              ),
-            ),
-          ),
-          onTap: () {
-           Utils.showQuizResult(context,widget.questionList.length,calcAttemptedQuestion(),calcSkippedQuestion());
-          }
-        ) :Container(
-        width: MediaQuery.of(context).size.width,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            GestureDetector(
-              child: Padding(
-                padding: EdgeInsets.all(15),
-                child: Container(
-                  alignment: Alignment.center,
-                  height: 65.0,
-                  width: 65.0,
-                  decoration: Utils.gradientBtnPrev,
-                  child: Text(
-                    "Previous",
-                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        color: Colors.white, fontSize: ScreenUtil().setSp(14)),
-                  ),
+
+  Widget bottomNavigationButton(context) {
+    return currentQuestionIndex == widget.questionList.length - 1
+        ? GestureDetector(
+            child: Padding(
+              padding: EdgeInsets.all(10),
+              child: Container(
+                alignment: Alignment.center,
+                width: MediaQuery.of(context).size.width,
+                height: 50.0,
+                decoration: Utils.gradientBtnDecoration,
+                child: Text(
+                  "Submit",
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                      color: Colors.white, fontSize: ScreenUtil().setSp(14)),
                 ),
               ),
-              onTap: () {
-                changeQuestionIndex(max(currentQuestionIndex - 1, 0));
-              },
             ),
-            GestureDetector(
-              child: Padding(
-                padding: EdgeInsets.all(15),
-                child: Container(
-                  alignment: Alignment.center,
-                  height: 65.0,
-                  width: 65.0,
-                  decoration: Utils.gradientBtnPrev,
-                  child: Text(
-                    "Next",
-                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        color: Colors.white, fontSize: ScreenUtil().setSp(14)),
+            onTap: () {
+              Utils.showQuizResult(context, widget.questionList.length,
+                  calcAttemptedQuestion(), calcSkippedQuestion(),submitExamFunction,showLoader);
+            })
+        : Container(
+            width: MediaQuery.of(context).size.width,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                GestureDetector(
+                  child: Padding(
+                    padding: EdgeInsets.all(15),
+                    child: Container(
+                      alignment: Alignment.center,
+                      height: 65.0,
+                      width: 65.0,
+                      decoration: Utils.gradientBtnPrev,
+                      child: Text(
+                        "Previous",
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(
+                                color: Colors.white,
+                                fontSize: ScreenUtil().setSp(14)),
+                      ),
+                    ),
                   ),
+                  onTap: () {
+                    changeQuestionIndex(max(currentQuestionIndex - 1, 0));
+                  },
                 ),
-              ),
-              onTap: () {
-                changeQuestionIndex(min(
-                    currentQuestionIndex + 1, widget.questionList.length - 1));
-              },
+                GestureDetector(
+                  child: Padding(
+                    padding: EdgeInsets.all(15),
+                    child: Container(
+                      alignment: Alignment.center,
+                      height: 65.0,
+                      width: 65.0,
+                      decoration: Utils.gradientBtnPrev,
+                      child: Text(
+                        "Next",
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(
+                                color: Colors.white,
+                                fontSize: ScreenUtil().setSp(14)),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    changeQuestionIndex(min(currentQuestionIndex + 1,
+                        widget.questionList.length - 1));
+                  },
+                ),
+              ],
             ),
-          ],
-        ),
-      );
+          );
   }
 
-  calcAttemptedQuestion()
-  {
+  calcAttemptedQuestion() {
     return answers.length;
   }
 
-  calcSkippedQuestion()
-  {
+  calcSkippedQuestion() {
     return widget.questionList.length - answers.length;
   }
 
   Future<ResponseObject> submitAnswer(Question question, answer) async {
     print(InfixApi.submitAnswerOnline(widget.exam.schoolId.toString()));
     print(jsonEncode(<String, dynamic>{
-          "user_id": id,
-          "online_exam_id": widget.exam.id,
-          "qType": question.type,
-          "question_id": question.id,
-          "option_id": question.type == "M" ? answer.id : "",
-          "ans": question.type != "M" ? answer : "",
-        }));
+      "user_id": id,
+      "online_exam_id": widget.exam.id,
+      "qType": question.type,
+      "question_id": question.id,
+      "option_id": question.type == "M" ? answer.id : "",
+      "ans": question.type != "M" ? answer : "",
+    }));
     final response = await http.post(
         Uri.parse(InfixApi.submitAnswerOnline(widget.exam.schoolId.toString())),
         headers: Utils.setHeader(_token.toString()),
@@ -243,6 +264,50 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
           "ans": question.type != "M" ? answer : "",
         }));
     print(response.statusCode);
+    if (response.statusCode == 200) {
+      var jsonData = jsonDecode(response.body);
+      print(jsonData);
+      return new ResponseObject(
+          message: jsonData['message'],
+          statusCode: jsonData['data'],
+          success: true);
+    } else {
+      return new ResponseObject(
+          message: 'Something Went Wrong', statusCode: '400', success: true);
+    }
+  }
+  submitExamFunction() async {
+    ResponseObject response = await submitExam();
+    setState(() {
+      showLoader = false;
+    });
+    Utils.showToast(response.message);
+    if(response.statusCode == '200')
+    {
+      Navigator.pop(context);
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ExamSubmissionScreen()), );
+    }
+    else
+    {
+      Utils.showToast('Try After Some Time');
+    }
+    
+  }
+  Future<ResponseObject> submitExam() async {
+    setState(() {
+      showLoader = true;
+    });
+    print(InfixApi.startOnlineExam(widget.exam.schoolId.toString()));
+    final response = await http.post(
+        Uri.parse(InfixApi.startOnlineExam(widget.exam.schoolId.toString())),
+        headers: Utils.setHeader(_token.toString()),
+        body: jsonEncode(<String, dynamic>{
+          "online_exam_id": widget.exam.id,
+          "user_id": id,
+          "submit": "1"
+        }));
+    print(response.statusCode);
+    
     if (response.statusCode == 200) {
       var jsonData = jsonDecode(response.body);
       print(jsonData);

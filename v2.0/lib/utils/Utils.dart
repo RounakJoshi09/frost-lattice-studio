@@ -251,60 +251,71 @@ class Utils {
   }
 
   static void showQuizResult(
-      BuildContext context, totalQuestion, attemptedQuestion,skippedQuestion) {
+      BuildContext context,
+      totalQuestion,
+      attemptedQuestion,
+      skippedQuestion,
+      Function submitExam,
+      bool showLoader) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            'Exam Review',
-            style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  fontSize: ScreenUtil().setSp(20),
-                  color: Color.fromARGB(255, 255, 190, 0),
+        return Stack(
+          children: [
+            showLoader == true
+                ? Center(child: CircularProgressIndicator())
+                : Container(),
+            AlertDialog(
+              title: Text(
+                'Exam Review',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                      fontSize: ScreenUtil().setSp(20),
+                      color: Color.fromARGB(255, 255, 190, 0),
+                    ),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Total Questions: ${totalQuestion}'),
+                  SizedBox(height: 10),
+                  Text(
+                    'Attempted Questions: ${attemptedQuestion}',
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontSize: ScreenUtil().setSp(16),
+                          color: Colors.green,
+                        ),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    'Skipped Questions: ${skippedQuestion}',
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontSize: ScreenUtil().setSp(16),
+                          color: Colors.red,
+                        ),
+                  ),
+                ],
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Text(
+                    'Cancel',
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                        fontSize: ScreenUtil().setSp(16), color: Colors.red),
+                  ),
                 ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Total Questions: ${totalQuestion}'),
-              SizedBox(height: 10),
-              Text(
-                'Attempted Questions: ${attemptedQuestion}',
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                      fontSize: ScreenUtil().setSp(16),
-                      color: Colors.green,
-                    ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                'Skipped Questions: ${skippedQuestion}',
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                      fontSize: ScreenUtil().setSp(16),
-                      color: Colors.red,
-                    ),
-              ),
-            ],
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text('Cancel',style:Theme.of(context)
-                              .textTheme
-                              .titleMedium!
-                              .copyWith(
-                                  fontSize: ScreenUtil().setSp(16),
-                                  color: Colors.red),),
+                ElevatedButton(
+                  onPressed: () {
+                    submitExam();
+                  },
+                  child: Text('Submit'),
+                ),
+              ],
             ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                // You can perform further actions here when "Submit" is pressed
-              },
-              child: Text('Submit'),
-            ),
+            
           ],
         );
       },
