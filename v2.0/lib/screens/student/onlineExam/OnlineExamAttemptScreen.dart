@@ -128,6 +128,8 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+       appBar:
+            ExamAppBar(title: widget.exam.title, activeOnlineExam: widget.exam,submitExamFunction: submitExamFunction,),
       resizeToAvoidBottomInset: false,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
@@ -278,20 +280,16 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   }
   submitExamFunction() async {
     ResponseObject response = await submitExam();
-    setState(() {
-      showLoader = false;
-    });
-    Utils.showToast(response.message);
+    // setState(() {
+    //   showLoader = false;
+    // });
+    
     if(response.statusCode == '200')
     {
       Navigator.pop(context);
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ExamSubmissionScreen()), );
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ExamSubmissionScreen(response)), );
     }
-    else
-    {
-      Utils.showToast('Try After Some Time');
-    }
-    
+        
   }
   Future<ResponseObject> submitExam() async {
     setState(() {

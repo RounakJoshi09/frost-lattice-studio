@@ -48,6 +48,10 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
     if (mounted) {
       setState(() {
         _currentTime = DateTime.now();
+        if(_currentTime.compareTo(widget.exam.endDateTime) > 0 )
+        {
+          Navigator.pop(context);
+        }
       });
       Future.delayed(Duration(seconds: 1), _updateTime);
     }
@@ -70,7 +74,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
       systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
     ));
     int timeRemainingSeconds =
-        widget.exam.endTime.difference(_currentTime).inSeconds;
+        widget.exam.endDateTime.difference(_currentTime).inSeconds;
     int timeRemainingStartSeconds =
         widget.exam.startTime.difference(_currentTime).inSeconds;
     int hoursStartRemaining = timeRemainingStartSeconds ~/ 3600;
@@ -236,7 +240,11 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
           onTap: () async {
             if (DateTime.now().compareTo(widget.exam.startTime) < 0) {
               Utils.showToast('Exam Not Started Yet');
-            } else {
+            } else if(DateTime.now().compareTo(widget.exam.endDateTime) > 0)
+            {
+              Utils.showToast('Exam is Finished');
+            } 
+            else {
               ResponseObject response = await startExam();
               if(response.statusCode == '200')
               {

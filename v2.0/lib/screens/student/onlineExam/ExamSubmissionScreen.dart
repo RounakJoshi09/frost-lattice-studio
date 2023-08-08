@@ -6,7 +6,12 @@ import 'package:infixedu/screens/Home.dart';
 import 'package:infixedu/screens/SplashScreen.dart';
 import 'package:infixedu/utils/widget/ExamAppBar.dart';
 
+import '../../../utils/Utils.dart';
+import '../../../utils/model/Response.dart';
+
 class ExamSubmissionScreen extends StatefulWidget {
+  ResponseObject responseObject;
+  ExamSubmissionScreen(this.responseObject);
   @override
   _ExamSubmissionScreenState createState() => _ExamSubmissionScreenState();
 }
@@ -23,6 +28,7 @@ class _ExamSubmissionScreenState extends State<ExamSubmissionScreen> {
         _isAnimated = true;
       });
     });
+    Utils.showToast(widget.responseObject.message);
   }
 
   @override

@@ -73,8 +73,6 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
     return SafeArea(
       child: Scaffold(
         resizeToAvoidBottomInset: false,
-        appBar:
-            ExamAppBar(title: widget.exam.title, activeOnlineExam: widget.exam),
         backgroundColor: Colors.white,
         body: WillPopScope(
           onWillPop: () async {

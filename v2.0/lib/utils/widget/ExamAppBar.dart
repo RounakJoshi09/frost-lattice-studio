@@ -11,7 +11,8 @@ import '../model/ActiveOnlineExam.dart';
 class ExamAppBar extends StatefulWidget implements PreferredSizeWidget {
   String title;
   ActiveOnlineExam activeOnlineExam;
-  ExamAppBar({required this.title, required this.activeOnlineExam});
+  Function submitExamFunction;
+  ExamAppBar({required this.title, required this.activeOnlineExam,required this.submitExamFunction});
 
   Size get preferredSize => Size.fromHeight(60);
   @override
@@ -26,11 +27,19 @@ class _ExamAppBarState extends State<ExamAppBar> {
     super.initState();
     _updateTime();
   }
-
+  @override
+  void didChangeDependencies (){
+    super.didChangeDependencies();
+    
+  }
   void _updateTime() {
     if (mounted) {
       setState(() {
         _currentTime = DateTime.now();
+        if(_currentTime.compareTo(widget.activeOnlineExam.endDateTime) >= 0 )
+        {
+          widget.submitExamFunction();
+        }
       });
       Future.delayed(Duration(seconds: 1), _updateTime);
     }
@@ -49,7 +58,7 @@ class _ExamAppBarState extends State<ExamAppBar> {
   @override
   Widget build(BuildContext context) {
     int timeRemainingSeconds =
-        widget.activeOnlineExam.endTime.difference(_currentTime).inSeconds;
+        widget.activeOnlineExam.endDateTime.difference(_currentTime).inSeconds;
     int hoursRemaining = timeRemainingSeconds ~/ 3600;
     String hours = hoursRemaining.toString().padLeft(2,'0');
     int minutesRemaining = (timeRemainingSeconds % 3600) ~/ 60;
@@ -57,6 +66,9 @@ class _ExamAppBarState extends State<ExamAppBar> {
     
     int secondsRemaining = timeRemainingSeconds % 60;
     String second = secondsRemaining.toString().padLeft(2,'0');
+
+    print(timeRemainingSeconds);
+
     return PreferredSize(
       preferredSize: Size.fromHeight(60.h),
       child: AppBar(
