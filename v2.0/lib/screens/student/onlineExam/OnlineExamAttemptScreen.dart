@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'dart:math';
 
+// Package imports:
+import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
@@ -8,28 +11,66 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
+import 'package:infixedu/utils/model/Response.dart';
 import 'package:infixedu/utils/widget/QuestionNavigation.dart';
 
 import '../../../utils/Utils.dart';
+import '../../../utils/apis/Apis.dart';
 import '../../../utils/widget/ExamAppBar.dart';
 import '../../../utils/widget/QuestionWidget.dart';
 
 class OnlineExamAttemptScreen extends StatefulWidget {
   ActiveOnlineExam exam;
   List<Question> questionList;
-  OnlineExamAttemptScreen({required this.exam, required this.questionList});
+  String? token;
+  OnlineExamAttemptScreen(
+      {required this.exam, required this.questionList, this.token});
 
   @override
   State<OnlineExamAttemptScreen> createState() =>
-      _OnlineExamAttemptScreenState();
+      _OnlineExamAttemptScreenState(token);
 }
 
 class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   int currentQuestionIndex = 0;
   Map<int, dynamic> answers = {};
   Set<int> attemptedQuestions = new Set();
-  Set<int> markForReviewQuestions = new Set(); 
+  Set<int> markForReviewQuestions = new Set();
+  String? _token;
+  String? id;
+  bool isQuestionEdited = false;
+  _OnlineExamAttemptScreenState(this._token);
+  @override
+  void initState() {
+    if (_token == null) {
+      Utils.getStringValue('token').then((value) {
+        _token = value;
+      });
+    }
+    Utils.getStringValue('id').then((value) {
+      id = value;
+    });
+    super.initState();
+  }
+
+  questionEdited() {
+    setState(() {
+      isQuestionEdited = true;
+    });
+  }
+
+  resetQuestion() {
+    setState(() {
+      isQuestionEdited = false;
+    });
+  }
+
   changeQuestionIndex(index) {
+    if (isQuestionEdited == true ) {
+      submitAnswer(widget.questionList[currentQuestionIndex],
+          answers[widget.questionList[currentQuestionIndex].id]);
+      resetQuestion();
+    }
     setState(() {
       currentQuestionIndex = index;
     });
@@ -41,22 +82,19 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
       answers.addAll(<int, dynamic>{question.id: answer});
     });
   }
-  
-  addAttemptQuestion(int index){
+
+  addAttemptQuestion(int index) {
     setState(() {
       attemptedQuestions.add(index);
     });
   }
 
-  addMarkForReviewQuestion(int index){
+  addMarkForReviewQuestion(int index) {
     setState(() {
-      if(markForReviewQuestions.contains(index))
-      {
+      if (markForReviewQuestions.contains(index)) {
         markForReviewQuestions.remove(index);
-      }
-      else
-      {
-      markForReviewQuestions.add(index);
+      } else {
+        markForReviewQuestions.add(index);
       }
     });
   }
@@ -64,7 +102,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset:false,
+      resizeToAvoidBottomInset: false,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
         child: Column(
@@ -83,65 +121,93 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
                 addAnswer: addAnswer,
                 answers: answers,
                 addAttemptQuestion: addAttemptQuestion,
-                attemptedQuestions: attemptedQuestions),
+                attemptedQuestions: attemptedQuestions,
+                questionEdited: questionEdited),
           ],
         ),
       ),
-      bottomNavigationBar:Container(
-              width: MediaQuery.of(context).size.width,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  GestureDetector(
-                    child: Padding(
-                      padding: EdgeInsets.all(15),
-                      child: Container(
-                        alignment: Alignment.center,
-                        height: 65.0,
-                        width: 65.0,
-                        decoration: Utils.gradientBtnPrev,
-                        child: Text(
-                          "Previous",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(
-                                  color: Colors.white,
-                                  fontSize: ScreenUtil().setSp(14)),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      changeQuestionIndex(max(currentQuestionIndex - 1,0));
-                    },
+      bottomNavigationBar: Container(
+        width: MediaQuery.of(context).size.width,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            GestureDetector(
+              child: Padding(
+                padding: EdgeInsets.all(15),
+                child: Container(
+                  alignment: Alignment.center,
+                  height: 65.0,
+                  width: 65.0,
+                  decoration: Utils.gradientBtnPrev,
+                  child: Text(
+                    "Previous",
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        color: Colors.white, fontSize: ScreenUtil().setSp(14)),
                   ),
-                  GestureDetector(
-                    child: Padding(
-                      padding: EdgeInsets.all(15),
-                      child: Container(
-                        alignment: Alignment.center,
-                        height: 65.0,
-                        width: 65.0,
-                        decoration: Utils.gradientBtnPrev,
-                        child: Text(
-                          "Next",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(
-                                  color: Colors.white,
-                                  fontSize: ScreenUtil().setSp(14)),
-                        ),
-                      ),
-                    ),
-                    onTap: () {
-                      changeQuestionIndex(min(currentQuestionIndex + 1,widget.questionList.length-1));
-    
-                    },
-                  ),
-                ],
+                ),
               ),
-            ), 
+              onTap: () {
+                changeQuestionIndex(max(currentQuestionIndex - 1, 0));
+              },
+            ),
+            GestureDetector(
+              child: Padding(
+                padding: EdgeInsets.all(15),
+                child: Container(
+                  alignment: Alignment.center,
+                  height: 65.0,
+                  width: 65.0,
+                  decoration: Utils.gradientBtnPrev,
+                  child: Text(
+                    "Next",
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        color: Colors.white, fontSize: ScreenUtil().setSp(14)),
+                  ),
+                ),
+              ),
+              onTap: () {
+                changeQuestionIndex(min(
+                    currentQuestionIndex + 1, widget.questionList.length - 1));
+              },
+            ),
+          ],
+        ),
+      ),
     );
+  }
+
+  Future<ResponseObject> submitAnswer(Question question, answer) async {
+    print(InfixApi.submitAnswerOnline(widget.exam.schoolId.toString()));
+    print(jsonEncode(<String, dynamic>{
+          "user_id": id,
+          "online_exam_id": widget.exam.id,
+          "qType": question.type,
+          "question_id": question.id,
+          "option_id": question.type == "M" ? answer.id : "",
+          "ans": question.type != "M" ? answer : "",
+        }));
+    final response = await http.post(
+        Uri.parse(InfixApi.submitAnswerOnline(widget.exam.schoolId.toString())),
+        headers: Utils.setHeader(_token.toString()),
+        body: jsonEncode(<String, dynamic>{
+          "user_id": id,
+          "online_exam_id": widget.exam.id,
+          "qType": question.type,
+          "question_id": question.id,
+          "option_id": question.type == "M" ? answer.id : "",
+          "ans": question.type != "M" ? answer : "",
+        }));
+    print(response.statusCode);
+    if (response.statusCode == 200) {
+      var jsonData = jsonDecode(response.body);
+      print(jsonData);
+      return new ResponseObject(
+          message: jsonData['message'],
+          statusCode: jsonData['data'],
+          success: true);
+    } else {
+      return new ResponseObject(
+          message: 'Something Went Wrong', statusCode: '400', success: true);
+    }
   }
 }

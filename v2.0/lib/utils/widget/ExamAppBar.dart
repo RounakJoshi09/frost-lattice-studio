@@ -4,6 +4,7 @@ import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/config/app_config.dart';
+import 'package:infixedu/utils/Utils.dart';
 
 import '../model/ActiveOnlineExam.dart';
 
@@ -90,8 +91,8 @@ class _ExamAppBarState extends State<ExamAppBar> {
                               Icons.arrow_back,
                               size: ScreenUtil().setSp(20),
                             ),
-                            onPressed: () {
-                              navigateToPreviousPage(context);
+                            onPressed: () async {
+                              await Utils.showExitAlertDialog(context);
                             }),
                       ),
                     ),

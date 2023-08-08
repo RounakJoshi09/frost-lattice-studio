@@ -60,20 +60,27 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
           appBar: ExamAppBar(title: widget.exam.title,activeOnlineExam:widget.exam),
           backgroundColor: Colors.white,
     
-        body: FutureBuilder<QuestionList>(
-            future: questionList,
-            builder: ((context, snapshot) {
-              if (snapshot.hasData) {
-                return OnlineExamAttemptScreen(
-                      questionList: snapshot.data!.questions,
-                      exam: widget.exam,)
-                 ;
-              } else {
-                return Center(
-                  child: CupertinoActivityIndicator(),
-                );
-              }
-            })),
+        body: WillPopScope(
+          onWillPop: () async {
+            return  Utils.showExitAlertDialog(context) as bool;
+          },
+          child: FutureBuilder<QuestionList>(
+              future: questionList,
+              builder: ((context, snapshot) {
+                if (snapshot.hasData) {
+                  return OnlineExamAttemptScreen(
+                        questionList: snapshot.data!.questions,
+                        exam: widget.exam,
+                        token: _token,
+                        )
+                   ;
+                } else {
+                  return Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+              })),
+        ),
       ),
     );
   }

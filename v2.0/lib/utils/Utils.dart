@@ -75,7 +75,7 @@ class Utils {
     Map<String, String> header = {
       'Content-type': 'application/json',
       'Accept': 'application/json',
-      'Authorization': token == null ?'':token,
+      'Authorization': token == null ? '' : token,
     };
     return header;
   }
@@ -98,7 +98,7 @@ class Utils {
           Color.fromARGB(255, 125, 139, 230),
         ],
       ));
-    static BoxDecoration gradientBtnPrev = BoxDecoration(
+  static BoxDecoration gradientBtnPrev = BoxDecoration(
       shape: BoxShape.circle,
       gradient: LinearGradient(
         colors: [
@@ -106,14 +106,14 @@ class Utils {
           Color.fromARGB(255, 125, 139, 230),
         ],
       ));
-   static BoxDecoration markForReview = BoxDecoration(
+  static BoxDecoration markForReview = BoxDecoration(
       shape: BoxShape.circle,
       gradient: LinearGradient(
         colors: [
           Color.fromARGB(255, 224, 91, 2),
           Color.fromARGB(61, 190, 108, 31),
         ],
-      ));   
+      ));
 
   static BoxDecoration gradientBtnDisable = BoxDecoration(
     borderRadius: BorderRadius.circular(25.0),
@@ -196,9 +196,56 @@ class Utils {
   }
 
   static String formatTimeToAMPM(DateTime dateTime) {
-  return DateFormat('hh:mm a').format(dateTime);
-}
+    return DateFormat('hh:mm a').format(dateTime);
+  }
+
   static String formatDate(DateTime date) {
-  return DateFormat('dd-mm-yyyy').format(date);
-}
+    return DateFormat('dd-mm-yyyy').format(date);
+  }
+
+  static Future<Object> showExitAlertDialog(BuildContext context) async {
+    return showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            'Exit Exam',
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium!
+                .copyWith(fontSize: ScreenUtil().setSp(20), color: Color.fromARGB(255, 255, 190, 0),),
+          ),
+          content: Text(
+            'Do you want to exit the exam?',
+            style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                fontSize: ScreenUtil().setSp(18), color: Colors.black),
+          ),
+          icon: Icon(Icons.dangerous_sharp,color: Colors.red,size: 50),
+          actions: <Widget>[
+            TextButton(
+              child: Text(
+                'Cancel',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                    fontSize: ScreenUtil().setSp(20), color: Colors.black),
+              ),
+              onPressed: () {
+                Navigator.of(context).pop(false);
+              },
+            ),
+            TextButton(
+              child: Text(
+                'Exit',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                    fontSize: ScreenUtil().setSp(20), color: Colors.red),
+              ),
+              onPressed: () {
+                Navigator.of(context).pop(true);
+                Navigator.of(context).pop(true);
+              },
+            ),
+          ],
+        );
+      },
+    ) ?? false;
+  }
 }

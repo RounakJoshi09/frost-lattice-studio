@@ -85,7 +85,7 @@ class ActiveOnlineExamRow extends StatelessWidget {
                           height: 10.0,
                         ),
                         Text(
-                          '${exam.date.day}-${exam.date.month}-${exam.date.year}',
+                          '${exam.date.day.toString().padLeft(2,'0')}-${exam.date.month.toString().padLeft(2,'0')}-${exam.date.year}',
                           maxLines: 1,
                           style: Theme.of(context).textTheme.headlineMedium,
                         ),

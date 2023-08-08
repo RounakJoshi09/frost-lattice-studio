@@ -14,6 +14,7 @@ class QuestionWidget extends StatefulWidget {
   Set<int> attemptedQuestions;
   Function(String, dynamic, Question) addAnswer;
   Function(int) addAttemptQuestion;
+  Function questionEdited;
   QuestionWidget({
     required this.question,
     required this.currentIndex,
@@ -21,6 +22,7 @@ class QuestionWidget extends StatefulWidget {
     required this.answers,
     required this.attemptedQuestions,
     required this.addAttemptQuestion,
+    required this.questionEdited,
   });
   @override
   State<QuestionWidget> createState() => _QuestionWidgetState();
@@ -64,7 +66,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
             padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
             child: Container(
               constraints: BoxConstraints(
-                  maxHeight: MediaQuery.of(context).size.height / 3),
+                  maxHeight: MediaQuery.of(context).size.height / 2.8),
               child: Scrollbar(
                 thickness: 10, //width of scrollbar
                 radius: Radius.circular(20), //corner radius of scrollbar
@@ -106,36 +108,41 @@ class _QuestionWidgetState extends State<QuestionWidget> {
       if (question.options != null) {
         return Container(
           constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height / 3.2),
+              maxHeight: MediaQuery.of(context).size.height / 3.8),
           child: Scrollbar(
                isAlwaysShown: true, 
             child: SingleChildScrollView(
               child: Column(
                   children: List.generate(question.options!.length, (index) {
-                return RadioListTile<int>(
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 4.0,
-                  ),
-                  title: Text(
-                    question.options![index].title,
-                    style: TextStyle(
-                      fontSize: 16.0,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
+                return Container(
+                  height: 35.h,
+                  child: RadioListTile<int>(
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 4.0,
                     ),
+                    title: Text(
+                      question.options![index].title,
+                      style: TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    activeColor: Colors.blue,
+                    value: index,
+                    groupValue: widget.answers.containsKey(question.id)
+                        ? question.options!.indexOf(widget.answers[question.id])
+                        : null,
+                    onChanged: (int? value) {
+                      widget.questionEdited();
+                      widget.addAnswer('M', question.options![index], question);
+                    },
+                    controlAffinity: ListTileControlAffinity.trailing,
+                    tileColor: Colors.transparent,
+                
                   ),
-                  activeColor: Colors.blue,
-                  value: index,
-                  groupValue: widget.answers.containsKey(question.id)
-                      ? question.options!.indexOf(widget.answers[question.id])
-                      : null,
-                  onChanged: (int? value) {
-                    widget.addAnswer('M', question.options![index], question);
-                  },
-                  controlAffinity: ListTileControlAffinity.trailing,
-                  tileColor: Colors.transparent,
                 );
-              })),
+              }),),
             ),
           ),
         );
@@ -191,6 +198,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
                       : 0
                   : null,
               onChanged: (int? value) {
+                 widget.questionEdited();
                 widget.addAnswer('T', 'F', question);
               },
               controlAffinity: ListTileControlAffinity.trailing,
@@ -211,19 +219,8 @@ class _QuestionWidgetState extends State<QuestionWidget> {
               enableSuggestions: true,
               mouseCursor: MouseCursor.defer,
                 initialValue: widget.answers[question.id] ?? "",
-                // onEditingComplete: () {
-                //   widget.addAnswer('F', textEditingController.text, question);
-                // },
-                // onTapOutside: (event) {
-                //   widget.addAnswer('F', textEditingController.text, question);
-                // },
-                // onFieldSubmitted: (value) {
-                //   widget.addAnswer('F', textEditingController.text, question);
-                // },
-                // onSaved: (newValue) {
-                //   widget.addAnswer('F', textEditingController.text, question);
-                // },
                 onChanged: ((value) {
+                   widget.questionEdited();
                    widget.addAnswer('F', value, question);
                 }),
                 cursorColor: Colors.blue,
