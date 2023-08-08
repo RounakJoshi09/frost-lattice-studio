@@ -205,47 +205,109 @@ class Utils {
 
   static Future<Object> showExitAlertDialog(BuildContext context) async {
     return showDialog<bool>(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text(
+                'Exit Exam',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                      fontSize: ScreenUtil().setSp(20),
+                      color: Color.fromARGB(255, 255, 190, 0),
+                    ),
+              ),
+              content: Text(
+                'Do you want to exit the exam?',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                    fontSize: ScreenUtil().setSp(18), color: Colors.black),
+              ),
+              icon: Icon(Icons.dangerous_sharp, color: Colors.red, size: 50),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(
+                    'Cancel',
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                        fontSize: ScreenUtil().setSp(20), color: Colors.black),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop(false);
+                  },
+                ),
+                TextButton(
+                  child: Text(
+                    'Exit',
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                        fontSize: ScreenUtil().setSp(20), color: Colors.red),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop(true);
+                    Navigator.of(context).pop(true);
+                  },
+                ),
+              ],
+            );
+          },
+        ) ??
+        false;
+  }
+
+  static void showQuizResult(
+      BuildContext context, totalQuestion, attemptedQuestion,skippedQuestion) {
+    showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(
-            'Exit Exam',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium!
-                .copyWith(fontSize: ScreenUtil().setSp(20), color: Color.fromARGB(255, 255, 190, 0),),
-          ),
-          content: Text(
-            'Do you want to exit the exam?',
+            'Exam Review',
             style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                fontSize: ScreenUtil().setSp(18), color: Colors.black),
+                  fontSize: ScreenUtil().setSp(20),
+                  color: Color.fromARGB(255, 255, 190, 0),
+                ),
           ),
-          icon: Icon(Icons.dangerous_sharp,color: Colors.red,size: 50),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Total Questions: ${totalQuestion}'),
+              SizedBox(height: 10),
+              Text(
+                'Attempted Questions: ${attemptedQuestion}',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                      fontSize: ScreenUtil().setSp(16),
+                      color: Colors.green,
+                    ),
+              ),
+              SizedBox(height: 10),
+              Text(
+                'Skipped Questions: ${skippedQuestion}',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                      fontSize: ScreenUtil().setSp(16),
+                      color: Colors.red,
+                    ),
+              ),
+            ],
+          ),
           actions: <Widget>[
             TextButton(
-              child: Text(
-                'Cancel',
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontSize: ScreenUtil().setSp(20), color: Colors.black),
-              ),
               onPressed: () {
-                Navigator.of(context).pop(false);
+                Navigator.of(context).pop();
               },
+              child: Text('Cancel',style:Theme.of(context)
+                              .textTheme
+                              .titleMedium!
+                              .copyWith(
+                                  fontSize: ScreenUtil().setSp(16),
+                                  color: Colors.red),),
             ),
-            TextButton(
-              child: Text(
-                'Exit',
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontSize: ScreenUtil().setSp(20), color: Colors.red),
-              ),
+            ElevatedButton(
               onPressed: () {
-                Navigator.of(context).pop(true);
-                Navigator.of(context).pop(true);
+                Navigator.of(context).pop();
+                // You can perform further actions here when "Submit" is pressed
               },
+              child: Text('Submit'),
             ),
           ],
         );
       },
-    ) ?? false;
+    );
   }
 }

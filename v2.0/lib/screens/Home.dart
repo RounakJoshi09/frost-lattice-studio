@@ -12,6 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
@@ -96,7 +97,6 @@ class _HomeState extends State<Home> {
 
   Future? notificationCount;
   Future? noticeCount;
-
   @override
   void dispose() {
     didReceiveLocalNotificationSubject.close();
@@ -106,7 +106,6 @@ class _HomeState extends State<Home> {
 
   @override
   void initState() {
-    
     super.initState();
     List<int> indexes = [];
     _titles = _titles.where((title) {

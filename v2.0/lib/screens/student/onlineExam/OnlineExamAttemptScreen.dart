@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 // Package imports:
+import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -40,8 +41,15 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   String? id;
   bool isQuestionEdited = false;
   _OnlineExamAttemptScreenState(this._token);
+  Future<void> secureScreen() async {
+    await FlutterWindowManager.addFlags(FlutterWindowManager.FLAG_SECURE); 
+  }
+  Future<void> removeSecurity() async {
+    await FlutterWindowManager.clearFlags(FlutterWindowManager.FLAG_SECURE); 
+  }
   @override
   void initState() {
+    secureScreen();
     if (_token == null) {
       Utils.getStringValue('token').then((value) {
         _token = value;
@@ -52,6 +60,11 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
     });
     super.initState();
   }
+   @override
+   void dispose() {
+    removeSecurity();
+    super.dispose();
+   }
 
   questionEdited() {
     setState(() {
@@ -126,7 +139,30 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: Container(
+      bottomNavigationBar: bottomNavigationButton(context) ,
+    );
+  }
+  Widget bottomNavigationButton(context)
+  {
+    return  currentQuestionIndex == widget.questionList.length - 1 ? GestureDetector(
+          child: Padding(
+            padding: EdgeInsets.all(10),
+            child: Container(
+              alignment: Alignment.center,
+              width: MediaQuery.of(context).size.width,
+              height: 50.0,
+              decoration: Utils.gradientBtnDecoration,
+              child: Text(
+                "Submit",
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    color: Colors.white, fontSize: ScreenUtil().setSp(14)),
+              ),
+            ),
+          ),
+          onTap: () {
+           Utils.showQuizResult(context,widget.questionList.length,calcAttemptedQuestion(),calcSkippedQuestion());
+          }
+        ) :Container(
         width: MediaQuery.of(context).size.width,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -172,8 +208,17 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
             ),
           ],
         ),
-      ),
-    );
+      );
+  }
+
+  calcAttemptedQuestion()
+  {
+    return answers.length;
+  }
+
+  calcSkippedQuestion()
+  {
+    return widget.questionList.length - answers.length;
   }
 
   Future<ResponseObject> submitAnswer(Question question, answer) async {

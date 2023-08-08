@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
@@ -36,7 +37,7 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
   Future<QuestionList>? questionList;
  
   var _token = null;
-
+  
   @override
   void initState() {
     Utils.getStringValue('token').then((value) {
@@ -47,7 +48,11 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
     });
     super.initState();
   }
-  
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
