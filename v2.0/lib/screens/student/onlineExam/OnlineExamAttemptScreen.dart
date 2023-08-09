@@ -287,7 +287,9 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
     if(response.statusCode == '200')
     {
       Navigator.pop(context);
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ExamSubmissionScreen(response)), );
+      Navigator.pop(context);
+
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => ExamSubmissionScreen(response)), ((route) => false) );
     }
         
   }

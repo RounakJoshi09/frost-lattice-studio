@@ -67,7 +67,7 @@ class _ExamAppBarState extends State<ExamAppBar> {
     int secondsRemaining = timeRemainingSeconds % 60;
     String second = secondsRemaining.toString().padLeft(2,'0');
 
-    print(timeRemainingSeconds);
+    // print(timeRemainingSeconds);
 
     return PreferredSize(
       preferredSize: Size.fromHeight(60.h),
