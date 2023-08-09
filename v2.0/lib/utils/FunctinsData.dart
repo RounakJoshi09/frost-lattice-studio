@@ -97,6 +97,7 @@ import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import '../screens/principal/profileInformation/ProfileDashboard.dart';
 import '../screens/principal/profileInformation/StaffProfileSearch.dart';
 import '../screens/principal/profileInformation/StudentProfile.dart';
+import '../screens/student/onlineExam/OnlineExamResultScreenNew.dart';
 import '../screens/student/onlineExam/OnlineExamScreen.dart';
 
 class AppFunction {
@@ -1465,7 +1466,7 @@ class AppFunction {
         Navigator.push(
             context,
             ScaleRoute(
-                page: OnlineExamResultScreen(id: id, schoolId: schoolId)));
+                page: OnlineExamResultScreenNew(id: id, schoolId: schoolId)));
         break;
     }
   }

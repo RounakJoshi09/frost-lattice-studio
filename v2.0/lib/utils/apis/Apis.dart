@@ -305,6 +305,9 @@ class InfixApi {
   static String getStudentOnlineActiveExamName(var id, var schoolId) {
     return baseApi + "schoolId/$schoolId/choose-exam/$id";
   }
+  static String getStudentOnlineExamResultList(var id, var schoolId) {
+    return baseApi + "school/$schoolId/student-result-list/$id";
+  }
 
   static String getStudentOnlineActiveExamResult(
       var id, var examId, var schoolId) {
