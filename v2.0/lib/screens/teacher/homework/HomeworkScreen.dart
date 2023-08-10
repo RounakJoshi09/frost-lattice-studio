@@ -47,7 +47,7 @@ class _HomeState extends State<HomeworkHomeScreen> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Homework'),
+        appBar: CustomAppBarWidget(title: 'Assignment'),
         backgroundColor: Colors.white,
         body: Container(
           padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),

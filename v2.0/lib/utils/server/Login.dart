@@ -187,6 +187,7 @@ class Login {
           showFunctions.addAll({'Notification':(user2['data']['show_notification'] !=null && user2['data']['show_notification'] == 0) ? false : true});
           showFunctions.addAll({'Calendar':(user2['data']['show_calendar'] !=null && user2['data']['show_calendar'] == 0) ? false : true});
           showFunctions.addAll({'Online Exam':(user2['data']['show_online'] !=null && user2['data']['show_online'] == 0) ? false : true});
+          showFunctions.addAll({'Assignment':(user2['data']['show_assignment'] !=null && user2['data']['show_assignment'] == 0) ? false : true});
           
         
           showFunctions.forEach((key, value) {

@@ -105,7 +105,7 @@ class AppFunction {
     'Profile',
     'Fees',
     'Routine',
-    'Homework',
+    'Assignment',
     'Study Materials',
     // 'Timeline',
     'Attendance',
@@ -149,7 +149,7 @@ class AppFunction {
     'Profile',
     'Fees',
     'Routine',
-    'Homework',
+    'Assignment',
     'Study Materials',
     // 'Timeline',
     'Attendance',
@@ -199,7 +199,7 @@ class AppFunction {
     'Notice',
     'Calendar',
     'Library',
-    'Homework',
+    'Assignment',
     'Zoom',
     'About',
     'Notifications',
@@ -235,7 +235,7 @@ class AppFunction {
     'Notice',
     'Calendar',
     'Library',
-    'Homework',
+    'Assignment',
     'About',
     'Notifications',
     'Settings',
@@ -500,7 +500,7 @@ class AppFunction {
     //'assets/images/classattendance.png',
   ];
 
-  static var downloadLists = ['Assignment', 'Syllabus', 'Notes'];
+  static var downloadLists = ['Homework', 'Syllabus', 'Notes'];
   static var downloadListIcons = [
     'assets/images/assignment.png',
     'assets/images/syllabus.png',
@@ -664,7 +664,7 @@ class AppFunction {
       case 'Routine':
         Navigator.push(context, ScaleRoute(page: Routine(id: id)));
         break;
-      case 'Homework':
+      case 'Assignment':
         Navigator.push(context, ScaleRoute(page: StudentHomework(id: id)));
         break;
       case 'Study Materials':
@@ -1060,7 +1060,7 @@ class AppFunction {
                     teacherExamination, teacherExaminationIcons)));
 
         break;
-      case 'Homework':
+      case 'Assignment':
         Navigator.push(context,
             ScaleRoute(page: HomeworkHomeScreen(homework, homeworkIcons)));
         break;
@@ -1410,7 +1410,7 @@ class AppFunction {
   static void getDownloadsDashboardPage(BuildContext context, String? title,
       {var id}) {
     switch (title) {
-      case 'Assignment':
+      case 'Homework':
         Navigator.push(
             context,
             ScaleRoute(

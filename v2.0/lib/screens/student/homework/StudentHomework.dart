@@ -66,7 +66,7 @@ class _StudentHomeworkState extends State<StudentHomework> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Homework'),
+        appBar: CustomAppBarWidget(title: 'Assignment'),
         backgroundColor: Colors.white,
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
