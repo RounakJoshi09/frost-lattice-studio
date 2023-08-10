@@ -140,7 +140,9 @@ class _OnlineExamAttemptResponseScreenState
                 ),
               ),
             ),
-            onTap: () {})
+            onTap: () {
+              Navigator.pop(context);
+            })
         : Container(
             width: MediaQuery.of(context).size.width,
             child: Row(

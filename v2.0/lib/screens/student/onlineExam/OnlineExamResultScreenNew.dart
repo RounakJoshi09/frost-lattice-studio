@@ -46,8 +46,11 @@ class _OnlineExamResultScreenNewState extends State<OnlineExamResultScreenNew> {
       Utils.getStringValue('id').then((value) {
         setState(() {
           id = id != null ? id : value;
+          
+          Utils.getStringValue('schoolId').then((schoolId){
           setState(() {
             examResultList = getAllResults(id, schoolId);
+          });
           });
         });
       });

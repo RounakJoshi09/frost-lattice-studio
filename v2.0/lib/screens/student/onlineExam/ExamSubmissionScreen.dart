@@ -146,19 +146,19 @@ class _ExamSubmissionScreenState extends State<ExamSubmissionScreen> {
                       },
                       child: Text('Back to Home'),
                     ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                      Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(builder: (context) => OnlineExamResultScreenNew()),
-                          (route) => false, 
-                        );
-                      },
-                      child: Text('Check Results'),
-                    ),
+                    // SizedBox(
+                    //   width: 10,
+                    // ),
+                    // ElevatedButton(
+                    //   onPressed: () {
+                    //   Navigator.pushAndRemoveUntil(
+                    //       context,
+                    //       MaterialPageRoute(builder: (context) => OnlineExamResultScreenNew()),
+                    //       (route) => false, 
+                    //     );
+                    //   },
+                    //   child: Text('Check Results'),
+                    // ),
                   ],
                 ),
               ),

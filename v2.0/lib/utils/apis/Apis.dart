@@ -299,6 +299,9 @@ class InfixApi {
   static String getOnlineExamResponse(var exam_id, String? schoolId,String userId) {
     return baseApi + "school/$schoolId/student-test-response?user_id=${userId}&online_exam_id=${exam_id}";
   }
+  static String getOnlineExamMarking(var exam_id, String? schoolId,String userId) {
+    return baseApi + "school/$schoolId/student-test-marking?user_id=${userId}&online_exam_id=${exam_id}";
+  }
   static String startOnlineExam(String schoolId) {
     return baseApi + "school/$schoolId/student-start-exam";
   }

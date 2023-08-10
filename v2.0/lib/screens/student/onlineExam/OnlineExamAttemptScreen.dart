@@ -4,18 +4,13 @@ import 'dart:math';
 // Package imports:
 import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 import 'package:http/http.dart' as http;
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/screens/student/onlineExam/ExamSubmissionScreen.dart';
 import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 import 'package:infixedu/utils/model/Response.dart';
 import 'package:infixedu/utils/widget/QuestionNavigation.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 import '../../../utils/Utils.dart';
 import '../../../utils/apis/Apis.dart';
@@ -27,11 +22,13 @@ class OnlineExamAttemptScreen extends StatefulWidget {
   List<Question> questionList;
   String? token;
   String? userId;
+  Map marking;
   OnlineExamAttemptScreen(
       {required this.exam,
       required this.questionList,
       this.token,
-      this.userId});
+      this.userId,
+      required this.marking});
 
   @override
   State<OnlineExamAttemptScreen> createState() =>
@@ -46,6 +43,8 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   String? _token;
   String? id;
   bool showLoader = false;
+  late PageController _pageController;
+  
 
   bool isQuestionEdited = false;
   _OnlineExamAttemptScreenState(this._token, this.id);
@@ -59,7 +58,12 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
 
   @override
   void initState() {
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
+    print(widget.marking);
     secureScreen();
+      _pageController = PageController(initialPage: currentQuestionIndex)
+      ..addListener(_onPageChanged);
+
     if (_token == null) {
       Utils.getStringValue('token').then((value) {
         _token = value;
@@ -76,6 +80,8 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   @override
   void dispose() {
     removeSecurity();
+    _pageController.removeListener(_onPageChanged);
+    _pageController.dispose();
     super.dispose();
   }
 
@@ -90,17 +96,25 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
       isQuestionEdited = false;
     });
   }
-
   changeQuestionIndex(index) {
     if (isQuestionEdited == true) {
       submitAnswer(widget.questionList[currentQuestionIndex],
           answers[widget.questionList[currentQuestionIndex].id]);
       resetQuestion();
     }
-    setState(() {
-      currentQuestionIndex = index;
-    });
+    _pageController.animateToPage(index,
+        duration: Duration(milliseconds: 300), curve: Curves.ease);
   }
+  // changeQuestionIndex(index) {
+  //   if (isQuestionEdited == true) {
+  //     submitAnswer(widget.questionList[currentQuestionIndex],
+  //         answers[widget.questionList[currentQuestionIndex].id]);
+  //     resetQuestion();
+  //   }
+  //   setState(() {
+  //     currentQuestionIndex = index;
+  //   });
+  // }
 
   addAnswer(String questionType, dynamic answer, Question question) {
     print('${question.id} , ${answer}');
@@ -124,7 +138,11 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
       }
     });
   }
-
+  void _onPageChanged() {
+    setState(() {
+      currentQuestionIndex = _pageController.page!.round();
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -147,14 +165,24 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
                   currentQuestionIndex: currentQuestionIndex,
                   attemptedQuestions: attemptedQuestions,
                   answers: answers),
-              QuestionWidget(
-                  question: widget.questionList[currentQuestionIndex],
-                  currentIndex: currentQuestionIndex,
-                  addAnswer: addAnswer,
-                  answers: answers,
-                  addAttemptQuestion: addAttemptQuestion,
-                  attemptedQuestions: attemptedQuestions,
-                  questionEdited: questionEdited),
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: widget.questionList.length,
+                  itemBuilder: (context,index) {
+                    return QuestionWidget(
+                        question: widget.questionList[currentQuestionIndex],
+                        currentIndex: currentQuestionIndex,
+                        addAnswer: addAnswer,
+                        answers: answers,
+                        addAttemptQuestion: addAttemptQuestion,
+                        attemptedQuestions: attemptedQuestions,
+                        questionEdited: questionEdited,
+                        marking:widget.marking[widget.questionList[currentQuestionIndex].id]
+                        );
+                  }
+                ),
+              ),
             ],
           ),
         ),

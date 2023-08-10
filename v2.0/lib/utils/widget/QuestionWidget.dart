@@ -15,15 +15,16 @@ class QuestionWidget extends StatefulWidget {
   Function(String, dynamic, Question) addAnswer;
   Function(int) addAttemptQuestion;
   Function questionEdited;
-  QuestionWidget({
-    required this.question,
-    required this.currentIndex,
-    required this.addAnswer,
-    required this.answers,
-    required this.attemptedQuestions,
-    required this.addAttemptQuestion,
-    required this.questionEdited,
-  });
+  String? marking;
+  QuestionWidget(
+      {required this.question,
+      required this.currentIndex,
+      required this.addAnswer,
+      required this.answers,
+      required this.attemptedQuestions,
+      required this.addAttemptQuestion,
+      required this.questionEdited,
+      this.marking});
   @override
   State<QuestionWidget> createState() => _QuestionWidgetState();
 }
@@ -102,7 +103,18 @@ class _QuestionWidgetState extends State<QuestionWidget> {
     );
   }
 
+  int? findIndexOfOption(List<Option> options, String marking) {
+    for (int i = 0; i < options.length; i++) {
+      if (options[i].title == marking) {
+        return i;
+      }
+    }
+    return null;
+  }
+
   Widget getOptions() {
+    print('MMMMMMMMMMMMMMMM');
+    print(widget.marking);
     Question question = widget.question;
     if (question.type == 'M') {
       if (question.options != null) {
@@ -110,39 +122,46 @@ class _QuestionWidgetState extends State<QuestionWidget> {
           constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height / 3.8),
           child: Scrollbar(
-               isAlwaysShown: true, 
+            isAlwaysShown: true,
             child: SingleChildScrollView(
               child: Column(
-                  children: List.generate(question.options!.length, (index) {
-                return Container(
-                  height: 35.h,
-                  child: RadioListTile<int>(
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 4.0,
-                    ),
-                    title: Text(
-                      question.options![index].title,
-                      style: TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
+                children: List.generate(question.options!.length, (index) {
+                  return Container(
+                    height: 35.h,
+                    child: RadioListTile<int>(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 4.0,
                       ),
+                      title: Text(
+                        question.options![index].title,
+                        style: TextStyle(
+                          fontSize: 16.0,
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      activeColor: Colors.blue,
+                      value: index,
+                      groupValue: widget.answers.containsKey(question.id)
+                          ? question.options!
+                              .indexOf(widget.answers[question.id])
+                          : widget.marking != null
+                              ? widget.marking == question.options![index].title
+                                  ? findIndexOfOption(
+                                      question.options!, widget.marking!)
+                                  : null
+                              : null,
+                      onChanged: (int? value) {
+                        widget.questionEdited();
+                        widget.addAnswer(
+                            'M', question.options![index], question);
+                      },
+                      controlAffinity: ListTileControlAffinity.trailing,
+                      tileColor: Colors.transparent,
                     ),
-                    activeColor: Colors.blue,
-                    value: index,
-                    groupValue: widget.answers.containsKey(question.id)
-                        ? question.options!.indexOf(widget.answers[question.id])
-                        : null,
-                    onChanged: (int? value) {
-                      widget.questionEdited();
-                      widget.addAnswer('M', question.options![index], question);
-                    },
-                    controlAffinity: ListTileControlAffinity.trailing,
-                    tileColor: Colors.transparent,
-                
-                  ),
-                );
-              }),),
+                  );
+                }),
+              ),
             ),
           ),
         );
@@ -150,10 +169,11 @@ class _QuestionWidgetState extends State<QuestionWidget> {
       return Container();
     } else if (question.type == 'T') {
       return Container(
-      height: 120.h,  
-      child: Column(
+        height: 120.h,
+        child: Column(
           children: [
             RadioListTile<int>(
+              selected: widget.marking == null ? false : widget.marking == "T",
               contentPadding: EdgeInsets.symmetric(
                 horizontal: 4.0,
               ),
@@ -170,8 +190,12 @@ class _QuestionWidgetState extends State<QuestionWidget> {
               groupValue: widget.answers.containsKey(question.id)
                   ? widget.answers[question.id] == 'T'
                       ? 1
-                      : 0
-                  : null,
+                      : widget.marking != null
+                          ? widget.marking == 'T'
+                              ? 1
+                              : 0
+                          : 0
+                  : 0,
               onChanged: (int? value) {
                 widget.addAnswer('T', 'T', question);
               },
@@ -179,6 +203,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
               tileColor: Colors.transparent,
             ),
             RadioListTile<int>(
+              selected: widget.marking == null ? false : widget.marking == "F",
               contentPadding: EdgeInsets.symmetric(
                 horizontal: 4.0,
               ),
@@ -195,10 +220,14 @@ class _QuestionWidgetState extends State<QuestionWidget> {
               groupValue: widget.answers.containsKey(question.id)
                   ? widget.answers[question.id] == 'T'
                       ? 1
-                      : 0
-                  : null,
+                      : widget.marking != null
+                          ? widget.marking == 'T'
+                              ? 1
+                              : 0
+                          : 0
+                  : 0,
               onChanged: (int? value) {
-                 widget.questionEdited();
+                widget.questionEdited();
                 widget.addAnswer('T', 'F', question);
               },
               controlAffinity: ListTileControlAffinity.trailing,
@@ -209,19 +238,23 @@ class _QuestionWidgetState extends State<QuestionWidget> {
       );
     } else {
       // TextEditingController textEditingController =
-          // new TextEditingController(text: widget.answers[question.id]);
+      // new TextEditingController(text: widget.answers[question.id]);
       return Container(
         height: 100.h,
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.only(top: 16.0),
             child: TextFormField(
-              enableSuggestions: true,
-              mouseCursor: MouseCursor.defer,
-                initialValue: widget.answers[question.id] ?? "",
+                enableSuggestions: true,
+                mouseCursor: MouseCursor.defer,
+                initialValue: widget.answers.containsKey(question.id) != null ? widget.answers.containsKey(question.id)
+                    ? widget.answers[question.id]
+                    : widget.marking != null
+                        ? widget.marking
+                        : "":"",
                 onChanged: ((value) {
-                   widget.questionEdited();
-                   widget.addAnswer('F', value, question);
+                  widget.questionEdited();
+                  widget.addAnswer('F', value, question);
                 }),
                 cursorColor: Colors.blue,
                 decoration: InputDecoration(
