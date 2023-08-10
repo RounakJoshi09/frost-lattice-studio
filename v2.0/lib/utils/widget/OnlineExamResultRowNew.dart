@@ -13,6 +13,7 @@ import 'package:infixedu/utils/model/ONlineExamResult.dart';
 import 'package:infixedu/utils/model/OnlineExamResultModel.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
+import '../../screens/student/onlineExam/OnlinExamReviewQuestionScreen.dart';
 import '../../screens/student/onlineExam/OnlineExamStartScreen.dart';
 
 // ignore: must_be_immutable
@@ -45,7 +46,7 @@ class OnlineExamResultRowNew extends StatelessWidget {
                 ),
                 InkWell(
                   onTap: (){
-                    print('Review');
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => OnlineExamReviewQuestionScreen(result)));
                   },
                   child: Container(
                     width: MediaQuery.of(context).size.width/3,
