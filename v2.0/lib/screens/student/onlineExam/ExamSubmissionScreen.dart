@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/screens/Home.dart';
 import 'package:infixedu/screens/SplashScreen.dart';
+import 'package:infixedu/screens/student/onlineExam/OnlineExamResultScreenNew.dart';
 import 'package:infixedu/utils/widget/ExamAppBar.dart';
 
 import '../../../utils/Utils.dart';
@@ -150,7 +151,11 @@ class _ExamSubmissionScreenState extends State<ExamSubmissionScreen> {
                     ),
                     ElevatedButton(
                       onPressed: () {
-                        // Add navigation logic here to go back or navigate to another screen
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => OnlineExamResultScreenNew()),
+                          (route) => false, 
+                        );
                       },
                       child: Text('Check Results'),
                     ),

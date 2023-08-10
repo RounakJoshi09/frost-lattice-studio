@@ -31,6 +31,7 @@ class OnlineExamResultRowNew extends StatelessWidget {
         child: Column(
           children: <Widget>[
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Expanded(
                   child: Text(
@@ -40,6 +41,28 @@ class OnlineExamResultRowNew extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           color: Color.fromARGB(255, 255, 190, 0),
                         ),
+                  ),
+                ),
+                InkWell(
+                  onTap: (){
+                    print('Review');
+                  },
+                  child: Container(
+                    width: MediaQuery.of(context).size.width/3,
+                    decoration: BoxDecoration(color: Colors.purple),
+                    child: Padding(
+                  padding: const EdgeInsets.all(5.0),
+                  child: Text(
+                    'Review',
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(
+                            color: Colors.white, fontWeight: FontWeight.w500),
+                  ),
+                    ),
                   ),
                 ),
               ],
@@ -87,7 +110,7 @@ class OnlineExamResultRowNew extends StatelessWidget {
                           height: 10.0,
                         ),
                         Text(
-                          '${result.examEndTime.day.toString().padLeft(2,'0')}-${result.examEndTime.month.toString().padLeft(2,'0')}-${result.examEndTime.year}',
+                          '${result.examEndTime.day.toString().padLeft(2, '0')}-${result.examEndTime.month.toString().padLeft(2, '0')}-${result.examEndTime.year}',
                           maxLines: 1,
                           style: Theme.of(context).textTheme.headlineMedium,
                         ),
@@ -109,7 +132,7 @@ class OnlineExamResultRowNew extends StatelessWidget {
                         SizedBox(
                           height: 5.0,
                         ),
-                        getStatus(context,result.totalMarks,result.minMarks),
+                        getStatus(context, result.totalMarks, result.minMarks),
                       ],
                     ),
                   ),
@@ -130,7 +153,9 @@ class OnlineExamResultRowNew extends StatelessWidget {
                           style: Theme.of(context)
                               .textTheme
                               .headlineMedium!
-                              .copyWith(fontWeight: FontWeight.w500,),
+                              .copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
                         ),
                         SizedBox(
                           height: 10.0,
@@ -185,55 +210,8 @@ class OnlineExamResultRowNew extends StatelessWidget {
     );
   }
 
-  Widget getExamStatusWidget(
-      {BuildContext? context,
-      dynamic isRunning,
-      dynamic isWaiting,
-      dynamic isClosed}) {
-    if (isRunning == 1) {
-      return Text(
-        'Running',
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        style: Theme.of(context!)
-            .textTheme
-            .headlineMedium!
-            .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
-      );
-    } else if (isWaiting == 1) {
-      return Text(
-        'Pending',
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        style: Theme.of(context!)
-            .textTheme
-            .headlineMedium!
-            .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
-      );
-    } else if (isClosed == 1) {
-      return Text(
-        'Closed',
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        style: Theme.of(context!)
-            .textTheme
-            .headlineMedium!
-            .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
-      );
-    } else {
-      return Text(
-        'not assigned',
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        style: Theme.of(context!)
-            .textTheme
-            .headlineMedium!
-            .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
-      );
-    }
-  }
-
-  Widget getStatus(BuildContext context, int totalObtainedMarks, int minimumnMarks) {
+  Widget getStatus(
+      BuildContext context, int totalObtainedMarks, int minimumnMarks) {
     if (totalObtainedMarks <= minimumnMarks) {
       return Container(
         width: MediaQuery.of(context).size.width,

@@ -104,7 +104,7 @@ class _ExamAppBarState extends State<ExamAppBar> {
                               size: ScreenUtil().setSp(20),
                             ),
                             onPressed: () async {
-                              await Utils.showExitAlertDialog(context);
+                              await Utils.showExitAlertDialog(context,widget.submitExamFunction);
                             }),
                       ),
                     ),

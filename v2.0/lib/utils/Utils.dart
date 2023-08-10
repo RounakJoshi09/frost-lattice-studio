@@ -203,7 +203,7 @@ class Utils {
     return DateFormat('dd-mm-yyyy').format(date);
   }
 
-  static Future<Object> showExitAlertDialog(BuildContext context) async {
+  static Future<Object> showExitAlertDialog(BuildContext context,Function submitExamFunction) async {
     return showDialog<bool>(
           context: context,
           builder: (BuildContext context) {
@@ -239,6 +239,7 @@ class Utils {
                         fontSize: ScreenUtil().setSp(20), color: Colors.red),
                   ),
                   onPressed: () {
+                    submitExamFunction();
                     Navigator.of(context).pop(true);
                     Navigator.of(context).pop(true);
                   },

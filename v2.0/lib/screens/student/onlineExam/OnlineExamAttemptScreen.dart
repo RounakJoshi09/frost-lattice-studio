@@ -129,29 +129,34 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
        appBar:
-            ExamAppBar(title: widget.exam.title, activeOnlineExam: widget.exam,submitExamFunction: submitExamFunction,),
+            ExamAppBar(title: widget.exam.title, activeOnlineExam: widget.exam,submitExamFunction: submitExamFunction),
       resizeToAvoidBottomInset: false,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            QuestionNavigation(
-                questionList: widget.questionList,
-                changeQuestionIndex: changeQuestionIndex,
-                currentQuestionIndex: currentQuestionIndex,
-                attemptedQuestions: attemptedQuestions,
-                answers: answers),
-            QuestionWidget(
-                question: widget.questionList[currentQuestionIndex],
-                currentIndex: currentQuestionIndex,
-                addAnswer: addAnswer,
-                answers: answers,
-                addAttemptQuestion: addAttemptQuestion,
-                attemptedQuestions: attemptedQuestions,
-                questionEdited: questionEdited),
-          ],
+      body: WillPopScope(
+        onWillPop: () async {
+            return Utils.showExitAlertDialog(context,submitExamFunction) as bool;
+          },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              QuestionNavigation(
+                  questionList: widget.questionList,
+                  changeQuestionIndex: changeQuestionIndex,
+                  currentQuestionIndex: currentQuestionIndex,
+                  attemptedQuestions: attemptedQuestions,
+                  answers: answers),
+              QuestionWidget(
+                  question: widget.questionList[currentQuestionIndex],
+                  currentIndex: currentQuestionIndex,
+                  addAnswer: addAnswer,
+                  answers: answers,
+                  addAttemptQuestion: addAttemptQuestion,
+                  attemptedQuestions: attemptedQuestions,
+                  questionEdited: questionEdited),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: bottomNavigationButton(context),
