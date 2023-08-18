@@ -8,7 +8,7 @@ import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 class QuestionNavigation extends StatefulWidget {
    List<Question> questionList;
    int currentQuestionIndex;
-   Function(int) changeQuestionIndex;
+   Function(int,bool) changeQuestionIndex;
    Set<int> attemptedQuestions;
    Map<int, dynamic> answers;
   QuestionNavigation(
@@ -56,7 +56,6 @@ class _QuestionNavigationState extends State<QuestionNavigation> {
   @override
   Widget build(BuildContext context) {
     // widget.questionList = [...widget.questionList,...widget.questionList];
-    print(widget.questionList.length);
     return Padding(
       padding: const EdgeInsets.only(top:4.0),
       child: Container(
@@ -89,7 +88,7 @@ class _QuestionNavigationState extends State<QuestionNavigation> {
     return Row(
       children: [
         GestureDetector(
-          onTap: () => widget.changeQuestionIndex(index),
+          onTap: () => widget.changeQuestionIndex(index,true),
           child: Container(
             padding: EdgeInsets.all(8.0),
             // margin: EdgeInsets.all(4.0),

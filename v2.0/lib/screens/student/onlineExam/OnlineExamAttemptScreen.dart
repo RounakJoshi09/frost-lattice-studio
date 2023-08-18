@@ -58,9 +58,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
 
   @override
   void initState() {
-    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
-    print(widget.marking);
-    // secureScreen();
+    secureScreen();
       _pageController = PageController(initialPage: currentQuestionIndex)
       ..addListener(_onPageChanged);
 
@@ -79,7 +77,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
 
   @override
   void dispose() {
-    // removeSecurity();
+     removeSecurity();
     _pageController.removeListener(_onPageChanged);
     _pageController.dispose();
     super.dispose();
@@ -96,14 +94,15 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
       isQuestionEdited = false;
     });
   }
-  changeQuestionIndex(index) {
+  changeQuestionIndex(index, willAnimate) {
     if (isQuestionEdited == true) {
       submitAnswer(widget.questionList[currentQuestionIndex],
           answers[widget.questionList[currentQuestionIndex].id]);
       resetQuestion();
     }
+    if(willAnimate){
     _pageController.animateToPage(index,
-        duration: Duration(milliseconds: 300), curve: Curves.ease);
+        duration: Duration(milliseconds: 300), curve: Curves.ease);}
   }
   // changeQuestionIndex(index) {
   //   if (isQuestionEdited == true) {
@@ -117,7 +116,6 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   // }
 
   addAnswer(String questionType, dynamic answer, Question question) {
-    print('${question.id} , ${answer}');
     setState(() {
       answers.addAll(<int, dynamic>{question.id: answer});
     });
@@ -142,6 +140,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
     setState(() {
       currentQuestionIndex = _pageController.page!.round();
     });
+      changeQuestionIndex(currentQuestionIndex, false);
   }
   @override
   Widget build(BuildContext context) {
@@ -209,7 +208,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
               ),
             ),
             onTap: () {
-              changeQuestionIndex(currentQuestionIndex);
+              changeQuestionIndex(currentQuestionIndex,true);
               Utils.showQuizResult(context, widget.questionList.length,
                   calcAttemptedQuestion(), calcSkippedQuestion(),submitExamFunction,showLoader);
             })
@@ -238,7 +237,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
                     ),
                   ),
                   onTap: () {
-                    changeQuestionIndex(max(currentQuestionIndex - 1, 0));
+                    changeQuestionIndex(max(currentQuestionIndex - 1, 0),true);
                   },
                 ),
                 GestureDetector(
@@ -262,7 +261,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
                   ),
                   onTap: () {
                     changeQuestionIndex(min(currentQuestionIndex + 1,
-                        widget.questionList.length - 1));
+                        widget.questionList.length - 1),true);
                   },
                 ),
               ],
@@ -271,11 +270,11 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   }
 
   calcAttemptedQuestion() {
-    return answers.length;
+    return min(answers.length + widget.marking.length , widget.questionList.length);
   }
 
   calcSkippedQuestion() {
-    return widget.questionList.length - answers.length;
+    return widget.questionList.length - min(answers.length + widget.marking.length , widget.questionList.length);
   }
 
   Future<ResponseObject> submitAnswer(Question question, answer) async {

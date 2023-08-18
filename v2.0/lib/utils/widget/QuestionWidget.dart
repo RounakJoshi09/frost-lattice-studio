@@ -113,8 +113,6 @@ class _QuestionWidgetState extends State<QuestionWidget> {
   }
 
   Widget getOptions() {
-    print('MMMMMMMMMMMMMMMM');
-    print(widget.marking);
     Question question = widget.question;
     if (question.type == 'M') {
       if (question.options != null) {

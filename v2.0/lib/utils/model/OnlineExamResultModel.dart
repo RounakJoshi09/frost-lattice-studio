@@ -75,7 +75,6 @@ class OnlineExamResultNewList{
     List<OnlineExamResultNew> resultList;
 
     resultList = json.map((i) => OnlineExamResultNew.fromJson(i)).toList();
-    print(resultList);
     return OnlineExamResultNewList(resultList);
   }
 }

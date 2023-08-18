@@ -105,7 +105,7 @@ class AppFunction {
     'Profile',
     'Fees',
     'Routine',
-    'Assignment',
+    // 'Assignment',
     'Study Materials',
     // 'Timeline',
     'Attendance',
@@ -127,7 +127,7 @@ class AppFunction {
     'assets/images/profile.png',
     'assets/images/fees_icon.png',
     'assets/images/routine.png',
-    'assets/images/homework.png',
+    // 'assets/images/homework.png',
     'assets/images/downloads.png',
     // 'assets/images/timeline.png',
     'assets/images/attendance.png',
@@ -149,7 +149,7 @@ class AppFunction {
     'Profile',
     'Fees',
     'Routine',
-    'Assignment',
+    // 'Assignment',
     'Study Materials',
     // 'Timeline',
     'Attendance',
@@ -170,7 +170,7 @@ class AppFunction {
     'assets/images/profile.png',
     'assets/images/fees_icon.png',
     'assets/images/routine.png',
-    'assets/images/homework.png',
+    // 'assets/images/homework.png',
     'assets/images/downloads.png',
     // 'assets/images/timeline.png',
     'assets/images/attendance.png',
@@ -500,11 +500,12 @@ class AppFunction {
     //'assets/images/classattendance.png',
   ];
 
-  static var downloadLists = ['Homework', 'Syllabus', 'Notes'];
+  static var downloadLists = ['Homework', 'Syllabus', 'Notes','Assignment'];
   static var downloadListIcons = [
     'assets/images/assignment.png',
     'assets/images/syllabus.png',
     'assets/images/downloads.png',
+    'assets/images/homework.png'
   ];
 
   static var studentLeaves = [
@@ -1433,6 +1434,9 @@ class AppFunction {
                 page: StudentOtherDownloads(
               id: id,
             )));
+        break;
+      case 'Assignment':
+        Navigator.push(context, ScaleRoute(page: StudentHomework(id: id)));
         break;
     }
   }
