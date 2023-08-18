@@ -60,7 +60,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
   void initState() {
     print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
     print(widget.marking);
-    secureScreen();
+    // secureScreen();
       _pageController = PageController(initialPage: currentQuestionIndex)
       ..addListener(_onPageChanged);
 
@@ -79,7 +79,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
 
   @override
   void dispose() {
-    removeSecurity();
+    // removeSecurity();
     _pageController.removeListener(_onPageChanged);
     _pageController.dispose();
     super.dispose();
@@ -209,6 +209,7 @@ class _OnlineExamAttemptScreenState extends State<OnlineExamAttemptScreen> {
               ),
             ),
             onTap: () {
+              changeQuestionIndex(currentQuestionIndex);
               Utils.showQuizResult(context, widget.questionList.length,
                   calcAttemptedQuestion(), calcSkippedQuestion(),submitExamFunction,showLoader);
             })

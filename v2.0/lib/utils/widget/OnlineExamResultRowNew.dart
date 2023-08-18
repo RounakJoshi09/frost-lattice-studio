@@ -192,6 +192,29 @@ class OnlineExamResultRowNew extends StatelessWidget {
                       ],
                     ),
                   ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Percentage',
+                          maxLines: 1,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        Text(
+                          calculatePercentage(result.totalMarks.toDouble(),result.totalExamMarks.toDouble()).toString() + '%',
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.headlineMedium!,
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -210,10 +233,20 @@ class OnlineExamResultRowNew extends StatelessWidget {
       ),
     );
   }
+  double truncateTo2DecimalPlaces(double num) {
+  return (num * 100).truncateToDouble() / 100;
+}
+double calculatePercentage(double marksObtained, double totalMarks) {
+  if (totalMarks == 0) {
+    throw ArgumentError('Total marks cannot be zero.');
+  }
+    double percentage = (marksObtained / totalMarks) * 100;
+  return truncateTo2DecimalPlaces(percentage);
+}
 
   Widget getStatus(
       BuildContext context, int totalObtainedMarks, int minimumnMarks) {
-    if (totalObtainedMarks <= minimumnMarks) {
+    if (calculatePercentage(result.totalMarks.toDouble(),result.totalExamMarks.toDouble()) <= minimumnMarks) {
       return Container(
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(color: Colors.red.shade500),
