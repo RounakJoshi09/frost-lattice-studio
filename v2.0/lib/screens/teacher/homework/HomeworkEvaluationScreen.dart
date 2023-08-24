@@ -63,13 +63,13 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Homework Evaluation'),
+        appBar: CustomAppBarWidget(title: 'Assignment Evaluation'),
         backgroundColor: Colors.white,
         body: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -136,135 +136,310 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                           ),
                           Expanded(
                             child: ListView.builder(
-                              itemCount: snapshot.data!.studentEvaluation.length,
+                              itemCount:
+                                  snapshot.data!.studentEvaluation.length,
                               itemBuilder: (context, index) {
-                                return Column(
-                                  children: [
-                                    Row(
-                                      children: <Widget>[
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: <Widget>[
-                                              Text(
-                                                'Name',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headlineMedium!
-                                                    .copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w500),
-                                              ),
-                                              SizedBox(height: 2.0),
-                                              Text(
+                                return InkWell(
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                EvaluateScreen(
+                                                  totalMarks: totalMarks,
+                                                  marks: snapshot
+                                                      .data!
+                                                      .studentEvaluation[index]
+                                                      .marks,
+                                                  teacherComment: snapshot
+                                                      .data!
+                                                      .studentEvaluation[index]
+                                                      .teacherComments,
+                                                  status: snapshot
+                                                      .data!
+                                                      .studentEvaluation[index]
+                                                      .completeStatus,
+                                                  studentId: snapshot
+                                                      .data!
+                                                      .studentEvaluation[index]
+                                                      .studentId,
+                                                  homeworkId: snapshot
+                                                      .data!
+                                                      .studentEvaluation[index]
+                                                      .homeworkId,
+                                                  files: snapshot
+                                                      .data!
+                                                      .studentEvaluation[index]
+                                                      .file,
+                                                  studentName: snapshot
+                                                          .data!
+                                                          .studentEvaluation[
+                                                              index]
+                                                          .studentName! +
+                                                      '\'s Homework',
+                                                )));
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        children: <Widget>[
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: <Widget>[
+                                                Text(
+                                                  'Name',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headlineMedium!
+                                                      .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.w500),
+                                                ),
+                                                SizedBox(height: 2.0),
+                                                Text(
+                                                  snapshot
+                                                              .data!
+                                                              .studentEvaluation[
+                                                                  index]
+                                                              .studentName ==
+                                                          null
+                                                      ? 'N/A'
+                                                      : snapshot
+                                                          .data!
+                                                          .studentEvaluation[
+                                                              index]
+                                                          .studentName!,
+                                                  maxLines: 1,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headlineMedium,
+                                                ),
+                                                SizedBox(height: 10.0),
+                                              ],
+                                            ),
+                                          ),
+                                          snapshot
+                                                          .data!
+                                                          .studentEvaluation[
+                                                              index]
+                                                          .marks ==
+                                                      null ||
+                                                  snapshot
+                                                          .data!
+                                                          .studentEvaluation[
+                                                              index]
+                                                          .marks ==
+                                                      ""
+                                              ? Expanded(
+                                                  child: Container(
+                                                    height: 35,
+                                                    child: InkWell(
+                                                      onTap: () {},
+                                                      child: Text(
+                                                        'Evaluate',
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .headlineMedium!
+                                                            .copyWith(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontSize:
+                                                                    ScreenUtil()
+                                                                        .setSp(
+                                                                            14)),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                              : Expanded(
+                                                  flex: 3,
+                                                  child: Row(
+                                                    children: [
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: <Widget>[
+                                                            Text(
+                                                              'Marks',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineMedium!
+                                                                  .copyWith(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500),
+                                                            ),
+                                                            SizedBox(
+                                                                height: 2.0),
+                                                            Text(
+                                                              snapshot.data!.studentEvaluation[index].marks ==
+                                                                          null ||
+                                                                      snapshot
+                                                                              .data!
+                                                                              .studentEvaluation[
+                                                                                  index]
+                                                                              .marks ==
+                                                                          ""
+                                                                  ? 'N/A'
+                                                                  : snapshot
+                                                                      .data!
+                                                                      .studentEvaluation[
+                                                                          index]
+                                                                      .marks,
+                                                              maxLines: 1,
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineMedium,
+                                                            ),
+                                                            SizedBox(
+                                                                height: 10.0),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: <Widget>[
+                                                            Text(
+                                                              'Comment',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineMedium!
+                                                                  .copyWith(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500),
+                                                            ),
+                                                            SizedBox(
+                                                                height: 2.0),
+                                                            Text(
+                                                              snapshot
+                                                                          .data!
+                                                                          .studentEvaluation[
+                                                                              index]
+                                                                          .teacherComments ==
+                                                                      null
+                                                                  ? 'N/A'
+                                                                  : snapshot.data!.studentEvaluation[index]
+                                                                              .teacherComments ==
+                                                                          "NG"
+                                                                      ? "Not Good"
+                                                                      : "Good",
+                                                              maxLines: 1,
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineMedium,
+                                                            ),
+                                                            SizedBox(
+                                                                height: 10.0),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: <Widget>[
+                                                            Text(
+                                                              'Status',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineMedium!
+                                                                  .copyWith(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500),
+                                                            ),
+                                                            SizedBox(
+                                                                height: 2.0),
+                                                            Text(
+                                                              snapshot
+                                                                          .data!
+                                                                          .studentEvaluation[
+                                                                              index]
+                                                                          .completeStatus ==
+                                                                      null
+                                                                  ? 'N/A'
+                                                                  : snapshot.data!.studentEvaluation[index]
+                                                                              .completeStatus ==
+                                                                          "C"
+                                                                      ? "Completed"
+                                                                      : "Not Complete",
+                                                              maxLines: 1,
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineMedium,
+                                                            ),
+                                                            SizedBox(
+                                                                height: 10.0),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                        ],
+                                      ),
+                                      Row(
+                                        children: <Widget>[
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'Submitted Files: ',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .headlineMedium!
+                                                      .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.w500),
+                                                ),
+                                                SizedBox(width: 2.0),
                                                 snapshot
                                                             .data!
                                                             .studentEvaluation[
                                                                 index]
-                                                            .studentName ==
-                                                        null
-                                                    ? 'N/A'
-                                                    : snapshot
-                                                        .data!
-                                                        .studentEvaluation[
-                                                            index]
-                                                        .studentName!,
-                                                maxLines: 1,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headlineMedium,
-                                              ),
-                                              SizedBox(height: 10.0),
-                                            ],
-                                          ),
-                                        ),
-                                        snapshot.data!.studentEvaluation[index]
-                                                        .marks ==
-                                                    null ||
-                                                snapshot
-                                                        .data!
-                                                        .studentEvaluation[
-                                                            index]
-                                                        .marks ==
-                                                    ""
-                                            ? Expanded(
-                                                child: Container(
-                                                  height: 35,
-                                                  child: InkWell(
-                                                    onTap: () {
-                                                      Navigator.of(context).push(
-                                                          MaterialPageRoute(
-                                                              builder: (context) =>
-                                                                  EvaluateScreen(
-                                                                    totalMarks:
-                                                                        totalMarks,
-                                                                    marks: snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .marks,
-                                                                    teacherComment: snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .teacherComments,
-                                                                    status: snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .completeStatus,
-                                                                    studentId: snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .studentId,
-                                                                    homeworkId: snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .homeworkId,
-                                                                    files: snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .file,
-                                                                    studentName: snapshot
-                                                                            .data!
-                                                                            .studentEvaluation[index]
-                                                                            .studentName! +
-                                                                        '\'s Homework',
-                                                                  )));
-                                                    },
-                                                    child: Text(
-                                                      'Evaluate',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .headlineMedium!
-                                                          .copyWith(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              fontSize:
-                                                                  ScreenUtil()
-                                                                      .setSp(
-                                                                          14)),
-                                                    ),
-                                                  ),
-                                                ),
-                                              )
-                                            : Expanded(
-                                                flex: 3,
-                                                child: Row(
-                                                  children: [
-                                                    Expanded(
-                                                      child: Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: <Widget>[
-                                                          Text(
-                                                            'Marks',
+                                                            .file
+                                                            .length ==
+                                                        0
+                                                    ? Text(
+                                                        'N/A',
+                                                        maxLines: 1,
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .headlineMedium,
+                                                      )
+                                                    : Container(
+                                                        child: InkWell(
+                                                          onTap: () {
+                                                            Navigator.of(context).push(
+                                                                MaterialPageRoute(
+                                                                    builder:
+                                                                        (context) =>
+                                                                            UploadedFilesView(
+                                                                              files: snapshot.data!.studentEvaluation[index].file,
+                                                                              fileName: snapshot.data!.studentEvaluation[index].studentName! + '\'s attached file',
+                                                                            )));
+                                                          },
+                                                          child: Text(
+                                                            'View',
+                                                            textAlign: TextAlign
+                                                                .center,
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
@@ -272,209 +447,33 @@ class _HomeworkEvaluationScreenState extends State<HomeworkEvaluationScreen> {
                                                                 .copyWith(
                                                                     fontWeight:
                                                                         FontWeight
-                                                                            .w500),
+                                                                            .w500,
+                                                                    fontSize:
+                                                                        15),
                                                           ),
-                                                          SizedBox(height: 2.0),
-                                                          Text(
-                                                            snapshot.data!.studentEvaluation[index].marks ==
-                                                                        null ||
-                                                                    snapshot
-                                                                            .data!
-                                                                            .studentEvaluation[
-                                                                                index]
-                                                                            .marks ==
-                                                                        ""
-                                                                ? 'N/A'
-                                                                : snapshot
-                                                                    .data!
-                                                                    .studentEvaluation[
-                                                                        index]
-                                                                    .marks,
-                                                            maxLines: 1,
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .headlineMedium,
-                                                          ),
-                                                          SizedBox(
-                                                              height: 10.0),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: <Widget>[
-                                                          Text(
-                                                            'Comment',
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .headlineMedium!
-                                                                .copyWith(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500),
-                                                          ),
-                                                          SizedBox(height: 2.0),
-                                                          Text(
-                                                            snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .teacherComments ==
-                                                                    null
-                                                                ? 'N/A'
-                                                                : snapshot
-                                                                            .data!
-                                                                            .studentEvaluation[index]
-                                                                            .teacherComments ==
-                                                                        "NG"
-                                                                    ? "Not Good"
-                                                                    : "Good",
-                                                            maxLines: 1,
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .headlineMedium,
-                                                          ),
-                                                          SizedBox(
-                                                              height: 10.0),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: <Widget>[
-                                                          Text(
-                                                            'Status',
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .headlineMedium!
-                                                                .copyWith(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500),
-                                                          ),
-                                                          SizedBox(height: 2.0),
-                                                          Text(
-                                                            snapshot
-                                                                        .data!
-                                                                        .studentEvaluation[
-                                                                            index]
-                                                                        .completeStatus ==
-                                                                    null
-                                                                ? 'N/A'
-                                                                : snapshot
-                                                                            .data!
-                                                                            .studentEvaluation[index]
-                                                                            .completeStatus ==
-                                                                        "C"
-                                                                    ? "Completed"
-                                                                    : "Not Complete",
-                                                            maxLines: 1,
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .headlineMedium,
-                                                          ),
-                                                          SizedBox(
-                                                              height: 10.0),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                      ],
-                                    ),
-                                    Row(
-                                      children: <Widget>[
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                'Submitted Files: ',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headlineMedium!
-                                                    .copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w500),
-                                              ),
-                                              SizedBox(width: 2.0),
-                                              snapshot
-                                                          .data!
-                                                          .studentEvaluation[
-                                                              index]
-                                                          .file
-                                                          .length ==
-                                                      0
-                                                  ? Text(
-                                                      'N/A',
-                                                      maxLines: 1,
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .headlineMedium,
-                                                    )
-                                                  : Container(
-                                                      child: InkWell(
-                                                        onTap: () {
-                                                          Navigator.of(context).push(
-                                                              MaterialPageRoute(
-                                                                  builder:
-                                                                      (context) =>
-                                                                          UploadedFilesView(
-                                                                            files:
-                                                                                snapshot.data!.studentEvaluation[index].file,
-                                                                            fileName:
-                                                                                snapshot.data!.studentEvaluation[index].studentName! + '\'s attached file',
-                                                                          )));
-                                                        },
-                                                        child: Text(
-                                                          'View',
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .headlineMedium!
-                                                              .copyWith(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
-                                                                  fontSize: 15),
                                                         ),
                                                       ),
-                                                    ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                    Container(
-                                      height: 0.5,
-                                      margin: EdgeInsets.only(
-                                          bottom: 5.0, top: 5.0),
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                            begin: Alignment.centerRight,
-                                            end: Alignment.centerLeft,
-                                            colors: [
-                                              Colors.purple,
-                                              Colors.deepPurple
-                                            ]),
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                      Container(
+                                        height: 0.5,
+                                        margin: EdgeInsets.only(
+                                            bottom: 5.0, top: 5.0),
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                              begin: Alignment.centerRight,
+                                              end: Alignment.centerLeft,
+                                              colors: [
+                                                Colors.purple,
+                                                Colors.deepPurple
+                                              ]),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 );
                               },
                             ),

@@ -149,7 +149,7 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: CustomAppBarWidget(
-          title: 'Add Homework',
+          title: 'Add Assignment',
         ),
         backgroundColor: Colors.white,
         body: Container(

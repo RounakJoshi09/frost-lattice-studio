@@ -423,8 +423,8 @@ class AppFunction {
   ];
 
   static var homework = [
-    'Add HW',
-    'HW List',
+    'Add Assignment',
+    'List',
   ];
   static var homeworkIcons = [
     'assets/images/addhw.png',
@@ -1351,10 +1351,10 @@ class AppFunction {
 
   static void getHomeworkDashboardPage(BuildContext context, String? title) {
     switch (title) {
-      case 'HW List':
+      case 'List':
         Navigator.push(context, ScaleRoute(page: TeacherHomework()));
         break;
-      case 'Add HW':
+      case 'Add Assignment':
         Navigator.push(context, ScaleRoute(page: AddHomeworkScrren()));
         break;
     }

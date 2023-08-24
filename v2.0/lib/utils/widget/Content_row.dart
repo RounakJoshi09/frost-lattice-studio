@@ -201,7 +201,7 @@ class _ContentRowState extends State<ContentRow> {
                               widget.content.type == null
                                   ? 'not assigned'
                                   : widget.content.type == "assignment"
-                                      ? "Assignment"
+                                      ? "Homework"
                                       : widget.content.type == "syllabus"
                                           ? "Syllabus": 
                                           widget.content.type == "study"
@@ -255,11 +255,9 @@ class _ContentRowState extends State<ContentRow> {
                               height: 10.0,
                             ),
                             Text(
-                              widget.content.availableForAdmin == null
+                              (widget.content.availableForAllClasses == null || widget.content.availableForAllClasses== "") 
                                   ? 'N/A'
-                                  : widget.content.availableForAdmin == "1"
-                                      ? "All Admins"
-                                      : "N/A",
+                                  : widget.content.availableForAllClasses!,
                               style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],

@@ -55,7 +55,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   late Response response;
   Dio dio = new Dio();
   var contentType = [
-    'Assignment',
+    'Homework',
     'Study material',
     'Syllabus',
     'Class Notes' //cn code
@@ -116,8 +116,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -612,7 +612,9 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     String contentType =
         _selectedContentType!.toLowerCase().substring(0, 2) == "cl"
             ? "cn"
-            : _selectedContentType!.toLowerCase().substring(0, 2);
+            : _selectedContentType!.toLowerCase().substring(0, 2) == 'ho'
+                ? "as"
+                : _selectedContentType!.toLowerCase().substring(0, 2);
     print("content_type ${contentType}");
     FormData formData = FormData.fromMap({
       "class": '$classId',

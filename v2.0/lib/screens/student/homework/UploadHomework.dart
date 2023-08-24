@@ -103,7 +103,7 @@ class _UploadHomeworkState extends State<UploadHomework> {
                                     padding: const EdgeInsets.only(left: 8.0),
                                     child: files == null
                                         ? Text(
-                                            'Select Homework file',
+                                            'Select Assignment file',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .headlineMedium!
