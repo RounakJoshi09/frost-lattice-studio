@@ -136,7 +136,7 @@ class _ContentRowState extends State<ContentRow> {
                         style: Theme.of(context)
                             .textTheme
                             .titleLarge!
-                            .copyWith(fontSize: ScreenUtil().setSp(12)),
+                            .copyWith(fontSize: ScreenUtil().setSp(15)),
                         maxLines: 1,
                       ),
                     ),
@@ -239,6 +239,13 @@ class _ContentRowState extends State<ContentRow> {
                           ],
                         ),
                       ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 10.0),
+                  child: Row(
+                    children: <Widget>[
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,6 +265,31 @@ class _ContentRowState extends State<ContentRow> {
                               (widget.content.availableForAllClasses == null || widget.content.availableForAllClasses== "") 
                                   ? 'N/A'
                                   : widget.content.availableForAllClasses!,
+                              style: Theme.of(context).textTheme.headlineMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              'Subject',
+                              maxLines: 1,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineMedium!
+                                  .copyWith(fontWeight: FontWeight.w500),
+                            ),
+                            SizedBox(
+                              height: 10.0,
+                            ),
+                            Text(
+                              widget.content.subjectName == null
+                                  ? 'N/A'
+                                  : widget.content.subjectName!,
+                              maxLines: 1,
                               style: Theme.of(context).textTheme.headlineMedium,
                             ),
                           ],

@@ -12,6 +12,8 @@ class Content {
   String? sourceUrl;
   String? schoolId;
   String? academicId;
+  String? subjectName;
+  String? subjectId;
 
   Content(
       {this.id,
@@ -25,6 +27,8 @@ class Content {
       this.updated_by,
       this.createdBy,
       this.schoolId,
+      this.subjectId,
+      this.subjectName,
       this.sourceUrl,
       this.academicId});
 
@@ -40,6 +44,8 @@ class Content {
         //   updated_by: json["updated_by"].toString(),
         createdBy: json["created_by"].toString(),
         sourceUrl: json["source_url"],
+        subjectId: json['subject_id'].toString(),
+        subjectName: json['subject_name'].toString(),
         //     schoolId: json["school_id"].toString(),
         //     academicId: json["academic_id"].toString(),
       );

@@ -32,18 +32,21 @@ class AddContentScreeen extends StatefulWidget {
 class _AddContentScreeenState extends State<AddContentScreeen> {
   String? _id;
   int? classId;
-  int? subjectId;
   int? sectionId;
   String? _selectedClass;
   String? _selectedSection;
   String? _selectedContentType;
   String? _selectedaAssignDate;
+  String? selectedSubject;
+  int? selectedSubjectId;
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   Future<SubjectClassList>? classes;
   Future<SubjectSectionList>? sections;
-  Future<TeacherSubjectList>? subjects;
-  TeacherSubjectList? subjectList;
+  // Future<TeacherSubjectList>? subjects;
+  // TeacherSubjectList? subjectList;
+  List<SubjectSection>? subjectList;
+  List<SubjectSection>? initialSubjectList;
   late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
@@ -53,6 +56,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   File? _file;
   bool isResponse = false;
   late Response response;
+  bool showSectionDropdown = false;
+  bool showSubjectDropdown = false;
   Dio dio = new Dio();
   var contentType = [
     'Homework',
@@ -91,15 +96,39 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
               sections = getAllSection(
                   int.parse(_id!), classId, int.parse(_schoolId!));
               sections!.then((sectionValue) {
+                initialSubjectList = sectionValue.sections;
                 sectionValue.sections = sectionValue.sections
                     .where((sec) => sec.classId == classId)
                     .toList();
 
                 final name = Set();
+
                 sectionValue.sections
                     .retainWhere((element) => name.add(element.sectionName));
                 _selectedSection = sectionValue.sections[0].sectionName;
                 sectionId = sectionValue.sections[0].sectionId;
+                showSectionDropdown = true;
+                final subjectName = Set();
+                List<SubjectSection> tmpSubject = [];
+                tmpSubject = initialSubjectList!
+                    .where((element) =>
+                        element.classId == classId &&
+                        element.sectionId == sectionId)
+                    .toList();
+                print('TmpSubject ${tmpSubject}');
+                
+                tmpSubject.retainWhere(
+                    (element) => subjectName.add(element.subjectName));
+
+                setState(() {
+                  // print(tmpSubject);
+                  // tmpSubject.forEach((element)=>print(element.subjectName));
+                  // print('Subject list ${classId} ${sectionId}');
+                  subjectList = tmpSubject;
+                  selectedSubject = subjectList![0].subjectName;
+                  selectedSubjectId = subjectList![0].subjectId;
+                  showSubjectDropdown = true;
+                });
               });
             });
           });
@@ -155,7 +184,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                 String description = descriptionController.text;
 
                 if (title.isNotEmpty &&
-                    description.isNotEmpty &&
+                    description.isNotEmpty && _file!=null &&
                     _file!.path.isNotEmpty) {
                   setState(() {
                     isResponse = true;
@@ -276,6 +305,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                       .copyWith(fontSize: 15.0),
                                   onChanged: (dynamic value) {
                                     setState(() {
+                                      showSectionDropdown = false;
+                                      showSubjectDropdown = false;
+                                    });
+                                    setState(() {
                                       _selectedClass = value;
                                       classId = getClassCode(
                                           snapshot.data!.classes, value);
@@ -287,6 +320,16 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                             .where(
                                                 (sec) => sec.classId == classId)
                                             .toList();
+                                        final subjectName = Set();
+                                        List<SubjectSection> tmpSubject = [];
+                                        tmpSubject = sectionValue.sections
+                                            .where((element) =>
+                                                element.classId == classId &&
+                                                element.sectionId == sectionId)
+                                            .toList();
+                                        tmpSubject.retainWhere((element) =>
+                                            subjectName
+                                                .add(element.subjectName));
 
                                         final name = Set();
                                         sectionValue.sections.retainWhere(
@@ -297,11 +340,20 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                         sectionId =
                                             sectionValue.sections[0].sectionId;
                                         // sectionValue.sections.forEach((element) {
+                                        showSectionDropdown = true;
                                         //   if (element.classId == classId) {
 
                                         //   }
                                         // });
+                                        setState(() {
+                                          subjectList = tmpSubject;
+                                          selectedSubject =
+                                              tmpSubject[0].subjectName;
+                                                    selectedSubjectId = getSubjectCode(subjectList, selectedSubject);
+                                        });
+                                        showSubjectDropdown = true;
                                       });
+
                                       debugPrint('User select $classId');
                                     });
                                   },
@@ -311,7 +363,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                               FutureBuilder<SubjectSectionList>(
                                 future: sections,
                                 builder: (context, secSnap) {
-                                  if (secSnap.hasData) {
+                                  if (secSnap.hasData &&
+                                      showSectionDropdown == true) {
                                     if (secSnap.data?.sections.length == 0) {
                                       return Text('No Secions Assigned',
                                           style: Theme.of(context)
@@ -343,6 +396,9 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                             .copyWith(fontSize: 15.0),
                                         onChanged: (dynamic value) {
                                           setState(() {
+                                            showSubjectDropdown = false;
+                                          });
+                                          setState(() {
                                             _selectedSection = value;
 
                                             sectionId = getCode(
@@ -350,20 +406,85 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
 
                                             debugPrint(
                                                 'User select $sectionId');
+
+                                            final subjectName = Set();
+                                            List<SubjectSection>? tmpSubject =
+                                                [];
+                                                initialSubjectList!.forEach((element) { 
+                                                  print('Subject classes');
+                                                  print(element.subjectId);
+                                                  print(element.subjectName);
+                                                });
+                                            tmpSubject = initialSubjectList!
+                                                .where((element) =>
+                                                    element.classId ==
+                                                        classId &&
+                                                    element.sectionId ==
+                                                        sectionId)
+                                                .toList();
+                                            tmpSubject.retainWhere((element) =>
+                                                subjectName
+                                                    .add(element.subjectName));
+                                            print(tmpSubject);
+                                            tmpSubject.forEach((element) { 
+                                              print(element.subjectId);
+                                              print(element.subjectName);
+                                            });
+                                            setState(() {
+                                          subjectList = tmpSubject;
+                                          selectedSubject =
+                                              tmpSubject![0].subjectName;
+                                                selectedSubjectId = getSubjectCode(subjectList, selectedSubject);
+                                        });
+                                           
+                                            showSubjectDropdown = true;
                                           });
                                         },
                                         value: _selectedSection,
                                       ),
                                     );
                                   } else {
-                                    return Center(child: Text("loading..."));
+                                    return Center(
+                                        child: CupertinoActivityIndicator());
                                   }
                                 },
                               ),
+                              subjectList != null && showSubjectDropdown == true
+                                  ? Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 10.0),
+                                      child: DropdownButton(
+                                        elevation: 0,
+                                        isExpanded: true,
+                                        items: subjectList!.map((item) {
+                                          return DropdownMenuItem<String>(
+                                            value: item.subjectName,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 8.0),
+                                              child: Text(item.subjectName!),
+                                            ),
+                                          );
+                                        }).toList(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium!
+                                            .copyWith(fontSize: 15.0),
+                                        onChanged: (dynamic value) {
+                                          setState(() {
+                                            selectedSubject = value;
+                                            selectedSubjectId = getSubjectCode(subjectList, value);
+                                          });
+                                        },
+                                        value: selectedSubject,
+                                      ),
+                                    )
+                                  : Center(child: CupertinoActivityIndicator())
                             ],
                           );
                         } else {
-                          return Center(child: Text("loading..."));
+                          return Center(child: CupertinoActivityIndicator());
                         }
                       },
                     ),
@@ -603,6 +724,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     print(_token);
     print("Class $classId");
     print("Section $sectionId");
+    print("SubjectId $selectedSubjectId");
+    print("SchoolId $schoolId");
     print("Upload Date $_selectedaAssignDate");
     print("available_for $radioStr");
     print("description ${descriptionController.text}");
@@ -619,6 +742,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     FormData formData = FormData.fromMap({
       "class": '$classId',
       "section": '$sectionId',
+      "subject_id":selectedSubjectId,
       "upload_date": _selectedaAssignDate,
       "available_for": 'student',
       "description": descriptionController.text,
@@ -689,8 +813,19 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     }
     return code;
   }
+  int? getSubjectCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectSection>) {
+      if (cls.subjectName == title) {
+        code = cls.subjectId;
+        break;
+      }
+    }
+    return code;
+  }
 
   Future<SubjectClassList> getAllClass(int id, int schoolId) async {
+       print(_token);
     print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),

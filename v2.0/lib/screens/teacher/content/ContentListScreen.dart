@@ -23,6 +23,7 @@ class ContentListScreen extends StatefulWidget {
 
 class _ContentListScreenState extends State<ContentListScreen> {
   Future<ContentList>? contents;
+  String? filterTerm;
   final GlobalKey<AnimatedListState> _listKey = GlobalKey();
 
   String? _token;
@@ -48,13 +49,13 @@ class _ContentListScreenState extends State<ContentListScreen> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -68,22 +69,50 @@ class _ContentListScreenState extends State<ContentListScreen> {
           builder: (context, snapshot) {
             print(snapshot.data);
             if (snapshot.hasData) {
-              return AnimatedList(
-                key: _listKey,
-                initialItemCount: snapshot.data!.contentLists.length,
-                itemBuilder: (context, index, animation) {
-                  return ContentRow(
-                    snapshot.data!.contentLists[index],
-                    animation,
-                    onPressed: () async {
-//                     snapshot.data.contents.removeAt(index);
-                      Utils.showToast(
-                          '${snapshot.data!.contentLists[index].title} deleted');
-                      _removeItem(index, snapshot.data!.contentLists);
+              List<Content> filteredList = snapshot.data!.contentLists;
+              if (filterTerm != null && filterTerm!.isNotEmpty) {
+                filteredList = filteredList
+                    .where((content) => content.subjectName == filterTerm)
+                    .toList();
+              }
+              return Column(
+                children: [
+                  DropdownButton<String>(
+                    hint: Text("Filter by subject"),
+                    value: filterTerm,
+                    onChanged: (String? newValue) {
+                      setState(() {
+                        filterTerm = newValue;
+                      });
                     },
-                    token: _token,
-                  );
-                },
+                    items: getUniqueSubjects(snapshot.data!.contentLists)
+                        .map<DropdownMenuItem<String>>((String value) {
+                      return DropdownMenuItem<String>(
+                        value: value,
+                        child: Text(value),
+                      );
+                    }).toList(),
+                  ),
+                  Expanded(
+                    child: AnimatedList(
+                      key: _listKey,
+                      initialItemCount: filteredList.length,
+                      itemBuilder: (context, index, animation) {
+                        return ContentRow(
+                          filteredList[index],
+                          animation,
+                          onPressed: () async {
+                            //                     snapshot.data.contents.removeAt(index);
+                            Utils.showToast(
+                                '${filteredList[index].title} deleted');
+                            _removeItem(index, filteredList);
+                          },
+                          token: _token,
+                        );
+                      },
+                    ),
+                  ),
+                ],
               );
             } else {
               return Center(
@@ -118,5 +147,9 @@ class _ContentListScreenState extends State<ContentListScreen> {
     } else {
       throw Exception('failed to load');
     }
+  }
+
+  List<String> getUniqueSubjects(List<Content> contentLists) {
+    return contentLists.map((content) => content.subjectName!).toSet().toList();
   }
 }
