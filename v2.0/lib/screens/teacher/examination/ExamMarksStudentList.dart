@@ -351,12 +351,7 @@ class _StudentListExamMarksState extends State<StudentListExamMarks> {
                     ),
                   ),
                   onTap: () {
-                    // print("MArks");
-                    // print(marksStore);
-                    // print(admissionNo);
-                    // print(studentids);
-                    // print(examSids);
-                    // print(remarksStore);
+                   
                     if (isResponse == true) {
                     } else {
                       saveMarks();

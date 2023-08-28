@@ -39,7 +39,6 @@ class _ContentListScreenState extends State<ContentListScreen> {
     });
     Utils.getStringValue('token').then((value) {
       _token = value;
-      print(_token);
       Utils.getStringValue('id').then((value) {
         contents = fetchContent(value);
         contents?.then((value) {

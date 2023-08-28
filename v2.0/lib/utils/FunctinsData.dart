@@ -492,11 +492,13 @@ class AppFunction {
   static var attendance = [
     'Class Atten',
     'Search Atten',
+    'My Atten'
   ];
   static var attendanceIcons = [
     'assets/images/classattendance.png',
     'assets/images/searchattendance.png',
-
+    'assets/images/teacherroutine.png',
+    
     //'assets/images/classattendance.png',
   ];
 

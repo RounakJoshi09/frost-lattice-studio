@@ -115,15 +115,11 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                         element.classId == classId &&
                         element.sectionId == sectionId)
                     .toList();
-                print('TmpSubject ${tmpSubject}');
                 
                 tmpSubject.retainWhere(
                     (element) => subjectName.add(element.subjectName));
 
                 setState(() {
-                  // print(tmpSubject);
-                  // tmpSubject.forEach((element)=>print(element.subjectName));
-                  // print('Subject list ${classId} ${sectionId}');
                   subjectList = tmpSubject;
                   selectedSubject = subjectList![0].subjectName;
                   selectedSubjectId = subjectList![0].subjectId;
@@ -411,9 +407,6 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                             List<SubjectSection>? tmpSubject =
                                                 [];
                                                 initialSubjectList!.forEach((element) { 
-                                                  print('Subject classes');
-                                                  print(element.subjectId);
-                                                  print(element.subjectName);
                                                 });
                                             tmpSubject = initialSubjectList!
                                                 .where((element) =>
@@ -425,11 +418,6 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                             tmpSubject.retainWhere((element) =>
                                                 subjectName
                                                     .add(element.subjectName));
-                                            print(tmpSubject);
-                                            tmpSubject.forEach((element) { 
-                                              print(element.subjectId);
-                                              print(element.subjectName);
-                                            });
                                             setState(() {
                                           subjectList = tmpSubject;
                                           selectedSubject =
@@ -721,7 +709,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   void uploadContent(String? schoolId) async {
-    print(_token);
+    // print(_token);
     print("Class $classId");
     print("Section $sectionId");
     print("SubjectId $selectedSubjectId");
