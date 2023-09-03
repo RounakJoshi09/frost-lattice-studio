@@ -1,15 +1,26 @@
 // Dart imports:
 import 'dart:convert';
+import 'dart:io';
 
 // Flutter imports:
+import 'package:dio/dio.dart';
+import 'package:file_utils/file_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
+import 'package:infixedu/utils/FunctinsData.dart';
+import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
+import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:intl/intl.dart';
+import 'package:open_file/open_file.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -203,7 +214,8 @@ class Utils {
     return DateFormat('dd-mm-yyyy').format(date);
   }
 
-  static Future<Object> showExitAlertDialog(BuildContext context,Function submitExamFunction) async {
+  static Future<Object> showExitAlertDialog(
+      BuildContext context, Function submitExamFunction) async {
     return showDialog<bool>(
           context: context,
           builder: (BuildContext context) {
@@ -316,10 +328,166 @@ class Utils {
                 ),
               ],
             ),
-            
           ],
         );
       },
     );
+  }
+
+  static Future<bool> checkPermissions(BuildContext context) async {
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    if (permissionStatus != PermissionStatus.granted) {
+      try {
+        // openAppSettings();
+        // await Permission.storage.request();
+        permissionStatus = await Permission.storage.status;
+      } on Exception {
+        debugPrint("Error");
+      }
+
+      if (permissionStatus == PermissionStatus.granted) {
+        print("write  permission ok");
+        return true;
+      } else {
+        permissionsDenied(context);
+        return false;
+      }
+    } else {
+      print("write permission ok");
+      return true;
+    }
+  }
+
+  static void permissionsDenied(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext _context) {
+          return SimpleDialog(
+            title: const Text("Permission denied"),
+            children: <Widget>[
+              Container(
+                padding:
+                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
+                child: const Text(
+                  "You must grant storage permission to use this application",
+                  style: TextStyle(fontSize: 18, color: Colors.black54),
+                ),
+              ),
+              ElevatedButton.icon(
+                onPressed: () => openAppSettings(),
+                icon: Icon(Icons.settings),
+                label: Text('Open Settings'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color.fromARGB(255, 255, 190, 0),
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  static showDownloadAlertDialog(
+      BuildContext context, String? title, String? fileLink) {
+    // set up the buttons
+    Widget cancelButton = TextButton(
+      child: Text(
+        "No",
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+      onPressed: () {
+        Navigator.of(context, rootNavigator: true).pop('dialog');
+      },
+    );
+    Widget yesButton = TextButton(
+      child:
+          Text("Download", style: Theme.of(context).textTheme.headlineMedium),
+      onPressed: () {
+        fileLink != null
+            ? downloadFile(fileLink, context, title)
+            : Utils.showToast('no file found');
+        Navigator.of(context, rootNavigator: true).pop('dialog');
+      },
+    );
+
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text(
+        "Download",
+        style: Theme.of(context).textTheme.headlineSmall,
+      ),
+      content: Text("Would you like to download the file?"),
+      actions: [
+        cancelButton,
+        yesButton,
+      ],
+    );
+
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
+  }
+
+  static Future<void> downloadFile(
+      String url, BuildContext context, String? title) async {
+    Dio dio = Dio();
+
+    String dirloc = "";
+    if (Platform.isAndroid) {
+      dirloc = "/storage/emulated/0/Download/Eduwhiz";
+    } else {
+      dirloc = (await getApplicationDocumentsDirectory()).path +
+          "/Downloads/Eduwhiz";
+    }
+    Utils.showToast(dirloc);
+    String fileName =
+        '${title}.${url.substring(url.lastIndexOf("/") + 1).split('.')[1]}';
+    String fullPath = '$dirloc/$fileName';
+    try {
+      await Directory(dirloc).create(recursive: true);
+      // FileUtils.mkdir([dirloc]);
+      Utils.showToast("Downloading...");
+
+      await dio.download(InfixApi.root + url, fullPath,
+          options: Options(headers: {HttpHeaders.acceptEncodingHeader: "*"}),
+          onReceiveProgress: (receivedBytes, totalBytes) async {
+        dynamic received = ((receivedBytes / totalBytes) * 100);
+        dynamic progress =
+            ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
+        if (received == 100.0) {
+          if (url.contains('.pdf')) {
+            Utils.showToast(
+                "Download Completed. File is also available in your download folder.");
+            Navigator.push(
+                context,
+                ScaleRoute(
+                    page: DownloadViewer(
+                        title: title, filePath: InfixApi.root + url)));
+          } else {
+            var file =
+                await DefaultCacheManager().getSingleFile(InfixApi.root + url);
+            OpenFile.open(file.path);
+
+            Utils.showToast(
+                "Download Completed. File is also available in your download folder.");
+
+            // await canLaunch(InfixApi.root + url)
+            //     ? await launch(InfixApi.root + url)
+            //     : throw 'Could not launch ${InfixApi.root + url}';
+          }
+        }
+      });
+    } catch (e) {
+      print(e);
+    }
+    String progress =
+        "Download Completed.Go to the download folder to find the file";
   }
 }

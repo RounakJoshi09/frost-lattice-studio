@@ -52,8 +52,25 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
     super.initState();
   }
 
+  String getContentType(ViewNotice notice) {
+    String contentType = notice.noticeType?.split(' ')[1] ?? "";
+    switch (contentType) {
+      case 'as':
+        return 'Homework';
+      case 'sy':
+        return 'Syllabus';
+      case 'cn':
+        return 'Class Notes';
+      case 'st':
+        return 'Study Material';
+      default:
+        return '';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    bool isContent = notice!.noticeType!.split(' ')[0] == 'content';
     return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 0.0),
         child: Card(
@@ -69,26 +86,52 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  isContent && getContentType(notice!) != ''
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Text('${getContentType(notice!)} Uploaded',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!
+                                      .copyWith(
+                                        fontSize: ScreenUtil().setSp(18),
+                                        fontWeight: FontWeight.w700,
+                                        color: Colors.redAccent,
+                                      )),
+                            ),
+                          ],
+                        )
+                      : Container(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Expanded(
                         child: Text(notice!.noticeTitle!,
-                            style:
-                                Theme.of(context).textTheme.headlineMedium!.copyWith(
-                                      fontSize: ScreenUtil().setSp(18),
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.lightBlue,
-                                    )),
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineMedium!
+                                .copyWith(
+                                  fontSize: isContent
+                                      ? ScreenUtil().setSp(16)
+                                      : ScreenUtil().setSp(18),
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.lightBlue,
+                                )),
                       ),
                     ],
                   ),
-                  Text(notice!.fullName == null ? "N/A" : ":-${notice!.fullName}",
-                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                            fontSize: ScreenUtil().setSp(14),
-                            fontWeight: FontWeight.w600,
-                            color: Colors.deepPurple,
-                          )),
+                  Text(
+                      notice!.fullName == null
+                          ? "N/A"
+                          : ":-${notice!.fullName}",
+                      style:
+                          Theme.of(context).textTheme.headlineMedium!.copyWith(
+                                fontSize: ScreenUtil().setSp(14),
+                                fontWeight: FontWeight.w600,
+                                color: Colors.deepPurple,
+                              )),
                   SizedBox(
                     height: 5.0,
                   ),
@@ -96,7 +139,10 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                     children: [
                       Text(
                           "${getProperDate(int.parse(noticeDate[2]))}-${getProperDate(int.parse(noticeDate[1]))}-${int.parse(noticeDate[0])}",
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.grey,
@@ -105,7 +151,10 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                         width: 10.0,
                       ),
                       Text(time,
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
                                 fontSize: ScreenUtil().setSp(14),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.grey,
@@ -121,21 +170,44 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: () async {
-                      String res = await (markAsRead());
-                      Utils.showToast(res);
-                    },
-                    child: Text(
-                      "Mark as Read",
-                      style: TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.w700),
-                    ),
-                    style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all<Color>(
-                          Color.fromARGB(255, 255, 190, 0)),
-                    ),
-                  )
+                  !isContent
+                      ? TextButton(
+                          onPressed: () async {
+                            String res = await (markAsRead());
+                            Utils.showToast(res);
+                          },
+                          child: Text(
+                            "Mark as Read",
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700),
+                          ),
+                          style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all<Color>(
+                                Color.fromARGB(255, 255, 190, 0)),
+                          ),
+                        )
+                      : TextButton(
+                          onPressed: () async {
+                            Utils.checkPermissions(context).then((value) {
+                                if(value == true)
+                                {
+                                  Utils.showDownloadAlertDialog(context, '${notice?.noticeTitle}', notice?.downloadContentLink);
+                                }
+                            });
+                            // Utils.showToast(res);
+                          },
+                          child: Text(
+                            "Download",
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700),
+                          ),
+                          style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all<Color>(
+                                Color.fromARGB(255, 255, 190, 0)),
+                          ),
+                        )
                 ],
               )),
         ));

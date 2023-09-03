@@ -647,6 +647,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                     Padding(
                       padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
+                        minLines: (MediaQuery.of(context).size.height/120).floor(),
+                        maxLines: (MediaQuery.of(context).size.height/120).floor(),
                         keyboardType: TextInputType.text,
                         style: Theme.of(context).textTheme.headlineMedium,
                         controller: descriptionController,
