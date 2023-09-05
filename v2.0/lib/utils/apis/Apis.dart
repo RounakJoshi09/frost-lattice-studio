@@ -541,6 +541,10 @@ class InfixApi {
     return baseApi + "school/$schoolId/studentAllContent/$id";
   }
 
+  static String classContent(dynamic classId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/classContent/$classId";
+  }
+
   static String getMyNotifications(dynamic id) {
     return baseApi + "myNotification/$id";
   }

@@ -42,31 +42,6 @@ class _StudentViewNoticeScreenState extends State<StudentViewNoticeScreen> {
       setState(() {
         _schoolId = value1;
       });
-      // setState(() {
-      //   uploadContentList = fetchAllContent(widget.id);
-      //   uploadContentList?.then((contentList) {
-      //     return getStudentNotices(_schoolId, widget.id);
-      //   }).then((value) {
-      //     List<ViewNotice> noticeList = value.notices;
-
-      //     uploadContentList?.then((contentList) {
-      //       contentList.uploadedContents.forEach((element) {
-      //         noticeList.add(new ViewNotice(
-      //           createdAt: element.createdAt.toString(),
-      //           createdBy: element.createdBy,
-      //           fullName: element.createdBy,
-      //           noticeDate: element.uploadDate,
-      //           noticeMessage: element.description,
-      //           noticeTitle: element.contentTitle,
-      //           noticeType: 'content',
-      //           publishDate: element.uploadDate,
-      //         ));
-      //       });
-
-      //       return noticeList;
-      //     });
-      //   });
-      // });
     });
     super.initState();
   }
