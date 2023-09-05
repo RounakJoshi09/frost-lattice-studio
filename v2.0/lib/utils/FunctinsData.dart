@@ -25,6 +25,7 @@ import 'package:infixedu/screens/admin/transport/AssignVehicle.dart';
 import 'package:infixedu/screens/parent/ChildListScreen.dart';
 import 'package:infixedu/screens/principal/AttendanceReportHome.dart';
 import 'package:infixedu/screens/principal/noticeBoard/AddNoticeScreen.dart';
+import 'package:infixedu/screens/principal/noticeBoard/ClassNoticeHome.dart';
 import 'package:infixedu/screens/principal/noticeBoard/NoticeBoardHomePrincipal.dart';
 import 'package:infixedu/screens/principal/noticeBoard/MyNoticeScreen.dart';
 import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
@@ -526,6 +527,16 @@ class AppFunction {
     'assets/images/addhw.png',
     'assets/images/hwlist.png',
     'assets/images/downloads.png',
+  ];
+
+  static var noticeBoardPrincipal2 = ['Add Notice', 'My Notice', 'View Notice','Class Notice','Teacher Notice'];
+
+  static var noticeBoardPrincipalIcons2 = [
+    'assets/images/addhw.png',
+    'assets/images/hwlist.png',
+    'assets/images/downloads.png',
+    'assets/images/students.png',
+    'assets/images/staff.png',
   ];
 
   static var visitorsBook = ['Add Visitor', 'Visitors List'];
@@ -1172,7 +1183,7 @@ class AppFunction {
             context,
             ScaleRoute(
                 page: NoticeBoardHomePrincipal(
-                    noticeBoardPrincipal, noticeBoardPrincipalIcons)));
+                    noticeBoardPrincipal2, noticeBoardPrincipalIcons2)));
         break;
       case 'Notifications':
         Navigator.push(
@@ -1252,6 +1263,12 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: MyNoticeScreen()));
         break;
       case 'View Notice':
+        Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
+        break;
+      case 'Class Notice':
+        Navigator.push(context, ScaleRoute(page: ClassNoticeHome()));
+        break;
+      case 'Teacher Notice':
         Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
         break;
     }
