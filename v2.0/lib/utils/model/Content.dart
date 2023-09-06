@@ -14,6 +14,8 @@ class Content {
   String? academicId;
   String? subjectName;
   String? subjectId;
+  String? createdAt;
+  String? contentType;
 
   Content(
       {this.id,
@@ -30,7 +32,9 @@ class Content {
       this.subjectId,
       this.subjectName,
       this.sourceUrl,
-      this.academicId});
+      this.createdAt,
+      this.academicId,
+      this.contentType});
 
   factory Content.fromJson(Map<String, dynamic> json) => Content(
         id: json["id"].toString(),
@@ -46,6 +50,8 @@ class Content {
         sourceUrl: json["source_url"],
         subjectId: json['subject_id'].toString(),
         subjectName: json['subject_name'].toString(),
+        createdAt:json['created_at'].toString(),
+        contentType: json['content_type'].toString(),
         //     schoolId: json["school_id"].toString(),
         //     academicId: json["academic_id"].toString(),
       );

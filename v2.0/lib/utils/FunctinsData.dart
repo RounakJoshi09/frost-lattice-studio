@@ -28,6 +28,7 @@ import 'package:infixedu/screens/principal/noticeBoard/AddNoticeScreen.dart';
 import 'package:infixedu/screens/principal/noticeBoard/ClassNoticeHome.dart';
 import 'package:infixedu/screens/principal/noticeBoard/NoticeBoardHomePrincipal.dart';
 import 'package:infixedu/screens/principal/noticeBoard/MyNoticeScreen.dart';
+import 'package:infixedu/screens/principal/noticeBoard/TeacherNoticeHome.dart';
 import 'package:infixedu/screens/principal/noticeBoard/ViewNoticeScreen.dart';
 import 'package:infixedu/screens/principal/staffAttendanceReport/DailyAttendanceReport.dart';
 import 'package:infixedu/screens/principal/studentAttendanceReport/StudentAttendanceReport.dart';
@@ -1269,7 +1270,7 @@ class AppFunction {
         Navigator.push(context, ScaleRoute(page: ClassNoticeHome()));
         break;
       case 'Teacher Notice':
-        Navigator.push(context, ScaleRoute(page: ViewNoticeScreen()));
+        Navigator.push(context, ScaleRoute(page: TeacherNoticeHome()));
         break;
     }
   }
