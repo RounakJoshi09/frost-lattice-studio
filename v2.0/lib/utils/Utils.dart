@@ -490,4 +490,27 @@ class Utils {
     String progress =
         "Download Completed.Go to the download folder to find the file";
   }
+
+  static String convertToAmPm(String time24hr) {
+    DateTime parsedTime = DateTime.parse('1970-01-01 $time24hr');
+
+    int hour = parsedTime.hour;
+    String minute = parsedTime.minute.toString().padLeft(2, '0');
+    String second = parsedTime.second.toString().padLeft(2, '0');
+    String period;
+
+    if (hour < 12) {
+      period = "AM";
+      if (hour == 0) {
+        hour = 12;
+      }
+    } else {
+      period = "PM";
+      if (hour > 12) {
+        hour -= 12;
+      }
+    }
+
+    return "${hour.toString().padLeft(2, '0')}:$minute $period";
+  }
 }

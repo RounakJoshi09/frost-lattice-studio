@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:convert';
+import 'dart:math';
 
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
@@ -19,8 +20,10 @@ import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
+import 'package:infixedu/utils/model/AttendanceStatus.dart';
 import 'package:infixedu/utils/model/StaffInfo.dart';
 import 'package:infixedu/utils/model/StaffMonthlyAttendanceReport.dart';
+import 'package:infixedu/utils/widget/OutTimeRowInfo.dart';
 
 // ignore: must_be_immutable
 class TeacherAttendanceScreen extends StatefulWidget {
@@ -38,10 +41,15 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
   Future<StaffMonthlyAttendanceReportList>? attendances;
   int? totalDays;
   _TeacherAttendanceScreenState();
-  late Future<StaffInfo> _staffInfo;
+  Future<StaffInfo>? _staffInfo;
+  DateTime currentMonth = DateTime.now();
+  String? endTime;
+  String? startTime;
+  DateTime selectedDate = DateTime.now();
 
   @override
   void initState() {
+    currentMonth = DateTime.now();
     super.initState();
     Utils.getStringValue('id').then((value) {
       setState(() {
@@ -56,9 +64,17 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
             token = value;
             DateTime date = DateTime.now();
             _staffInfo = getStaffInfo(schoolId, id.toString());
-            _staffInfo.then((value) {
-            attendances = getStaffMonthlyAttendance(
-                value.staffId, date.month, date.year, token, schoolId);
+            _staffInfo?.then((value) {
+              attendances = getStaffMonthlyAttendance(
+                  value.staffId, date.month, date.year, token, schoolId);
+              attendances?.then((value) {
+                AttendanceStatus attendanceStatus =
+                    getAttendanceStatus(date.day, value.attendances);
+                setState(() {
+                  startTime = attendanceStatus.startTime;
+                  endTime = attendanceStatus.endTime;
+                });
+              });
             });
           });
         });
@@ -82,23 +98,50 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
       child: Scaffold(
         appBar: CustomAppBarWidget(title: 'My Attendance'),
         backgroundColor: Colors.white,
-        body: Column(
-          children: <Widget>[
-            FutureBuilder<StaffInfo>(
-                future: _staffInfo,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    return Expanded(
+        body: FutureBuilder<StaffInfo>(
+            future: _staffInfo,
+            builder: (context, snapshot) {
+              if (snapshot.hasData) {
+                return Column(
+                  children: [
+                    Expanded(
                       child: CalendarCarousel<Event>(
                           // height: MediaQuery.of(context).size.height * 0.5,
                           weekDayPadding: EdgeInsets.zero,
                           onDayPressed: (DateTime date, List<Event> events) {
-                            this.setState(() => _currentDate = date);
+                            this.setState(() {
+                              _currentDate = date;
+                              selectedDate = date;
+                            });
+                            attendances?.then((value) {
+                              AttendanceStatus attendanceStatus =
+                                  getAttendanceStatus(
+                                      date.day, value.attendances);
+                              setState(() {
+                                startTime = attendanceStatus.startTime;
+                                endTime = attendanceStatus.endTime;
+                              });
+                            });
                           },
                           onCalendarChanged: (DateTime date) {
                             setState(() {
-                              attendances = getStaffMonthlyAttendance(snapshot.data!.staffId,
-                                  date.month, date.year, token, schoolId);
+                              currentMonth = date;
+                              selectedDate = date;
+                              attendances = getStaffMonthlyAttendance(
+                                  snapshot.data!.staffId,
+                                  date.month,
+                                  date.year,
+                                  token,
+                                  schoolId);
+                              attendances?.then((value) {
+                                AttendanceStatus attendanceStatus =
+                                    getAttendanceStatus(
+                                        date.day, value.attendances);
+                                setState(() {
+                                  startTime = attendanceStatus.startTime;
+                                  endTime = attendanceStatus.endTime;
+                                });
+                              });
                             });
                           },
                           weekendTextStyle:
@@ -137,8 +180,10 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                   // Utils.showToast(getAttendanceStatus(
                                   //     day.day, snapshot.data.attendances));
 
-                                  String? status = getAttendanceStatus(
-                                      day.day, snapshot.data!.attendances);
+                                  AttendanceStatus attendanceStatus =
+                                      getAttendanceStatus(
+                                          day.day, snapshot.data!.attendances);
+                                  String? status = attendanceStatus.status;
 
                                   // print('DAY : ${day.day} STATUS : $status');
                                   //print('STATUS : $status');
@@ -149,7 +194,9 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                           width: ScreenUtil().setWidth(50),
                                           height: ScreenUtil().setHeight(45),
                                           decoration: BoxDecoration(
-                                              color: Colors.white,
+                                              color: isSelectedDay
+                                                  ? Colors.green
+                                                  : Colors.white,
                                               boxShadow: [
                                                 BoxShadow(
                                                   color: Colors.grey
@@ -168,24 +215,28 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                                       .textTheme
                                                       .headlineMedium!
                                                       .copyWith(
-                                                        color:
-                                                            Color(0xFF5F75EF),
+                                                        color: isSelectedDay
+                                                            ? Colors.white
+                                                            : Color(0xFF727FC8),
                                                         fontSize: ScreenUtil()
                                                             .setSp(14.0),
                                                       )),
                                               SizedBox(
                                                 width: 1.5,
                                               ),
-                                              Container(
-                                                width: 8.0,
-                                                height: 8.0,
-                                                decoration: BoxDecoration(
-                                                  color: getStatusColor(status),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          5.0),
-                                                ),
-                                              ),
+                                              day.weekday != DateTime.sunday
+                                                  ? Container(
+                                                      width: 8.0,
+                                                      height: 8.0,
+                                                      decoration: BoxDecoration(
+                                                        color: getStatusColor(
+                                                            status),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5.0),
+                                                      ),
+                                                    )
+                                                  : Container(),
                                             ],
                                           ),
                                         ),
@@ -203,7 +254,9 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                                     .textTheme
                                                     .headlineMedium!
                                                     .copyWith(
-                                                      color: Color(0xFF727FC8),
+                                                      color: isSelectedDay
+                                                          ? Colors.white
+                                                          : Color(0xFF727FC8),
                                                       fontSize: ScreenUtil()
                                                           .setSp(14.0),
                                                     ),
@@ -212,7 +265,9 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                                                 width: 1.5,
                                               ),
                                               (day.compareTo(DateTime.now()) <
-                                                      0)
+                                                          0 &&
+                                                      day.weekday !=
+                                                          DateTime.sunday)
                                                   ? Container(
                                                       width: 8.0,
                                                       height: 8.0,
@@ -276,7 +331,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                           },
                           weekFormat: false,
                           markedDatesMap: _markedDateMap,
-                          selectedDateTime: _currentDate,
+                          selectedDateTime: selectedDate,
                           // daysHaveCircularBorder: true,
                           todayButtonColor: Colors.transparent,
                           todayBorderColor: Colors.transparent,
@@ -284,27 +339,63 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
                               .textTheme
                               .headlineMedium!
                               .copyWith(color: Colors.white)),
-                    );
-                  }
-                  else
-                  {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width/4 , vertical:MediaQuery.of(context).size.height/4 ),
-                      child: CircularProgressIndicator());
-                  }
-                }),
-            Container(
-              margin: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-              child: Column(
-                // physics: NeverScrollableScrollPhysics(),
-                children: <Widget>[
-                  bottomDesign('Present', 'P', Colors.green),
-                  bottomDesign('Absent', 'A', Colors.red),
-                ],
-              ),
-            ),
-          ],
-        ),
+                    ),
+                    Container(
+                      width: 250.0,
+                      height: 150.0,
+                      padding: EdgeInsets.all(20.0),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AllColors.mainColor,
+                            Color.fromARGB(255, 248, 205, 77)
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.blue[400]!.withOpacity(0.5),
+                            spreadRadius: 5,
+                            blurRadius: 10,
+                            offset: Offset(0, 5), // changes position of shadow
+                          ),
+                        ],
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: <Widget>[
+                          RowInfo(
+                              label: "In Time:",
+                              time: startTime != null
+                                  ? Utils.convertToAmPm(startTime!)
+                                  : 'N/A'),
+                          RowInfo(
+                              label: "Out Time:",
+                              time: endTime != null
+                                  ? Utils.convertToAmPm(endTime!)
+                                  : 'N/A'),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(
+                          horizontal: 16.0, vertical: 16.0),
+                      child: Column(
+                        // physics: NeverScrollableScrollPhysics(),
+                        children: <Widget>[
+                          bottomDesign('Present', 'P', Colors.green),
+                          bottomDesign('Absent', 'A', Colors.red),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              } else {
+                return Center(child: CircularProgressIndicator());
+              }
+            }),
       ),
     );
   }
@@ -347,7 +438,6 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
 
   Future<StaffMonthlyAttendanceReportList> getStaffMonthlyAttendance(
       var id, int month, int year, String? token, String? schoolId) async {
-        print(token);
     print(InfixApi.getMonthlyStaffAttendance(id, schoolId, month, year));
     final response = await http.get(
         Uri.parse(
@@ -376,7 +466,7 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
     }
   }
 
-  String? getAttendanceStatus(
+  AttendanceStatus getAttendanceStatus(
       int date, List<StaffMonthlyAttendanceReport> attendances) {
     // print("ATTENTDENCE LEN : ${attendances.length}");
     //print(date);
@@ -391,18 +481,22 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
     return getStatus(0, attendances.length - 1, attendances, date);
   }
 
-  String? getStatus(
+  AttendanceStatus getStatus(
       int i, int j, List<StaffMonthlyAttendanceReport> attendances, int date) {
     String? status = 'A';
+    String? start;
+    String? end;
     for (int a = i; a <= j; a++) {
       if (int.parse(AppFunction.getDay(attendances[a].date!)) == date) {
         status = attendances[a].type;
+        start = attendances[a].startTime;
+        end = attendances[a].endTime;
         // print(AppFunction.getDay(attendances[a].date).substring(1));
         // print(date.toString());
         // break;
       }
     }
-    return status;
+    return AttendanceStatus(status: status, endTime: end, startTime: start);
   }
 
   getStatusColor(String? status) {
@@ -437,7 +531,12 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
           count = count + 1;
         }
       }
-      int absent = totalDays! - count;
+      int absent = max(
+          0,
+          totalDays! -
+              count -
+              countSundaysInMonth(currentMonth) -
+              calculateReaminingDays());
       return '$absent days';
     }
     int count = 0;
@@ -448,6 +547,46 @@ class _TeacherAttendanceScreenState extends State<TeacherAttendanceScreen> {
     }
     //debugPrint('count $count');
     return '$count days';
+  }
+
+  int countSundaysInMonth(DateTime dateTime) {
+    int year = dateTime.year;
+    int month = dateTime.month;
+
+    int sundayCount = 0;
+
+    DateTime firstDayOfMonth = DateTime(year, month, 1);
+
+    DateTime lastDayOfMonth =
+        DateTime(year, month + 1, 1).subtract(Duration(days: 1));
+
+    for (DateTime date = firstDayOfMonth;
+        date.isBefore(lastDayOfMonth);
+        date = date.add(Duration(days: 1))) {
+      if (date.weekday == DateTime.sunday) {
+        sundayCount++;
+      }
+    }
+
+    return sundayCount;
+  }
+
+  int calculateReaminingDays() {
+    DateTime today = DateTime.now();
+    if (currentMonth.month == today.month && currentMonth.year == today.year) {
+      DateTime lastDayOfMonth = DateTime(today.year, today.month + 1, 0);
+      int remainingDays = 0;
+      for (DateTime date = today;
+          date.isBefore(lastDayOfMonth);
+          date = date.add(Duration(days: 1))) {
+        if (date.weekday != DateTime.sunday) {
+          remainingDays++;
+        }
+      }
+
+      return remainingDays;
+    }
+    return 0;
   }
 
   Future<StaffInfo> getStaffInfo(dynamic schoolId, String userId) async {

@@ -124,10 +124,6 @@ class _CalendarState extends State<Calendar> {
                     
                   },
                   onCalendarChanged: (DateTime date) {
-                    setState(() {
-                      // attendances = getAllStudentAttendance(
-                      //     widget.id, date.month, date.year, token, schoolId);
-                    });
                   },
                   weekendTextStyle: Theme.of(context).textTheme.titleLarge,
                   thisMonthDayBorderColor: Colors.grey,
