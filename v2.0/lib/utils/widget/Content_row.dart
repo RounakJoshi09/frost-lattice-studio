@@ -286,7 +286,7 @@ class _ContentRowState extends State<ContentRow> {
                               height: 10.0,
                             ),
                             Text(
-                              widget.content.subjectName == null
+                              widget.content.subjectName == null || widget.content.subjectName == 'null' 
                                   ? 'N/A'
                                   : widget.content.subjectName!,
                               maxLines: 1,

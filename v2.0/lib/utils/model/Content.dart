@@ -49,7 +49,7 @@ class Content {
         createdBy: json["created_by"].toString(),
         sourceUrl: json["source_url"],
         subjectId: json['subject_id'].toString(),
-        subjectName: json['subject_name'].toString(),
+        subjectName: json['subject_name']!=null ? json['subject_name'].toString() : 'N/A',
         createdAt:json['created_at'].toString(),
         contentType: json['content_type'].toString(),
         //     schoolId: json["school_id"].toString(),

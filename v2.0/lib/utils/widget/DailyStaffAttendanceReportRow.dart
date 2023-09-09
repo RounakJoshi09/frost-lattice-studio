@@ -140,6 +140,7 @@ class _DailyStaffAttendanceReportRowState
     Widget monthlyReportButton = TextButton(
       child: Text("Show Monthly Report"),
       onPressed: () {
+        Navigator.pop(context);
         Navigator.push(
             context,
             ScaleRoute(
