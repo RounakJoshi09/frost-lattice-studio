@@ -12,6 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/config/app_config.dart';
@@ -67,8 +68,8 @@ const AndroidNotificationChannel channel = AndroidNotificationChannel(
 class Home extends StatefulWidget {
   var _titles;
   var _images;
-
-  Home(this._titles, this._images);
+  Map<String,bool?> showFunctions;
+  Home(this._titles, this._images,this.showFunctions);
 
   @override
   _HomeState createState() => _HomeState(_titles, _images);
@@ -84,8 +85,8 @@ class _HomeState extends State<Home> {
   String? _id;
   String? _schoolId;
   String? isAdministrator;
-  var _titles;
-  var _images;
+  List<String> _titles;
+  List<String> _images;
   var _token;
   FirebaseMessaging messaging = FirebaseMessaging.instance;
 
@@ -96,7 +97,6 @@ class _HomeState extends State<Home> {
 
   Future? notificationCount;
   Future? noticeCount;
-
   @override
   void dispose() {
     didReceiveLocalNotificationSubject.close();
@@ -107,6 +107,31 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
+    List<int> indexes = [];
+    _titles = _titles.where((title) {
+      if(widget.showFunctions[title] == null)
+      {
+        return true;
+      }
+      if((widget.showFunctions[title] == true))
+      {
+        return true;
+      }
+      indexes.add(_titles.indexOf(title));
+      return false;
+    }).toList();
+    List<String> finalImages = [];
+    for(int i=0;i<_images.length;i++)
+    {
+      if(indexes.contains(i) == false)
+      {
+        finalImages.add(_images[i]);
+      }
+    }
+    setState(() {
+      _images = finalImages;
+    });
+
     Utils.getStringValue('token').then((value) {
       _token = value;
     });
@@ -280,16 +305,19 @@ class _HomeState extends State<Home> {
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+  ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60.h),
+          preferredSize: Size.fromHeight(80.h),
           child: AppBar(
             centerTitle: false,
             flexibleSpace: Container(
-              height: 70.h,
+              height: 90.h,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(AppConfig.appToolbarBackground),
@@ -301,15 +329,6 @@ class _HomeState extends State<Home> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(left: 0.0),
-                    child: Text(
-                      schoolName!,
-                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                          fontSize: ScreenUtil().setSp(20),
-                          color: Colors.black),
-                    ),
-                  ),
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -608,6 +627,15 @@ class _HomeState extends State<Home> {
                       ],
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 0.0),
+                    child: Text(
+                      schoolName!,
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontSize: ScreenUtil().setSp(20),
+                          color: Colors.black),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -623,8 +651,9 @@ class _HomeState extends State<Home> {
                   itemCount: _titles.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3),
+                      
                   itemBuilder: (context, index) {
-                    return CustomWidget(
+                      return CustomWidget(
                       index: index,
                       isSelected: currentSelectedIndex == index,
                       onSelect: () {
@@ -660,7 +689,7 @@ class _HomeState extends State<Home> {
                       headline: _titles[index],
                       icon: _images[index],
                     );
-                  },
+                                     },
                 ),
               ),
         // body: Container(
@@ -983,7 +1012,7 @@ class _HomeState extends State<Home> {
       ),
       onPressed: () async {
         Utils.clearAllValue();
-        Utils.saveIntValue('locale', rtlValue!);
+        // Utils.saveIntValue('locale', rtlValue!);
         Route route = MaterialPageRoute(builder: (context) => MyApp());
         Navigator.pushAndRemoveUntil(context, route, ModalRoute.withName('/'));
 

@@ -1,27 +1,26 @@
-// // Package imports:
 // import 'package:dio/dio.dart';
 
 // class DioExceptions implements Exception {
 
 //   DioExceptions.fromDioError(DioError dioError) {
 //     switch (dioError.type) {
-//       // case DioErrorType.cancel:
-//       //   message = "Request to API server was cancelled";
-//       //   break;
-//       // case DioErrorType.connectTimeout:
-//       //   message = "Connection timeout with API server";
-//       //   break;
-//       // case DioErrorType.DEFAULT:
-//       //   message = "Connection to API server failed due to internet connection";
-//       //   break;
-//       case DioErrorType.receiveTimeout:
+//       case DioExceptionType .cancel:
+//         message = "Request to API server was cancelled";
+//         break;
+//       case DioExceptionType.connectionTimeout:
+//         message = "Connection timeout with API server";
+//         break;
+//       case DioExceptionType.unknown:
+//         message = "Connection to API server failed due to internet connection";
+//         break;
+//       case DioExceptionType.receiveTimeout:
 //         message = "Receive timeout in connection with API server";
 //         break;
-//       // case DioErrorType.response:
+//       // case DioExceptionType.response:
 //       //   message =
 //       //       _handleError(dioError.response.statusCode, dioError.response.data);
 //       //   break;
-//       case DioErrorType.sendTimeout:
+//       case DioExceptionType.sendTimeout:
 //         message = "Send timeout in connection with API server";
 //         break;
 //       default:

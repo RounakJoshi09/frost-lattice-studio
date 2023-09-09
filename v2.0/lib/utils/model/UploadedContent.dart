@@ -4,18 +4,27 @@ class UploadedContent {
     this.uploadDate,
     this.description,
     this.uploadFile,
+    this.contentType,
+    this.createdAt,
+    this.createdBy,
   });
 
   String? contentTitle;
   String? uploadDate;
   String? description;
   String? uploadFile;
+  String? contentType;
+  String? createdBy;
+  String? createdAt;
 
   factory UploadedContent.fromJson(Map<String, dynamic> json) => UploadedContent(
     contentTitle: json["content_title"],
     uploadDate: json["upload_date"],
     description: json["description"],
     uploadFile: json["upload_file"],
+    contentType: json['content_type'] ?? '',
+    createdAt: json['created_at'] ?? DateTime.now().toString(),
+    createdBy: json['created_by'] ?? '',
   );
 
   Map<String, dynamic> toJson() => {

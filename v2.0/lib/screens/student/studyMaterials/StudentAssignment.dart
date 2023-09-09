@@ -62,7 +62,7 @@ class _StudentAssignmentState extends State<StudentAssignment> {
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Assignments'),
+        appBar: CustomAppBarWidget(title: 'Homework'),
         backgroundColor: Colors.white,
         body: FutureBuilder<UploadedContentList>(
           future: assignments,

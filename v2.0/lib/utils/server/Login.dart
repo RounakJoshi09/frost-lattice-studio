@@ -31,7 +31,7 @@ class Login {
     String? isAdministrator;
     String zoom;
     String? token;
-
+    Map<String,bool> showFunctions = {}; 
     Response response = await get(Uri.parse(InfixApi.login(email, password)));
     if (response.statusCode == 200) {
       print(response.body);
@@ -81,7 +81,7 @@ class Login {
         saveStringValue('isAdministrator', '$isAdministrator');
         saveStringValue('lang', 'en');
         saveStringValue('token', token.toString());
-        AppFunction.getFunctions(context, rule.toString(), zoom.toString());
+        AppFunction.getFunctions(context, rule.toString(), zoom.toString(),showFunctions);
       }
     }
     return isSuccessed;
@@ -107,6 +107,7 @@ class Login {
     dynamic academicId;
     bool? isSuccessedSchool;
     var schoolMessage;
+    Map<String,bool?> showFunctions = {}; 
 
     var message;
 //    InfixApi api = InfixApi();
@@ -117,12 +118,13 @@ class Login {
       DIO.Dio dio = DIO.Dio();
       DIO.Response response =
           await dio.get(InfixApi.login(email, password)).catchError((e) {
-        // message = DioExceptions.fromDioError(e).toString();
-        print('DIO ERROR: $message');
+            print(e.toString());
+        message = getErrorString(e);
+        print('DIO ERROR Login: $message');
+        Utils.showToast(message);
       });
       print("Response $response");
       if (response.statusCode == 200) {
-        print('Hello World');
         var user = response.data;
         isSuccessed = user['success'];
         message = user['message'];
@@ -136,7 +138,8 @@ class Login {
             .get(Uri.parse(InfixApi.generalSetting(schoolId)),
                 headers: Utils.setHeader(token.toString()))
             .catchError((e) {
-          // message = DioExceptions.fromDioError(e).toString();
+          message = getErrorString(e);
+          // Utils.showToast(message);
           print('DIO ERROR: $message');
         });
         if (response2.statusCode == 200) {
@@ -153,6 +156,45 @@ class Login {
               : user2['data']['data'].toString();
           academicId = user2['data']['academic_id'];
           websiteURL = user2['data']['website_url'];
+          showFunctions.addAll({'Dormitory':user2['data']['show_dormitory'] == 1 ? true : false});
+          showFunctions.addAll({'Transport':user2['data']['show_transport'] == 1 ? true : false});
+          showFunctions.addAll({'Fees':user2['data']['show_fees'] == 1 ? true : false});
+          showFunctions.addAll({'Profile':(user2['data']['show_profile'] !=null && user2['data']['show_profile'] == 0) ? false : true});
+          showFunctions.addAll({'Routine':(user2['data']['show_routine'] !=null && user2['data']['show_routine'] == 0) ? false : true});
+          showFunctions.addAll({'Homework':(user2['data']['show_homework']!=null && user2['data']['show_homework'] == 0) ? false : true});
+          showFunctions.addAll({'Study Materials':(user2['data']['study_materials'] !=null && user2['data']['study_materials'] == 0) ? false : true});
+          showFunctions.addAll({'Timeline':(user2['data']['show_timeline'] !=null && user2['data']['show_timeline'] == 0) ? false : true});
+          showFunctions.addAll({'Attendance':(user2['data']['show_attendance'] !=null && user2['data']['show_attendance'] == 0) ? false : true});
+          showFunctions.addAll({'Examination':(user2['data']['show_examination'] !=null && user2['data']['show_examination'] == 0) ? false : true});
+          showFunctions.addAll({'Leave':(user2['data']['show_leave'] !=null && user2['data']['show_leave'] == 0 )? false : true});
+          showFunctions.addAll({'Notice':(user2['data']['show_notice'] !=null && user2['data']['show_notice'] == 0) ? false : true});
+          showFunctions.addAll({'Subjects':(user2['data']['show_subjects'] !=null && user2['data']['show_subjects'] == 0) ? false : true});
+          showFunctions.addAll({'Teacher':(user2['data']['show_teachers'] !=null && user2['data']['show_teachers'] == 0 )? false : true});   
+          showFunctions.addAll({'Library':(user2['data']['show_library'] !=null && user2['data']['show_library'] == 0 )? false : true});
+          showFunctions.addAll({'Transport':(user2['data']['show_transport'] !=null && user2['data']['show_transport'] == 0) ? false : true});
+          showFunctions.addAll({'Notifications':(user2['data']['show_notifications'] !=null && user2['data']['show_notifications'] == 0) ? false : true});
+          showFunctions.addAll({'Settings':(user2['data']['show_settings'] !=null && user2['data']['show_settings'] == 0) ? false : true});
+          showFunctions.addAll({'Students':(user2['data']['show_students'] !=null && user2['data']['show_students'] == 0) ? false : true});
+          showFunctions.addAll({'Academic':(user2['data']['show_academic'] !=null && user2['data']['show_academic'] == 0) ? false : true});
+          showFunctions.addAll({'Contents':(user2['data']['show_contents'] !=null && user2['data']['show_contents'] == 0) ? false : true});
+          showFunctions.addAll({'Zoom':(user2['data']['show_zoom'] !=null && user2['data']['show_zoom'] == 0) ? false : true});
+          showFunctions.addAll({'About':(user2['data']['show_about'] !=null && user2['data']['show_about'] == 0) ? false : true});
+          showFunctions.addAll({'Visitors Book':(user2['data']['show_visitors_book'] !=null && user2['data']['show_visitors_book'] == 0) ? false : true});
+          showFunctions.addAll({'Admission Enquiry':(user2['data']['show_admission_enquiry'] !=null && user2['data']['show_admission_enquiry'] == 0) ? false : true});
+          showFunctions.addAll({'Gate Pass':(user2['data']['show_gate_pass'] !=null && user2['data']['show_gate_pass'] == 0) ? false : true});
+          showFunctions.addAll({'Attendance Report':(user2['data']['show_attendance_report'] !=null && user2['data']['show_attendance_report'] == 0) ? false : true});
+          showFunctions.addAll({'Notice Board':(user2['data']['show_notice_board'] !=null && user2['data']['show_notice_board'] == 0) ? false : true});
+          showFunctions.addAll({'Notification':(user2['data']['show_notification'] !=null && user2['data']['show_notification'] == 0) ? false : true});
+          showFunctions.addAll({'Calendar':(user2['data']['show_calendar'] !=null && user2['data']['show_calendar'] == 0) ? false : true});
+          showFunctions.addAll({'Online Exam':(user2['data']['show_online'] !=null && user2['data']['show_online'] == 0) ? false : true});
+          showFunctions.addAll({'Assignment':(user2['data']['show_assignment'] !=null && user2['data']['show_assignment'] == 0) ? false : true});
+          
+        
+          showFunctions.forEach((key, value) {
+            saveBooleanValue(key, value == null ? true : value);
+          });
+
+
           if (isSuccessedSchool!) {
             saveStringValue('schoolName', schoolName.toString());
             Utils.getStringValue('schoolName').then((value) => print(value));
@@ -200,11 +242,17 @@ class Login {
           saveStringValue('lang', 'en');
           saveStringValue('token', token.toString());
           saveStringValue('zoom', zoom.toString());
-          AppFunction.getFunctions(context, rule.toString(), zoom.toString());
+          AppFunction.getFunctions(context, rule.toString(), zoom.toString(),showFunctions);
         }
         return message;
       }
+      else
+      {
+        return response.data['message'];
+      }
     } catch (e) {
+      message = getErrorString(e);
+      // Utils.showToast(message);
       print(e);
       print(message);
     }
@@ -222,4 +270,31 @@ class Login {
 
     return prefs.setString(key, value);
   }
+
+  String getErrorString(e)
+  {
+     if (e is DIO.DioException ) {
+    if (e.type == DIO.DioExceptionType.connectionTimeout) {
+      return "Connection Timeout";
+    } else if (e.type == DIO.DioExceptionType.sendTimeout) {
+      return "Send Timeout";
+    } 
+    else if (e.type == DIO.DioExceptionType.receiveTimeout) {
+      return "Recieve Timeout";
+    } else if (e.type == DIO.DioExceptionType.badResponse) {
+      if(e.response != null)
+      {
+        return e.response!.data['message'];
+      }
+
+    } else if (e.type == DIO.DioExceptionType.connectionError) {
+      return "Connection Error";
+      // Handle other DioError exceptions
+    }else {
+      return "Something Went Wrong";
+    }
+  }
+     return "Something Went Wrong";
+
+}
 }

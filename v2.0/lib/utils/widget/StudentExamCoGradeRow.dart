@@ -166,7 +166,7 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
   @override
   Widget build(BuildContext context) {
     String image =
-        examStudent!.studentPhoto == ''
+        examStudent!.studentPhoto == '' || examStudent!.studentPhoto == null
             ? 'http://saskolhmg.com/images/studentprofile.png'
             : InfixApi.root + examStudent!.studentPhoto!;
     //String image = 'http://saskolhmg.com/images/studentprofile.png';

@@ -6,6 +6,7 @@ class ClassRoutine {
   final String? endTime;
   final String? room;
   final String? period;
+  final String? isBreak;
 
   ClassRoutine(
       {this.day,
@@ -14,7 +15,8 @@ class ClassRoutine {
       this.endTime,
       this.subject,
       this.room,
-      this.period});
+      this.period,
+      this.isBreak});
 
   factory ClassRoutine.fromJson(Map<String, dynamic> json) {
     return ClassRoutine(
@@ -23,6 +25,8 @@ class ClassRoutine {
         endTime: json['end_time'],
         subject: json['subject'],
         room: json['room'],
-        teacher: json["teacher"]);
+        teacher: json["teacher"],
+        period: json['period'],
+        isBreak: json["break"]);
   }
 }

@@ -32,18 +32,21 @@ class AddContentScreeen extends StatefulWidget {
 class _AddContentScreeenState extends State<AddContentScreeen> {
   String? _id;
   int? classId;
-  int? subjectId;
   int? sectionId;
   String? _selectedClass;
   String? _selectedSection;
   String? _selectedContentType;
   String? _selectedaAssignDate;
+  String? selectedSubject;
+  int? selectedSubjectId;
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   Future<SubjectClassList>? classes;
   Future<SubjectSectionList>? sections;
-  Future<TeacherSubjectList>? subjects;
-  TeacherSubjectList? subjectList;
+  // Future<TeacherSubjectList>? subjects;
+  // TeacherSubjectList? subjectList;
+  List<SubjectSection>? subjectList;
+  List<SubjectSection>? initialSubjectList;
   late DateTime date;
   String maxDateTime = '2031-11-25';
   String initDateTime = '2019-05-17';
@@ -53,9 +56,11 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   File? _file;
   bool isResponse = false;
   late Response response;
+  bool showSectionDropdown = false;
+  bool showSubjectDropdown = false;
   Dio dio = new Dio();
   var contentType = [
-    'Assignment',
+    'Homework',
     'Study material',
     'Syllabus',
     'Class Notes' //cn code
@@ -88,31 +93,55 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
             classes!.then((value) {
               _selectedClass = value.classes[0].name;
               classId = value.classes[0].id;
-              sections =
-                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              sections = getAllSection(
+                  int.parse(_id!), classId, int.parse(_schoolId!));
               sections!.then((sectionValue) {
+                initialSubjectList = sectionValue.sections;
                 sectionValue.sections = sectionValue.sections
                     .where((sec) => sec.classId == classId)
                     .toList();
 
                 final name = Set();
+
                 sectionValue.sections
                     .retainWhere((element) => name.add(element.sectionName));
                 _selectedSection = sectionValue.sections[0].sectionName;
                 sectionId = sectionValue.sections[0].sectionId;
+                showSectionDropdown = true;
+                final subjectName = Set();
+                List<SubjectSection> tmpSubject = [];
+                tmpSubject = initialSubjectList!
+                    .where((element) =>
+                        element.classId == classId &&
+                        element.sectionId == sectionId)
+                    .toList();
+                
+                tmpSubject.retainWhere(
+                    (element) => subjectName.add(element.subjectName));
+
+                setState(() {
+                  subjectList = tmpSubject;
+                  selectedSubject = subjectList![0].subjectName;
+                  selectedSubjectId = subjectList![0].subjectId;
+                  showSubjectDropdown = true;
+                });
               });
             });
           });
         });
       });
-    } );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
+    ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
     ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -151,7 +180,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                 String description = descriptionController.text;
 
                 if (title.isNotEmpty &&
-                    description.isNotEmpty &&
+                    description.isNotEmpty && _file!=null &&
                     _file!.path.isNotEmpty) {
                   setState(() {
                     isResponse = true;
@@ -195,7 +224,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                         decoration: InputDecoration(
                             hintText: "Title",
                             labelText: "Title",
-                            labelStyle: Theme.of(context).textTheme.headlineMedium,
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent,
                                 fontSize: ScreenUtil().setSp(12)),
@@ -207,52 +237,291 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                     SizedBox(
                       height: 5,
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                      child: Text(
-                        'Available for',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(fontSize: ScreenUtil().setSp(12)),
-                      ),
-                    ),
-                    RadioListTile(
-                      groupValue: radioStr,
-                      title: Text("All Admin",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(fontSize: ScreenUtil().setSp(12))),
-                      value: 'admin',
-                      onChanged: (dynamic val) {
-                        setState(() {
-                          radioStr = val;
-                          allClasses = 0;
-                          print('ALL CLASS: $allClasses');
-                        });
+                    FutureBuilder<SubjectClassList>(
+                      future: classes,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          if (snapshot.data?.classes.length == 0) {
+                            return Center(
+                              child: Text('No Classes Assigned',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!
+                                      .copyWith(fontSize: 15.0)),
+                            );
+                          }
+                          return Column(
+                            children: <Widget>[
+                              // GestureDetector(
+                              //   child: RadioListTile(
+                              //     groupValue: allClasses,
+                              //     title: Text("All Student",
+                              //         style: Theme.of(context)
+                              //             .textTheme
+                              //             .headlineMedium!
+                              //             .copyWith(fontSize: 15.0)),
+                              //     value: 1,
+                              //     onChanged: (dynamic val) {
+                              //       setState(() {
+                              //         allClasses = val;
+                              //         print('ALL CLASS: $allClasses');
+                              //       });
+                              //     },
+                              //     activeColor: Colors.purple,
+                              //   ),
+                              //   onTap: () {
+                              //     setState(() {
+                              //       if (allClasses == 0) {
+                              //         allClasses = 1;
+                              //       } else {
+                              //         allClasses = 0;
+                              //       }
+                              //     });
+                              //   },
+                              // ),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                padding: EdgeInsets.symmetric(horizontal: 10.0),
+                                child: DropdownButton(
+                                  elevation: 0,
+                                  isExpanded: true,
+                                  items: snapshot.data!.classes.map((item) {
+                                    return DropdownMenuItem<String>(
+                                      value: item.name,
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 8.0),
+                                        child: Text(item.name!),
+                                      ),
+                                    );
+                                  }).toList(),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!
+                                      .copyWith(fontSize: 15.0),
+                                  onChanged: (dynamic value) {
+                                    setState(() {
+                                      showSectionDropdown = false;
+                                      showSubjectDropdown = false;
+                                    });
+                                    setState(() {
+                                      _selectedClass = value;
+                                      classId = getClassCode(
+                                          snapshot.data!.classes, value);
+                                      sections = getAllSection(int.parse(_id!),
+                                          classId, int.parse(_schoolId!));
+                                      sections!.then((sectionValue) {
+                                        sectionValue.sections = sectionValue
+                                            .sections
+                                            .where(
+                                                (sec) => sec.classId == classId)
+                                            .toList();
+                                        final subjectName = Set();
+                                        List<SubjectSection> tmpSubject = [];
+                                        tmpSubject = sectionValue.sections
+                                            .where((element) =>
+                                                element.classId == classId &&
+                                                element.sectionId == sectionId)
+                                            .toList();
+                                        tmpSubject.retainWhere((element) =>
+                                            subjectName
+                                                .add(element.subjectName));
+
+                                        final name = Set();
+                                        sectionValue.sections.retainWhere(
+                                            (element) =>
+                                                name.add(element.sectionName));
+                                        _selectedSection = sectionValue
+                                            .sections[0].sectionName;
+                                        sectionId =
+                                            sectionValue.sections[0].sectionId;
+                                        // sectionValue.sections.forEach((element) {
+                                        showSectionDropdown = true;
+                                        //   if (element.classId == classId) {
+
+                                        //   }
+                                        // });
+                                        setState(() {
+                                          subjectList = tmpSubject;
+                                          selectedSubject =
+                                              tmpSubject[0].subjectName;
+                                                    selectedSubjectId = getSubjectCode(subjectList, selectedSubject);
+                                        });
+                                        showSubjectDropdown = true;
+                                      });
+
+                                      debugPrint('User select $classId');
+                                    });
+                                  },
+                                  value: _selectedClass,
+                                ),
+                              ),
+                              FutureBuilder<SubjectSectionList>(
+                                future: sections,
+                                builder: (context, secSnap) {
+                                  if (secSnap.hasData &&
+                                      showSectionDropdown == true) {
+                                    if (secSnap.data?.sections.length == 0) {
+                                      return Text('No Secions Assigned',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headlineMedium!
+                                              .copyWith(fontSize: 15.0));
+                                    }
+                                    return Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 10.0),
+                                      child: DropdownButton(
+                                        elevation: 0,
+                                        isExpanded: true,
+                                        items:
+                                            secSnap.data!.sections.map((item) {
+                                          return DropdownMenuItem<String>(
+                                            value: item.sectionName,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 8.0),
+                                              child: Text(item.sectionName!),
+                                            ),
+                                          );
+                                        }).toList(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium!
+                                            .copyWith(fontSize: 15.0),
+                                        onChanged: (dynamic value) {
+                                          setState(() {
+                                            showSubjectDropdown = false;
+                                          });
+                                          setState(() {
+                                            _selectedSection = value;
+
+                                            sectionId = getCode(
+                                                secSnap.data!.sections, value);
+
+                                            debugPrint(
+                                                'User select $sectionId');
+
+                                            final subjectName = Set();
+                                            List<SubjectSection>? tmpSubject =
+                                                [];
+                                                initialSubjectList!.forEach((element) { 
+                                                });
+                                            tmpSubject = initialSubjectList!
+                                                .where((element) =>
+                                                    element.classId ==
+                                                        classId &&
+                                                    element.sectionId ==
+                                                        sectionId)
+                                                .toList();
+                                            tmpSubject.retainWhere((element) =>
+                                                subjectName
+                                                    .add(element.subjectName));
+                                            setState(() {
+                                          subjectList = tmpSubject;
+                                          selectedSubject =
+                                              tmpSubject![0].subjectName;
+                                                selectedSubjectId = getSubjectCode(subjectList, selectedSubject);
+                                        });
+                                           
+                                            showSubjectDropdown = true;
+                                          });
+                                        },
+                                        value: _selectedSection,
+                                      ),
+                                    );
+                                  } else {
+                                    return Center(
+                                        child: CupertinoActivityIndicator());
+                                  }
+                                },
+                              ),
+                              subjectList != null && showSubjectDropdown == true
+                                  ? Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 10.0),
+                                      child: DropdownButton(
+                                        elevation: 0,
+                                        isExpanded: true,
+                                        items: subjectList!.map((item) {
+                                          return DropdownMenuItem<String>(
+                                            value: item.subjectName,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 8.0),
+                                              child: Text(item.subjectName!),
+                                            ),
+                                          );
+                                        }).toList(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium!
+                                            .copyWith(fontSize: 15.0),
+                                        onChanged: (dynamic value) {
+                                          setState(() {
+                                            selectedSubject = value;
+                                            selectedSubjectId = getSubjectCode(subjectList, value);
+                                          });
+                                        },
+                                        value: selectedSubject,
+                                      ),
+                                    )
+                                  : Center(child: CupertinoActivityIndicator())
+                            ],
+                          );
+                        } else {
+                          return Center(child: CupertinoActivityIndicator());
+                        }
                       },
-                      activeColor: Colors.purple,
-                      selected: true,
-                      dense: true,
                     ),
-                    RadioListTile(
-                      groupValue: radioStr,
-                      title: Text("Student",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(fontSize: ScreenUtil().setSp(12))),
-                      value: 'student',
-                      onChanged: (dynamic val) {
-                        setState(() {
-                          radioStr = val;
-                          showAlertDialog(context);
-                        });
-                      },
-                      activeColor: Colors.purple,
-                      dense: true,
-                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    //   child: Text(
+                    //     'Available for',
+                    //     style: Theme.of(context)
+                    //         .textTheme
+                    //         .headlineMedium!
+                    //         .copyWith(fontSize: ScreenUtil().setSp(12)),
+                    //   ),
+                    // ),
+                    // RadioListTile(
+                    //   groupValue: radioStr,
+                    //   title: Text("All Admin",
+                    //       style: Theme.of(context)
+                    //           .textTheme
+                    //           .headlineMedium!
+                    //           .copyWith(fontSize: ScreenUtil().setSp(12))),
+                    //   value: 'admin',
+                    //   onChanged: (dynamic val) {
+                    //     setState(() {
+                    //       radioStr = val;
+                    //       allClasses = 0;
+                    //       print('ALL CLASS: $allClasses');
+                    //     });
+                    //   },
+                    //   activeColor: Colors.purple,
+                    //   selected: true,
+                    //   dense: true,
+                    // ),
+                    // RadioListTile(
+                    //   groupValue: radioStr,
+                    //   title: Text("Student",
+                    //       style: Theme.of(context)
+                    //           .textTheme
+                    //           .headlineMedium!
+                    //           .copyWith(fontSize: ScreenUtil().setSp(12))),
+                    //   value: 'student',
+                    //   onChanged: (dynamic val) {
+                    //     setState(() {
+                    //       radioStr = val;
+                    //       showAlertDialog(context);
+                    //     });
+                    //   },
+                    //   activeColor: Colors.purple,
+                    //   dense: true,
+                    // ),
                     SizedBox(
                       height: 5,
                     ),
@@ -378,13 +647,16 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                     Padding(
                       padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
+                        minLines: (MediaQuery.of(context).size.height/120).floor(),
+                        maxLines: (MediaQuery.of(context).size.height/120).floor(),
                         keyboardType: TextInputType.text,
                         style: Theme.of(context).textTheme.headlineMedium,
                         controller: descriptionController,
                         decoration: InputDecoration(
                             hintText: "Description",
                             labelText: "Description",
-                            labelStyle: Theme.of(context).textTheme.headlineMedium,
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent, fontSize: 15.0),
                             border: OutlineInputBorder(
@@ -423,7 +695,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           setState(() {
             _selectedContentType = value;
@@ -436,28 +711,33 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   void uploadContent(String? schoolId) async {
-    print(_token);
+    // print(_token);
     print("Class $classId");
     print("Section $sectionId");
+    print("SubjectId $selectedSubjectId");
+    print("SchoolId $schoolId");
     print("Upload Date $_selectedaAssignDate");
     print("available_for $radioStr");
-    print("description $descriptionController.text");
+    print("description ${descriptionController.text}");
     print("all_classes $allClasses");
-    print("content_title $titleController.text");
-    print("content_file $_file.path");
+    print("content_title ${titleController.text}");
+    print("content_file ${_file?.path}");
     String contentType =
         _selectedContentType!.toLowerCase().substring(0, 2) == "cl"
             ? "cn"
-            : _selectedContentType!.toLowerCase().substring(0, 2);
-
+            : _selectedContentType!.toLowerCase().substring(0, 2) == 'ho'
+                ? "as"
+                : _selectedContentType!.toLowerCase().substring(0, 2);
+    print("content_type ${contentType}");
     FormData formData = FormData.fromMap({
       "class": '$classId',
       "section": '$sectionId',
+      "subject_id":selectedSubjectId,
       "upload_date": _selectedaAssignDate,
-      "available_for": radioStr,
+      "available_for": 'student',
       "description": descriptionController.text,
       // "created_by": '$_id',
-      "all_classes": '$allClasses',
+      // "all_classes": Null,
       "content_title": titleController.text,
       "content_type": contentType,
       "content_file":
@@ -481,9 +761,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
         }
       },
     ).catchError((e) {
-      print("XSSDSE");
-      // final errorMessage = DioExceptions.fromDioError(e).toString();
-      // print('Error Message $errorMessage');
+      print(e);
     });
     print('Status CODE # ${response.statusCode}');
     if (response.statusCode == 200) {
@@ -525,8 +803,19 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     }
     return code;
   }
+  int? getSubjectCode<T>(T t, String? title) {
+    int? code;
+    for (var cls in t as Iterable<SubjectSection>) {
+      if (cls.subjectName == title) {
+        code = cls.subjectId;
+        break;
+      }
+    }
+    return code;
+  }
 
   Future<SubjectClassList> getAllClass(int id, int schoolId) async {
+       print(_token);
     print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
@@ -585,33 +874,33 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                             if (snapshot.hasData) {
                               return ListView(
                                 children: <Widget>[
-                                  GestureDetector(
-                                    child: RadioListTile(
-                                      groupValue: allClasses,
-                                      title: Text("All Student",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headlineMedium!
-                                              .copyWith(fontSize: 15.0)),
-                                      value: 1,
-                                      onChanged: (dynamic val) {
-                                        setState(() {
-                                          allClasses = val;
-                                          print('ALL CLASS: $allClasses');
-                                        });
-                                      },
-                                      activeColor: Colors.purple,
-                                    ),
-                                    onTap: () {
-                                      setState(() {
-                                        if (allClasses == 0) {
-                                          allClasses = 1;
-                                        } else {
-                                          allClasses = 0;
-                                        }
-                                      });
-                                    },
-                                  ),
+                                  // GestureDetector(
+                                  //   child: RadioListTile(
+                                  //     groupValue: allClasses,
+                                  //     title: Text("All Student",
+                                  //         style: Theme.of(context)
+                                  //             .textTheme
+                                  //             .headlineMedium!
+                                  //             .copyWith(fontSize: 15.0)),
+                                  //     value: 1,
+                                  //     onChanged: (dynamic val) {
+                                  //       setState(() {
+                                  //         allClasses = val;
+                                  //         print('ALL CLASS: $allClasses');
+                                  //       });
+                                  //     },
+                                  //     activeColor: Colors.purple,
+                                  //   ),
+                                  //   onTap: () {
+                                  //     setState(() {
+                                  //       if (allClasses == 0) {
+                                  //         allClasses = 1;
+                                  //       } else {
+                                  //         allClasses = 0;
+                                  //       }
+                                  //     });
+                                  //   },
+                                  // ),
                                   Container(
                                     width: MediaQuery.of(context).size.width,
                                     padding:
@@ -689,7 +978,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                                   padding:
                                                       const EdgeInsets.only(
                                                           left: 8.0),
-                                                  child: Text(item.sectionName!),
+                                                  child:
+                                                      Text(item.sectionName!),
                                                 ),
                                               );
                                             }).toList(),
@@ -789,7 +1079,6 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
       print("write permission ok");
     }
   }
-
 
   void permissionsDenied(BuildContext context) {
     showDialog(

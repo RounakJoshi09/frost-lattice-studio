@@ -96,7 +96,7 @@ class _StaffListScreenState extends State<StaffListScreen> {
               child: ListTile(
                 leading: CircleAvatar(
                   radius: 25.0,
-                  backgroundImage: data.staffs[index].photo == ""
+                  backgroundImage: data.staffs[index].photo == "" || data.staffs[index].photo == null
                       ? NetworkImage(
                           InfixApi.root + "public/uploads/staff/demo/staff.jpg")
                       : NetworkImage(InfixApi.root + data.staffs[index].photo!),

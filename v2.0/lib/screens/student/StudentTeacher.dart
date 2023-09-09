@@ -67,7 +67,11 @@ class _StudentTeacherState extends State<StudentTeacher>
 
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo,
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
+    ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
     ));
 
     return Padding(
@@ -82,17 +86,27 @@ class _StudentTeacherState extends State<StudentTeacher>
             builder: (context, snapshot) {
               if (snapshot.hasData) {
                 if (snapshot.data!.teachers.length > 0) {
-                  About.phonePermission(widget.token).then((val) {
-                    if (mounted) {
-                      setState(() {
-                        perm = val;
-                      });
+                  // About.phonePermission(widget.token).then((val) {
+                  //   if (mounted) {
+                  //     setState(() {
+                  //       perm = val;
+                  //     });
+                  //   }
+                  // });
+                  Set<String?> seenNames = {};
+                  List<Teacher> uniqueTeachers = [];
+
+                  for (var teacher in snapshot.data!.teachers) {
+                    if (teacher.teacherName == null ||
+                        seenNames.contains(teacher.teacherName)) {
+                      continue;
                     }
-                  });
-                  return perm != -1
-                      ? ListView.separated(
+                    seenNames.add(teacher.teacherName);
+                    uniqueTeachers.add(teacher);
+                  }
+                  return ListView.separated(
                           shrinkWrap: true,
-                          itemCount: snapshot.data!.teachers.length,
+                          itemCount: uniqueTeachers.length,
                           separatorBuilder: (context, index) {
                             return Divider(
                               thickness: 1.0,
@@ -100,10 +114,10 @@ class _StudentTeacherState extends State<StudentTeacher>
                           },
                           itemBuilder: (context, index) {
                             return StudentTeacherRowLayout(
-                                snapshot.data!.teachers[index], perm);
+                                uniqueTeachers[index], perm);
                           },
-                        )
-                      : Container();
+                        );
+                      
                 } else {
                   return Utils.noDataWidget();
                 }

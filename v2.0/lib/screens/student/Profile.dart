@@ -105,9 +105,13 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+  ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -593,7 +597,7 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: snapshot.data!.fathersPhoto == ''
+                                imageUrl: snapshot.data!.fathersPhoto == '' || snapshot.data!.fathersPhoto == null
                                     ? "https://i.imgur.com/7PqjiH7.jpeg"
                                     : InfixApi.root +
                                         snapshot.data!.fathersPhoto!,
@@ -641,7 +645,7 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: snapshot.data!.fathersOccupation,
+                                  value: (snapshot.data!.fathersOccupation == 'NULL' || snapshot.data!.fathersOccupation == null || snapshot.data!.fathersOccupation == '') ? 'N/A' : snapshot.data!.fathersOccupation ,
                                 ),
                               ],
                             ),
@@ -673,7 +677,7 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: snapshot.data!.mothersPhoto == ''
+                                imageUrl: snapshot.data!.mothersPhoto == '' ||snapshot.data!.mothersPhoto == null 
                                     ? "https://i.imgur.com/7PqjiH7.jpeg"
                                     : InfixApi.root +
                                         snapshot.data!.mothersPhoto!,
@@ -721,7 +725,7 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: snapshot.data!.mothersOccupation,
+                                  value: (snapshot.data!.mothersOccupation == 'NULL' || snapshot.data!.mothersOccupation == null || snapshot.data!.mothersOccupation == '') ? 'N/A' : snapshot.data!.mothersOccupation ,
                                 ),
                               ],
                             ),
@@ -811,7 +815,7 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: snapshot.data!.guardiansOccupation,
+                                  value: (snapshot.data!.guardiansOccupation == 'NULL' || snapshot.data!.guardiansOccupation == null || snapshot.data!.guardiansOccupation == '') ? 'N/A' : snapshot.data!.guardiansOccupation,
                                 ),
                                 ParentsDetailsRow(
                                   title: "Relation",
@@ -841,19 +845,19 @@ class _ProfileState extends State<Profile> {
   // ignore: missing_return
   String buildGuardianPhoto(UserDetails userDetails) {
     if (userDetails.relation == 'Father') {
-      if (userDetails.fathersPhoto == '') {
+      if (userDetails.fathersPhoto == '' || userDetails.fathersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.fathersPhoto!;
       }
     } else if (userDetails.relation == 'Mother') {
-      if (userDetails.mothersPhoto == '') {
+      if (userDetails.mothersPhoto == '' || userDetails.mothersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == '') {
+      if (userDetails.guardiansPhoto == '' || userDetails.guardiansPhoto == null ) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.guardiansPhoto!;

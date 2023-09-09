@@ -88,7 +88,7 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
   @override
   Widget build(BuildContext context) {
     String image =
-        attendanceStudents!.photo == ''
+        attendanceStudents!.photo == '' || attendanceStudents!.photo == null
             ? 'http://saskolhmg.com/images/studentprofile.png'
             : InfixApi.root + attendanceStudents!.photo!;
     return InkWell(
@@ -131,7 +131,7 @@ class _StudentAttendanceRowState extends State<StudentAttendanceRow> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                    'Class : ${attendanceStudents!.className} | Section : ${attendanceStudents!.sectionName}',
+                    'Class : ${attendanceStudents!.className != null ? attendanceStudents!.className :""} | Section : ${attendanceStudents!.sectionName != null ? attendanceStudents!.sectionName : ""}',
                     style: Theme.of(context).textTheme.headlineMedium),
                 CustomRadioButton(
                   defaultSelected: atten,

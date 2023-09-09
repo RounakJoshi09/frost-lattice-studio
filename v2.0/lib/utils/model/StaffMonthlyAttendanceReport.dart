@@ -1,13 +1,17 @@
 class StaffMonthlyAttendanceReport {
   String? type;
   String? date;
+  String? startTime;
+  String? endTime;
 
-  StaffMonthlyAttendanceReport({this.type, this.date});
+  StaffMonthlyAttendanceReport({this.type, this.date,this.endTime,this.startTime});
 
   factory StaffMonthlyAttendanceReport.fromJson(Map<String, dynamic> json) {
     return StaffMonthlyAttendanceReport(
       type: json['attendence_type'],
       date: json['attendence_date'],
+      endTime: json['end_time'],
+      startTime: json['start_time']
     );
   }
 }

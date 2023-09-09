@@ -23,10 +23,13 @@ class ContentListScreen extends StatefulWidget {
 
 class _ContentListScreenState extends State<ContentListScreen> {
   Future<ContentList>? contents;
+  String? filterTerm;
   final GlobalKey<AnimatedListState> _listKey = GlobalKey();
-
+  List<Content>? filteredList;
+  List<Content>? contentList;
   String? _token;
   String? _school_id;
+  int? filteredListLength;
 
   @override
   void initState() {
@@ -37,8 +40,13 @@ class _ContentListScreenState extends State<ContentListScreen> {
     Utils.getStringValue('token').then((value) {
       _token = value;
       Utils.getStringValue('id').then((value) {
-        setState(() {
-          contents = fetchContent(value);
+        contents = fetchContent(value);
+        contents?.then((value) {
+          setState(() {
+            contentList = value.contentLists;
+            filteredList = contentList;
+            filteredListLength = filteredList!.length;
+          });
         });
       });
     });
@@ -48,52 +56,92 @@ class _ContentListScreenState extends State<ContentListScreen> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
+    ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
     ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(
-          title: 'Contents',
-        ),
-        backgroundColor: Colors.white,
-        body: FutureBuilder<ContentList>(
-          future: contents,
-          builder: (context, snapshot) {
-            print(snapshot.data);
-            if (snapshot.hasData) {
-              return AnimatedList(
-                key: _listKey,
-                initialItemCount: snapshot.data!.contentLists.length,
-                itemBuilder: (context, index, animation) {
-                  return ContentRow(
-                    snapshot.data!.contentLists[index],
-                    animation,
-                    onPressed: () async {
-//                     snapshot.data.contents.removeAt(index);
-                      Utils.showToast(
-                          '${snapshot.data!.contentLists[index].title} deleted');
-                      _removeItem(index, snapshot.data!.contentLists);
-                    },
-                    token: _token,
-                  );
-                },
-              );
-            } else {
-              return Center(
-                child: CupertinoActivityIndicator(),
-              );
-            }
-          },
-        ),
-      ),
+          appBar: CustomAppBarWidget(
+            title: 'Contents',
+          ),
+          backgroundColor: Colors.white,
+          body: contentList != null && filteredList != null
+              ? Column(
+                  children: [
+                    DropdownButton<String>(
+                      hint: Text("FILTER BY SUBJECT"),
+                      value: filterTerm,
+                      onChanged: (String? newValue) {
+                        setState(() {
+                          filterTerm = newValue;
+                        });
+                        List<Content> filteredListTmp = contentList!;
+                        if (filterTerm != null &&
+                            filterTerm!.isNotEmpty &&
+                            filterTerm != 'SHOW ALL') {
+                          filteredListTmp = contentList!
+                              .where((content) =>
+                                  content.subjectName == filterTerm)
+                              .toList();
+                          setState(() {
+                            filteredList = filteredListTmp;
+                            filteredListLength = filteredList!.length;
+                          });
+                        } else {
+                          setState(() {
+                            filteredList = contentList;
+                            filteredListLength = filteredList!.length;
+                          });
+                        }
+                      },
+                      items: ['SHOW ALL', ...getUniqueSubjects(contentList!)]
+                          .map<DropdownMenuItem<String>>((String value) {
+                        return DropdownMenuItem<String>(
+                          value: value,
+                          child: Text(value),
+                        );
+                      }).toList(),
+                    ),
+                    Expanded(
+                      child: AnimatedList(
+                        key: _listKey,
+                        initialItemCount: filteredList!.length,
+                        itemBuilder: (context, index, animation) {
+                          return index < filteredList!.length
+                              ? ContentRow(
+                                  filteredList![index],
+                                  animation,
+                                  onPressed: () async {
+                                    //snapshot.data.contents.removeAt(index);
+                                    Utils.showToast(
+                                        '${filteredList![index].title} deleted');
+                                    _removeItem(index, filteredList!);
+                                  },
+                                  token: _token,
+                                )
+                              : Container();
+                        },
+                      ),
+                    ),
+                  ],
+                )
+              : Center(
+                  child: CupertinoActivityIndicator(),
+                )),
     );
   }
 
   void _removeItem(int index, List<Content> cList) {
     int removeIndex = index;
     Content removeItem = cList.removeAt(removeIndex);
+    setState(() {
+      filteredList = cList;
+    });
     AnimatedListRemovedItemBuilder builder = (context, animation) {
       return ContentRow(removeItem, animation, index: index);
     };
@@ -113,5 +161,9 @@ class _ContentListScreenState extends State<ContentListScreen> {
     } else {
       throw Exception('failed to load');
     }
+  }
+
+  List<String> getUniqueSubjects(List<Content> contentLists) {
+    return contentLists.map((content) => content.subjectName!).toSet().toList();
   }
 }

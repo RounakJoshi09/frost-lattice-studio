@@ -202,8 +202,12 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+  ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -730,7 +734,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     print("Section : $sectionId");
     print("Subject : $subjectId");
     print("Assign Date : $_selectedaAssignDate");
-    print("Submisiion Date :  $_selectedSubmissionDate");
+    print("Submision Date :  $_selectedSubmissionDate");
     print("Description ${descriptionController.text}");
     print("created_by: $_id");
     print("marks: ${markController.text}");

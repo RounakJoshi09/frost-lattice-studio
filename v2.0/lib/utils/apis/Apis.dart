@@ -1,6 +1,6 @@
 class InfixApi {
- // static String root = "http://192.168.29.50:8000" + '/';
-  static String root = "https://eduwhiz.in" + '/';
+          // static String root = "http://192.168.59.18:8000" + '/';
+            static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -152,6 +152,10 @@ class InfixApi {
     return baseApi +
         "school/$schoolId/teacher-section-list?id=$id&class=$classId";
   }
+  static String getClassSectionById(dynamic id, dynamic classId, dynamic schoolId) {
+    return baseApi +
+        "school/$schoolId/section-list?class=$classId";
+  }
 
   static String getExamType(int? classId, String? schoolId) {
     return baseApi + "school/$schoolId/classExamList/$classId";
@@ -289,8 +293,26 @@ class InfixApi {
     return baseApi + "school/$schoolId/student-online-exam/$id";
   }
 
+  static String getOnlineExamQuestions(var exam_id, String? schoolId) {
+    return baseApi + "school/$schoolId/student-online-exam-question/$exam_id";
+  }
+  static String getOnlineExamResponse(var exam_id, String? schoolId,String userId) {
+    return baseApi + "school/$schoolId/student-test-response?user_id=${userId}&online_exam_id=${exam_id}";
+  }
+  static String getOnlineExamMarking(var exam_id, String? schoolId,String userId) {
+    return baseApi + "school/$schoolId/student-test-marking?user_id=${userId}&online_exam_id=${exam_id}";
+  }
+  static String startOnlineExam(String schoolId) {
+    return baseApi + "school/$schoolId/student-start-exam";
+  }
+  static String submitAnswerOnline(String schoolId) {
+    return baseApi + "school/$schoolId/submit-answer-online-exam";
+  }
   static String getStudentOnlineActiveExamName(var id, var schoolId) {
     return baseApi + "schoolId/$schoolId/choose-exam/$id";
+  }
+  static String getStudentOnlineExamResultList(var id, var schoolId) {
+    return baseApi + "school/$schoolId/student-result-list/$id";
   }
 
   static String getStudentOnlineActiveExamResult(
@@ -513,6 +535,14 @@ class InfixApi {
 
   static String getStudentClassNotes(dynamic id, dynamic schoolId) {
     return baseApi + "school/$schoolId/studentClassNotes/$id";
+  }
+
+  static String getStudentAllContent(dynamic id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/studentAllContent/$id";
+  }
+
+  static String classContent(dynamic classId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/classContent/$classId";
   }
 
   static String getMyNotifications(dynamic id) {
@@ -749,6 +779,14 @@ class InfixApi {
     return baseApi + "school/$schoolId/student-noticeboard/$id";
   }
 
+  static String classNotice(dynamic schoolId, dynamic classId) {
+    return baseApi + "school/$schoolId/class-notice?class_id=$classId";
+  }
+
+  static String teacherNotice(dynamic schoolId, dynamic userId) {
+    return baseApi + "school/$schoolId/teacher-notice/$userId";
+  }
+
   static String uploadImage() {
     return baseApi + "upload-notice-image";
   }
@@ -759,11 +797,23 @@ class InfixApi {
 
   static String getClassDetailsReport(
       String? attendancedate, dynamic schoolId, dynamic classId) {
-    if (classId == "All Classes") {
+    if (classId == null) {
       return baseApi +
           "school/$schoolId/student-attendance-report?attendance_date=$attendancedate";
     }
     return baseApi +
-        "school/$schoolId/student-attendance-report?attendance_date=$attendancedate/class=$classId";
+        "school/$schoolId/student-attendance-report?attendance_date=$attendancedate&class=$classId";
   }
+  static String getAllEvents(
+      var id, dynamic schoolId) {
+    return baseApi +
+        "school/$schoolId/holiday-event/$id";
+  }
+
+  static String getAllStaffAPI(
+      dynamic schoolId) {
+    return baseApi +
+        "school/$schoolId/staff-directory";
+  }
+
 }

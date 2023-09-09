@@ -47,78 +47,78 @@ class _StudentTeacherRowLayoutState extends State<StudentTeacherRowLayout> {
           ],
         ),
       ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 8.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              onTap: () async {
-                await canLaunch('mailto:${widget.teacher.teacherEmail}')
-                    ? await launch('mailto:${widget.teacher.teacherEmail}')
-                    : throw 'Could not launch ${widget.teacher.teacherEmail}';
-              },
-              child: SizedBox(
-                height: 30,
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.mail_outline,
-                      color: Colors.indigo,
-                      size: ScreenUtil().setSp(18.0),
-                    ),
-                    SizedBox(
-                      width: 5,
-                    ),
-                    Text(
-                        widget.teacher.teacherEmail != null
-                            ? widget.teacher.teacherEmail!
-                            : "N/A",
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(fontSize: ScreenUtil().setSp(14.0))),
-                  ],
-                ),
-              ),
-            ),
-            widget.teacher.teacherPhone == ''
-                ? Container()
-                : InkWell(
-                    onTap: () async {
-                      await canLaunch('tel:${widget.teacher.teacherPhone}')
-                          ? await launch('tel:${widget.teacher.teacherPhone}')
-                          : throw 'Could not launch ${widget.teacher.teacherPhone}';
-                    },
-                    child: SizedBox(
-                      height: 30,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.phone,
-                            color: Colors.indigo,
-                            size: ScreenUtil().setSp(18.0),
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          Text(
-                              widget.per == 1
-                                  ? widget.teacher.teacherPhone!
-                                  : 'not available',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineMedium!
-                                  .copyWith(
-                                      fontSize: ScreenUtil().setSp(14.0))),
-                        ],
-                      ),
-                    ),
-                  ),
-          ],
-        ),
-      ),
+      // subtitle: Padding(
+      //   padding: const EdgeInsets.only(top: 8.0),
+      //   child: Column(
+      //     mainAxisAlignment: MainAxisAlignment.start,
+      //     crossAxisAlignment: CrossAxisAlignment.start,
+      //     children: [
+      //       InkWell(
+      //         onTap: () async {
+      //           await canLaunch('mailto:${widget.teacher.teacherEmail}')
+      //               ? await launch('mailto:${widget.teacher.teacherEmail}')
+      //               : throw 'Could not launch ${widget.teacher.teacherEmail}';
+      //         },
+      //         child: SizedBox(
+      //           height: 30,
+      //           child: Row(
+      //             children: [
+      //               Icon(
+      //                 Icons.mail_outline,
+      //                 color: Colors.indigo,
+      //                 size: ScreenUtil().setSp(18.0),
+      //               ),
+      //               SizedBox(
+      //                 width: 5,
+      //               ),
+      //               Text(
+      //                   widget.teacher.teacherEmail != null
+      //                       ? widget.teacher.teacherEmail!
+      //                       : "N/A",
+      //                   style: Theme.of(context)
+      //                       .textTheme
+      //                       .headlineMedium!
+      //                       .copyWith(fontSize: ScreenUtil().setSp(14.0))),
+      //             ],
+      //           ),
+      //         ),
+      //       ),
+      //       widget.teacher.teacherPhone == ''
+      //           ? Container()
+      //           : InkWell(
+      //               onTap: () async {
+      //                 await canLaunch('tel:${widget.teacher.teacherPhone}')
+      //                     ? await launch('tel:${widget.teacher.teacherPhone}')
+      //                     : throw 'Could not launch ${widget.teacher.teacherPhone}';
+      //               },
+      //               child: SizedBox(
+      //                 height: 30,
+      //                 child: Row(
+      //                   children: [
+      //                     Icon(
+      //                       Icons.phone,
+      //                       color: Colors.indigo,
+      //                       size: ScreenUtil().setSp(18.0),
+      //                     ),
+      //                     SizedBox(
+      //                       width: 5,
+      //                     ),
+      //                     Text(
+      //                         widget.per == 1
+      //                             ? widget.teacher.teacherPhone!
+      //                             : 'not available',
+      //                         style: Theme.of(context)
+      //                             .textTheme
+      //                             .headlineMedium!
+      //                             .copyWith(
+      //                                 fontSize: ScreenUtil().setSp(14.0))),
+      //                   ],
+      //                 ),
+      //               ),
+      //             ),
+      //     ],
+      //   ),
+      // ),
     );
 
     // return Column(

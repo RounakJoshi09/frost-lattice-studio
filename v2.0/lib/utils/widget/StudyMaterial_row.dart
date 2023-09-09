@@ -52,29 +52,35 @@ class StudyMaterialListRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
-                    uploadedContent.contentTitle!,
-                    style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                          fontSize: ScreenUtil().setSp(16.5),
-                        ),
-                  ),
                   Expanded(
-                    child: Container(),
+                    flex:3,
+                    child: Text(
+                      uploadedContent.contentTitle!,
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                            fontSize: ScreenUtil().setSp(16.5),
+                          ),
+                    ),
                   ),
                   uploadedContent.uploadFile == ''
                       ? Container()
-                      : Container(
-                          child: Text(
-                            'Download',
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleLarge!
-                                .copyWith(
-                                    fontSize: ScreenUtil().setSp(12),
-                                    color: Colors.deepPurpleAccent,
-                                    decoration: TextDecoration.underline),
-                          ),
+                      : Expanded(
+                        flex: 1,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left:8.0),
+                          child: Container(
+                              child: Text(
+                                'Download',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleLarge!
+                                    .copyWith(
+                                        fontSize: ScreenUtil().setSp(12),
+                                        color: Colors.deepPurpleAccent,
+                                        decoration: TextDecoration.underline),
+                              ),
+                            ),
                         ),
+                      ),
                 ],
               ),
               SizedBox(
@@ -261,7 +267,7 @@ class StudyMaterialListRow extends StatelessWidget {
 
     String dirloc = "";
     if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
+      dirloc = (await getApplicationDocumentsDirectory()).path;
     } else {
       dirloc = (await getApplicationDocumentsDirectory()).path;
     }
@@ -280,8 +286,8 @@ class StudyMaterialListRow extends StatelessWidget {
             ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
         if (received == 100.0) {
           if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
             Navigator.push(
                 context,
                 ScaleRoute(
@@ -292,8 +298,8 @@ class StudyMaterialListRow extends StatelessWidget {
                 await DefaultCacheManager().getSingleFile(InfixApi.root + url);
             OpenFile.open(file.path);
 
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
+            // Utils.showToast(
+            //     "Download Completed. File is also available in your download folder.");
 
             // await canLaunch(InfixApi.root + url)
             //     ? await launch(InfixApi.root + url)

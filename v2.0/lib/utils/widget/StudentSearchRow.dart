@@ -38,8 +38,8 @@ class _StudentRowState extends State<StudentRow> {
 
   @override
   Widget build(BuildContext context) {
-    String image = student.photo == ''
-        ? 'http://saskolhmg.com/images/studentprofile.png'
+    String image = student.photo == '' || student.photo == null
+        ? ''
         : InfixApi.root + student.photo!;
     return InkWell(
       onTap: () {
@@ -76,17 +76,21 @@ class _StudentRowState extends State<StudentRow> {
       child: Column(
         children: <Widget>[
           ListTile(
-            leading: CircleAvatar(
+            leading: image != '' ? CircleAvatar(
               radius: 25.0,
               backgroundImage: NetworkImage(image),
               backgroundColor: Colors.grey,
+            ):CircleAvatar(
+              radius: 25.0,
+              backgroundImage: AssetImage('assets/images/students.png'),
+              backgroundColor: Colors.transparent,
             ),
             title: Text(
-              student.name!,
+              student.name != null ? student.name! : "" ,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             subtitle: Text(
-                'Class : ${student.className} | Section : ${student.sectionName}',
+                'Class : ${student.className != null ? student.className : "" } | Section : ${student.sectionName != null ? student.sectionName : "" }',
                 style: TextStyle(
                     color: Colors.blueGrey,
                     fontWeight: FontWeight.w400,

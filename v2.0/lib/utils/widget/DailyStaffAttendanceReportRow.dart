@@ -44,7 +44,7 @@ class _DailyStaffAttendanceReportRowState
 
   @override
   Widget build(BuildContext context) {
-    String image = widget.dailyAttendanceReport.staffPhoto == ''
+    String image = widget.dailyAttendanceReport.staffPhoto == '' || widget.dailyAttendanceReport.staffPhoto == null
         ? 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg'
         : InfixApi.root + widget.dailyAttendanceReport.staffPhoto!;
     return InkWell(
@@ -82,17 +82,19 @@ class _DailyStaffAttendanceReportRowState
               height: 20,
               width: 70,
               decoration: BoxDecoration(
-                  color: widget.dailyAttendanceReport.attendenceType == 'A'
-                      ? Colors.red
-                      : Colors.green,
+                  color: widget.dailyAttendanceReport.attendenceType == 'P'
+                      ? Colors.green
+                      : Colors.red,
                   borderRadius: BorderRadius.circular(8.0)),
               child: Center(
-                child: widget.dailyAttendanceReport.attendenceType == 'A'
-                    ? Text(
+                child: widget.dailyAttendanceReport.attendenceType == 'P'
+                    ? Text('Present', style: TextStyle(color: Colors.white))
+                    : 
+                    Text(
                         'Absent',
                         style: TextStyle(color: Colors.white),
                       )
-                    : Text('Present', style: TextStyle(color: Colors.white)),
+                    ,
               ),
             ),
           ),
@@ -138,6 +140,7 @@ class _DailyStaffAttendanceReportRowState
     Widget monthlyReportButton = TextButton(
       child: Text("Show Monthly Report"),
       onPressed: () {
+        Navigator.pop(context);
         Navigator.push(
             context,
             ScaleRoute(

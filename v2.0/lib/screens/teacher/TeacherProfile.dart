@@ -84,9 +84,13 @@ class _TeacherProfileState extends State<TeacherProfile> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+  ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -166,8 +170,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                           alignment: Alignment.bottomRight,
                           child: CircleAvatar(
                             radius: 25.0,
-                            backgroundImage: NetworkImage(
-                                'http://saskolhmg.com/images/studentprofile.png'),
+                            backgroundImage: AssetImage('assets/images/students.png'),
                             backgroundColor: Colors.transparent,
                           ),
                         );
@@ -264,19 +267,19 @@ class _TeacherProfileState extends State<TeacherProfile> {
   // ignore: missing_return
   String buildGuardianPhoto(UserDetails userDetails) {
     if (userDetails.relation == 'Father') {
-      if (userDetails.fathersPhoto == '') {
+      if (userDetails.fathersPhoto == '' || userDetails.fathersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.fathersPhoto!;
       }
     } else if (userDetails.relation == 'Mother') {
-      if (userDetails.mothersPhoto == '') {
+      if (userDetails.mothersPhoto == '' || userDetails.mothersPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == '') {
+      if (userDetails.guardiansPhoto == '' || userDetails.guardiansPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.guardiansPhoto!;

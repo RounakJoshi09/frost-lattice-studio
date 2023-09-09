@@ -59,8 +59,12 @@ class _SubjectScreenState extends State<SubjectScreen> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+  ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -96,26 +100,28 @@ class _SubjectScreenState extends State<SubjectScreen> {
                   ],
                 ),
               ),
-              FutureBuilder<SubjectList>(
-                future: subjects,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    if (snapshot.data!.subjects.length > 0) {
-                      return ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: snapshot.data!.subjects.length,
-                        itemBuilder: (context, index) {
-                          return SubjectRowLayout(
-                              snapshot.data!.subjects[index]);
-                        },
-                      );
+              Expanded(
+                child: FutureBuilder<SubjectList>(
+                  future: subjects,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      if (snapshot.data!.subjects.length > 0) {
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: snapshot.data!.subjects.length,
+                          itemBuilder: (context, index) {
+                            return SubjectRowLayout(
+                                snapshot.data!.subjects[index]);
+                          },
+                        );
+                      } else {
+                        return Utils.noDataWidget();
+                      }
                     } else {
-                      return Utils.noDataWidget();
+                      return Center(child: CupertinoActivityIndicator());
                     }
-                  } else {
-                    return Center(child: CupertinoActivityIndicator());
-                  }
-                },
+                  },
+                ),
               ),
             ],
           ),

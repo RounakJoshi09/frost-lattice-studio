@@ -17,6 +17,8 @@ import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/AttendanceListModel.dart';
 import 'package:infixedu/utils/model/GlobalClass.dart';
 
+import '../../../utils/widget/AttendanceReportRow.dart';
+
 class StudentAttendanceList extends StatefulWidget {
   final String? classCode;
 
@@ -60,23 +62,12 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
       studentAttendance =
           getAttendance(widget.date, widget.schoolId, widget.classCode);
       studentAttendance.then((value) {
-        print(value.reports.length);
-        studentAttendanceReportList = value;
         setState(() {
+        studentAttendanceReportList = value;
           attendanceDone = true;
         });
       });
     });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    print('Date:  ${widget.date}');
-    print(' token: ${widget.token}');
-    print('User Checked Attendance: ${widget.All_Classes} ');
-    print('class code:  ${widget.classCode}');
-    print('SchoolId:  ${widget.schoolId}');
   }
 
   void changeAttendStatus() {
@@ -115,18 +106,12 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     SizedBox(height: 20),
-                    CupertinoActivityIndicator(),
                     SizedBox(height: 20),
                     Center(
-                        child: Text(
-                            "Fetching Attendance  of ${widget.classCode}",
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(fontSize: ScreenUtil().setSp(16)))),
+                        child: CupertinoActivityIndicator()),
                   ],
                 )
-              : ListView(children: <Widget>[
+              : Column(children: <Widget>[
                   SizedBox(height: 10),
                   Row(
                     children: [
@@ -186,91 +171,34 @@ class _StudentAttendanceListState extends State<StudentAttendanceList> {
                       ))
                     ],
                   ),
-                  ...List.generate(studentAttendanceReportList.reports.length,
-                      (i) {
-                    AttendanceReport sctnWiseClassAtteRprt =
-                        studentAttendanceReportList.reports[i];
-
-                    if (sctnWiseClassAtteRprt.className == widget.classCode) {
-                      return buildAttendenceReportRow(
-                          className: sctnWiseClassAtteRprt.className,
-                          context: context,
-                          present: sctnWiseClassAtteRprt.present,
-                          section: sctnWiseClassAtteRprt.section,
-                          absent: sctnWiseClassAtteRprt.absent,
-                          total: sctnWiseClassAtteRprt.total);
-                    } else if (widget.classCode == "All Classes") {
-                      return buildAttendenceReportRow(
-                          className: sctnWiseClassAtteRprt.className,
-                          context: context,
-                          present: sctnWiseClassAtteRprt.present,
-                          section: sctnWiseClassAtteRprt.section,
-                          absent: sctnWiseClassAtteRprt.absent,
-                          total: sctnWiseClassAtteRprt.total);
+                   Expanded(
+                child: FutureBuilder<ReportsList>(
+                  future: studentAttendance,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      if (snapshot.data!.reports.length > 0) {
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: snapshot.data!.reports.length,
+                          itemBuilder: (context, index) {
+                            return AttendanceReportRow(
+                                snapshot.data!.reports[index]);
+                          },
+                        );
+                      } else {
+                        return Utils.noDataWidget();
+                      }
+                    } else {
+                      return Center(child: CupertinoActivityIndicator());
                     }
-                    return SizedBox.shrink();
-                  }),
+                  },
+                ),
+              ),
                 ])),
     );
   }
 
-  buildAttendenceReportRow(
-      {required BuildContext context, className, section, present, total, absent}) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
-      child: Row(
-        children: [
-          Expanded(
-              child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text('$className'),
-              )
-            ],
-          )),
-          Expanded(
-              child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text("$section"),
-              )
-            ],
-          )),
-          Expanded(
-              child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text("$total"),
-              )
-            ],
-          )),
-          Expanded(
-              child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text("$present"),
-              )
-            ],
-          )),
-          Expanded(
-              child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text("$absent"),
-              )
-            ],
-          )),
-        ],
-      ),
-    );
-  }
-
+  
   Future<ReportsList> getAttendance(
       String? attendancedate, dynamic schoolId, String? classId) async {
     print(InfixApi.getClassDetailsReport(attendancedate, schoolId, classId));

@@ -7,6 +7,8 @@ class ViewNotice {
   String? createdBy;
   String? createdAt;
   String? fullName;
+  String? noticeType;
+  String? downloadContentLink;
   ViewNotice(
       {this.createdBy,
       this.id,
@@ -15,10 +17,13 @@ class ViewNotice {
       this.noticeTitle,
       this.publishDate,
       this.createdAt,
-      this.fullName});
+      this.fullName,
+      this.noticeType,
+      this.downloadContentLink});
 
   factory ViewNotice.fromJson(Map<String, dynamic> json) {
     return ViewNotice(
+        noticeType: 'notice',
         createdBy: json['created_by'].toString(),
         id: json['id'].toString(),
         noticeDate: json['notice_date'],
@@ -26,7 +31,9 @@ class ViewNotice {
         noticeTitle: json['notice_title'],
         publishDate: json['publish_on'],
         createdAt: json['created_at'],
-        fullName: json['full_name']);
+        fullName: json['full_name'],
+        downloadContentLink: null,
+        );
   }
 }
 

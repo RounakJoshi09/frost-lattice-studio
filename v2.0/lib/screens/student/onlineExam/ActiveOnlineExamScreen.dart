@@ -39,28 +39,45 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
   void initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
+      Utils.getStringValue('id').then((value) {
+      setState(() {
+        id = id != null ? id : value;
+        updateExam(id, schoolId);
+      });
+    });
     });
     super.initState();
   }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    Utils.getStringValue('id').then((value) {
+  updateExam(id,schoolId)
+  {
+    if(mounted){
       setState(() {
-        id = id != null ? id : value;
         exams = getAllActiveExam(id, schoolId);
       });
-    });
+      Future.delayed(Duration(minutes: 2),() => updateExam(id,schoolId));
+}
   }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+
+  }
+  
 
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
+    
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.indigo, //or set color with: Color(0xFF0000FF)
+      statusBarColor: Color.fromARGB(
+          255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+  ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),

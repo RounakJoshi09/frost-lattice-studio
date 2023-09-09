@@ -118,6 +118,7 @@ class ProfileServiceTeacher {
       case 4:
         infixMap.add(InfixMap('Name', details['full_name']));
         infixMap.add(InfixMap('Staff No.', details['staff_no'].toString()));
+        infixMap.add(InfixMap('Staff Photo', details['staff_photo'].toString()));
         break;
     }
 

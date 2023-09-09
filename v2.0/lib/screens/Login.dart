@@ -270,7 +270,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       setState(() {
                         isResponse = false;
                       });
-                      Utils.showToast(result!=null?result:'Failed');
+                      Utils.showToast(result!=null && result!="" ?result:'Failed');
                     });
                   } else {
                     setState(() {
