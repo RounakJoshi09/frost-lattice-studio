@@ -185,13 +185,7 @@ class _DormitoryScreenState extends State<ZoomMeetingRow> {
                             await launch(_url);
                           } else {
                             Navigator.push(
-                                context,
-                                ScaleRoute(
-                                    page: ZoomLaunchMeeting(
-                                  meetingUrl: InfixApi.getJoinMeetingUrlWeb(
-                                      mid: zoomMeeting.meetingId),
-                                  meetingName: zoomMeeting.topic,
-                                )));
+                                context, ScaleRoute(page: Container()));
                           }
                         }),
                   ),

@@ -275,6 +275,7 @@ class _PaymentGetwayPageState extends State<PaymentGetwayPage> {
             // By default, show a loading spinner.
             return CircularProgressIndicator();
           },
+          future: null,
         ),
       ),
     );
@@ -328,7 +329,8 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
               height: 15.0,
             ),
             Text(
-              'Payment Mode: ' + processcomplete!.payMode!.replaceAll("%20", ' '),
+              'Payment Mode: ' +
+                  processcomplete!.payMode!.replaceAll("%20", ' '),
               textAlign: TextAlign.left,
             ),
             SizedBox(

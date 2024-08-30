@@ -168,10 +168,13 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Enter Notice Title',
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w400,
-                              color: AllColors.mainColor),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w400,
+                                  color: AllColors.mainColor),
                         ),
                       ),
                       Padding(
@@ -184,7 +187,8 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                           decoration: InputDecoration(
                               hintText: "Enter Notice Title",
                               labelText: "Enter Notice Title",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -197,10 +201,13 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Enter Notice Date',
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w400,
-                              color: AllColors.mainColor),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w400,
+                                  color: AllColors.mainColor),
                         ),
                       ),
                       InkWell(
@@ -268,8 +275,10 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                               ),
                               Icon(
                                 Icons.calendar_today,
-                                color:
-                                    Theme.of(context).textTheme.titleMedium!.color,
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium!
+                                    .color,
                                 size: 20.0,
                               ),
                             ],
@@ -281,10 +290,13 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Publish On',
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w400,
-                              color: AllColors.mainColor),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w400,
+                                  color: AllColors.mainColor),
                         ),
                       ),
                       InkWell(
@@ -352,8 +364,10 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                               ),
                               Icon(
                                 Icons.calendar_today,
-                                color:
-                                    Theme.of(context).textTheme.titleMedium!.color,
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium!
+                                    .color,
                                 size: 20.0,
                               ),
                             ],
@@ -365,10 +379,13 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                             top: 8.0, right: 8.0, left: 8.0),
                         child: Text(
                           'Message To',
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w400,
-                              color: AllColors.mainColor),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w400,
+                                  color: AllColors.mainColor),
                         ),
                       ),
                       getMessageToDropDown(messageToType),
@@ -490,8 +507,8 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
                                   Theme.of(context).colorScheme.secondary),
                           onPressed: () async {
                             ImagePicker imagePicker = ImagePicker();
-                            PickedFile compressedImage =
-                                (await imagePicker.getImage(
+                            XFile compressedImage =
+                                (await imagePicker.pickImage(
                               source: ImageSource.gallery,
                               imageQuality: 50,
                             ))!;
@@ -763,7 +780,10 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
             );
           })
         ],
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           print(value);
           setState(() {
@@ -795,7 +815,7 @@ class _UpdateNoticeScreenState extends State<UpdateNoticeScreen> {
 
   String getClassName<T extends Iterable<AllClasses>>(String? classId, T t) {
     String? className;
-    for (var classes in t ) {
+    for (var classes in t) {
       if (classes.classId.toString() == classId) {
         className = classes.className;
         break;

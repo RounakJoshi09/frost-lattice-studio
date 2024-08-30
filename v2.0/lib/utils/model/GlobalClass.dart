@@ -1,6 +1,6 @@
 // ignore: deprecated_extends_function
 
-class GlobalDatae extends Function {
+class GlobalDatae {
   static var absent = 0;
   static var present = 0;
   static var lte = 0;

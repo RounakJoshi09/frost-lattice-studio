@@ -1,7 +1,7 @@
 // Dart imports:
 import 'dart:convert';
-
 // Flutter imports:
+import 'package:flutter/widgets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -142,10 +142,10 @@ class _ContentListScreenState extends State<ContentListScreen> {
     setState(() {
       filteredList = cList;
     });
-    AnimatedListRemovedItemBuilder builder = (context, animation) {
-      return ContentRow(removeItem, animation, index: index);
-    };
-    _listKey.currentState!.removeItem(removeIndex, builder);
+    // AnimatedListRemovedItemBuilder builder = (context, animation) {
+    //   return ContentRow(removeItem, animation, index: index);
+    // };
+    // _listKey.currentState!.removeItem(removeIndex, builder);
   }
 
   Future<ContentList> fetchContent(String? id) async {

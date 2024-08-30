@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:extended_image/extended_image.dart';
+// import 'package:extended_image/extended_image.dart';
 
 // Project imports:
 import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
@@ -81,27 +81,28 @@ class _UploadedFilesViewState extends State<UploadedFilesView> {
                         ),
                       ),
                     )
-                  : ExtendedImage.network(
-                      InfixApi.root + widget.files![index],
-                      fit: BoxFit.fill,
-                      cache: true,
-                      mode: ExtendedImageMode.gesture,
-                      initGestureConfigHandler: (state) {
-                        return GestureConfig(
-                          minScale: 0.9,
-                          animationMinScale: 0.7,
-                          maxScale: 3.0,
-                          animationMaxScale: 3.5,
-                          speed: 1.0,
-                          inertialSpeed: 100.0,
-                          initialScale: 1.0,
-                          inPageView: true,
-                          initialAlignment: InitialAlignment.center,
+                  : Container();
+              // : ExtendedImage.network(
+              //     InfixApi.root + widget.files![index],
+              //     fit: BoxFit.fill,
+              //     cache: true,
+              //     mode: ExtendedImageMode.gesture,
+              //     initGestureConfigHandler: (state) {
+              //       return GestureConfig(
+              //         minScale: 0.9,
+              //         animationMinScale: 0.7,
+              //         maxScale: 3.0,
+              //         animationMaxScale: 3.5,
+              //         speed: 1.0,
+              //         inertialSpeed: 100.0,
+              //         initialScale: 1.0,
+              //         inPageView: true,
+              //         initialAlignment: InitialAlignment.center,
 
-                        );
-                      },
-                      //cancelToken: cancellationToken,
-                    );
+              //       );
+              //     },
+              //     //cancelToken: cancellationToken,
+              //   );
             }),
       ),
     );

@@ -40,7 +40,8 @@ class _BottomSheetState extends State<BottomSheet> {
   final GlobalKey _childKey = GlobalKey(debugLabel: 'BottomSheet child');
 
   double get _childHeight {
-    final RenderBox renderBox = _childKey.currentContext!.findRenderObject() as RenderBox;
+    final RenderBox renderBox =
+        _childKey.currentContext!.findRenderObject() as RenderBox;
     return renderBox.size.height;
   }
 
@@ -210,7 +211,7 @@ class _ModalBottomSheetRoute<T> extends PopupRoute<T> {
       removeTop: true,
       child: _ModalBottomSheet<T>(route: this),
     );
- bottomSheet = Theme(data: theme!, child: bottomSheet);
+    bottomSheet = Theme(data: theme!, child: bottomSheet);
     return bottomSheet;
   }
 }
@@ -230,9 +231,9 @@ Future<T?> showModalBottomSheet<T>({
       ));
 }
 
-PersistentBottomSheetController<T> showMyBottomSheet<T>({
-  required BuildContext context,
-  required WidgetBuilder builder,
-}) {
-  return Scaffold.of(context).showBottomSheet<T>(builder);
-}
+// PersistentBottomSheetController<T> showMyBottomSheet<T>({
+//   required BuildContext context,
+//   required WidgetBuilder builder,
+// }) {
+//   return Scaffold.of(context).showBottomSheet<T>(builder);
+// }

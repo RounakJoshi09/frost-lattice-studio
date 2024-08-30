@@ -94,7 +94,10 @@ class _QuestionResponseWidgetState extends State<QuestionResponseWidget> {
             ),
           ),
           // getOptions()
-          AnswerReview(correctAnswer: widget.response.correctAns,userAnswer: widget.response.response,)
+          AnswerReview(
+            correctAnswer: widget.response.correctAns,
+            userAnswer: widget.response.response,
+          )
         ],
       ),
     );
@@ -108,38 +111,37 @@ class _QuestionResponseWidgetState extends State<QuestionResponseWidget> {
           constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height / 3.8),
           child: Scrollbar(
-               isAlwaysShown: true, 
+            thumbVisibility: true,
             child: SingleChildScrollView(
               child: Column(
-                  children: List.generate(question.options!.length, (index) {
-                return Container(
-                  height: 35.h,
-                  child: RadioListTile<int>(
-                    
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 4.0,
-                    ),
-                    title: Text(
-                      question.options![index].title,
-                      style: TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
+                children: List.generate(question.options!.length, (index) {
+                  return Container(
+                    height: 35.h,
+                    child: RadioListTile<int>(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 4.0,
                       ),
+                      title: Text(
+                        question.options![index].title,
+                        style: TextStyle(
+                          fontSize: 16.0,
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      activeColor: Colors.blue,
+                      value: index,
+                      groupValue: widget.answers.containsKey(question.id)
+                          ? question.options!
+                              .indexOf(widget.answers[question.id])
+                          : null,
+                      onChanged: (int? value) {},
+                      controlAffinity: ListTileControlAffinity.trailing,
+                      tileColor: Colors.transparent,
                     ),
-                    activeColor: Colors.blue,
-                    value: index,
-                    groupValue: widget.answers.containsKey(question.id)
-                        ? question.options!.indexOf(widget.answers[question.id])
-                        : null,
-                    onChanged: (int? value) {
-                    },
-                    controlAffinity: ListTileControlAffinity.trailing,
-                    tileColor: Colors.transparent,
-                
-                  ),
-                );
-              }),),
+                  );
+                }),
+              ),
             ),
           ),
         );
@@ -147,8 +149,8 @@ class _QuestionResponseWidgetState extends State<QuestionResponseWidget> {
       return Container();
     } else if (question.type == 'T') {
       return Container(
-      height: 120.h,  
-      child: Column(
+        height: 120.h,
+        child: Column(
           children: [
             RadioListTile<int>(
               contentPadding: EdgeInsets.symmetric(
@@ -169,8 +171,7 @@ class _QuestionResponseWidgetState extends State<QuestionResponseWidget> {
                       ? 1
                       : 0
                   : null,
-              onChanged: (int? value) {
-              },
+              onChanged: (int? value) {},
               controlAffinity: ListTileControlAffinity.trailing,
               tileColor: Colors.transparent,
             ),
@@ -193,8 +194,7 @@ class _QuestionResponseWidgetState extends State<QuestionResponseWidget> {
                       ? 1
                       : 0
                   : null,
-              onChanged: (int? value) {
-              },
+              onChanged: (int? value) {},
               controlAffinity: ListTileControlAffinity.trailing,
               tileColor: Colors.transparent,
             ),
@@ -203,18 +203,17 @@ class _QuestionResponseWidgetState extends State<QuestionResponseWidget> {
       );
     } else {
       // TextEditingController textEditingController =
-          // new TextEditingController(text: widget.answers[question.id]);
+      // new TextEditingController(text: widget.answers[question.id]);
       return Container(
         height: 100.h,
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.only(top: 16.0),
             child: TextFormField(
-              enableSuggestions: true,
-              mouseCursor: MouseCursor.defer,
+                enableSuggestions: true,
+                mouseCursor: MouseCursor.defer,
                 initialValue: widget.answers[question.id] ?? "",
-                onChanged: ((value) {
-                }),
+                onChanged: ((value) {}),
                 cursorColor: Colors.blue,
                 decoration: InputDecoration(
                   hintText: 'Enter Your Answer',

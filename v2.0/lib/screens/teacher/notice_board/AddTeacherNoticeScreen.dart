@@ -339,7 +339,8 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                             future: sections,
                             builder: (context, secSnap) {
                               if (secSnap.hasData) {
-                                return getSectionDropdown(secSnap.data!.classes);
+                                return getSectionDropdown(
+                                    secSnap.data!.classes);
                               } else {
                                 return Center(
                                     child: CupertinoActivityIndicator());
@@ -409,7 +410,7 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                       backgroundColor: Theme.of(context).colorScheme.secondary),
                   onPressed: () async {
                     ImagePicker imagePicker = ImagePicker();
-                    PickedFile compressedImage = (await imagePicker.getImage(
+                    XFile compressedImage = (await imagePicker.pickImage(
                       source: ImageSource.gallery,
                       imageQuality: 50,
                     ))!;
@@ -520,10 +521,13 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                     },
                     child: Text(
                       'Add Notice',
-                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.white),
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium!
+                          .copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.white),
                     )),
               )
             ],

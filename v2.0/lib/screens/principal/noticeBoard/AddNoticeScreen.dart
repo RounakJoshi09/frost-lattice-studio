@@ -382,7 +382,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                       backgroundColor: Theme.of(context).colorScheme.secondary),
                   onPressed: () async {
                     ImagePicker imagePicker = ImagePicker();
-                    PickedFile compressedImage = (await imagePicker.getImage(
+                    XFile compressedImage = (await imagePicker.pickImage(
                       source: ImageSource.gallery,
                       imageQuality: 50,
                     ))!;
@@ -441,10 +441,13 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                     onPressed: sendNotice,
                     child: Text(
                       'Add Notice',
-                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.white),
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium!
+                          .copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.white),
                     )),
               )
             ],
@@ -548,7 +551,10 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
             );
           })
         ],
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           print(value);
           setState(() {

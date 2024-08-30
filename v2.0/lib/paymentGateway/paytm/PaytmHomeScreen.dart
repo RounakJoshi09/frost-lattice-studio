@@ -6,7 +6,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
 import 'package:http/http.dart' as http;
 
 // Project imports:
@@ -23,7 +22,7 @@ class PaytmPayment extends StatefulWidget {
   final String amount;
   final String email;
 
-  PaytmPayment(this.fee, this.amount,this.email);
+  PaytmPayment(this.fee, this.amount, this.email);
 
   _PaytmPaymentState createState() => _PaytmPaymentState(amount);
 }
@@ -34,7 +33,7 @@ class _PaytmPaymentState extends State<PaytmPayment> {
 
   _PaytmPaymentState(this.amount);
 
-  final flutterWebviewPlugin = new FlutterWebviewPlugin();
+  // final flutterWebviewPlugin = new FlutterWebviewPlugin();
   // static Random seed = Random();
   // static int val = seed.nextInt(100000);
   static int val = DateTime.now().millisecondsSinceEpoch;
@@ -45,7 +44,7 @@ class _PaytmPaymentState extends State<PaytmPayment> {
 
   late StreamSubscription _onDestroy;
   late StreamSubscription<String> _onUrlChanged;
-  late StreamSubscription<WebViewStateChanged> _onStateChanged;
+  // late StreamSubscription<WebViewStateChanged> _onStateChanged;
 
   var isCompleted = false;
 
@@ -53,8 +52,8 @@ class _PaytmPaymentState extends State<PaytmPayment> {
   void dispose() {
     _onDestroy.cancel();
     _onUrlChanged.cancel();
-    _onStateChanged.cancel();
-    flutterWebviewPlugin.dispose();
+    // _onStateChanged.cancel();
+    // flutterWebviewPlugin.dispose();
     super.dispose();
   }
 
@@ -70,56 +69,54 @@ class _PaytmPaymentState extends State<PaytmPayment> {
       id = value;
     });
 
-    flutterWebviewPlugin.close();
+    // flutterWebviewPlugin.close();
 
-    _onDestroy = flutterWebviewPlugin.onDestroy.listen((_) {
-      print("destroy");
-    } as void Function(Null)?);
+    // _onDestroy = flutterWebviewPlugin.onDestroy.listen((_) {
+    //   print("destroy");
+    // } as void Function(Null)?);
 
-    _onStateChanged =
-        flutterWebviewPlugin.onStateChanged.listen((WebViewStateChanged state) {
-          print("onStateChanged: ${state.type} ${state.url}");
-        });
+    // _onStateChanged =
+    //     flutterWebviewPlugin.onStateChanged.listen((WebViewStateChanged state) {
+    //       print("onStateChanged: ${state.type} ${state.url}");
+    //     });
 
     // Add a listener to on url changed
-    _onUrlChanged = flutterWebviewPlugin.onUrlChanged.listen((String url) {
-      if (mounted) {
+    // _onUrlChanged = flutterWebviewPlugin.onUrlChanged.listen((String url) {
+    //   if (mounted) {
+    //     print("URL changed: $url");
 
-        print("URL changed: $url");
+    //     if (url.endsWith('request1.jsp')) {
+    //       setState(() {
+    //         isGet = true;
+    //       });
+    //     }
 
-        if (url.endsWith('request1.jsp')) {
-          setState(() {
-            isGet = true;
-          });
-        }
+    //     if (url.contains('callback') && isGet) {
+    //       flutterWebviewPlugin.getCookies().then((cookies) {
+    //         print("cookies $cookies");
+    //         print('TXNID $cookies["TXNID"]');
+    //         print('STATUS $cookies["STATUS"]');
+    //         print('RESPCODE $cookies["RESPCODE"]');
+    //         print('RESPMSG $cookies["RESPMSG"]');
+    //         print('TXNDATE $cookies["TXNDATE"]');
 
-        if (url.contains('callback') && isGet) {
-
-          flutterWebviewPlugin.getCookies().then((cookies) {
-            print("cookies $cookies");
-            print('TXNID $cookies["TXNID"]');
-            print('STATUS $cookies["STATUS"]');
-            print('RESPCODE $cookies["RESPCODE"]');
-            print('RESPMSG $cookies["RESPMSG"]');
-            print('TXNDATE $cookies["TXNDATE"]');
-
-            isPaymentSuccesful().then((value) {
-              if (value!) {
-                setState(() {
-                  isCompleted = true;
-                  isGet = false;
-                  flutterWebviewPlugin.close();
-                });
-              }
-            });
-          });
-        } else {
-          setState(() {
-            isCompleted = false;
-          });
-        }
-      }
-    });
+    //         isPaymentSuccesful().then((value) {
+    //           if (value!) {
+    //             setState(() {
+    //               isCompleted = true;
+    //               isGet = false;
+    //               flutterWebviewPlugin.close();
+    //             });
+    //           }
+    //         });
+    //       });
+    //     } else {
+    //       setState(() {
+    //         isCompleted = false;
+    //       });
+    //     }
+    //   }
+    // });
   }
 
   @override
@@ -129,19 +126,13 @@ class _PaytmPaymentState extends State<PaytmPayment> {
 
     //print(Settings.apiUrl);
 
-    return isCompleted
-        ? PaymentStatusScreen(widget.fee,amount)
-        : WebviewScaffold(
-        url: Settings.apiUrl + queryParams,
-        appBar: new AppBar(
-          title: new Text("Pay using PayTM"),
-        ));
+    return PaymentStatusScreen(widget.fee, amount);
   }
 
   Future<bool?> isPaymentSuccesful() async {
     print('${widget.fee.feesTypeId}');
-    final response = await http
-        .get(Uri.parse(InfixApi.studentFeePayment(id, int.parse(widget.fee.feesTypeId.toString()), amount, id, 'C')));
+    final response = await http.get(Uri.parse(InfixApi.studentFeePayment(
+        id, int.parse(widget.fee.feesTypeId.toString()), amount, id, 'C')));
     var jsonData = json.decode(response.body);
     print('PPAYMENT: $jsonData');
     return jsonData['success'];

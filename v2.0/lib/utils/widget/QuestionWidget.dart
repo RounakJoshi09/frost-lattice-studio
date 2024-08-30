@@ -120,7 +120,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
           constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height / 3.8),
           child: Scrollbar(
-            isAlwaysShown: true,
+            thumbVisibility: true,
             child: SingleChildScrollView(
               child: Column(
                 children: List.generate(question.options!.length, (index) {
@@ -245,11 +245,13 @@ class _QuestionWidgetState extends State<QuestionWidget> {
             child: TextFormField(
                 enableSuggestions: true,
                 mouseCursor: MouseCursor.defer,
-                initialValue: widget.answers.containsKey(question.id) != null ? widget.answers.containsKey(question.id)
-                    ? widget.answers[question.id]
-                    : widget.marking != null
-                        ? widget.marking
-                        : "":"",
+                initialValue: widget.answers.containsKey(question.id) != null
+                    ? widget.answers.containsKey(question.id)
+                        ? widget.answers[question.id]
+                        : widget.marking != null
+                            ? widget.marking
+                            : ""
+                    : "",
                 onChanged: ((value) {
                   widget.questionEdited();
                   widget.addAnswer('F', value, question);
