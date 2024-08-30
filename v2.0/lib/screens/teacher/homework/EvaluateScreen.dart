@@ -17,7 +17,7 @@ import 'package:infixedu/utils/custom_widgets/CustomRadioButton/CustomButton/But
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/custom_radio_button.dart';
 import 'package:infixedu/utils/widget/Line.dart';
 
-import 'package:pdf_flutter/pdf_flutter.dart';
+// import 'package:pdf_flutter/pdf_flutter.dart';
 import 'package:http/http.dart' as http;
 
 class EvaluateScreen extends StatefulWidget {
@@ -329,11 +329,11 @@ class _EvaluateScreenState extends State<EvaluateScreen> {
                                   child: Stack(
                                     fit: StackFit.loose,
                                     children: [
-                                      PDF.network(
-                                        InfixApi.root + widget.files![index],
-                                        height: 300,
-                                        width: double.maxFinite,
-                                      ),
+                                      // PDF.network(
+                                      //   InfixApi.root + widget.files![index],
+                                      //   height: 300,
+                                      //   width: double.maxFinite,
+                                      // ),
                                       Positioned(
                                         bottom: 0,
                                         right: 0,

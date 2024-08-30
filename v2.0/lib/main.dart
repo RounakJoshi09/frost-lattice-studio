@@ -24,6 +24,8 @@ Future<void> main() async {
     statusBarColor:
         Color.fromARGB(255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
   ));
+  await Firebase.initializeApp();
+  // Firebase.initializeApp();
 
   // DevicePreview(
   //   enabled: !kReleaseMode,

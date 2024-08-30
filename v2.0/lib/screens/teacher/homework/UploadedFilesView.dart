@@ -10,7 +10,7 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/widget/Line.dart';
 // import 'package:infixedu/utils/pdf_flutter.dart';
-import 'package:pdf_flutter/pdf_flutter.dart';
+// import 'package:pdf_flutter/pdf_flutter.dart';
 
 class UploadedFilesView extends StatefulWidget {
   UploadedFilesView({this.files, this.fileName});
@@ -51,11 +51,11 @@ class _UploadedFilesViewState extends State<UploadedFilesView> {
                         child: Stack(
                           fit: StackFit.loose,
                           children: [
-                            PDF.network(
-                              InfixApi.root + widget.files![index],
-                              height: 300,
-                              width: double.maxFinite,
-                            ),
+                            // PDF.network(
+                            //   InfixApi.root + widget.files![index],
+                            //   height: 300,
+                            //   width: double.maxFinite,
+                            // ),
                             Positioned(
                               bottom: 0,
                               right: 0,

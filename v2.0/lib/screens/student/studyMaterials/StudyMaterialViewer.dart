@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 // import 'package:infixedu/utils/pdf_flutter.dart';
-import 'package:pdf_flutter/pdf_flutter.dart';
+// import 'package:pdf_flutter/pdf_flutter.dart';
 
 class DownloadViewer extends StatefulWidget {
   final String? title;
@@ -20,21 +20,22 @@ class _DownloadViewerState extends State<DownloadViewer> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: CustomAppBarWidget(title: widget.title),
-        body: PDF.network(
-          widget.filePath!,
-        ),
+        // body: PDF.network(
+        //   widget.filePath!,
+        // ),
+        body: Container(),
       ),
     );
   }
