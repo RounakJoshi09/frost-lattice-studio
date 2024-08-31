@@ -3,9 +3,10 @@ import 'package:flutter/cupertino.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 // Package imports:
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -24,7 +25,6 @@ Future<void> main() async {
     statusBarColor:
         Color.fromARGB(255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
   ));
-  await Firebase.initializeApp();
   // Firebase.initializeApp();
 
   // DevicePreview(
@@ -41,7 +41,9 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final Future<FirebaseApp> _initialization = Firebase.initializeApp();
+  final Future<FirebaseApp> _initialization = Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   bool? isRTL;
 
   @override
