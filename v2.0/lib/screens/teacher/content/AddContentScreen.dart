@@ -78,7 +78,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
         '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
     _dateTime = DateTime.parse(initDateTime);
     _selectedContentType = contentType[0];
-    checkPermissions(context);
+    checkAndRequestPermissions(context);
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
@@ -115,7 +115,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                         element.classId == classId &&
                         element.sectionId == sectionId)
                     .toList();
-                
+
                 tmpSubject.retainWhere(
                     (element) => subjectName.add(element.subjectName));
 
@@ -180,7 +180,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                 String description = descriptionController.text;
 
                 if (title.isNotEmpty &&
-                    description.isNotEmpty && _file!=null &&
+                    description.isNotEmpty &&
+                    _file != null &&
                     _file!.path.isNotEmpty) {
                   setState(() {
                     isResponse = true;
@@ -345,7 +346,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                           subjectList = tmpSubject;
                                           selectedSubject =
                                               tmpSubject[0].subjectName;
-                                                    selectedSubjectId = getSubjectCode(subjectList, selectedSubject);
+                                          selectedSubjectId = getSubjectCode(
+                                              subjectList, selectedSubject);
                                         });
                                         showSubjectDropdown = true;
                                       });
@@ -406,8 +408,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                             final subjectName = Set();
                                             List<SubjectSection>? tmpSubject =
                                                 [];
-                                                initialSubjectList!.forEach((element) { 
-                                                });
+                                            initialSubjectList!
+                                                .forEach((element) {});
                                             tmpSubject = initialSubjectList!
                                                 .where((element) =>
                                                     element.classId ==
@@ -419,12 +421,14 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                                 subjectName
                                                     .add(element.subjectName));
                                             setState(() {
-                                          subjectList = tmpSubject;
-                                          selectedSubject =
-                                              tmpSubject![0].subjectName;
-                                                selectedSubjectId = getSubjectCode(subjectList, selectedSubject);
-                                        });
-                                           
+                                              subjectList = tmpSubject;
+                                              selectedSubject =
+                                                  tmpSubject![0].subjectName;
+                                              selectedSubjectId =
+                                                  getSubjectCode(subjectList,
+                                                      selectedSubject);
+                                            });
+
                                             showSubjectDropdown = true;
                                           });
                                         },
@@ -462,7 +466,8 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                         onChanged: (dynamic value) {
                                           setState(() {
                                             selectedSubject = value;
-                                            selectedSubjectId = getSubjectCode(subjectList, value);
+                                            selectedSubjectId = getSubjectCode(
+                                                subjectList, value);
                                           });
                                         },
                                         value: selectedSubject,
@@ -647,8 +652,10 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                     Padding(
                       padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
-                        minLines: (MediaQuery.of(context).size.height/120).floor(),
-                        maxLines: (MediaQuery.of(context).size.height/120).floor(),
+                        minLines:
+                            (MediaQuery.of(context).size.height / 120).floor(),
+                        maxLines:
+                            (MediaQuery.of(context).size.height / 120).floor(),
                         keyboardType: TextInputType.text,
                         style: Theme.of(context).textTheme.headlineMedium,
                         controller: descriptionController,
@@ -732,7 +739,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     FormData formData = FormData.fromMap({
       "class": '$classId',
       "section": '$sectionId',
-      "subject_id":selectedSubjectId,
+      "subject_id": selectedSubjectId,
       "upload_date": _selectedaAssignDate,
       "available_for": 'student',
       "description": descriptionController.text,
@@ -803,6 +810,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     }
     return code;
   }
+
   int? getSubjectCode<T>(T t, String? title) {
     int? code;
     for (var cls in t as Iterable<SubjectSection>) {
@@ -815,7 +823,7 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   Future<SubjectClassList> getAllClass(int id, int schoolId) async {
-       print(_token);
+    print(_token);
     print(InfixApi.getSubjectClassesById(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getSubjectClassesById(id, schoolId)),
@@ -1059,25 +1067,72 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     if (response.statusCode == 200) {}
   }
 
-  Future<void> checkPermissions(BuildContext context) async {
-    // await Permission.manageExternalStorage.request();
-    PermissionStatus permissionStatus = await Permission.storage.status;
-    if (permissionStatus != PermissionStatus.granted) {
-      try {
-        openAppSettings();
-        await Permission.storage.request();
-        permissionStatus = await Permission.storage.status;
-      } on Exception {
-        debugPrint("Error");
-      }
+  Future<void> checkAndRequestPermissions(BuildContext context) async {
+    // Check if permission is already granted
+    var status = await Permission.storage.status;
 
-      if (permissionStatus == PermissionStatus.granted)
-        print("write  permission ok");
-      else
-        permissionsDenied(context);
-    } else {
-      print("write permission ok");
+    if (status.isGranted) {
+      print("Storage permission is already granted");
+      return;
     }
+
+    // If permission is not granted, request it
+    if (status.isDenied) {
+      status = await Permission.storage.request();
+
+      if (status.isGranted) {
+        print("Storage permission granted");
+      } else {
+        print("Storage permission denied");
+        showPermissionDeniedDialog(context);
+      }
+    }
+
+    // If permission is permanently denied, open app settings
+    if (status.isPermanentlyDenied) {
+      showOpenSettingsDialog(context);
+    }
+  }
+
+  void showPermissionDeniedDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Permission Required'),
+        content: Text(
+            'Storage permission is required for this app to function properly.'),
+        actions: <Widget>[
+          TextButton(
+            child: Text('OK'),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void showOpenSettingsDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Permission Required'),
+        content: Text(
+            'Storage permission is required. Please enable it in app settings.'),
+        actions: <Widget>[
+          TextButton(
+            child: Text('Cancel'),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          TextButton(
+            child: Text('Open Settings'),
+            onPressed: () {
+              openAppSettings();
+              Navigator.of(context).pop();
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   void permissionsDenied(BuildContext context) {

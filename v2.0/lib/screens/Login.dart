@@ -87,7 +87,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
-                                        backgroundColor: Color.fromARGB(255, 255, 190, 0),
+                                        backgroundColor:
+                                            Color.fromARGB(255, 255, 190, 0),
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.only(
                                             topLeft: Radius.circular(8.0),
@@ -119,7 +120,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
-                                        backgroundColor: Color.fromARGB(255, 255, 190, 0),
+                                        backgroundColor:
+                                            Color.fromARGB(255, 255, 190, 0),
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.all(
                                             Radius.circular(0.0),
@@ -146,7 +148,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
-                                        backgroundColor: Color.fromARGB(255, 255, 190, 0),
+                                        backgroundColor:
+                                            Color.fromARGB(255, 255, 190, 0),
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.only(
                                             topRight: Radius.circular(8.0),
@@ -180,15 +183,35 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                           decoration: InputDecoration(
-                              hintText: "email",
-                              labelText: "Email",
-                              labelStyle: textStyle,
-                              errorStyle: TextStyle(
-                                  color: Color.fromARGB(255, 7, 7, 7),
-                                  fontSize: 15.0),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5.0),
-                              )),
+                            hintText: "email",
+                            labelText: "Email",
+                            labelStyle: textStyle,
+                            errorStyle: TextStyle(
+                                color: Color.fromARGB(255, 7, 7, 7),
+                                fontSize: 15.0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.blue), // Add color here
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color:
+                                      Colors.green), // Color when not focused
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.red), // Color when focused
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .orange), // Color when there's an error
+                            ),
+                          ),
                         ),
                       ),
                       Padding(
@@ -214,14 +237,39 @@ class _LoginScreenState extends State<LoginScreen> {
                                 fontSize: 15.0),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.blue), // Default border color
                             ),
-                            suffixIcon: new GestureDetector(
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color:
+                                      Colors.green), // Color when not focused
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.red), // Color when focused
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .orange), // Color when there's an error
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .deepOrange), // Color when focused with an error
+                            ),
+                            suffixIcon: GestureDetector(
                               onTap: () {
                                 setState(() {
                                   _passwordVisible = !_passwordVisible;
                                 });
                               },
-                              child: new Icon(_passwordVisible
+                              child: Icon(_passwordVisible
                                   ? Icons.visibility
                                   : Icons.visibility_off),
                             ),
@@ -270,7 +318,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       setState(() {
                         isResponse = false;
                       });
-                      Utils.showToast(result!=null && result!="" ?result:'Failed');
+                      Utils.showToast(
+                          result != null && result != "" ? result : 'Failed');
                     });
                   } else {
                     setState(() {
