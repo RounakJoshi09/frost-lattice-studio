@@ -138,14 +138,27 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                   style: Theme.of(context).textTheme.headlineMedium,
                   controller: noticeTitleController,
                   decoration: InputDecoration(
-                      hintText: "Enter Notice Title",
-                      labelText: "Enter Notice Title",
-                      labelStyle: Theme.of(context).textTheme.headlineMedium,
-                      errorStyle:
-                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                      )),
+                    hintText: "Enter Notice Title",
+                    labelText: "Enter Notice Title",
+                    labelStyle: Theme.of(context).textTheme.headlineMedium,
+                    errorStyle:
+                        TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5.0),
+                      borderSide:
+                          BorderSide(color: Colors.grey), // Add this line
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      // Add this block
+                      borderRadius: BorderRadius.circular(5.0),
+                      borderSide: BorderSide(color: Colors.grey),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      // Add this block
+                      borderRadius: BorderRadius.circular(5.0),
+                      borderSide: BorderSide(color: Colors.blue),
+                    ),
+                  ),
                 ),
               ),
               Padding(

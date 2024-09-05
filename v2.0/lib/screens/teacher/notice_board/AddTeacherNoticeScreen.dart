@@ -161,6 +161,18 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
+                        borderSide:
+                            BorderSide(color: Colors.grey), // Add this line
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        // Add this block
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        // Add this block
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.blue),
                       )),
                 ),
               ),
@@ -527,7 +539,7 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                           .copyWith(
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
-                              color: Colors.white),
+                              color: AllColors.mainColor),
                     )),
               )
             ],
