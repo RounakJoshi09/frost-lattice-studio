@@ -32,9 +32,9 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
   int? sectionId;
   String? _selectedClass;
   String? _selectedSection;
-   Future<ClassList>? classes;
+  Future<ClassList>? classes;
   Future<ClassList>? sections;
-   String? _token;
+  String? _token;
   String? _schoolId;
   @override
   void didChangeDependencies() {
@@ -84,13 +84,13 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'Search routine'),
+        appBar: CustomAppBarWidget(title: 'Routine'),
         backgroundColor: Colors.white,
         body: Center(
           child: Padding(
@@ -188,7 +188,6 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
                     .retainWhere((element) => set.add(element.sectionName));
                 _selectedSection = sectionValue.classes[0].sectionName;
                 sectionId = sectionValue.classes[0].sectionId;
-             
               });
               debugPrint('User select class $classId');
             });
@@ -263,10 +262,9 @@ class _SearchRoutineScreenState extends State<SearchRoutineScreen> {
 
   Future<ClassList> getAllClass(int id, int schoolId) async {
     dynamic response;
-      print(InfixApi.getClassById(id, schoolId));
-      response = await http.get(Uri.parse(InfixApi.getClassById(id, schoolId)),
-          headers: Utils.setHeader(_token.toString()));
-    
+    print(InfixApi.getClassById(id, schoolId));
+    response = await http.get(Uri.parse(InfixApi.getClassById(id, schoolId)),
+        headers: Utils.setHeader(_token.toString()));
 
     print(response.statusCode);
     if (response.statusCode == 200) {

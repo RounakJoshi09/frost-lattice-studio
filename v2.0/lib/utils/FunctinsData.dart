@@ -113,7 +113,7 @@ class AppFunction {
     'Attendance',
     'Examination',
     'Online Exam',
-    'Leave',
+    // 'Leave',
     'Notice',
     'Subjects',
     'Calendar',
@@ -134,8 +134,8 @@ class AppFunction {
     // 'assets/images/timeline.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-     'assets/images/onlineexam.png',
-    'assets/images/leave.png',
+    'assets/images/onlineexam.png',
+    // 'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
     'assets/images/classattendane.png',
@@ -156,8 +156,8 @@ class AppFunction {
     // 'Timeline',
     'Attendance',
     'Examination',
-     'Online Exam',
-    'Leave',
+    'Online Exam',
+    // 'Leave',
     'Notice',
     'Subjects',
     'Calendar',
@@ -178,7 +178,7 @@ class AppFunction {
     'assets/images/attendance.png',
     'assets/images/examination.png',
     'assets/images/onlineexam.png',
-    'assets/images/leave.png',
+    // 'assets/images/leave.png',
     'assets/images/notice.png',
     'assets/images/subjects.png',
     'assets/images/classattendane.png',
@@ -196,7 +196,7 @@ class AppFunction {
     'Academic',
     'Attendance',
     'Examination',
-    'Leave',
+    // 'Leave',
     'Contents',
     'Notice',
     'Calendar',
@@ -214,7 +214,7 @@ class AppFunction {
     'assets/images/academics.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-    'assets/images/leave.png',
+    // 'assets/images/leave.png',
     'assets/images/contents.png',
     'assets/images/notice.png',
     'assets/images/classattendane.png',
@@ -232,8 +232,8 @@ class AppFunction {
     'Academic',
     'Attendance',
     'Examination'
-        'Leave',
-    'Contents',
+        // 'Leave',
+        'Contents',
     'Notice',
     'Calendar',
     'Library',
@@ -249,7 +249,7 @@ class AppFunction {
     'assets/images/academics.png',
     'assets/images/attendance.png',
     'assets/images/examination.png',
-    'assets/images/leave.png',
+    // 'assets/images/leave.png',
     'assets/images/contents.png',
     'assets/images/notice.png',
     'assets/images/classattendane.png',
@@ -290,7 +290,7 @@ class AppFunction {
 
   static var admins = [
     'Students',
-    'Leave',
+    // 'Leave',
     'Staff',
     'Dormitory',
     'Attendance',
@@ -303,7 +303,7 @@ class AppFunction {
   ];
   static var adminIcons = [
     'assets/images/students.png',
-    'assets/images/leave.png',
+    // 'assets/images/leave.png',
     'assets/images/staff.png',
     'assets/images/dormitory.png',
     'assets/images/attendance.png',
@@ -317,7 +317,7 @@ class AppFunction {
 
   static var admins2 = [
     'Students',
-    'Leave',
+    // 'Leave',
     'Staff',
     'Dormitory',
     'Attendance',
@@ -329,7 +329,7 @@ class AppFunction {
   ];
   static var adminIcons2 = [
     'assets/images/students.png',
-    'assets/images/leave.png',
+    // 'assets/images/leave.png',
     'assets/images/staff.png',
     'assets/images/dormitory.png',
     'assets/images/attendance.png',
@@ -491,20 +491,16 @@ class AppFunction {
     'assets/images/subjects.png',
   ];
 
-  static var attendance = [
-    'Class Atten',
-    'Search Atten',
-    'My Atten'
-  ];
+  static var attendance = ['Class Atten', 'Search Atten', 'My Atten'];
   static var attendanceIcons = [
     'assets/images/classattendance.png',
     'assets/images/searchattendance.png',
     'assets/images/teacherroutine.png',
-    
+
     //'assets/images/classattendance.png',
   ];
 
-  static var downloadLists = ['Homework', 'Syllabus', 'Notes','Assignment'];
+  static var downloadLists = ['Homework', 'Syllabus', 'Notes', 'Assignment'];
   static var downloadListIcons = [
     'assets/images/assignment.png',
     'assets/images/syllabus.png',
@@ -530,7 +526,13 @@ class AppFunction {
     'assets/images/downloads.png',
   ];
 
-  static var noticeBoardPrincipal2 = ['Add Notice', 'My Notice', 'View Notice','Class Notice','Teacher Notice'];
+  static var noticeBoardPrincipal2 = [
+    'Add Notice',
+    'My Notice',
+    'View Notice',
+    'Class Notice',
+    'Teacher Notice'
+  ];
 
   static var noticeBoardPrincipalIcons2 = [
     'assets/images/addhw.png',
@@ -1092,10 +1094,10 @@ class AppFunction {
         Navigator.push(context,
             ScaleRoute(page: ContentHomeScreen(contents, contentsIcons)));
         break;
-      case 'Leave':
-        Navigator.push(context,
-            ScaleRoute(page: LeaveHomeScreen(leaves, leavesIcons, schoolId)));
-        break;
+      // case 'Leave':
+      //   Navigator.push(context,
+      //       ScaleRoute(page: LeaveHomeScreen(leaves, leavesIcons, schoolId)));
+      //   break;
       case 'Library':
         Navigator.push(context, ScaleRoute(page: BookListScreen()));
         break;
@@ -1176,8 +1178,8 @@ class AppFunction {
         Navigator.push(
             context,
             ScaleRoute(
-                page: ProfileDashboard(
-                    principalProfile, principalProfileIcons)));
+                page:
+                    ProfileDashboard(principalProfile, principalProfileIcons)));
         break;
       case 'Notice Board':
         Navigator.push(
@@ -1279,7 +1281,8 @@ class AppFunction {
       BuildContext context, String? title) {
     switch (title) {
       case 'Student':
-        Navigator.push(context, ScaleRoute(page: StudentProfileSearch(status: 'search')));
+        Navigator.push(
+            context, ScaleRoute(page: StudentProfileSearch(status: 'search')));
         break;
       case 'Staff':
         Navigator.push(context, ScaleRoute(page: StaffProfileSearch()));

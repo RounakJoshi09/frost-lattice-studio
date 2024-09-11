@@ -91,19 +91,19 @@ class _StudentSearchState extends State<StudentSearch> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: status == 'attendance'
-            ? CustomAppBarWidget(title: 'Attendance Search')
-            : CustomAppBarWidget(title: 'Student Search'),
+            ? CustomAppBarWidget(title: 'Attendance')
+            : CustomAppBarWidget(title: 'Search'),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
         body: Center(
@@ -136,14 +136,41 @@ SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
                           style: Theme.of(context).textTheme.headlineMedium,
                           controller: nameController,
                           decoration: InputDecoration(
-                              hintText: "Search by name",
-                              labelText: "Name",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
-                              errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5.0),
-                              )),
+                            hintText: "Search by name",
+                            labelText: "Name",
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
+                            errorStyle: TextStyle(
+                                color: Colors.pinkAccent, fontSize: 15.0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.blue), // Default border color
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color:
+                                      Colors.green), // Color when not focused
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.purple), // Color when focused
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .pinkAccent), // Color when there's an error
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .red), // Color when focused with an error
+                            ),
+                          ),
                         ),
                       ),
                       Padding(
@@ -153,14 +180,40 @@ SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
                           style: Theme.of(context).textTheme.headlineMedium,
                           controller: rollController,
                           decoration: InputDecoration(
-                              hintText: "Search by roll",
-                              labelText: "Roll",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
-                              errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5.0),
-                              )),
+                            hintText: "Search by roll",
+                            labelText: "Roll",
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
+                            errorStyle: TextStyle(
+                                color: Colors.pinkAccent, fontSize: 15.0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.blue), // Default border color
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.teal), // Color when not focused
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.indigo), // Color when focused
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .pinkAccent), // Color when there's an error
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .red), // Color when focused with an error
+                            ),
+                          ),
                         ),
                       ),
                       Padding(
@@ -170,14 +223,41 @@ SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
                           style: Theme.of(context).textTheme.headlineMedium,
                           controller: admissionController,
                           decoration: InputDecoration(
-                              hintText: "Search by Admission Number",
-                              labelText: "Admission Number",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
-                              errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5.0),
-                              )),
+                            hintText: "Search by Admission Number",
+                            labelText: "Admission Number",
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
+                            errorStyle: TextStyle(
+                                color: Colors.pinkAccent, fontSize: 15.0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.blue), // Default border color
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors.cyan), // Color when not focused
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color:
+                                      Colors.deepPurple), // Color when focused
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .pinkAccent), // Color when there's an error
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .red), // Color when focused with an error
+                            ),
+                          ),
                         ),
                       ),
                     ],

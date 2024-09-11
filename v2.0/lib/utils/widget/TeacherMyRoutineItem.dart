@@ -46,16 +46,18 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
             print(title);
             routine = fetchRoutine(int.parse(_id!), value, title);
             routine!.then((value) {
-              value.schedules.removeWhere((element) => element.day != title);
-              value.schedules.forEach((element) {
-                print(element.day);
-                print(element.subject);
-                print(element.mClass);
-                print(element.mSection);
-                print(element.room);
-                print(element.startTime);
-                print(element.endTime);
-              });
+              if (value.schedules.length > 0) {
+                value.schedules.removeWhere((element) => element.day != title);
+                value.schedules.forEach((element) {
+                  print(element.day);
+                  print(element.subject);
+                  print(element.mClass);
+                  print(element.mSection);
+                  print(element.room);
+                  print(element.startTime);
+                  print(element.endTime);
+                });
+              }
             });
           });
         });
@@ -179,20 +181,24 @@ class _ClassRoutineState extends State<TeacherRoutineRow> {
 
   Future<TeacherMyRoutineList> fetchRoutine(
       dynamic id, dynamic schoolId, String? title) async {
-    print(InfixApi.getTeacherMyRoutine(id, schoolId));
-    final response = await http.get(
-        Uri.parse(InfixApi.getTeacherMyRoutine(id, schoolId)),
-        headers: Utils.setHeader(_token.toString()));
-    print(response.statusCode);
-    if (response.statusCode == 200) {
-      var jsonData = json.decode(response.body);
-      // If server returns an OK response, parse the JSON.
-      print(jsonData);
-      return TeacherMyRoutineList.fromJson(
-          jsonData['data']['original']['class_routines']);
-    } else {
-      // If that response was not OK, throw an error.
-      throw Exception('Failed to load post');
+    try {
+      print(InfixApi.getTeacherMyRoutine(id, schoolId));
+      final response = await http.get(
+          Uri.parse(InfixApi.getTeacherMyRoutine(id, schoolId)),
+          headers: Utils.setHeader(_token.toString()));
+      print(response.statusCode);
+      if (response.statusCode == 200) {
+        var jsonData = json.decode(response.body);
+        // If server returns an OK response, parse the JSON.
+        print(jsonData);
+        return TeacherMyRoutineList.fromJson(
+            jsonData['data']['original']['class_routines']);
+      } else {
+        // If that response was not OK, throw an error.
+        return new TeacherMyRoutineList([]);
+      }
+    } catch (e) {
+      return new TeacherMyRoutineList([]);
     }
   }
 }

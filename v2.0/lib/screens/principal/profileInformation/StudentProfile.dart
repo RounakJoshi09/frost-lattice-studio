@@ -29,7 +29,8 @@ class StudentProfileSearch extends StatefulWidget {
   StudentProfileSearch({this.status});
 
   @override
-  _StudentProfileSearchState createState() => _StudentProfileSearchState(status: status);
+  _StudentProfileSearchState createState() =>
+      _StudentProfileSearchState(status: status);
 }
 
 class _StudentProfileSearchState extends State<StudentProfileSearch> {
@@ -65,21 +66,20 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
             _schoolId = value;
 
             classes = getAllClass(int.parse(_id!), int.parse(_schoolId!));
-             allClassList = fetchClassList(_schoolId);
+            allClassList = fetchClassList(_schoolId);
 
-             allClassList?.then((value) {
-                _selectedClass = value.allClasses[0].className;
-                classId  = value.allClasses[0].classId;
-                sections = getAllSection(int.parse(_id!),classId, int.parse(_schoolId!));
-                sections?.then((value) {
-                  sectionId = value.sections[0].id;
-                  _selectedSection =  value.sections[0].name;
-            url = InfixApi.getStudentByClassAndSection(
+            allClassList?.then((value) {
+              _selectedClass = value.allClasses[0].className;
+              classId = value.allClasses[0].classId;
+              sections = getAllSection(
+                  int.parse(_id!), classId, int.parse(_schoolId!));
+              sections?.then((value) {
+                sectionId = value.sections[0].id;
+                _selectedSection = value.sections[0].name;
+                url = InfixApi.getStudentByClassAndSection(
                     classId, sectionId, _schoolId);
-
-                });
-
-             });
+              });
+            });
           });
         });
       });
@@ -95,13 +95,13 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: status == 'attendance'
-            ? CustomAppBarWidget(title: 'Attendance Search')
+            ? CustomAppBarWidget(title: 'Attendance')
             : CustomAppBarWidget(title: 'Student Search'),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
@@ -137,7 +137,8 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                           decoration: InputDecoration(
                               hintText: "Search by name",
                               labelText: "Name",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -154,7 +155,8 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                           decoration: InputDecoration(
                               hintText: "Search by roll",
                               labelText: "Roll",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -171,7 +173,8 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                           decoration: InputDecoration(
                               hintText: "Search by Admission Number",
                               labelText: "Admission Number",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -262,31 +265,31 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                   )));
             }
 
-                        //  if (!name.isEmpty) {
-                        //    Utils.showToast('$name');
-                        //    Navigator.push(
-                        //        context,
-                        //        ScaleRoute(
-                        //            page: StudentListScreen(
-                        //          name: name,
-                        //        )));
-                        //  } else if (!roll.isEmpty) {
-                        //    Utils.showToast('$roll');
-                        //    Navigator.push(
-                        //        context,
-                        //        ScaleRoute(
-                        //            page: StudentListScreen(
-                        //          roll: roll,
-                        //        )));
-                        //  } else {
-                        //    Navigator.push(
-                        //        context,
-                        //        ScaleRoute(
-                        //            page: StudentListScreen(
-                        //          classCode: classId,
-                        //          sectionCode: sectionId,
-                        //        )));
-                        //  }
+            //  if (!name.isEmpty) {
+            //    Utils.showToast('$name');
+            //    Navigator.push(
+            //        context,
+            //        ScaleRoute(
+            //            page: StudentListScreen(
+            //          name: name,
+            //        )));
+            //  } else if (!roll.isEmpty) {
+            //    Utils.showToast('$roll');
+            //    Navigator.push(
+            //        context,
+            //        ScaleRoute(
+            //            page: StudentListScreen(
+            //          roll: roll,
+            //        )));
+            //  } else {
+            //    Navigator.push(
+            //        context,
+            //        ScaleRoute(
+            //            page: StudentListScreen(
+            //          classCode: classId,
+            //          sectionCode: sectionId,
+            //        )));
+            //  }
           },
         ),
       ),
@@ -326,14 +329,15 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
               // value.classes
               //     .retainWhere((element) => uniqueClass.add(element.name));
 
-              sections = getAllSection(int.parse(_id!),classId, int.parse(_schoolId!));
+              sections = getAllSection(
+                  int.parse(_id!), classId, int.parse(_schoolId!));
               sections!.then((sectionValue) {
-                  setState(() {
-                    _selectedSection = sectionValue.sections[0].name;
-                    sectionId = sectionValue.sections[0].id;
-                url = InfixApi.getStudentByClassAndSection(
-                    classId, sectionId, _schoolId.toString());
-                  });
+                setState(() {
+                  _selectedSection = sectionValue.sections[0].name;
+                  sectionId = sectionValue.sections[0].id;
+                  url = InfixApi.getStudentByClassAndSection(
+                      classId, sectionId, _schoolId.toString());
+                });
               });
               debugPrint('User select class $classId');
             });
@@ -438,6 +442,7 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
       throw Exception('failed to load');
     }
   }
+
   Future<SectionList> getAllSection(int id, int classId, int schoolId) async {
     print(InfixApi.getClassSectionById(id, classId, schoolId));
     final response = await http.get(
