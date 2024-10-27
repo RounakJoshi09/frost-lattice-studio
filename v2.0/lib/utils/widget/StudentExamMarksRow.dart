@@ -156,14 +156,15 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                     ? ElevatedButton(
                         onPressed: () => {},
                         child: Text("Present"),
-                        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green),
                       )
                     : examStudent!.attendanceType == "A"
                         ? ElevatedButton(
                             onPressed: () => {},
                             child: Text("Absent"),
-                            style:
-                                ElevatedButton.styleFrom(backgroundColor: Colors.red))
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.red))
                         : examStudent!.attendanceType == "M"
                             ? ElevatedButton(
                                 onPressed: () => {},
@@ -195,14 +196,15 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                   false
               ? SizedBox(
                   height: (widget.marksEntryList!.length *
-                      90.0), // Constrain height.
+                      100.0), // Constrain height.
                   child: ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: widget.marksEntryList!.length,
                     itemBuilder: ((context, index) => ListTile(
                           title: Text(
                               "${widget.marksEntryList![index].examTitle}",
-                              style: Theme.of(context).textTheme.headlineMedium),
+                              style:
+                                  Theme.of(context).textTheme.headlineMedium),
                           subtitle: TextFormField(
                             readOnly: widget.timeWindow == false ? true : false,
                             initialValue: widget.marksStore[
@@ -253,52 +255,68 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                                   "Set Marks out of ${widget.marksEntryList![index].examMarks}",
                               labelText:
                                   "Set Marks out of ${widget.marksEntryList![index].examMarks}",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               errorMaxLines: 3,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
                               ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(
+                                    color: Theme.of(context).primaryColor,
+                                    width: 2.0),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              filled: true,
+                              fillColor: Colors.grey[200],
+                              contentPadding: EdgeInsets.symmetric(
+                                  vertical: 12.0, horizontal: 16.0),
                             ),
                           ),
                         )),
                   ))
               : Container(),
-          (widget.examStudent!.attendanceType == "A" ||
-                      widget.examStudent!.attendanceType == "M") ==
-                  false
-              ? Padding(
-                  padding: const EdgeInsets.only(top: 0, left: 16.0),
-                  child: TextFormField(
-                    initialValue:
-                        widget.remarksStore["${widget.examStudent!.id}"]
-                            ["${widget.mSubject}"],
-                    onChanged: (String remark) {
-                      widget.remarksStore.addAll(<String, Map<String, String>>{
-                        widget.examStudent!.id.toString(): <String, String>{
-                          widget.mSubject.toString(): remark
-                        },
-                        // widget.remarksStore[widget.examStudent.id.toString()][widget.mSubject.toString()]=remark;
-                      });
-                    },
-                    //  controller: remarkController,
-                    keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.titleLarge,
-                    decoration: InputDecoration(
-                      hintText: "Remarks",
-                      labelText: "Remarks",
-                      labelStyle: Theme.of(context).textTheme.headlineMedium,
-                      errorStyle:
-                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                      errorMaxLines: 3,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                      ),
-                    ),
-                  ),
-                )
-              : Container(),
+          // (widget.examStudent!.attendanceType == "A" ||
+          //             widget.examStudent!.attendanceType == "M") ==
+          //         false
+          //     ? Padding(
+          //         padding: const EdgeInsets.only(top: 0, left: 16.0),
+          //         child: TextFormField(
+          //           initialValue:
+          //               widget.remarksStore["${widget.examStudent!.id}"]
+          //                   ["${widget.mSubject}"],
+          //           onChanged: (String remark) {
+          //             widget.remarksStore.addAll(<String, Map<String, String>>{
+          //               widget.examStudent!.id.toString(): <String, String>{
+          //                 widget.mSubject.toString(): remark
+          //               },
+          //               // widget.remarksStore[widget.examStudent.id.toString()][widget.mSubject.toString()]=remark;
+          //             });
+          //           },
+          //           //  controller: remarkController,
+          //           keyboardType: TextInputType.text,
+          //           style: Theme.of(context).textTheme.titleLarge,
+          //           decoration: InputDecoration(
+          //             hintText: "Remarks",
+          //             labelText: "Remarks",
+          //             labelStyle: Theme.of(context).textTheme.headlineMedium,
+          //             errorStyle:
+          //                 TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+          //             errorMaxLines: 3,
+          //             border: OutlineInputBorder(
+          //               borderRadius: BorderRadius.circular(5.0),
+          //             ),
+          //           ),
+          //         ),
+          //       )
+          //     : Container(),
           Container(
             height: 0.5,
             margin: EdgeInsets.only(top: 10.0),

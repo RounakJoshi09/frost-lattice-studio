@@ -460,7 +460,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                           .copyWith(
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
-                              color: Colors.white),
+                              color: AllColors.mainColor),
                     )),
               )
             ],
