@@ -1,6 +1,6 @@
 class InfixApi {
-          // static String root = "http://192.168.59.18:8000" + '/';
-            static String root = "https://eduwhiz.in" + '/';
+  // static String root = "http://192.168.59.18:8000" + '/';
+  static String root = "https://eduwhiz.in" + '/';
 
   static String baseApi = root + 'api/';
 
@@ -152,9 +152,10 @@ class InfixApi {
     return baseApi +
         "school/$schoolId/teacher-section-list?id=$id&class=$classId";
   }
-  static String getClassSectionById(dynamic id, dynamic classId, dynamic schoolId) {
-    return baseApi +
-        "school/$schoolId/section-list?class=$classId";
+
+  static String getClassSectionById(
+      dynamic id, dynamic classId, dynamic schoolId) {
+    return baseApi + "school/$schoolId/section-list?class=$classId";
   }
 
   static String getExamType(int? classId, String? schoolId) {
@@ -230,8 +231,8 @@ class InfixApi {
         mSection;
   }
 
-  static String examAttendanceSearch(
-      String? schoolId, int? classId, int? sectionId, int? examId, int? subjectId) {
+  static String examAttendanceSearch(String? schoolId, int? classId,
+      int? sectionId, int? examId, int? subjectId) {
     return baseApi +
         "school/$schoolId/examAttendanceSearch?exam=$examId&subject=$subjectId&class=$classId&section=$sectionId";
   }
@@ -242,8 +243,8 @@ class InfixApi {
         "school/$schoolId/working-days-student-list/$masterId/$sectionId";
   }
 
-  static String marksRegisterSearch(
-      String? schoolId, int? classId, int? sectionId, int? examId, int? subjectId) {
+  static String marksRegisterSearch(String? schoolId, int? classId,
+      int? sectionId, int? examId, int? subjectId) {
     return baseApi +
         "school/$schoolId/marksRegisterSearch?exam=$examId&subject=$subjectId&class=$classId&section=$sectionId";
   }
@@ -265,8 +266,8 @@ class InfixApi {
         "student-attendance-check?date=$date&class=$mClass&section=$mSection&subject=$mSubject";
   }
 
-  static String studentFeePayment(String? stuId, dynamic feesType, String amount,
-      String? paidBy, String paymentMethod) {
+  static String studentFeePayment(String? stuId, dynamic feesType,
+      String amount, String? paidBy, String paymentMethod) {
     return baseApi +
         "student-fees-payment?student_id=$stuId&fees_type_id=$feesType&amount=$amount&paid_by=$paidBy&payment_mode=C";
   }
@@ -296,21 +297,31 @@ class InfixApi {
   static String getOnlineExamQuestions(var exam_id, String? schoolId) {
     return baseApi + "school/$schoolId/student-online-exam-question/$exam_id";
   }
-  static String getOnlineExamResponse(var exam_id, String? schoolId,String userId) {
-    return baseApi + "school/$schoolId/student-test-response?user_id=${userId}&online_exam_id=${exam_id}";
+
+  static String getOnlineExamResponse(
+      var exam_id, String? schoolId, String userId) {
+    return baseApi +
+        "school/$schoolId/student-test-response?user_id=${userId}&online_exam_id=${exam_id}";
   }
-  static String getOnlineExamMarking(var exam_id, String? schoolId,String userId) {
-    return baseApi + "school/$schoolId/student-test-marking?user_id=${userId}&online_exam_id=${exam_id}";
+
+  static String getOnlineExamMarking(
+      var exam_id, String? schoolId, String userId) {
+    return baseApi +
+        "school/$schoolId/student-test-marking?user_id=${userId}&online_exam_id=${exam_id}";
   }
+
   static String startOnlineExam(String schoolId) {
     return baseApi + "school/$schoolId/student-start-exam";
   }
+
   static String submitAnswerOnline(String schoolId) {
     return baseApi + "school/$schoolId/submit-answer-online-exam";
   }
+
   static String getStudentOnlineActiveExamName(var id, var schoolId) {
     return baseApi + "schoolId/$schoolId/choose-exam/$id";
   }
+
   static String getStudentOnlineExamResultList(var id, var schoolId) {
     return baseApi + "school/$schoolId/student-result-list/$id";
   }
@@ -493,8 +504,14 @@ class InfixApi {
         "school/$schoolId/homework-notification-api?body=$body&title=$title&class_id=$classId&section_id=$sectionId";
   }
 
-  static String sendLeaveData(String applyDate, String leaveType,
-      String leaveForm, String leaveTo, String? id, String reason, String path) {
+  static String sendLeaveData(
+      String applyDate,
+      String leaveType,
+      String leaveForm,
+      String leaveTo,
+      String? id,
+      String reason,
+      String path) {
     return baseApi +
         "staff-apply-leave?teacher_id=$id&reason=$reason&leave_type=$leaveType&leave_from=$leaveForm&leave_to=$leaveTo&apply_date=$applyDate&attach_file=$path";
   }
@@ -804,16 +821,12 @@ class InfixApi {
     return baseApi +
         "school/$schoolId/student-attendance-report?attendance_date=$attendancedate&class=$classId";
   }
-  static String getAllEvents(
-      var id, dynamic schoolId) {
-    return baseApi +
-        "school/$schoolId/holiday-event/$id";
+
+  static String getAllEvents(var id, dynamic schoolId) {
+    return baseApi + "school/$schoolId/holiday-event/$id";
   }
 
-  static String getAllStaffAPI(
-      dynamic schoolId) {
-    return baseApi +
-        "school/$schoolId/staff-directory";
+  static String getAllStaffAPI(dynamic schoolId) {
+    return baseApi + "school/$schoolId/staff-directory";
   }
-
 }

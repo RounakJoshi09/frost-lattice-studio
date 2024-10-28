@@ -7,7 +7,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
@@ -36,7 +35,8 @@ class OnlineExamReviewQuestionScreen extends StatefulWidget {
       _OnlineExamReviewQuestionScreenState();
 }
 
-class _OnlineExamReviewQuestionScreenState extends State<OnlineExamReviewQuestionScreen> {
+class _OnlineExamReviewQuestionScreenState
+    extends State<OnlineExamReviewQuestionScreen> {
   Future<QuestionResponseList>? questionResponseList;
   String? userId;
   var _token = null;
@@ -46,13 +46,13 @@ class _OnlineExamReviewQuestionScreenState extends State<OnlineExamReviewQuestio
     Utils.getStringValue('token').then((value) {
       _token = value;
       Utils.getStringValue('id').then((value) => {
-        setState(() {
-          userId = value;
-        questionResponseList = getAllQuestionResponse();
-      })
-      });
+            setState(() {
+              userId = value;
+              questionResponseList = getAllQuestionResponse();
+            })
+          });
     });
-      
+
     super.initState();
   }
 
@@ -71,7 +71,7 @@ class _OnlineExamReviewQuestionScreenState extends State<OnlineExamReviewQuestio
     ));
     return SafeArea(
       child: Scaffold(
-        appBar: CustomAppBarWidget(title:'${widget.result.examName} Review'),
+        appBar: CustomAppBarWidget(title: '${widget.result.examName} Review'),
         resizeToAvoidBottomInset: false,
         backgroundColor: Colors.white,
         body: FutureBuilder<QuestionResponseList>(
@@ -97,11 +97,11 @@ class _OnlineExamReviewQuestionScreenState extends State<OnlineExamReviewQuestio
   Future<QuestionResponseList> getAllQuestionResponse() async {
     try {
       print(InfixApi.getOnlineExamResponse(
-          widget.result.id, widget.result.schoolId.toString(),userId ?? ""));
+          widget.result.id, widget.result.schoolId.toString(), userId ?? ""));
       print(_token);
       final response = await http.get(
-          Uri.parse(InfixApi.getOnlineExamResponse(
-          widget.result.onlineExamId, widget.result.schoolId.toString(),userId ?? "")),
+          Uri.parse(InfixApi.getOnlineExamResponse(widget.result.onlineExamId,
+              widget.result.schoolId.toString(), userId ?? "")),
           headers: Utils.setHeader(_token.toString()));
       print(response.statusCode);
       if (response.statusCode == 200) {

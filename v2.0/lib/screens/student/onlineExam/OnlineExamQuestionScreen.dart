@@ -7,7 +7,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
@@ -45,18 +44,17 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
   void initState() {
     Utils.getStringValue('token').then((value) {
       _token = value;
-        Utils.getStringValue('id').then((value) {
-            userId = value;
-            getStudentMarking().then((value) {
-              setState(() {  
-              questionList = getAllQuestion();
-              value.questionMarking.forEach((element) { 
-                marking[element.id] = element.response;
-              });
-              });
+      Utils.getStringValue('id').then((value) {
+        userId = value;
+        getStudentMarking().then((value) {
+          setState(() {
+            questionList = getAllQuestion();
+            value.questionMarking.forEach((element) {
+              marking[element.id] = element.response;
             });
-
+          });
         });
+      });
     });
 
     super.initState();
@@ -128,8 +126,8 @@ class _OnlineExamQuestionScreenState extends State<OnlineExamQuestionScreen> {
       print(InfixApi.getOnlineExamMarking(
           widget.exam.id, userId, widget.exam.schoolId.toString()));
       final response = await http.get(
-          Uri.parse(  InfixApi.getOnlineExamMarking(
-          widget.exam.id, widget.exam.schoolId.toString(), userId.toString())),
+          Uri.parse(InfixApi.getOnlineExamMarking(widget.exam.id,
+              widget.exam.schoolId.toString(), userId.toString())),
           headers: Utils.setHeader(_token.toString()));
       print(response.statusCode);
       if (response.statusCode == 200) {
