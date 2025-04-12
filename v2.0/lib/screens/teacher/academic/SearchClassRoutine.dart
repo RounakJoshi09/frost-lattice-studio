@@ -16,8 +16,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/Section.dart';
-import 'package:infixedu/utils/model/SubjectClasses.dart';
-import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'RoutineListScreen.dart';
 

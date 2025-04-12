@@ -14,7 +14,6 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Teacher.dart';
-import 'package:infixedu/utils/server/About.dart';
 import 'package:infixedu/utils/widget/Student_teacher_row_layout.dart';
 
 // ignore: must_be_immutable
@@ -105,19 +104,18 @@ class _StudentTeacherState extends State<StudentTeacher>
                     uniqueTeachers.add(teacher);
                   }
                   return ListView.separated(
-                          shrinkWrap: true,
-                          itemCount: uniqueTeachers.length,
-                          separatorBuilder: (context, index) {
-                            return Divider(
-                              thickness: 1.0,
-                            );
-                          },
-                          itemBuilder: (context, index) {
-                            return StudentTeacherRowLayout(
-                                uniqueTeachers[index], perm);
-                          },
-                        );
-                      
+                    shrinkWrap: true,
+                    itemCount: uniqueTeachers.length,
+                    separatorBuilder: (context, index) {
+                      return Divider(
+                        thickness: 1.0,
+                      );
+                    },
+                    itemBuilder: (context, index) {
+                      return StudentTeacherRowLayout(
+                          uniqueTeachers[index], perm);
+                    },
+                  );
                 } else {
                   return Utils.noDataWidget();
                 }

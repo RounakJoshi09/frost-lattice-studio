@@ -6,11 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:infixedu/screens/principal/noticeBoard/ClassNoticeScreen.dart';
-import 'package:infixedu/screens/principal/studentAttendanceReport/ListofStudentAttendance.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -40,7 +38,6 @@ class _ClassNoticeHome extends State<ClassNoticeHome> {
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
-        
       });
       Utils.getStringValue('id').then((value) {
         Utils.getStringValue('schoolId').then((value) {
@@ -68,8 +65,8 @@ class _ClassNoticeHome extends State<ClassNoticeHome> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -124,7 +121,11 @@ class _ClassNoticeHome extends State<ClassNoticeHome> {
             ),
           ),
           onTap: () {
-            Navigator.of(context).push(ScaleRoute(page:ClassNoticeScreen(classId: classId ?? "", className: className ?? "",)));
+            Navigator.of(context).push(ScaleRoute(
+                page: ClassNoticeScreen(
+              classId: classId ?? "",
+              className: className ?? "",
+            )));
           },
         ),
       ),
@@ -147,7 +148,6 @@ class _ClassNoticeHome extends State<ClassNoticeHome> {
           setState(() {
             className = newvalue;
             classId = getClassCode(classes, newvalue);
-            
           });
         },
         elevation: 0,
@@ -172,10 +172,10 @@ class _ClassNoticeHome extends State<ClassNoticeHome> {
     );
   }
 
-
-  String? getClassCode<T extends Iterable<AllClassAttendance>>(T t, String? title) {
+  String? getClassCode<T extends Iterable<AllClassAttendance>>(
+      T t, String? title) {
     String? code;
-    for (var cls in t ) {
+    for (var cls in t) {
       if (cls.className == title) {
         code = cls.Id.toString();
         break;

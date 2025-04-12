@@ -13,11 +13,7 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
-import 'package:infixedu/utils/model/ONlineExamResult.dart';
 import 'package:infixedu/utils/model/OnlineExamResultModel.dart';
-import 'package:infixedu/utils/widget/ActiveOnlineExam.dart';
-import 'package:infixedu/utils/widget/OnlineExamResultRow.dart';
 import 'package:infixedu/utils/widget/OnlineExamResultRowNew.dart';
 
 // ignore: must_be_immutable
@@ -46,11 +42,11 @@ class _OnlineExamResultScreenNewState extends State<OnlineExamResultScreenNew> {
       Utils.getStringValue('id').then((value) {
         setState(() {
           id = id != null ? id : value;
-          
-          Utils.getStringValue('schoolId').then((schoolId){
-          setState(() {
-            examResultList = getAllResults(id, schoolId);
-          });
+
+          Utils.getStringValue('schoolId').then((schoolId) {
+            setState(() {
+              examResultList = getAllResults(id, schoolId);
+            });
           });
         });
       });
@@ -99,26 +95,26 @@ class _OnlineExamResultScreenNewState extends State<OnlineExamResultScreenNew> {
       ),
     );
   }
-  Future<OnlineExamResultNewList> getAllResults(var id, String? schoolId) async {
 
+  Future<OnlineExamResultNewList> getAllResults(
+      var id, String? schoolId) async {
     try {
-    print(InfixApi.getStudentOnlineExamResultList(id, schoolId));
-    final response = await http.get(
-        Uri.parse(InfixApi.getStudentOnlineExamResultList(id, schoolId)),
-        headers: Utils.setHeader(_token.toString()));
-    print(response.statusCode);
-    if (response.statusCode == 200) {
-      var jsonData = jsonDecode(response.body);
-      print(jsonData);
-      return OnlineExamResultNewList.fromJson(jsonData['data']['result_views']);
-    } else {
-      throw Exception('Failed to load');
-    }  
+      print(InfixApi.getStudentOnlineExamResultList(id, schoolId));
+      final response = await http.get(
+          Uri.parse(InfixApi.getStudentOnlineExamResultList(id, schoolId)),
+          headers: Utils.setHeader(_token.toString()));
+      print(response.statusCode);
+      if (response.statusCode == 200) {
+        var jsonData = jsonDecode(response.body);
+        print(jsonData);
+        return OnlineExamResultNewList.fromJson(
+            jsonData['data']['result_views']);
+      } else {
+        throw Exception('Failed to load');
+      }
     } catch (e) {
       print(e);
-       throw Exception('Failed to load');
+      throw Exception('Failed to load');
     }
-
-    
   }
 }

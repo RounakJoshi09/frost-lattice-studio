@@ -11,7 +11,6 @@ import 'package:dio/dio.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 
 // ignore: must_be_immutable
 class AddFeeType extends StatefulWidget {

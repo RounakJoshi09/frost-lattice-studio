@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'dart:math';
 
 // Flutter imports:
-import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,8 +46,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
     if (mounted) {
       setState(() {
         _currentTime = DateTime.now();
-        if(_currentTime.compareTo(widget.exam.endDateTime) > 0 )
-        {
+        if (_currentTime.compareTo(widget.exam.endDateTime) > 0) {
           Navigator.pop(context);
         }
       });
@@ -215,7 +212,7 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
                 ),
               ),
             ),
-              showLoader == true
+            showLoader == true
                 ? Center(
                     child: CircularProgressIndicator(),
                   )
@@ -240,20 +237,17 @@ class _OnlineExamStartScreenState extends State<OnlineExamStartScreen> {
           onTap: () async {
             if (DateTime.now().compareTo(widget.exam.startTime) < 0) {
               Utils.showToast('Exam Not Started Yet');
-            } else if(DateTime.now().compareTo(widget.exam.endDateTime) > 0)
-            {
+            } else if (DateTime.now().compareTo(widget.exam.endDateTime) > 0) {
               Utils.showToast('Exam is Finished');
-            } 
-            else {
+            } else {
               ResponseObject response = await startExam();
-              if(response.statusCode == '200')
-              {
-              Utils.showToast(response.message);
-              Navigator.pushReplacement(context,
-                  ScaleRoute(page: OnlineExamQuestionScreen(widget.exam,userId)));
-              }
-              else
-              {
+              if (response.statusCode == '200') {
+                Utils.showToast(response.message);
+                Navigator.pushReplacement(
+                    context,
+                    ScaleRoute(
+                        page: OnlineExamQuestionScreen(widget.exam, userId)));
+              } else {
                 Utils.showToast(response.message);
               }
             }

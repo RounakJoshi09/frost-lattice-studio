@@ -40,7 +40,6 @@ class _AddVehicleState extends State<AddVehicle> {
   bool staffFound = false;
 
   static const List<Tab> tabs = <Tab>[
-
     Tab(
       text: 'Add Vehicle',
     ),
@@ -95,7 +94,7 @@ class _AddVehicleState extends State<AddVehicle> {
             child: Builder(
               builder: (context) {
                 final TabController tabController =
-                DefaultTabController.of(context)!;
+                    DefaultTabController.of(context);
                 tabController.addListener(() {
                   if (tabController.indexIsChanging) {
                     setState(() {
@@ -155,7 +154,8 @@ class _AddVehicleState extends State<AddVehicle> {
                               children: <Widget>[
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
                                         'Model',
@@ -163,69 +163,88 @@ class _AddVehicleState extends State<AddVehicle> {
                                         style: Theme.of(context)
                                             .textTheme
                                             .headlineMedium!
-                                            .copyWith(fontWeight: FontWeight.w500),
+                                            .copyWith(
+                                                fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data!.assignVehicle[index].vehicleModel!,
+                                        snapshot.data!.assignVehicle[index]
+                                            .vehicleModel!,
                                         maxLines: 1,
-                                        style: Theme.of(context).textTheme.headlineMedium,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium,
                                       ),
                                     ],
                                   ),
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
                                         'Number',
                                         style: Theme.of(context)
                                             .textTheme
                                             .headlineMedium!
-                                            .copyWith(fontWeight: FontWeight.w500),
+                                            .copyWith(
+                                                fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data!.assignVehicle[index].vehicleNo.toString(),
-                                        style: Theme.of(context).textTheme.headlineMedium,
+                                        snapshot.data!.assignVehicle[index]
+                                            .vehicleNo
+                                            .toString(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium,
                                       ),
                                     ],
                                   ),
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
                                         'Made Year',
                                         style: Theme.of(context)
                                             .textTheme
                                             .headlineMedium!
-                                            .copyWith(fontWeight: FontWeight.w500),
+                                            .copyWith(
+                                                fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data!.assignVehicle[index].madeYear.toString(),
-                                        style: Theme.of(context).textTheme.headlineMedium,
+                                        snapshot
+                                            .data!.assignVehicle[index].madeYear
+                                            .toString(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium,
                                       ),
                                     ],
                                   ),
                                 ),
                               ],
                             ),
-                            SizedBox(height: 10,),
+                            SizedBox(
+                              height: 10,
+                            ),
                             Row(
                               children: <Widget>[
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
                                         'Note',
@@ -233,14 +252,18 @@ class _AddVehicleState extends State<AddVehicle> {
                                         style: Theme.of(context)
                                             .textTheme
                                             .headlineMedium!
-                                            .copyWith(fontWeight: FontWeight.w500),
+                                            .copyWith(
+                                                fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(
                                         height: 5.0,
                                       ),
                                       Text(
-                                        snapshot.data!.assignVehicle[index].note!,
-                                        style: Theme.of(context).textTheme.headlineMedium,
+                                        snapshot
+                                            .data!.assignVehicle[index].note!,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium,
                                       ),
                                     ],
                                   ),
@@ -261,7 +284,7 @@ class _AddVehicleState extends State<AddVehicle> {
     );
   }
 
-  Widget addVehicle(){
+  Widget addVehicle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: Column(
@@ -314,38 +337,38 @@ class _AddVehicleState extends State<AddVehicle> {
           Expanded(child: Container()),
           staffFound
               ? Container(
-            padding: const EdgeInsets.only(bottom: 16.0),
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.deepPurpleAccent,
-              ),
-              onPressed: () {
-                addVehicleData(
-                    vehicleNoController.text,
-                    vehicleModelController.text,
-                    '$selectedId',
-                    noteController.text,
-                    yearMadeModelController.text)
-                    .then((value) {
-                  if (value) {
-                    vehicleNoController.text = '';
-                    vehicleModelController.text = '';
-                    noteController.text = '';
-                    yearMadeModelController.text = '';
-                  }
-                });
-              },
-              child: new Text("Save"),
-            ),
-          )
+                  padding: const EdgeInsets.only(bottom: 16.0),
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepPurpleAccent,
+                    ),
+                    onPressed: () {
+                      addVehicleData(
+                              vehicleNoController.text,
+                              vehicleModelController.text,
+                              '$selectedId',
+                              noteController.text,
+                              yearMadeModelController.text)
+                          .then((value) {
+                        if (value) {
+                          vehicleNoController.text = '';
+                          vehicleModelController.text = '';
+                          noteController.text = '';
+                          yearMadeModelController.text = '';
+                        }
+                      });
+                    },
+                    child: new Text("Save"),
+                  ),
+                )
               : Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              '',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          )
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    '',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                )
         ],
       ),
     );
@@ -362,11 +385,17 @@ class _AddVehicleState extends State<AddVehicle> {
             value: item.name,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item.name!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.name!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedDriver = value;
@@ -382,7 +411,8 @@ class _AddVehicleState extends State<AddVehicle> {
   Future<bool> addVehicleData(String vehicleNo, String model, String driverId,
       String note, String year) async {
     print(InfixApi.addVehicle(vehicleNo, model, driverId, note, year));
-    response = await dio.post(
+    response = await dio
+        .post(
       InfixApi.addVehicle(vehicleNo, model, driverId, note, year),
       options: Options(
         headers: {
@@ -390,7 +420,8 @@ class _AddVehicleState extends State<AddVehicle> {
           "Authorization": _token.toString(),
         },
       ),
-    ).catchError((e) {
+    )
+        .catchError((e) {
       // final errorMessage = DioExceptions.fromDioError(e).toString();
       // print(errorMessage);
       // Utils.showToast(errorMessage);

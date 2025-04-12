@@ -6,15 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Project imports:
-import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
 
-import 'package:infixedu/utils/Utils.dart';
-import 'package:infixedu/utils/model/ONlineExamResult.dart';
 import 'package:infixedu/utils/model/OnlineExamResultModel.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 import '../../screens/student/onlineExam/OnlinExamReviewQuestionScreen.dart';
-import '../../screens/student/onlineExam/OnlineExamStartScreen.dart';
 
 // ignore: must_be_immutable
 class OnlineExamResultRowNew extends StatelessWidget {
@@ -45,24 +40,27 @@ class OnlineExamResultRowNew extends StatelessWidget {
                   ),
                 ),
                 InkWell(
-                  onTap: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => OnlineExamReviewQuestionScreen(result)));
+                  onTap: () {
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) =>
+                            OnlineExamReviewQuestionScreen(result)));
                   },
                   child: Container(
-                    width: MediaQuery.of(context).size.width/3,
+                    width: MediaQuery.of(context).size.width / 3,
                     decoration: BoxDecoration(color: Colors.purple),
                     child: Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: Text(
-                    'Review',
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(
-                            color: Colors.white, fontWeight: FontWeight.w500),
-                  ),
+                      padding: const EdgeInsets.all(5.0),
+                      child: Text(
+                        'Review',
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500),
+                      ),
                     ),
                   ),
                 ),
@@ -208,7 +206,10 @@ class OnlineExamResultRowNew extends StatelessWidget {
                           height: 10.0,
                         ),
                         Text(
-                          calculatePercentage(result.totalMarks.toDouble(),result.totalExamMarks.toDouble()).toString() + '%',
+                          calculatePercentage(result.totalMarks.toDouble(),
+                                      result.totalExamMarks.toDouble())
+                                  .toString() +
+                              '%',
                           maxLines: 1,
                           style: Theme.of(context).textTheme.headlineMedium!,
                         ),
@@ -233,20 +234,24 @@ class OnlineExamResultRowNew extends StatelessWidget {
       ),
     );
   }
+
   double truncateTo2DecimalPlaces(double num) {
-  return (num * 100).truncateToDouble() / 100;
-}
-double calculatePercentage(double marksObtained, double totalMarks) {
-  if (totalMarks == 0) {
-    throw ArgumentError('Total marks cannot be zero.');
+    return (num * 100).truncateToDouble() / 100;
   }
+
+  double calculatePercentage(double marksObtained, double totalMarks) {
+    if (totalMarks == 0) {
+      throw ArgumentError('Total marks cannot be zero.');
+    }
     double percentage = (marksObtained / totalMarks) * 100;
-  return truncateTo2DecimalPlaces(percentage);
-}
+    return truncateTo2DecimalPlaces(percentage);
+  }
 
   Widget getStatus(
       BuildContext context, int totalObtainedMarks, int minimumnMarks) {
-    if (calculatePercentage(result.totalMarks.toDouble(),result.totalExamMarks.toDouble()) <= minimumnMarks) {
+    if (calculatePercentage(
+            result.totalMarks.toDouble(), result.totalExamMarks.toDouble()) <=
+        minimumnMarks) {
       return Container(
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(color: Colors.red.shade500),

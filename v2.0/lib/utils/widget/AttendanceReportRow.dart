@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:infixedu/utils/model/AttendanceListModel.dart';
 
 // Project imports:
-import 'package:infixedu/utils/model/Subject.dart';
 
 // ignore: must_be_immutable
 class AttendanceReportRow extends StatelessWidget {
@@ -16,38 +15,66 @@ class AttendanceReportRow extends StatelessWidget {
     return Column(
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.symmetric(vertical:4.0),
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
           child: Row(
             children: <Widget>[
               Expanded(
                 child: Center(
                   child: Text(attendanceReport.className ?? "N/A",
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16),textAlign: TextAlign.center),
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontSize: 16),
+                      textAlign: TextAlign.center),
+                ),
+              ),
+              Expanded(
+                child: Center(
+                  child: Text(attendanceReport.section ?? "N/A",
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontSize: 16),
+                      textAlign: TextAlign.center),
                 ),
               ),
               Expanded(
                 child: Center(
                   child: Text(
-                      attendanceReport.section ?? "N/A",
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16),textAlign: TextAlign.center),
+                      attendanceReport.total != null
+                          ? attendanceReport.total.toString()
+                          : "N/A",
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontSize: 16),
+                      textAlign: TextAlign.center),
                 ),
               ),
               Expanded(
                 child: Center(
-                  child: Text(attendanceReport.total != null? attendanceReport.total.toString() : "N/A",
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16),textAlign: TextAlign.center),
+                  child: Text(
+                      attendanceReport.present != null
+                          ? attendanceReport.present.toString()
+                          : "N/A",
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontSize: 16),
+                      textAlign: TextAlign.center),
                 ),
               ),
               Expanded(
                 child: Center(
-                  child: Text(attendanceReport.present != null? attendanceReport.present.toString() : "N/A",
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16),textAlign: TextAlign.center),
-                ),
-              ),
-              Expanded(
-                child: Center(
-                  child: Text(attendanceReport.absent != null? attendanceReport.absent.toString() : "N/A",
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16),textAlign: TextAlign.center),
+                  child: Text(
+                      attendanceReport.absent != null
+                          ? attendanceReport.absent.toString()
+                          : "N/A",
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontSize: 16),
+                      textAlign: TextAlign.center),
                 ),
               ),
             ],

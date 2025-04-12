@@ -13,7 +13,6 @@ import 'package:http/http.dart' as http;
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
-import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/EventDay.dart';
@@ -75,16 +74,16 @@ class _CalendarState extends State<Calendar> {
       Utils.getStringValue('id').then((id) {
         Utils.getStringValue('token').then((token) {
           Utils.getStringValue('schoolId').then((schoolId) {
-              eventsAndHolidays = getAllEvents(id, token ?? '', schoolId ?? '');
-              getCurrentDayEvent();
+            eventsAndHolidays = getAllEvents(id, token ?? '', schoolId ?? '');
+            getCurrentDayEvent();
           });
         });
       });
     }
   }
+
   void getCurrentDayEvent() async {
-     Map<String, List<String>> value = await getEventName();
-                    
+    Map<String, List<String>> value = await getEventName();
   }
 
   @override
@@ -92,13 +91,13 @@ class _CalendarState extends State<Calendar> {
     var _markedDateMap;
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -120,11 +119,9 @@ class _CalendarState extends State<Calendar> {
                     });
                     Map<String, List<String>> value = await getEventName();
                     print(
-                          '${eventName} ${holidayName} ${eventDescription} Event and Holiday');
-                    
+                        '${eventName} ${holidayName} ${eventDescription} Event and Holiday');
                   },
-                  onCalendarChanged: (DateTime date) {
-                  },
+                  onCalendarChanged: (DateTime date) {},
                   weekendTextStyle: Theme.of(context).textTheme.titleLarge,
                   thisMonthDayBorderColor: Colors.grey,
                   daysTextStyle: Theme.of(context).textTheme.headlineMedium,
@@ -139,7 +136,7 @@ class _CalendarState extends State<Calendar> {
                       .copyWith(
                           fontSize: ScreenUtil().setSp(15.0),
                           fontWeight: FontWeight.w500),
-                          headerMargin: EdgeInsets.only(bottom: 0,top: 1),
+                  headerMargin: EdgeInsets.only(bottom: 0, top: 1),
                   customDayBuilder: (
                     /// you can provide your own build function to make custom day containers
                     bool isSelectable,
@@ -155,7 +152,7 @@ class _CalendarState extends State<Calendar> {
                     return FutureBuilder<List<dynamic>>(
                       future: eventsAndHolidays,
                       builder: (context, snapshot) {
-                        if (snapshot.hasData && snapshot.data!.length >=2) {
+                        if (snapshot.hasData && snapshot.data!.length >= 2) {
                           //Utils.showToast(getAttendanceStatus(day.day, snapshot.data.attendances));
 
                           Map<String, String> status =
@@ -384,13 +381,16 @@ class _CalendarState extends State<Calendar> {
     List<EventDay> eventList = eventsAndHolidaysList?[1].eventList;
     List<Holiday> holidayList = eventsAndHolidaysList?[0].holidayList;
     for (int a = 0; a < holidayList.length; a++) {
-      if (DateTime.parse(holidayList[a].fromDate).compareTo(_currentDate) <= 0  && DateTime.parse(holidayList[a].toDate).compareTo(_currentDate) >= 0) {
+      if (DateTime.parse(holidayList[a].fromDate).compareTo(_currentDate) <=
+              0 &&
+          DateTime.parse(holidayList[a].toDate).compareTo(_currentDate) >= 0) {
         holiday.add(holidayList[a].holidayTitle);
         holidayDes.add(holidayList[a].details);
       }
     }
     for (int a = 0; a < eventList.length; a++) {
-      if (DateTime.parse(eventList[a].fromDate).compareTo(_currentDate) <= 0  && DateTime.parse(eventList[a].toDate).compareTo(_currentDate) >= 0   ) {
+      if (DateTime.parse(eventList[a].fromDate).compareTo(_currentDate) <= 0 &&
+          DateTime.parse(eventList[a].toDate).compareTo(_currentDate) >= 0) {
         event.add(eventList[a].eventTitle);
         eventDes.add(eventList[a].eventDes);
       }
@@ -500,14 +500,16 @@ class _CalendarState extends State<Calendar> {
     List<EventDay> eventList = eventsAndHoliday[1].eventList;
     List<Holiday> holidayList = eventsAndHoliday[0].holidayList;
     for (int a = 0; a < eventList.length; a++) {
-      if (DateTime.parse(eventList[a].fromDate).compareTo(date) <= 0  && DateTime.parse(eventList[a].toDate).compareTo(date) >= 0   ) {
+      if (DateTime.parse(eventList[a].fromDate).compareTo(date) <= 0 &&
+          DateTime.parse(eventList[a].toDate).compareTo(date) >= 0) {
         status.addAll({'type': 'E'});
         status.addAll({'name': eventList[a].eventTitle});
         break;
       }
     }
     for (int a = 0; a < holidayList.length; a++) {
-      if (DateTime.parse(holidayList[a].fromDate).compareTo(date) <= 0  && DateTime.parse(holidayList[a].toDate).compareTo(date) >= 0) {
+      if (DateTime.parse(holidayList[a].fromDate).compareTo(date) <= 0 &&
+          DateTime.parse(holidayList[a].toDate).compareTo(date) >= 0) {
         status.addAll({'type': 'H'});
         status.addAll({'name': holidayList[a].holidayTitle});
         break;
@@ -520,10 +522,9 @@ class _CalendarState extends State<Calendar> {
     switch (status) {
       case 'E':
         return Colors.purpleAccent;
-        
+
       case 'H':
         return Colors.deepPurple;
-        
     }
   }
 }

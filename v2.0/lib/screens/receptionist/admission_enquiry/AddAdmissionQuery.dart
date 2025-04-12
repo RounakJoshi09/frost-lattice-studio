@@ -20,7 +20,6 @@ import 'package:infixedu/utils/model/AdmissionQueryStatus.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AllClass.dart';
 import 'package:infixedu/utils/model/SetupAdmin.dart';
 
@@ -139,13 +138,13 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -542,7 +541,10 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           print(value);
           setState(() {
@@ -575,7 +577,10 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           print(value);
           setState(() {
@@ -608,7 +613,10 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           print(value);
           setState(() {

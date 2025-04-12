@@ -6,19 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
-import 'package:infixedu/screens/principal/noticeBoard/ClassNoticeScreen.dart';
-import 'package:infixedu/screens/principal/studentAttendanceReport/ListofStudentAttendance.dart';
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/AttendanceClassModel.dart';
 import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:infixedu/utils/widget/TeacherNoticeRow.dart';
 
 class TeacherNoticeHome extends StatefulWidget {
@@ -76,37 +71,37 @@ class _TeacherNoticeHome extends State<TeacherNoticeHome> {
             Padding(
               padding: EdgeInsets.all(8.0),
               child: Container(
-                    height: 60,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(5.0),
-                            child: TextFormField(
-                              onChanged: (text) {
-                                setState(() {
-                                  _searchString = text;
-                                });
-                              },
-                              keyboardType: TextInputType.text,
-                              style: Theme.of(context).textTheme.headlineMedium,
-                              controller: searchController,
-                              decoration: InputDecoration(
-                                  hintText: "Search By Name",
-                                  labelText: "Search By Name",
-                                  labelStyle:
-                                      Theme.of(context).textTheme.headlineMedium,
-                                  errorStyle: TextStyle(
-                                      color: Colors.pinkAccent, fontSize: 15.0),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(5.0),
-                                  )),
-                            ),
-                          ),
+                height: 60,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(5.0),
+                        child: TextFormField(
+                          onChanged: (text) {
+                            setState(() {
+                              _searchString = text;
+                            });
+                          },
+                          keyboardType: TextInputType.text,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                          controller: searchController,
+                          decoration: InputDecoration(
+                              hintText: "Search By Name",
+                              labelText: "Search By Name",
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
+                              errorStyle: TextStyle(
+                                  color: Colors.pinkAccent, fontSize: 15.0),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                              )),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
+                ),
+              ),
             ),
             Expanded(
               child: Center(
@@ -122,19 +117,25 @@ class _TeacherNoticeHome extends State<TeacherNoticeHome> {
                             itemCount:
                                 snapshot.data!.dailyAttendanceReportList.length,
                             itemBuilder: (context, index) {
-                              return snapshot.data!.dailyAttendanceReportList[index]
+                              return snapshot
+                                              .data!
+                                              .dailyAttendanceReportList[index]
                                               .roleId ==
                                           '4' ||
-                                      snapshot.data!.dailyAttendanceReportList[index]
+                                      snapshot
+                                              .data!
+                                              .dailyAttendanceReportList[index]
                                               .roleId ==
                                           '9'
-                                  ? snapshot.data!.dailyAttendanceReportList[index]
+                                  ? snapshot
+                                          .data!
+                                          .dailyAttendanceReportList[index]
                                           .fullName!
                                           .toLowerCase()
                                           .contains(_searchString.toLowerCase())
                                       ? TeacherNoticeRow(
-                                          snapshot
-                                              .data!.dailyAttendanceReportList[index],
+                                          snapshot.data!
+                                              .dailyAttendanceReportList[index],
                                           _token,
                                           _schoolId)
                                       : Container()
@@ -170,9 +171,7 @@ class _TeacherNoticeHome extends State<TeacherNoticeHome> {
               ),
             ),
           ),
-          onTap: () {
-            
-          },
+          onTap: () {},
         ),
       ),
     );

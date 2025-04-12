@@ -1,11 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/config/app_config.dart';
-import 'package:infixedu/screens/Home.dart';
 import 'package:infixedu/screens/SplashScreen.dart';
-import 'package:infixedu/screens/student/onlineExam/OnlineExamResultScreenNew.dart';
-import 'package:infixedu/utils/widget/ExamAppBar.dart';
 
 import '../../../utils/Utils.dart';
 import '../../../utils/model/Response.dart';
@@ -141,7 +137,7 @@ class _ExamSubmissionScreenState extends State<ExamSubmissionScreen> {
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(builder: (context) => Splash()),
-                          (route) => false, 
+                          (route) => false,
                         );
                       },
                       child: Text('Back to Home'),
@@ -154,7 +150,7 @@ class _ExamSubmissionScreenState extends State<ExamSubmissionScreen> {
                     //   Navigator.pushAndRemoveUntil(
                     //       context,
                     //       MaterialPageRoute(builder: (context) => OnlineExamResultScreenNew()),
-                    //       (route) => false, 
+                    //       (route) => false,
                     //     );
                     //   },
                     //   child: Text('Check Results'),

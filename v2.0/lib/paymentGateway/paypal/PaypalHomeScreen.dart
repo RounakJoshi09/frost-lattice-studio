@@ -1,21 +1,10 @@
 // Dart imports:
-import 'dart:async';
-import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:http/http.dart' as http;
 
 // Project imports:
-import 'package:infixedu/paymentGateway/paytm/PaymentStatusScreen.dart';
-import 'package:infixedu/utils/CustomAppBarWidget.dart';
-import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/model/Fee.dart';
-import 'package:infixedu/utils/widget/ScaleRoute.dart';
-import 'package:infixedu/utils/widget/fees_payment_row_widget.dart';
 
 // ignore: must_be_immutable
 // class PayPalPayment extends StatefulWidget {

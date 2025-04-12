@@ -1,27 +1,20 @@
 // Dart imports:
 import 'dart:convert';
-import 'dart:math';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
 
 // Project imports:
-import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestionMarking.dart';
-import 'package:intl/intl.dart';
 
 import '../../../utils/apis/Apis.dart';
 import '../../../utils/model/ActiveOnlineExam.dart';
-import '../../../utils/widget/ExamAppBar.dart';
-import '../../../utils/widget/QuestionNavigation.dart';
 import 'OnlineExamAttemptScreen.dart';
 
 class OnlineExamQuestionScreen extends StatefulWidget {

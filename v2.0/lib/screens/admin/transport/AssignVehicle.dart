@@ -16,12 +16,10 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/Route.dart';
 import 'package:infixedu/utils/model/Vehicle.dart';
 
 // 📦 Package imports
-
 
 // ignore: must_be_immutable
 class AssignVehicle extends StatefulWidget {
@@ -82,13 +80,13 @@ class _AssignVehicleState extends State<AssignVehicle> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -110,10 +108,7 @@ class _AssignVehicleState extends State<AssignVehicle> {
                 child: Text(
                   'Select Route',
                   textAlign: TextAlign.start,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium!
-                      .copyWith(),
+                  style: Theme.of(context).textTheme.titleMedium!.copyWith(),
                 ),
               ),
               FutureBuilder<VehicleRouteList>(
@@ -137,10 +132,7 @@ class _AssignVehicleState extends State<AssignVehicle> {
                 child: Text(
                   'Select Vehicle',
                   textAlign: TextAlign.start,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium!
-                      .copyWith(),
+                  style: Theme.of(context).textTheme.titleMedium!.copyWith(),
                 ),
               ),
               FutureBuilder<AssignVehicleList>(
@@ -201,11 +193,17 @@ class _AssignVehicleState extends State<AssignVehicle> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.title!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedRoute = value;
@@ -230,11 +228,17 @@ class _AssignVehicleState extends State<AssignVehicle> {
             value: item.vehicleNo,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.vehicleNo!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.vehicleNo!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedVehicle = value;
@@ -297,9 +301,7 @@ class _AssignVehicleState extends State<AssignVehicle> {
     });
     FormData formData = FormData.fromMap({
       "route": selectedRouteId,
-      "vehicles[]": [
-        selectedVehicleId
-      ],
+      "vehicles[]": [selectedVehicleId],
     });
 
     response = await dio
@@ -312,14 +314,14 @@ class _AssignVehicleState extends State<AssignVehicle> {
           "Authorization": _token.toString(),
         },
       ),
-    ).catchError((e) {
+    )
+        .catchError((e) {
       // final errorMessage = DioExceptions.fromDioError(e).toString();
       // print(errorMessage);
       setState(() {
         isResponse = false;
       });
-      Utils.showToast(
-          'Already Assigned');
+      Utils.showToast('Already Assigned');
       // Utils.showToast(errorMessage);
     });
 

@@ -86,7 +86,7 @@ class _AddRouteState extends State<AddRoute> {
             child: Builder(
               builder: (context) {
                 final TabController tabController =
-                    DefaultTabController.of(context)!;
+                    DefaultTabController.of(context);
                 tabController.addListener(() {
                   if (tabController.indexIsChanging) {
                     print(tabController.index);
@@ -159,7 +159,9 @@ class _AddRouteState extends State<AddRoute> {
                                   Text(
                                     snapshot.data!.routes[index].title!,
                                     maxLines: 1,
-                                    style: Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -180,7 +182,9 @@ class _AddRouteState extends State<AddRoute> {
                                   ),
                                   Text(
                                     snapshot.data!.routes[index].far.toString(),
-                                    style: Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),

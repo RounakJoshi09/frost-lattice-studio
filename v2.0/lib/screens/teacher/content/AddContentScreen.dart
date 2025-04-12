@@ -20,8 +20,6 @@ import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
-import 'package:infixedu/utils/model/TeacherSubject.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class AddContentScreeen extends StatefulWidget {

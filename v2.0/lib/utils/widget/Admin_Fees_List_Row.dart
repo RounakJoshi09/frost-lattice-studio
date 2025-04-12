@@ -7,7 +7,6 @@ import 'package:dio/dio.dart';
 // Project imports:
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AdminFees.dart';
 import 'Line.dart';
 
@@ -146,9 +145,13 @@ class _AdminFeesListRowState extends State<AdminFeesListRow> {
                         alignment: Alignment.topRight,
                         child: GestureDetector(
                             onTap: () {
-                              Navigator.of(context, rootNavigator: true).pop('dialog');
+                              Navigator.of(context, rootNavigator: true)
+                                  .pop('dialog');
                             },
-                            child: Icon(Icons.close,color: Colors.black,)),
+                            child: Icon(
+                              Icons.close,
+                              color: Colors.black,
+                            )),
                       ),
                     ],
                   ),

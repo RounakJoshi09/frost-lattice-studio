@@ -2,13 +2,11 @@
 import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
-
 
 // Project imports:
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
@@ -35,7 +33,7 @@ class _RoutineState extends State<Routine> {
   String? _token;
   String? _schoolId;
   Future<ScheduleList>? routine;
-void initState() {
+  void initState() {
     Utils.getStringValue('schoolId').then((value) {
       _schoolId = value;
     });
@@ -44,6 +42,7 @@ void initState() {
     });
     super.initState();
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -56,9 +55,10 @@ void initState() {
         //  else {
         //   routine = fetchRoutineByClsSec(int.parse(value), title);
         // }
-     });
+      });
     });
   }
+
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
@@ -67,8 +67,8 @@ void initState() {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -81,34 +81,32 @@ void initState() {
             itemCount: weeks.length,
             itemBuilder: (context, index) {
               return FutureBuilder<ScheduleList>(
-                future: routine,
-                builder: (context,snapshot) {
-                  if(snapshot.hasData)
-                  {
-                    
-                  return RoutineRow(
-                    title: weeks[index],
-                    id: widget.id,
-                    classRoutine:snapshot.data?.schedules.where((element) => element.day == weeks[index]).toList() ?? [] ,
-                  );
-                  }
-                  else
-                  {
+                  future: routine,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      return RoutineRow(
+                        title: weeks[index],
+                        id: widget.id,
+                        classRoutine: snapshot.data?.schedules
+                                .where((element) => element.day == weeks[index])
+                                .toList() ??
+                            [],
+                      );
+                    } else {
                       return ShimmerList(
-                  height: 100,
-                  itemCount: 7,
-                );
-              
-                  }
-                }
-              );
+                        height: 100,
+                        itemCount: 7,
+                      );
+                    }
+                  });
             },
           ),
         ),
       ),
     );
   }
-Future<ScheduleList> fetchRoutine(dynamic id, String? schoolId) async {
+
+  Future<ScheduleList> fetchRoutine(dynamic id, String? schoolId) async {
     print(InfixApi.getRoutineUrl(id, schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getRoutineUrl(id, schoolId)),
@@ -125,4 +123,3 @@ Future<ScheduleList> fetchRoutine(dynamic id, String? schoolId) async {
     }
   }
 }
-

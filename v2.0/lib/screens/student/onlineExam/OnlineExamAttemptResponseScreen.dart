@@ -1,24 +1,14 @@
-import 'dart:convert';
 import 'dart:math';
 
 // Package imports:
-import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:infixedu/screens/student/onlineExam/ExamSubmissionScreen.dart';
-import 'package:infixedu/utils/model/ActiveOnlineExam.dart';
-import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestionResponse.dart';
 import 'package:infixedu/utils/model/OnlineExamResultModel.dart';
-import 'package:infixedu/utils/model/Response.dart';
-import 'package:infixedu/utils/widget/QuestionNavigation.dart';
 
 import '../../../utils/Utils.dart';
-import '../../../utils/apis/Apis.dart';
-import '../../../utils/widget/ExamAppBar.dart';
 import '../../../utils/widget/QuestionResponseNavigation.dart';
 import '../../../utils/widget/QuestionResponseWidget.dart';
-import '../../../utils/widget/QuestionWidget.dart';
 
 // ignore: must_be_immutable
 class OnlineExamAttemptResponseScreen extends StatefulWidget {

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Package imports:
-import 'package:url_launcher/url_launcher.dart';
 
 // Project imports:
 import 'package:infixedu/utils/model/Teacher.dart';

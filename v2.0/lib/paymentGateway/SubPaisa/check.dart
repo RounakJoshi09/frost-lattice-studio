@@ -352,7 +352,7 @@ class _PaymentSuccessPageState extends State<PaymentSuccessPage> {
               height: 15.0,
             ),
             ElevatedButton(
-              style: ButtonStyle(elevation: MaterialStateProperty.all(9.0)),
+              style: ButtonStyle(elevation: WidgetStateProperty.all(9.0)),
               child: Text("return to home"),
               // /elevation: 9.0,
               onPressed: () {
@@ -400,7 +400,7 @@ class _PaymentFailurePageState extends State<PaymentFailurePage> {
               height: 15.0,
             ),
             ElevatedButton(
-              style: ButtonStyle(elevation: MaterialStateProperty.all(9.0)),
+              style: ButtonStyle(elevation: WidgetStateProperty.all(9.0)),
               child: Text("Retry Payment"),
               //  elevation: 9.0,
               onPressed: () {

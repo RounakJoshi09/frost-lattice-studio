@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infixedu/config/app_config.dart';
 import 'package:infixedu/utils/Utils.dart';
@@ -12,7 +9,10 @@ class ExamAppBar extends StatefulWidget implements PreferredSizeWidget {
   String title;
   ActiveOnlineExam activeOnlineExam;
   Function submitExamFunction;
-  ExamAppBar({required this.title, required this.activeOnlineExam,required this.submitExamFunction});
+  ExamAppBar(
+      {required this.title,
+      required this.activeOnlineExam,
+      required this.submitExamFunction});
 
   Size get preferredSize => Size.fromHeight(60);
   @override
@@ -27,17 +27,17 @@ class _ExamAppBarState extends State<ExamAppBar> {
     super.initState();
     _updateTime();
   }
+
   @override
-  void didChangeDependencies (){
+  void didChangeDependencies() {
     super.didChangeDependencies();
-    
   }
+
   void _updateTime() {
     if (mounted) {
       setState(() {
         _currentTime = DateTime.now();
-        if(_currentTime.compareTo(widget.activeOnlineExam.endDateTime) >= 0 )
-        {
+        if (_currentTime.compareTo(widget.activeOnlineExam.endDateTime) >= 0) {
           widget.submitExamFunction();
         }
       });
@@ -60,12 +60,12 @@ class _ExamAppBarState extends State<ExamAppBar> {
     int timeRemainingSeconds =
         widget.activeOnlineExam.endDateTime.difference(_currentTime).inSeconds;
     int hoursRemaining = timeRemainingSeconds ~/ 3600;
-    String hours = hoursRemaining.toString().padLeft(2,'0');
+    String hours = hoursRemaining.toString().padLeft(2, '0');
     int minutesRemaining = (timeRemainingSeconds % 3600) ~/ 60;
-    String minutes = minutesRemaining.toString().padLeft(2,'0');
-    
+    String minutes = minutesRemaining.toString().padLeft(2, '0');
+
     int secondsRemaining = timeRemainingSeconds % 60;
-    String second = secondsRemaining.toString().padLeft(2,'0');
+    String second = secondsRemaining.toString().padLeft(2, '0');
 
     // print(timeRemainingSeconds);
 
@@ -104,7 +104,8 @@ class _ExamAppBarState extends State<ExamAppBar> {
                               size: ScreenUtil().setSp(20),
                             ),
                             onPressed: () async {
-                              await Utils.showExitAlertDialog(context,widget.submitExamFunction);
+                              await Utils.showExitAlertDialog(
+                                  context, widget.submitExamFunction);
                             }),
                       ),
                     ),
@@ -130,7 +131,7 @@ class _ExamAppBarState extends State<ExamAppBar> {
                             .textTheme
                             .headlineMedium!
                             .copyWith(
-                              fontSize: 16,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.red),
                       ),

@@ -17,7 +17,6 @@ import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart
 import 'package:infixedu/utils/FunctinsData.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/LeaveAdmin.dart';
 import 'package:infixedu/utils/widget/Line.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
@@ -225,8 +224,9 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                   Expanded(
                                     child: Text(
                                       'Reason: ' + widget.leave.reason!,
-                                      style:
-                                          Theme.of(context).textTheme.headlineSmall,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineSmall,
                                     ),
                                   ),
                                 ],
@@ -236,8 +236,9 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
                                   Expanded(
                                     child: Text(
                                       'Applied by: ' + widget.leave.fullName!,
-                                      style:
-                                          Theme.of(context).textTheme.headlineSmall,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineSmall,
                                     ),
                                   ),
                                 ],
@@ -626,7 +627,7 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
     // progress = "Download Completed.Go to the download folder to find the file";
   }
 
-   Future<void> checkPermissions(BuildContext context) async {
+  Future<void> checkPermissions(BuildContext context) async {
     // await Permission.manageExternalStorage.request();
     PermissionStatus permissionStatus = await Permission.storage.status;
     if (permissionStatus != PermissionStatus.granted) {
@@ -646,7 +647,6 @@ class _LeaveRowLayoutState extends State<LeaveRowLayout> {
       print("write permission ok");
     }
   }
-
 
   void permissionsDenied(BuildContext context) {
     showDialog(

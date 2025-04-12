@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
-import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 
@@ -16,8 +15,6 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/custom_widgets/CustomRadioButton/AllColors.dart';
-import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
-import 'package:infixedu/utils/widget/DailyStaffAttendanceReportRow.dart';
 import 'package:infixedu/utils/widget/StaffInfoRow.dart';
 
 import '../../../utils/model/StaffProfileInfo.dart';
@@ -54,7 +51,6 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
           setState(() {
             _schoolId = value;
             staffProfileList = getAllStaff(_schoolId);
-
           });
         });
       });
@@ -98,10 +94,9 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
                     decoration: InputDecoration(
                         hintText: "Search By Name",
                         labelText: "Search By Name",
-                        labelStyle:
-                            Theme.of(context).textTheme.headlineMedium,
-                        errorStyle: TextStyle(
-                            color: Colors.pinkAccent, fontSize: 15.0),
+                        labelStyle: Theme.of(context).textTheme.headlineMedium,
+                        errorStyle:
+                            TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(5.0),
                         )),
@@ -112,67 +107,47 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
                   ? Expanded(
                       child: Padding(
                           padding: EdgeInsets.only(top: 8.0),
-                          child:
-                              FutureBuilder<StaffProfileList>(
+                          child: FutureBuilder<StaffProfileList>(
                             future: staffProfileList,
                             builder: ((context, snapshot) {
                               if (snapshot.hasData && showLoader == false) {
                                 return ListView.builder(
-                                  itemCount: snapshot
-                                      .data!.staffList.length,
+                                  itemCount: snapshot.data!.staffList.length,
                                   itemBuilder: (context, index) {
                                     if (_selectedStaffType == 'Teaching') {
-                                      return snapshot
-                                                      .data!
-                                                      .staffList[
-                                                          index]
+                                      return snapshot.data!.staffList[index]
                                                       .roleId ==
                                                   4 ||
-                                              snapshot
-                                                      .data!
-                                                      .staffList[
-                                                          index]
+                                              snapshot.data!.staffList[index]
                                                       .roleId ==
                                                   9
                                           ? snapshot
-                                                  .data!
-                                                  .staffList[
-                                                      index]
-                                                  .name!
+                                                  .data!.staffList[index].name!
                                                   .toLowerCase()
                                                   .contains(_searchString
                                                       .toLowerCase())
                                               ? StaffInfoRow(
-                                                  snapshot.data!.staffList[index],
+                                                  snapshot
+                                                      .data!.staffList[index],
                                                   _token,
                                                   _schoolId)
                                               : Container()
                                           : Container();
                                     } else {
-                                      return snapshot
-                                                      .data!
-                                                      .staffList[
-                                                          index]
+                                      return snapshot.data!.staffList[index]
                                                       .roleId !=
                                                   4 &&
-                                              snapshot
-                                                      .data!
-                                                      .staffList[
-                                                          index]
+                                              snapshot.data!.staffList[index]
                                                       .roleId !=
                                                   9
                                           ? snapshot
-                                                  .data!
-                                                  .staffList[
-                                                      index]
-                                                  .name!
+                                                  .data!.staffList[index].name!
                                                   .toLowerCase()
                                                   .contains(_searchString
                                                       .toLowerCase())
                                               ? StaffInfoRow(
-                                                  snapshot.data!
-                                                          .staffList[
-                                                      index],
+                                                  snapshot
+                                                      .data!.staffList[index],
                                                   _token,
                                                   _schoolId)
                                               : Container()
@@ -187,8 +162,7 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
                             }),
                           )),
                     )
-                  : Expanded(
-                      child: Center(child: CupertinoActivityIndicator()))
+                  : Expanded(child: Center(child: CupertinoActivityIndicator()))
             ],
           ),
         ),
@@ -231,8 +205,7 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
     });
   }
 
-  Future<StaffProfileList> getAllStaff(
-      dynamic schoolId) async {
+  Future<StaffProfileList> getAllStaff(dynamic schoolId) async {
     print(InfixApi.getAllStaffAPI(schoolId));
     final response = await http.get(
         Uri.parse(InfixApi.getAllStaffAPI(schoolId)),
@@ -249,7 +222,6 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
     } else {
       Utils.showToast('Something Went Wrong');
       return StaffProfileList([]);
-
     }
   }
 }
