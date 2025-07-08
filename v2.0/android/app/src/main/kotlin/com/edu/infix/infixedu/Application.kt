@@ -1,19 +1,18 @@
 package com.edu.infix.infixedu
 
 import io.flutter.app.FlutterApplication
-import io.flutter.plugin.common.PluginRegistry
-import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback
-import io.flutter.view.FlutterMain
-import io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingBackgroundService
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
 
-class Application : FlutterApplication(), PluginRegistrantCallback {
+class Application : FlutterApplication() {
     override fun onCreate() {
         super.onCreate()
-      //  FlutterFirebaseMessagingBackgroundService.setPluginRegistrant(this);
-        FlutterMain.startInitialization(this)
-    }
-
-    override fun registerWith(registry: PluginRegistry) {
-
+        // Initialize Flutter engine
+        val flutterEngine = FlutterEngine(this)
+        flutterEngine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint.createDefault()
+        )
+        FlutterEngineCache.getInstance().put("my_engine_id", flutterEngine)
     }
 }

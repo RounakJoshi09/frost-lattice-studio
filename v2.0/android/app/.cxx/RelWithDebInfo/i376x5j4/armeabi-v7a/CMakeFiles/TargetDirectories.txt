@@ -1,0 +1,2 @@
+E:/D/Projects/schoolerp_app/v2.0/android/app/.cxx/RelWithDebInfo/i376x5j4/armeabi-v7a/CMakeFiles/edit_cache.dir
+E:/D/Projects/schoolerp_app/v2.0/android/app/.cxx/RelWithDebInfo/i376x5j4/armeabi-v7a/CMakeFiles/rebuild_cache.dir
