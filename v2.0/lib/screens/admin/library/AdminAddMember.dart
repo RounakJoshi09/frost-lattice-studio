@@ -13,7 +13,6 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/Classes.dart';
 import 'package:infixedu/utils/model/LibraryCategoryMember.dart';
 import 'package:infixedu/utils/model/Section.dart';
@@ -264,7 +263,10 @@ class _AddMemberState extends State<AddMember> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedCategory = value;
@@ -320,7 +322,10 @@ class _AddMemberState extends State<AddMember> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedClass = value;
@@ -359,7 +364,10 @@ class _AddMemberState extends State<AddMember> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedSection = value;
@@ -399,7 +407,10 @@ class _AddMemberState extends State<AddMember> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           print(value);
           setState(() {
@@ -444,7 +455,10 @@ class _AddMemberState extends State<AddMember> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedStudent = value;

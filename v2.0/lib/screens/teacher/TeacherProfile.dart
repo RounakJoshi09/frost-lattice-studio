@@ -84,13 +84,13 @@ class _TeacherProfileState extends State<TeacherProfile> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -109,8 +109,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
                 children: <Widget>[
                   FutureBuilder(
                     future: Utils.getStringValue('image'),
-                    builder:
-                        (BuildContext context, AsyncSnapshot<String?> snapshot) {
+                    builder: (BuildContext context,
+                        AsyncSnapshot<String?> snapshot) {
                       if (snapshot.hasData) {
                         return Container(
                           alignment: Alignment.center,
@@ -170,7 +170,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
                           alignment: Alignment.bottomRight,
                           child: CircleAvatar(
                             radius: 25.0,
-                            backgroundImage: AssetImage('assets/images/students.png'),
+                            backgroundImage:
+                                AssetImage('assets/images/students.png'),
                             backgroundColor: Colors.transparent,
                           ),
                         );
@@ -193,7 +194,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   child: Builder(
                     builder: (context) {
                       final TabController tabController =
-                          DefaultTabController.of(context)!;
+                          DefaultTabController.of(context);
                       tabController.addListener(() {
                         if (tabController.indexIsChanging) {
                           print(tabController.index);
@@ -279,7 +280,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
         return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == '' || userDetails.guardiansPhoto == null) {
+      if (userDetails.guardiansPhoto == '' ||
+          userDetails.guardiansPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.guardiansPhoto!;
@@ -341,17 +343,18 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   children: <Widget>[
                     Text(
                       (snapshot1.data as Iterable).elementAt(0).value,
-                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: ScreenUtil().setSp(14),
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: ScreenUtil().setSp(14),
+                              ),
                     ),
                     SizedBox(
                       height: 10.h,
                     ),
                     Text(
-                      'Staff Number | ' + (snapshot1.data as Iterable).elementAt(1).value,
-                      
+                      'Staff Number | ' +
+                          (snapshot1.data as Iterable).elementAt(1).value,
                       style: Theme.of(context).textTheme.titleLarge!.copyWith(
                             color: Color(0xFF727FC8),
                             fontWeight: FontWeight.normal,
@@ -474,7 +477,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
     progress = "Download Completed.Go to the download folder to find the file";
   }
 
- Future<void> checkPermissions(BuildContext context) async {
+  Future<void> checkPermissions(BuildContext context) async {
     // await Permission.manageExternalStorage.request();
     PermissionStatus permissionStatus = await Permission.storage.status;
     if (permissionStatus != PermissionStatus.granted) {
@@ -494,7 +497,6 @@ class _TeacherProfileState extends State<TeacherProfile> {
       print("write permission ok");
     }
   }
-
 
   void permissionsDenied(BuildContext context) {
     showDialog(

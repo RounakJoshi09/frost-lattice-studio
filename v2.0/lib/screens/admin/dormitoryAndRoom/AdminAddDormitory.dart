@@ -11,7 +11,6 @@ import 'package:dio/dio.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AdminDormitory.dart';
 import 'package:infixedu/utils/model/RoomType.dart';
 
@@ -145,11 +144,17 @@ class _AddDormitoryState extends State<AddDormitory> {
             value: item,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedType = value;

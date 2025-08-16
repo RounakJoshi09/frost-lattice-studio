@@ -1,17 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:infixedu/utils/model/OnlineExamQuestion.dart';
 import 'package:infixedu/utils/model/OnlineExamQuestionResponse.dart';
 
 class QuestionResponseNavigation extends StatefulWidget {
-   List<QuestionResponse> responseList;
-   int currentQuestionIndex;
-   Function(int) changeQuestionIndex;
-   Set<int> attemptedQuestions;
-   Map<int, dynamic> answers;
+  List<QuestionResponse> responseList;
+  int currentQuestionIndex;
+  Function(int) changeQuestionIndex;
+  Set<int> attemptedQuestions;
+  Map<int, dynamic> answers;
   QuestionResponseNavigation(
       {required this.responseList,
       required this.changeQuestionIndex,
@@ -20,11 +15,13 @@ class QuestionResponseNavigation extends StatefulWidget {
       required this.answers});
 
   @override
-  State<QuestionResponseNavigation> createState() => _QuestionResponseNavigationState();
+  State<QuestionResponseNavigation> createState() =>
+      _QuestionResponseNavigationState();
 }
 
-class _QuestionResponseNavigationState extends State<QuestionResponseNavigation> {
-   ScrollController _scrollController = ScrollController();
+class _QuestionResponseNavigationState
+    extends State<QuestionResponseNavigation> {
+  ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -42,7 +39,8 @@ class _QuestionResponseNavigationState extends State<QuestionResponseNavigation>
 
   void scrollToCurrentQuestion() {
     if (_scrollController.hasClients) {
-      final double navItemWidth = 50.0; // Adjust this based on your navigation item width
+      final double navItemWidth =
+          50.0; // Adjust this based on your navigation item width
       final double screenWidth = MediaQuery.of(context).size.width;
       final double currentNavItemPosition =
           widget.currentQuestionIndex * navItemWidth;
@@ -54,12 +52,13 @@ class _QuestionResponseNavigationState extends State<QuestionResponseNavigation>
       );
     }
   }
+
   @override
   Widget build(BuildContext context) {
     // widget.questionList = [...widget.questionList,...widget.questionList];
     print(widget.responseList.length);
     return Padding(
-      padding: const EdgeInsets.only(top:4.0),
+      padding: const EdgeInsets.only(top: 4.0),
       child: Container(
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -98,9 +97,7 @@ class _QuestionResponseNavigationState extends State<QuestionResponseNavigation>
             width: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.green
-              ),
+              border: Border.all(color: Colors.green),
               color: isSelected ? Colors.green : Colors.white,
             ),
             child: Text(
@@ -114,13 +111,13 @@ class _QuestionResponseNavigationState extends State<QuestionResponseNavigation>
             ),
           ),
         ),
-        (index != widget.responseList.length -1) ? Container(
-          height: 1,
-          width: 10,
-          decoration: BoxDecoration(
-            color: Colors.green
-          ),
-        ):Container()
+        (index != widget.responseList.length - 1)
+            ? Container(
+                height: 1,
+                width: 10,
+                decoration: BoxDecoration(color: Colors.green),
+              )
+            : Container()
       ],
     );
   }

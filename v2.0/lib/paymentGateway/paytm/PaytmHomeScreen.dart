@@ -13,7 +13,6 @@ import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/Fee.dart';
 import 'PaymentStatusScreen.dart';
-import 'settings.dart';
 
 // import 'dart:math';
 

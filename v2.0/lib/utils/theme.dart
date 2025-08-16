@@ -61,5 +61,8 @@ ThemeData basicTheme() {
       tabBarTheme: base.tabBarTheme.copyWith(
         labelColor: Color.fromARGB(255, 255, 190, 0),
         unselectedLabelColor: Colors.grey,
-      ), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color.fromARGB(255, 255, 190, 0)).copyWith(background: Colors.white));
+      ),
+      colorScheme: ColorScheme.fromSwatch()
+          .copyWith(secondary: Color.fromARGB(255, 255, 190, 0))
+          .copyWith(surface: Colors.white));
 }

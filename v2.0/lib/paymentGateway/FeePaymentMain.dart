@@ -19,7 +19,6 @@ import 'package:infixedu/paymentGateway/OnlinePayment.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/Bank.dart';
 import 'package:infixedu/utils/model/Fee.dart';
 import 'package:infixedu/utils/model/UserDetails.dart';
@@ -59,8 +58,8 @@ class _FeePaymentMainState extends State<FeePaymentMain> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -641,8 +640,9 @@ class _BankOrChequeState extends State<BankOrCheque> {
                                   child: Text(
                                     "No Bank Available for payment. Please use a different payment method.",
                                     textAlign: TextAlign.center,
-                                    style:
-                                        Theme.of(context).textTheme.headlineSmall,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineSmall,
                                   ),
                                 ),
                           SizedBox(

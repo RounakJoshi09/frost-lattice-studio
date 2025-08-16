@@ -10,7 +10,6 @@ import 'package:dio/dio.dart';
 import 'package:file_utils/file_utils.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:infixedu/screens/teacher/homework/UpdateHomeworkScreen.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -353,8 +352,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                   Text(
                                     widget.homework.homeworkDate!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -377,8 +377,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                   Text(
                                     widget.homework.submissionDate!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -403,8 +404,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                         ? 'N/A'
                                         : widget.homework.evaluationDate!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -625,7 +627,7 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
     // progress = "Download Completed.Go to the download folder to find the file";
   }
 
- Future<void> checkPermissions(BuildContext context) async {
+  Future<void> checkPermissions(BuildContext context) async {
     // await Permission.manageExternalStorage.request();
     PermissionStatus permissionStatus = await Permission.storage.status;
     if (permissionStatus != PermissionStatus.granted) {
@@ -645,7 +647,6 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
       print("write permission ok");
     }
   }
-
 
   void permissionsDenied(BuildContext context) {
     showDialog(

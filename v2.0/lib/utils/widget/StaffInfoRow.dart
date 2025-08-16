@@ -1,20 +1,14 @@
 // Dart imports:
-import 'dart:convert';
 
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:infixedu/screens/principal/profileInformation/StaffProfile.dart';
 
 // Package imports:
-import 'package:infixedu/screens/principal/staffAttendanceReport/MonthlyAttendanceReport.dart';
-import 'package:infixedu/utils/Utils.dart';
 
 // Project imports:
 import 'package:infixedu/utils/apis/Apis.dart';
 
-import 'package:infixedu/utils/model/DailyAttendanceReportModel.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 
 import '../model/StaffInfo.dart';
@@ -25,16 +19,13 @@ class StaffInfoRow extends StatefulWidget {
   StaffProfileInfo staffProfileInfo;
   String? token;
   String? schoolId;
-  StaffInfoRow(
-      this.staffProfileInfo, this.token, this.schoolId);
+  StaffInfoRow(this.staffProfileInfo, this.token, this.schoolId);
 
   @override
-  _StaffInfoRowState createState() =>
-      _StaffInfoRowState();
+  _StaffInfoRowState createState() => _StaffInfoRowState();
 }
 
-class _StaffInfoRowState
-    extends State<StaffInfoRow> {
+class _StaffInfoRowState extends State<StaffInfoRow> {
   late Future<StaffInfo> _staffInfo;
   bool loadingDialog = false;
   @override
@@ -46,15 +37,16 @@ class _StaffInfoRowState
 
   @override
   Widget build(BuildContext context) {
-    String image = widget.staffProfileInfo.photo == '' || widget.staffProfileInfo.photo == null
+    String image = widget.staffProfileInfo.photo == '' ||
+            widget.staffProfileInfo.photo == null
         ? 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg'
         : InfixApi.root + widget.staffProfileInfo.photo!;
     return InkWell(
       onTap: () {
-          Navigator.push(
-                  context,
-                  ScaleRoute(
-                      page: StaffProfile(widget.staffProfileInfo.userId.toString())));
+        Navigator.push(
+            context,
+            ScaleRoute(
+                page: StaffProfile(widget.staffProfileInfo.userId.toString())));
       },
       splashColor: Colors.purple.shade200,
       child: Column(
@@ -70,9 +62,9 @@ class _StaffInfoRowState
               widget.staffProfileInfo.name!,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            subtitle:Text(
-                    'Designation : ${widget.staffProfileInfo.title ?? 'N/A'}',
-                    style: Theme.of(context).textTheme.headlineMedium),
+            subtitle: Text(
+                'Designation : ${widget.staffProfileInfo.title ?? 'N/A'}',
+                style: Theme.of(context).textTheme.headlineMedium),
           ),
           Container(
             height: 0.5,
@@ -88,6 +80,4 @@ class _StaffInfoRowState
       ),
     );
   }
-
-
 }

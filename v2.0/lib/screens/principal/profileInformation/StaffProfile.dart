@@ -91,8 +91,8 @@ class _StaffProfileState extends State<StaffProfile> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -104,7 +104,7 @@ class _StaffProfileState extends State<StaffProfile> {
               width: MediaQuery.of(context).size.width,
               padding:
                   EdgeInsets.only(left: 18, top: 40, right: 18, bottom: 30),
-              child:  getProfileHeader(schoolId),
+              child: getProfileHeader(schoolId),
               //  Row(
               //   crossAxisAlignment: CrossAxisAlignment.start,
               //   mainAxisAlignment: MainAxisAlignment.start,
@@ -114,7 +114,7 @@ class _StaffProfileState extends State<StaffProfile> {
               //       builder:
               //           (BuildContext context, AsyncSnapshot<String?> snapshot) {
               //         if (snapshot.hasData) {
-              //           return 
+              //           return
               //           // return Align(
               //           //   child: CircleAvatar(
               //           //     radius: ScreenUtil().setSp(25.0),
@@ -139,7 +139,7 @@ class _StaffProfileState extends State<StaffProfile> {
               //     SizedBox(
               //       width: 15.0,
               //     ),
-                 
+
               //   ],
               // ),
             ),
@@ -152,7 +152,7 @@ class _StaffProfileState extends State<StaffProfile> {
                   child: Builder(
                     builder: (context) {
                       final TabController tabController =
-                          DefaultTabController.of(context)!;
+                          DefaultTabController.of(context);
                       tabController.addListener(() {
                         if (tabController.indexIsChanging) {
                           print(tabController.index);
@@ -238,7 +238,8 @@ class _StaffProfileState extends State<StaffProfile> {
         return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == '' || userDetails.guardiansPhoto == null) {
+      if (userDetails.guardiansPhoto == '' ||
+          userDetails.guardiansPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.guardiansPhoto!;
@@ -255,7 +256,8 @@ class _StaffProfileState extends State<StaffProfile> {
       child: FutureBuilder(
         future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
-          profileService = ProfileServiceTeacher(userId: widget.userId, token: _token);
+          profileService =
+              ProfileServiceTeacher(userId: widget.userId, token: _token);
 
           return FutureBuilder(
             future: profileService.fetchPersonalServices(index),
@@ -287,7 +289,8 @@ class _StaffProfileState extends State<StaffProfile> {
     return FutureBuilder(
         future: Utils.getStringValue('id'),
         builder: (context, snapshot) {
-          profileService = ProfileServiceTeacher(userId: widget.userId, token: _token);
+          profileService =
+              ProfileServiceTeacher(userId: widget.userId, token: _token);
           return FutureBuilder(
             future: profileService.fetchPersonalServices(4),
             builder: (context, snapshot1) {
@@ -295,60 +298,73 @@ class _StaffProfileState extends State<StaffProfile> {
                 return Row(
                   children: [
                     Container(
-                          alignment: Alignment.center,
-                          child: CircleAvatar(
-                            radius: ScreenUtil().setSp(25),
-                            child: CachedNetworkImage(
-                              // imageUrl: image == null
-                              //     ? InfixApi.root + (snapshot1.data as Iterable).elementAt(1).value
-                              //     : image!,
-                              imageUrl:(snapshot1.data as Iterable).elementAt(2).value != null || (snapshot1.data as Iterable).elementAt(2).value != '' ? InfixApi.root + (snapshot1.data as Iterable).elementAt(2).value : 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg',
-                              imageBuilder: (context, imageProvider) =>
-                                  Container(
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                    image: imageProvider,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(50)),
-                                ),
+                      alignment: Alignment.center,
+                      child: CircleAvatar(
+                        radius: ScreenUtil().setSp(25),
+                        child: CachedNetworkImage(
+                          // imageUrl: image == null
+                          //     ? InfixApi.root + (snapshot1.data as Iterable).elementAt(1).value
+                          //     : image!,
+                          imageUrl: (snapshot1.data as Iterable)
+                                          .elementAt(2)
+                                          .value !=
+                                      null ||
+                                  (snapshot1.data as Iterable)
+                                          .elementAt(2)
+                                          .value !=
+                                      ''
+                              ? InfixApi.root +
+                                  (snapshot1.data as Iterable)
+                                      .elementAt(2)
+                                      .value
+                              : 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg',
+                          imageBuilder: (context, imageProvider) => Container(
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
                               ),
-                              placeholder: (context, url) =>
-                                  CupertinoActivityIndicator(),
-                              errorWidget: (context, url, error) =>
-                                  CachedNetworkImage(
-                                imageUrl: InfixApi.root +
-                                    'public/uploads/staff/demo/staff.jpg',
-                                imageBuilder: (context, imageProvider) =>
-                                    Container(
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image: imageProvider,
-                                      fit: BoxFit.cover,
-                                    ),
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(50)),
-                                  ),
-                                ),
-                                placeholder: (context, url) =>
-                                    CupertinoActivityIndicator(),
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.error),
-                              ),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(50)),
                             ),
                           ),
+                          placeholder: (context, url) =>
+                              CupertinoActivityIndicator(),
+                          errorWidget: (context, url, error) =>
+                              CachedNetworkImage(
+                            imageUrl: InfixApi.root +
+                                'public/uploads/staff/demo/staff.jpg',
+                            imageBuilder: (context, imageProvider) => Container(
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: imageProvider,
+                                  fit: BoxFit.cover,
+                                ),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(50)),
+                              ),
+                            ),
+                            placeholder: (context, url) =>
+                                CupertinoActivityIndicator(),
+                            errorWidget: (context, url, error) =>
+                                Icon(Icons.error),
+                          ),
                         ),
-                        SizedBox(
-                    width: 15.0,
-                  ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15.0,
+                    ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
                             (snapshot1.data as Iterable).elementAt(0).value,
-                            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall!
+                                .copyWith(
                                   fontWeight: FontWeight.bold,
                                   fontSize: ScreenUtil().setSp(14),
                                 ),
@@ -357,9 +373,12 @@ class _StaffProfileState extends State<StaffProfile> {
                             height: 10.h,
                           ),
                           Text(
-                            'Staff Number | ' + (snapshot1.data as Iterable).elementAt(1).value,
-                            
-                            style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                            'Staff Number | ' +
+                                (snapshot1.data as Iterable).elementAt(1).value,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge!
+                                .copyWith(
                                   color: Color(0xFF727FC8),
                                   fontWeight: FontWeight.normal,
                                   fontSize: ScreenUtil().setSp(14),
@@ -398,7 +417,6 @@ class _StaffProfileState extends State<StaffProfile> {
   void navigateToPreviousPage(BuildContext context) {
     Navigator.pop(context);
   }
-
 }
 
 class ProfileDetailsRow extends StatelessWidget {

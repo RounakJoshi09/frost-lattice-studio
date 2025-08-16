@@ -20,7 +20,6 @@ import 'package:infixedu/utils/model/SubjectSection.dart';
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/TeacherSubject.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -139,8 +138,8 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                   .firstWhere((element) => element.id == classId)
                   .name;
               classId = classId;
-              sections =
-                  getAllSection(int.parse(_id!), classId, int.parse(_schoolId!));
+              sections = getAllSection(
+                  int.parse(_id!), classId, int.parse(_schoolId!));
               sections!.then((sectionValue) {
                 sectionValue.sections = sectionValue.sections
                     .where((sec) => sec.classId == classId)
@@ -153,7 +152,8 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                     .firstWhere((element) => element.sectionId == sectionId)
                     .sectionName;
                 sectionId = sectionId;
-                subjects = getAllSubject(int.parse(_id!), int.parse(_schoolId!));
+                subjects =
+                    getAllSubject(int.parse(_id!), int.parse(_schoolId!));
 
                 subjects!.then((subVal) {
                   subjectList = subVal;
@@ -206,8 +206,8 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -517,7 +517,8 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                           decoration: InputDecoration(
                               hintText: "Mark",
                               labelText: "Mark",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -534,7 +535,8 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
                           decoration: InputDecoration(
                               hintText: "Description",
                               labelText: "Description",
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
@@ -715,7 +717,10 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 15.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 15.0),
         onChanged: (dynamic value) {
           setState(() {
             _selectedSubject = value;
@@ -918,7 +923,7 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
     }
   }
 
-   Future<void> checkPermissions(BuildContext context) async {
+  Future<void> checkPermissions(BuildContext context) async {
     // await Permission.manageExternalStorage.request();
     PermissionStatus permissionStatus = await Permission.storage.status;
     if (permissionStatus != PermissionStatus.granted) {
@@ -938,7 +943,6 @@ class _UploadHomeworkScreenState extends State<UploadHomeworkScreen> {
       print("write permission ok");
     }
   }
-
 
   void sentNotificationToSection(int? classCode, int? sectionCode) async {
     final response = await http.get(Uri.parse(

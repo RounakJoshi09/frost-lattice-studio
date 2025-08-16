@@ -13,7 +13,6 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AdminDormitory.dart';
 import 'package:infixedu/utils/model/RoomType.dart';
 
@@ -188,11 +187,17 @@ class _AddRoomState extends State<AddRoom> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.title!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedRoom = value;
@@ -217,11 +222,17 @@ class _AddRoomState extends State<AddRoom> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10.0),
-              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.title!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             selectedDormitory = value;
@@ -246,7 +257,8 @@ class _AddRoomState extends State<AddRoom> {
       "name": '$roomNumber',
     });
     try {
-      response = await dio.post(
+      response = await dio
+          .post(
         InfixApi.dormitoryRoomList,
         data: formData,
         options: Options(
@@ -255,7 +267,8 @@ class _AddRoomState extends State<AddRoom> {
             "Authorization": _token.toString(),
           },
         ),
-      ).catchError((e) {
+      )
+          .catchError((e) {
         // final errorMessage = DioExceptions.fromDioError(e).toString();
         // print(errorMessage);
         // Utils.showToast(errorMessage);

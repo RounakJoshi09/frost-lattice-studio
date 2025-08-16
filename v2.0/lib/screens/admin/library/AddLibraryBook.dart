@@ -14,7 +14,6 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/AdminBookCategory.dart';
 import 'package:infixedu/utils/model/AdminBookSubject.dart';
 import 'package:infixedu/utils/widget/Line.dart';
@@ -354,11 +353,17 @@ class _AddAdminBookState extends State<AddAdminBook> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.title!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             //_selectedClass = value;
@@ -383,11 +388,17 @@ class _AddAdminBookState extends State<AddAdminBook> {
             value: item.title,
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, bottom: 10.0),
-              child: Text(item.title!,style: Theme.of(context).textTheme.headlineMedium,),
+              child: Text(
+                item.title!,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           );
         }).toList(),
-        style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13.0),
+        style: Theme.of(context)
+            .textTheme
+            .headlineMedium!
+            .copyWith(fontSize: 13.0),
         onChanged: (dynamic value) {
           setState(() {
             //_selectedClass = value;
@@ -454,7 +465,6 @@ class _AddAdminBookState extends State<AddAdminBook> {
       String details,
       String date,
       String? userId) async {
-
     FormData formData = FormData.fromMap({
       "book_title": title,
       "book_category_id": categoryId,
@@ -469,7 +479,7 @@ class _AddAdminBookState extends State<AddAdminBook> {
       "details": details,
       "post_date": date,
       "user_id": userId,
-      "school_id":schoolID,
+      "school_id": schoolID,
     });
 
     print(InfixApi.addBook(
@@ -485,7 +495,8 @@ class _AddAdminBookState extends State<AddAdminBook> {
         price,
         details,
         date,
-        userId,schoolID));
+        userId,
+        schoolID));
     response = await dio
         .post(
       InfixApi.adminAddBook,

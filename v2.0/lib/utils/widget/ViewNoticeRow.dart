@@ -17,15 +17,11 @@ import 'package:http/http.dart' as http;
 class ViewNoticRowLayout extends StatefulWidget {
   ViewNotice? notice;
   String? token;
-  String? schoolId;   
+  String? schoolId;
   bool? showMarkAsReadButton;
 
-  ViewNoticRowLayout({
-    this.notice,
-    this.token,
-    this.schoolId,
-    this.showMarkAsReadButton
-  });
+  ViewNoticRowLayout(
+      {this.notice, this.token, this.schoolId, this.showMarkAsReadButton});
 
   @override
   _ViewNoticRowLayoutState createState() => _ViewNoticRowLayoutState(notice);
@@ -185,31 +181,35 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                                 fontWeight: FontWeight.w700),
                           ),
                           style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.all<Color>(
+                            backgroundColor: WidgetStateProperty.all<Color>(
                                 Color.fromARGB(255, 255, 190, 0)),
                           ),
                         )
-                      : notice?.downloadContentLink != null ? TextButton(
-                          onPressed: () async {
-                            Utils.checkPermissions(context).then((value) {
-                                if(value == true)
-                                {
-                                  Utils.showDownloadAlertDialog(context, '${notice?.noticeTitle}', notice?.downloadContentLink);
-                                }
-                            });
-                            // Utils.showToast(res);
-                          },
-                          child: Text(
-                            "Download",
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700),
-                          ),
-                          style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.all<Color>(
-                                Color.fromARGB(255, 255, 190, 0)),
-                          ),
-                        ) : Container()
+                      : notice?.downloadContentLink != null
+                          ? TextButton(
+                              onPressed: () async {
+                                Utils.checkPermissions(context).then((value) {
+                                  if (value == true) {
+                                    Utils.showDownloadAlertDialog(
+                                        context,
+                                        '${notice?.noticeTitle}',
+                                        notice?.downloadContentLink);
+                                  }
+                                });
+                                // Utils.showToast(res);
+                              },
+                              child: Text(
+                                "Download",
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700),
+                              ),
+                              style: ButtonStyle(
+                                backgroundColor: WidgetStateProperty.all<Color>(
+                                    Color.fromARGB(255, 255, 190, 0)),
+                              ),
+                            )
+                          : Container()
                 ],
               )),
         ));

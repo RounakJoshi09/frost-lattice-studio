@@ -18,7 +18,6 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/LeaveType.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -66,7 +65,8 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
           _token = value;
           Utils.getStringValue('id').then((value) {
             setState(() {
-              _id = widget.id != null ? int.parse(widget.id!) : int.parse(value!);
+              _id =
+                  widget.id != null ? int.parse(widget.id!) : int.parse(value!);
               date = DateTime.now();
               initDateTime =
                   '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
@@ -98,13 +98,13 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -179,7 +179,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                     const EdgeInsets.only(left: 8.0, top: 8.0),
                                 child: Text(
                                   applyDate == null ? 'Apply Date' : applyDate!,
-                                  style: Theme.of(context).textTheme.headlineMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
                                 ),
                               ),
                             ),
@@ -249,7 +251,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                     const EdgeInsets.only(left: 8.0, top: 8.0),
                                 child: Text(
                                   fromDate == null ? 'From Date' : fromDate!,
-                                  style: Theme.of(context).textTheme.headlineMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
                                 ),
                               ),
                             ),
@@ -319,7 +323,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                     const EdgeInsets.only(left: 8.0, top: 8.0),
                                 child: Text(
                                   toDate == null ? 'To Date' : toDate!,
-                                  style: Theme.of(context).textTheme.headlineMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
                                 ),
                               ),
                             ),
@@ -359,7 +365,9 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                                   _file == null
                                       ? 'Select file'
                                       : _file!.path.split('/').last,
-                                  style: Theme.of(context).textTheme.headlineMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
                                   maxLines: 2,
                                 ),
                               ),
@@ -392,7 +400,8 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
                         decoration: InputDecoration(
                             hintText: "Reason",
                             labelText: "Reason",
-                            labelStyle: Theme.of(context).textTheme.headlineMedium,
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent, fontSize: 15.0),
                             border: OutlineInputBorder(
@@ -563,7 +572,7 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
     }
   }
 
-   Future<void> checkPermissions(BuildContext context) async {
+  Future<void> checkPermissions(BuildContext context) async {
     // await Permission.manageExternalStorage.request();
     PermissionStatus permissionStatus = await Permission.storage.status;
     if (permissionStatus != PermissionStatus.granted) {
@@ -583,7 +592,6 @@ class _LeaveStudentApplyState extends State<LeaveStudentApply> {
       print("write permission ok");
     }
   }
-
 
   void permissionsDenied(BuildContext context) {
     showDialog(

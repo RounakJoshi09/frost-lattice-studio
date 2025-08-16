@@ -17,7 +17,6 @@ import 'package:http/http.dart' as http;
 import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
-import 'package:infixedu/utils/exception/DioException.dart';
 import 'package:infixedu/utils/model/LeaveType.dart';
 import 'package:infixedu/utils/widget/ScaleRoute.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -93,13 +92,13 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -126,9 +125,12 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                         decoration: Utils.gradientBtnDecoration,
                         child: Text(
                           "Save",
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                              color: Colors.white,
-                              fontSize: ScreenUtil().setSp(14)),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
+                                  color: Colors.white,
+                                  fontSize: ScreenUtil().setSp(14)),
                         ),
                       ),
                     ),
@@ -455,7 +457,8 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                         decoration: InputDecoration(
                             hintText: "Reason",
                             labelText: "Reason",
-                            labelStyle: Theme.of(context).textTheme.headlineMedium,
+                            labelStyle:
+                                Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent, fontSize: 15.0),
                             border: OutlineInputBorder(

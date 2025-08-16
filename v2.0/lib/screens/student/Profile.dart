@@ -105,13 +105,13 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
-   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -130,8 +130,8 @@ class _ProfileState extends State<Profile> {
                 children: <Widget>[
                   FutureBuilder(
                     future: Utils.getStringValue('image'),
-                    builder:
-                        (BuildContext context, AsyncSnapshot<String?> snapshot) {
+                    builder: (BuildContext context,
+                        AsyncSnapshot<String?> snapshot) {
                       if (snapshot.hasData) {
                         return Container(
                           alignment: Alignment.center,
@@ -215,7 +215,7 @@ class _ProfileState extends State<Profile> {
                   child: Builder(
                     builder: (context) {
                       final TabController tabController =
-                          DefaultTabController.of(context)!;
+                          DefaultTabController.of(context);
                       tabController.addListener(() {
                         if (tabController.indexIsChanging) {
                           print(tabController.index);
@@ -391,6 +391,43 @@ class _ProfileState extends State<Profile> {
                             : ProfileDetailsRow(
                                 title: "SSSM Student ID",
                                 value: snapshot.data!.sssmStudentId,
+                              ),
+                        snapshot.data!.sssmFamilyId == ""
+                            ? ProfileDetailsRow(
+                                title: "SSSM Family ID",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "SSSM Family ID",
+                                value: snapshot.data!.sssmFamilyId,
+                              ),
+                        (snapshot.data!.previousSchoolDetails == "" ||
+                                snapshot.data!.previousSchoolDetails == "NULL")
+                            ? ProfileDetailsRow(
+                                title: "Previous School Details",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "Previous School Details",
+                                value: snapshot.data!.previousSchoolDetails,
+                              ),
+                        snapshot.data!.bloodGroup == ""
+                            ? ProfileDetailsRow(
+                                title: "Blood Group",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "Blood Group",
+                                value: snapshot.data!.bloodGroup,
+                              ),
+                        snapshot.data!.groupName == ""
+                            ? ProfileDetailsRow(
+                                title: "Group",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "Group",
+                                value: snapshot.data!.groupName,
                               ),
                         SizedBox(
                           height: 5,
@@ -597,7 +634,8 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: snapshot.data!.fathersPhoto == '' || snapshot.data!.fathersPhoto == null
+                                imageUrl: snapshot.data!.fathersPhoto == '' ||
+                                        snapshot.data!.fathersPhoto == null
                                     ? "https://i.imgur.com/7PqjiH7.jpeg"
                                     : InfixApi.root +
                                         snapshot.data!.fathersPhoto!,
@@ -645,7 +683,14 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: (snapshot.data!.fathersOccupation == 'NULL' || snapshot.data!.fathersOccupation == null || snapshot.data!.fathersOccupation == '') ? 'N/A' : snapshot.data!.fathersOccupation ,
+                                  value: (snapshot.data!.fathersOccupation ==
+                                              'NULL' ||
+                                          snapshot.data!.fathersOccupation ==
+                                              null ||
+                                          snapshot.data!.fathersOccupation ==
+                                              '')
+                                      ? 'N/A'
+                                      : snapshot.data!.fathersOccupation,
                                 ),
                               ],
                             ),
@@ -677,7 +722,8 @@ class _ProfileState extends State<Profile> {
                             child: CircleAvatar(
                               radius: ScreenUtil().setSp(25),
                               child: CachedNetworkImage(
-                                imageUrl: snapshot.data!.mothersPhoto == '' ||snapshot.data!.mothersPhoto == null 
+                                imageUrl: snapshot.data!.mothersPhoto == '' ||
+                                        snapshot.data!.mothersPhoto == null
                                     ? "https://i.imgur.com/7PqjiH7.jpeg"
                                     : InfixApi.root +
                                         snapshot.data!.mothersPhoto!,
@@ -725,7 +771,14 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: (snapshot.data!.mothersOccupation == 'NULL' || snapshot.data!.mothersOccupation == null || snapshot.data!.mothersOccupation == '') ? 'N/A' : snapshot.data!.mothersOccupation ,
+                                  value: (snapshot.data!.mothersOccupation ==
+                                              'NULL' ||
+                                          snapshot.data!.mothersOccupation ==
+                                              null ||
+                                          snapshot.data!.mothersOccupation ==
+                                              '')
+                                      ? 'N/A'
+                                      : snapshot.data!.mothersOccupation,
                                 ),
                               ],
                             ),
@@ -815,7 +868,14 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Occupation",
-                                  value: (snapshot.data!.guardiansOccupation == 'NULL' || snapshot.data!.guardiansOccupation == null || snapshot.data!.guardiansOccupation == '') ? 'N/A' : snapshot.data!.guardiansOccupation,
+                                  value: (snapshot.data!.guardiansOccupation ==
+                                              'NULL' ||
+                                          snapshot.data!.guardiansOccupation ==
+                                              null ||
+                                          snapshot.data!.guardiansOccupation ==
+                                              '')
+                                      ? 'N/A'
+                                      : snapshot.data!.guardiansOccupation,
                                 ),
                                 ParentsDetailsRow(
                                   title: "Relation",
@@ -857,7 +917,8 @@ class _ProfileState extends State<Profile> {
         return InfixApi.root + userDetails.mothersPhoto!;
       }
     } else {
-      if (userDetails.guardiansPhoto == '' || userDetails.guardiansPhoto == null ) {
+      if (userDetails.guardiansPhoto == '' ||
+          userDetails.guardiansPhoto == null) {
         return InfixApi.root + 'public/uploads/staff/demo/staff.jpg';
       } else {
         return InfixApi.root + userDetails.guardiansPhoto!;
@@ -943,10 +1004,11 @@ class _ProfileState extends State<Profile> {
                   children: <Widget>[
                     Text(
                       (snapshot1.data as Iterable).elementAt(0)?.value,
-                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: ScreenUtil().setSp(14),
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: ScreenUtil().setSp(14),
+                              ),
                     ),
                     SizedBox(
                       height: 10.h,
@@ -999,7 +1061,8 @@ class _ProfileState extends State<Profile> {
     var response = await http.get(Uri.parse(InfixApi.login(email, password)));
 
     if (response.statusCode == 200) {
-      Map<String, dynamic>? user = (jsonDecode(response.body) as Map?) as Map<String, dynamic>?;
+      Map<String, dynamic>? user =
+          (jsonDecode(response.body) as Map?) as Map<String, dynamic>?;
 
       if (rule == '2')
         image = user!['data']['userDetails']['student_photo'];
@@ -1094,7 +1157,7 @@ class _ProfileState extends State<Profile> {
     progress = "Download Completed.Go to the download folder to find the file";
   }
 
- Future<void> checkPermissions(BuildContext context) async {
+  Future<void> checkPermissions(BuildContext context) async {
     // await Permission.manageExternalStorage.request();
     PermissionStatus permissionStatus = await Permission.storage.status;
     if (permissionStatus != PermissionStatus.granted) {

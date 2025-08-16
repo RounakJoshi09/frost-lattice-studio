@@ -100,8 +100,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
@@ -121,7 +121,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                 ),
                 Container(
                   child: FutureBuilder<StudentMyLeavesList>(
-                    future: myLeaves?.then((value) => value as StudentMyLeavesList),
+                    future:
+                        myLeaves?.then((value) => value as StudentMyLeavesList),
                     builder: (context, snapshot) {
                       if (snapshot.hasData) {
                         return Container(
@@ -136,8 +137,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                     children: <Widget>[
                                       Expanded(
                                         child: Text(
-                                          snapshot
-                                              .data!.studentMyLeave[index].type!,
+                                          snapshot.data!.studentMyLeave[index]
+                                              .type!,
                                           maxLines: 1,
                                           style: Theme.of(context)
                                               .textTheme
@@ -203,7 +204,7 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                       child: Builder(
                         builder: (context) {
                           final TabController tabController =
-                              DefaultTabController.of(context)!;
+                              DefaultTabController.of(context);
                           tabController.addListener(() {
                             if (tabController.indexIsChanging) {
                               print(tabController.index);
@@ -217,7 +218,8 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                               indicatorColor: Colors.purple,
                               tabs: tabs,
                               indicatorPadding: EdgeInsets.zero,
-                              labelStyle: Theme.of(context).textTheme.headlineMedium,
+                              labelStyle:
+                                  Theme.of(context).textTheme.headlineMedium,
                             ),
                             body: Padding(
                               padding: const EdgeInsets.only(top: 14.0),
@@ -314,8 +316,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                           ? 'N/A'
                                           : data[index].applyDate!,
                                       maxLines: 1,
-                                      style:
-                                          Theme.of(context).textTheme.headlineMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -341,8 +344,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                           ? 'N/A'
                                           : data[index].leaveFrom!,
                                       maxLines: 1,
-                                      style:
-                                          Theme.of(context).textTheme.headlineMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -368,8 +372,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                           ? 'N/A'
                                           : data[index].leaveTo!,
                                       maxLines: 1,
-                                      style:
-                                          Theme.of(context).textTheme.headlineMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium,
                                     ),
                                   ],
                                 ),
@@ -529,8 +534,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.leaveTo!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -553,8 +559,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.applyDate!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -584,8 +591,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.type!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
@@ -608,8 +616,9 @@ class _LeaveListStudentState extends State<LeaveListStudent> {
                                   Text(
                                     data.leaveFrom!,
                                     maxLines: 1,
-                                    style:
-                                        Theme.of(context).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                 ],
                               ),
