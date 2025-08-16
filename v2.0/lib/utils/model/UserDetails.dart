@@ -76,6 +76,9 @@ class UserDetails {
     this.sectionName,
     this.sssmStudentId,
     this.customField,
+    this.bloodGroup,
+    this.sssmFamilyId,
+    this.groupName,
   });
 
   dynamic id;
@@ -155,7 +158,8 @@ class UserDetails {
   String? sectionName;
   String? sssmFamilyId;
   String? sssmStudentId;
-
+  String? bloodGroup;
+  String? groupName;
   factory UserDetails.fromJson(Map<String, dynamic> json) => UserDetails(
         id: json["id"],
         admissionNo: json["admission_no"],
@@ -233,6 +237,9 @@ class UserDetails {
         isGuardian: json["is_guardian"],
         className: json["class_name"],
         sectionName: json["section_name"],
+        bloodGroup: json["blood_group"],
+        sssmFamilyId: json["sssm_family_id"],
+        groupName: json["group"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -312,5 +319,8 @@ class UserDetails {
         "is_guardian": isGuardian,
         "class_name": className,
         "section_name": sectionName,
+        "blood_group": bloodGroup,
+        "sssm_family_id": sssmFamilyId,
+        "group": groupName,
       };
 }

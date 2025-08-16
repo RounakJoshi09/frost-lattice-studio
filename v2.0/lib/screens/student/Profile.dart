@@ -392,6 +392,43 @@ class _ProfileState extends State<Profile> {
                                 title: "SSSM Student ID",
                                 value: snapshot.data!.sssmStudentId,
                               ),
+                        snapshot.data!.sssmFamilyId == ""
+                            ? ProfileDetailsRow(
+                                title: "SSSM Family ID",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "SSSM Family ID",
+                                value: snapshot.data!.sssmFamilyId,
+                              ),
+                        (snapshot.data!.previousSchoolDetails == "" ||
+                                snapshot.data!.previousSchoolDetails == "NULL")
+                            ? ProfileDetailsRow(
+                                title: "Previous School Details",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "Previous School Details",
+                                value: snapshot.data!.previousSchoolDetails,
+                              ),
+                        snapshot.data!.bloodGroup == ""
+                            ? ProfileDetailsRow(
+                                title: "Blood Group",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "Blood Group",
+                                value: snapshot.data!.bloodGroup,
+                              ),
+                        snapshot.data!.groupName == ""
+                            ? ProfileDetailsRow(
+                                title: "Group",
+                                value: "NA",
+                              )
+                            : ProfileDetailsRow(
+                                title: "Group",
+                                value: snapshot.data!.groupName,
+                              ),
                         SizedBox(
                           height: 5,
                         ),
