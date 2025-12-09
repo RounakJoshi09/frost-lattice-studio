@@ -473,9 +473,8 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
                                           ),
                                         ],
                                       ),
-                                    ),
+                                  ),
                                     onTap: () {
-                                      checkPermissions(context);
                                       showDownloadAlertDialog(
                                           context, widget.homework.subjectName);
                                     },
@@ -603,22 +602,8 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
               ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
         });
         if (received == 100.0) {
-          if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-            Navigator.push(
-                context,
-                ScaleRoute(
-                    page: DownloadViewer(
-                        title: title, filePath: InfixApi.root + url)));
-          } else {
-            var file =
-                await DefaultCacheManager().getSingleFile(InfixApi.root + url);
-            OpenFile.open(file.path);
-
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-          }
+          Utils.showToast(
+              "Download Completed. File is also available in your download folder.");
         }
       });
     } catch (e) {

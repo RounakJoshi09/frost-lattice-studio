@@ -51,7 +51,6 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
     initDateTime =
         '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
     _dateTime = DateTime.parse(initDateTime);
-    checkPermissions(context);
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
@@ -154,6 +153,7 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
+                  maxLines: 1,
                   style: Theme.of(context).textTheme.headlineMedium,
                   controller: purposeController,
                   decoration: InputDecoration(
@@ -164,6 +164,14 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
                       )),
                 ),
               ),
@@ -171,6 +179,7 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
+                  maxLines: 1,
                   style: Theme.of(context).textTheme.headlineMedium,
                   controller: nameController,
                   decoration: InputDecoration(
@@ -181,13 +190,22 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
                       )),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
-                  keyboardType: TextInputType.text,
+                  keyboardType: TextInputType.phone,
+                  maxLines: 1,
                   style: Theme.of(context).textTheme.headlineMedium,
                   controller: phoneController,
                   decoration: InputDecoration(
@@ -198,6 +216,14 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
                       )),
                 ),
               ),
@@ -205,6 +231,7 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                   keyboardType: TextInputType.text,
+                  maxLines: 1,
                   style: Theme.of(context).textTheme.headlineMedium,
                   controller: idController,
                   decoration: InputDecoration(
@@ -215,13 +242,22 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
                       )),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
-                  keyboardType: TextInputType.text,
+                  keyboardType: TextInputType.number,
+                  maxLines: 1,
                   style: Theme.of(context).textTheme.headlineMedium,
                   controller: personsController,
                   decoration: InputDecoration(
@@ -232,202 +268,233 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
                       )),
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  DatePicker.showDatePicker(
-                    context,
-                    pickerTheme: DateTimePickerTheme(
-                      confirm:
-                          Text('Done', style: TextStyle(color: Colors.red)),
-                      cancel:
-                          Text('cancel', style: TextStyle(color: Colors.cyan)),
-                    ),
-                    minDateTime: DateTime.parse(initDateTime),
-                    maxDateTime: DateTime.parse(maxDateTime),
-                    initialDateTime: _dateTime,
-                    dateFormat: _format,
-                    locale: _locale,
-                    onClose: () => print("----- onClose -----"),
-                    onCancel: () => print('onCancel'),
-                    onChange: (dateTime, List<int> index) {
-                      setState(() {
-                        _dateTime = dateTime;
-                      });
-                    },
-                    onConfirm: (dateTime, List<int> index) {
-                      setState(() {
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: InkWell(
+                  onTap: () {
+                    DatePicker.showDatePicker(
+                      context,
+                      pickerTheme: DateTimePickerTheme(
+                        confirm:
+                            Text('Done', style: TextStyle(color: Colors.red)),
+                        cancel:
+                            Text('cancel', style: TextStyle(color: Colors.cyan)),
+                      ),
+                      minDateTime: DateTime.parse(initDateTime),
+                      maxDateTime: DateTime.parse(maxDateTime),
+                      initialDateTime: _dateTime,
+                      dateFormat: _format,
+                      locale: _locale,
+                      onClose: () => print("----- onClose -----"),
+                      onCancel: () => print('onCancel'),
+                      onChange: (dateTime, List<int> index) {
                         setState(() {
                           _dateTime = dateTime;
-                          print(
-                              '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
-                          _selectedaAssignDate =
-                              '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                         });
-                      });
-                    },
-                  );
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                          child: Text(
-                            _selectedaAssignDate == null
-                                ? 'DATE'
-                                : _selectedaAssignDate!,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(fontSize: ScreenUtil().setSp(15)),
-                          ),
-                        ),
+                      },
+                      onConfirm: (dateTime, List<int> index) {
+                        setState(() {
+                          setState(() {
+                            _dateTime = dateTime;
+                            print(
+                                '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
+                            _selectedaAssignDate =
+                                '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
+                          });
+                        });
+                      },
+                    );
+                  },
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'DATE',
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
                       ),
-                      Icon(
-                        Icons.calendar_today,
-                        color: Colors.black12,
-                        size: ScreenUtil().setSp(16),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(10.0),
-                child: Container(
-                  height: 1,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 5,
-              ),
-              InkWell(
-                onTap: () {
-                  _selectInTime(context);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                          child: Text(
-                            inTime!.hour == 0 && inTime!.minute == 0
-                                ? 'IN TIME '
-                                : "${inTime!.hour}:${inTime!.minute}",
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(fontSize: ScreenUtil().setSp(15)),
-                          ),
-                        ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
                       ),
-                      Icon(
-                        Icons.share_arrival_time,
-                        color: Colors.black12,
-                        size: ScreenUtil().setSp(18),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(10.0),
-                child: Container(
-                  height: 1,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                  ),
-                ),
-              ),
-              InkWell(
-                onTap: () {
-                  _selectOutTime(context);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                          child: Text(
-                            outTime!.hour == 0 && outTime!.minute == 0
-                                ? 'OUT TIME '
-                                : "${outTime!.hour}:${outTime!.minute}",
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(fontSize: ScreenUtil().setSp(15)),
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        Icons.share_arrival_time_sharp,
-                        color: Colors.black12,
-                        size: ScreenUtil().setSp(18),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(10.0),
-                child: Container(
-                  height: 1,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 5,
-              ),
-              InkWell(
-                onTap: () {
-                  pickDocument();
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0),
-                          child: Text(
-                            _file == null ? 'FILE' : _file!.path,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(fontSize: ScreenUtil().setSp(16)),
-                            maxLines: 2,
-                          ),
-                        ),
-                      ),
-                      Text('Browse',
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          _selectedaAssignDate == null
+                              ? 'Select Date'
+                              : _selectedaAssignDate!,
                           style: Theme.of(context)
                               .textTheme
                               .headlineMedium!
-                              .copyWith(decoration: TextDecoration.underline)),
-                    ],
+                              .copyWith(fontSize: ScreenUtil().setSp(15)),
+                        ),
+                        Icon(
+                          Icons.calendar_today,
+                          color: Colors.grey,
+                          size: ScreenUtil().setSp(20),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.all(10.0),
-                child: Container(
-                  height: 1,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                padding: const EdgeInsets.all(10.0),
+                child: InkWell(
+                  onTap: () {
+                    _selectInTime(context);
+                  },
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'IN TIME',
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
+                      ),
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          inTime!.hour == 0 && inTime!.minute == 0
+                              ? 'Select In Time'
+                              : "${inTime!.hour}:${inTime!.minute}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontSize: ScreenUtil().setSp(15)),
+                        ),
+                        Icon(
+                          Icons.access_time,
+                          color: Colors.grey,
+                          size: ScreenUtil().setSp(20),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: InkWell(
+                  onTap: () {
+                    _selectOutTime(context);
+                  },
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'OUT TIME',
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
+                      ),
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          outTime!.hour == 0 && outTime!.minute == 0
+                              ? 'Select Out Time'
+                              : "${outTime!.hour}:${outTime!.minute}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(fontSize: ScreenUtil().setSp(15)),
+                        ),
+                        Icon(
+                          Icons.access_time,
+                          color: Colors.grey,
+                          size: ScreenUtil().setSp(20),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: InkWell(
+                  onTap: () {
+                    pickDocument();
+                  },
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'FILE',
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 71, 62, 151), width: 2.0),
+                      ),
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            _file == null
+                                ? 'Select File'
+                                : _file!.path.split('/').last,
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineMedium!
+                                .copyWith(fontSize: ScreenUtil().setSp(15)),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Icon(
+                          Icons.attach_file,
+                          color: Colors.grey,
+                          size: ScreenUtil().setSp(20),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -527,54 +594,17 @@ class _AddVisitorsScreenState extends State<AddVisitorsScreen> {
   }
 
   Future pickDocument() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
-    if (result != null) {
-      setState(() {
-        _file = File(result.files.single.path!);
-      });
-    } else {
-      Utils.showToast('Cancelled');
-    }
-  }
-
-  Future<void> checkPermissions(BuildContext context) async {
-    // await Permission.manageExternalStorage.request();
-    PermissionStatus permissionStatus = await Permission.storage.status;
-    if (permissionStatus != PermissionStatus.granted) {
-      try {
-        openAppSettings();
-        await Permission.storage.request();
-        permissionStatus = await Permission.storage.status;
-      } on Exception {
-        debugPrint("Error");
-      }
-
-      if (permissionStatus == PermissionStatus.granted)
-        print("write  permission ok");
-      else
-        permissionsDenied(context);
-    } else {
-      print("write permission ok");
-    }
-  }
-
-  void permissionsDenied(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (BuildContext _context) {
-          return SimpleDialog(
-            title: const Text("Permission denied"),
-            children: <Widget>[
-              Container(
-                padding:
-                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
-                child: const Text(
-                  "You must grant all permission to use this application",
-                  style: TextStyle(fontSize: 18, color: Colors.black54),
-                ),
-              )
-            ],
-          );
+    try {
+      FilePickerResult? result = await FilePicker.platform.pickFiles();
+      if (result != null) {
+        setState(() {
+          _file = File(result.files.single.path!);
         });
+      }
+    } catch (e) {
+      print('Error picking file: $e');
+      Utils.showToast('Failed to select file');
+    }
   }
+
 }
