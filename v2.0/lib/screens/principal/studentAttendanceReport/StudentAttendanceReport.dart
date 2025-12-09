@@ -102,8 +102,9 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                     children: <Widget>[
                       getClassDropdown(
                           snapshot.data!.classat, int.parse(_schoolId!)),
-                      SizedBox(height: 5),
-                      InkWell(
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: InkWell(
                         onTap: () {
                           DatePicker.showDatePicker(
                             context,
@@ -140,24 +141,36 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                             },
                           );
                         },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.0),
+                        child: InputDecorator(
+                          decoration: InputDecoration(
+                            labelText: 'Date',
+                            labelStyle: Theme.of(context).textTheme.headlineMedium,
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                            ),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
+                          ),
                           child: Row(
                             children: <Widget>[
                               Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 8.0, top: 8.0),
-                                  child: Text(
-                                    _selectedDate == null
-                                        ? "Select Date"
-                                        : _selectedDate!,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineMedium!
-                                        .copyWith(
-                                            fontSize: ScreenUtil().setSp(12)),
-                                  ),
+                                child: Text(
+                                  _selectedDate == null
+                                      ? "Select Date"
+                                      : _selectedDate!,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!
+                                      .copyWith(
+                                          fontSize: ScreenUtil().setSp(12)),
                                 ),
                               ),
                               Icon(
@@ -170,14 +183,6 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: EdgeInsets.all(10.0),
-                        child: Container(
-                          height: 1,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
-                          ),
-                        ),
                       ),
                     ],
                   );
@@ -233,52 +238,69 @@ class _StudentAttendanceReport extends State<StudentAttendanceReport> {
   }
 
   Widget getClassDropdown(List<AllClassAttendance> classes, int _schoolId) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
-      child: DropdownButton(
-        hint: Text(
-          _selectedOption ?? "Select Class",
-          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                fontSize: ScreenUtil().setSp(15),
-              ),
-        ),
-        value: _selectedOption,
-        onChanged: (dynamic newvalue) {
-          setState(() {
-            _selectedOption = newvalue;
-            if(newvalue == 'All Classes')
-            {
-              classId = null;
-            }
-            else
-            {
-            classId = getClassCode(classes, newvalue);
-            }
-          });
-        },
-        elevation: 0,
-        isExpanded: true,
-        items: [
-          DropdownMenuItem(
-            child: Text("All Classes"),
-            value: "All Classes",
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: 'Class',
+          labelStyle: Theme.of(context).textTheme.headlineMedium,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            borderSide: BorderSide(color: Colors.grey, width: 1.0),
           ),
-          ...classes.map((item) {
-            return DropdownMenuItem<String>(
-              value: item.className,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Text(item.className!,
-                    style: Theme.of(context).textTheme.headlineMedium),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            borderSide: BorderSide(color: Colors.grey, width: 1.0),
+          ),
+          contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
+            hint: Text(
+              _selectedOption ?? "Select Class",
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    fontSize: ScreenUtil().setSp(15),
+                  ),
+            ),
+            value: _selectedOption,
+            onChanged: (dynamic newvalue) {
+              setState(() {
+                _selectedOption = newvalue;
+                if(newvalue == 'All Classes')
+                {
+                  classId = null;
+                }
+                else
+                {
+                classId = getClassCode(classes, newvalue);
+                }
+              });
+            },
+            isDense: true,
+            isExpanded: true,
+            items: [
+              DropdownMenuItem(
+                child: Text("All Classes"),
+                value: "All Classes",
               ),
-            );
-          })
-        ],
-        style: Theme.of(context)
-            .textTheme
-            .headlineMedium!
-            .copyWith(fontSize: ScreenUtil().setSp(15)),
+              ...classes.map((item) {
+                return DropdownMenuItem<String>(
+                  value: item.className,
+                  child: Text(item.className!,
+                      style: Theme.of(context).textTheme.headlineMedium),
+                );
+              })
+            ],
+            style: Theme.of(context)
+                .textTheme
+                .headlineMedium!
+                .copyWith(fontSize: ScreenUtil().setSp(15)),
+          ),
+        ),
       ),
     );
   }

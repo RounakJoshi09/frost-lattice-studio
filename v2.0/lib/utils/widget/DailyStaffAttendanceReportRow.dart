@@ -138,8 +138,9 @@ class _DailyStaffAttendanceReportRowState
     // set up the buttons
     Widget monthlyReportButton = TextButton(
       child: Text("Show Monthly Report"),
-      onPressed: () {
-        Navigator.pop(context);
+      onPressed: () async {
+        Navigator.of(context).pop();
+        await Future.delayed(Duration(milliseconds: 100));
         Navigator.push(
             context,
             ScaleRoute(

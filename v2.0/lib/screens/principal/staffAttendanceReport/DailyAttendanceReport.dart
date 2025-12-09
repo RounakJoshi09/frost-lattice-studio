@@ -137,12 +137,28 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
+                  padding: const EdgeInsets.all(10.0),
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'Date',
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                      ),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
                           child: Text(
                             _selectedDate == null
                                 ? "$day-$month-$year"
@@ -151,164 +167,94 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
                                 .textTheme
                                 .headlineMedium!
                                 .copyWith(
-                                    fontSize: ScreenUtil().setSp(16),
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black),
+                                    fontSize: ScreenUtil().setSp(12)),
                           ),
                         ),
-                      ),
-                      Icon(
-                        Icons.calendar_today,
-                        color: Theme.of(context).textTheme.titleMedium!.color,
-                        size: 20.0,
-                      ),
-                    ],
+                        Icon(
+                          Icons.calendar_today,
+                          color: Theme.of(context).textTheme.titleMedium!.color,
+                          size: 20.0,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 getStaffTypeDropDown(staffType),
-                Container(
-                  height: 60,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: TextFormField(
-                            onChanged: (text) {
-                              setState(() {
-                                _searchString = text;
-                              });
-                            },
-                            keyboardType: TextInputType.text,
-                            style: Theme.of(context).textTheme.headlineMedium,
-                            controller: searchController,
-                            decoration: InputDecoration(
-                                hintText: "Search By Name",
-                                labelText: "Search By Name",
-                                labelStyle:
-                                    Theme.of(context).textTheme.headlineMedium,
-                                errorStyle: TextStyle(
-                                    color: Colors.pinkAccent, fontSize: 15.0),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(5.0),
-                                )),
-                          ),
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: TextFormField(
+                    onChanged: (text) {
+                      setState(() {
+                        _searchString = text;
+                      });
+                    },
+                    keyboardType: TextInputType.text,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                    controller: searchController,
+                    decoration: InputDecoration(
+                        hintText: "Search By Name",
+                        labelText: "Search By Name",
+                        labelStyle:
+                            Theme.of(context).textTheme.headlineMedium,
+                        errorStyle: TextStyle(
+                            color: Colors.pinkAccent, fontSize: 15.0),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.0),
+                          borderSide: BorderSide(color: Colors.grey, width: 1.0),
                         ),
-                      ),
-                      // Padding(
-                      //     padding: EdgeInsets.all(8.0),
-                      //     child: InkWell(
-                      //       onTap: () {
-                      //         setState(() {
-                      //           _onlyAbsent = !_onlyAbsent;
-                      //         });
-                      //       },
-                      //       child: Container(
-                      //         width: 80,
-                      //         height: 30,
-                      //         decoration: BoxDecoration(
-                      //             borderRadius: BorderRadius.circular(8.0),
-                      //             border: Border.all(
-                      //                 color: AllColors.mainColor, width: 2.0),
-                      //             color: _onlyAbsent
-                      //                 ? AllColors.mainColor
-                      //                 : Colors.white),
-                      //         child: Center(
-                      //             child: Text('Absent',
-                      //                 style: Theme.of(context)
-                      //                     .textTheme
-                      //                     .headline4
-                      //                     .copyWith(
-                      //                         fontSize: 18.sp,
-                      //                         color: _onlyAbsent
-                      //                             ? Colors.white
-                      //                             : Colors.black))),
-                      //       ),
-                      //     )),
-                    ],
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.0),
+                          borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.0),
+                          borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                        )),
                   ),
                 ),
                 _schoolId != null
                     ? Expanded(
                         child: Padding(
-                            padding: EdgeInsets.only(top: 8.0),
-                            child:
-                                FutureBuilder<DailyAttendanceReportModelList>(
-                              future: dailyAttendanceReportList,
-                              builder: ((context, snapshot) {
-                                if (snapshot.hasData && showLoader == false) {
-                                  return ListView.builder(
-                                    itemCount: snapshot
-                                        .data!.dailyAttendanceReportList.length,
-                                    itemBuilder: (context, index) {
-                                      if (_selectedStaffType == 'Teaching') {
-                                        return snapshot
-                                                        .data!
-                                                        .dailyAttendanceReportList[
-                                                            index]
-                                                        .roleId ==
-                                                    '4' ||
-                                                snapshot
-                                                        .data!
-                                                        .dailyAttendanceReportList[
-                                                            index]
-                                                        .roleId ==
-                                                    '9'
-                                            ? snapshot
-                                                    .data!
-                                                    .dailyAttendanceReportList[
-                                                        index]
-                                                    .fullName!
-                                                    .toLowerCase()
-                                                    .contains(_searchString
-                                                        .toLowerCase())
-                                                ? DailyStaffAttendanceReportRow(
-                                                    snapshot.data!.dailyAttendanceReportList[index],
-                                                    _token,
-                                                    _schoolId)
-                                                : Container()
-                                            : Container();
+                          padding: EdgeInsets.only(top: 8.0),
+                          child: FutureBuilder<DailyAttendanceReportModelList>(
+                            future: dailyAttendanceReportList,
+                            builder: (context, snapshot) {
+                              if (snapshot.hasData && showLoader == false) {
+                                final staffList =
+                                    snapshot.data!.dailyAttendanceReportList;
+                                return ListView.builder(
+                                  itemCount: staffList.length,
+                                  itemBuilder: (context, index) {
+                                    final staffMember = staffList[index];
+                                    final isTeaching = staffMember.roleId == '4' || staffMember.roleId == '9';
+                                    final matchesSearch = staffMember.fullName != null &&
+                                        staffMember.fullName!
+                                            .toLowerCase()
+                                            .contains(_searchString.toLowerCase());
+                                    if (_selectedStaffType == 'Teaching') {
+                                      if (isTeaching && matchesSearch) {
+                                        return DailyStaffAttendanceReportRow(
+                                            staffMember, _token, _schoolId);
                                       } else {
-                                        return snapshot
-                                                        .data!
-                                                        .dailyAttendanceReportList[
-                                                            index]
-                                                        .roleId !=
-                                                    '4' &&
-                                                snapshot
-                                                        .data!
-                                                        .dailyAttendanceReportList[
-                                                            index]
-                                                        .roleId !=
-                                                    '9'
-                                            ? snapshot
-                                                    .data!
-                                                    .dailyAttendanceReportList[
-                                                        index]
-                                                    .fullName!
-                                                    .toLowerCase()
-                                                    .contains(_searchString
-                                                        .toLowerCase())
-                                                ? DailyStaffAttendanceReportRow(
-                                                    snapshot.data!
-                                                            .dailyAttendanceReportList[
-                                                        index],
-                                                    _token,
-                                                    _schoolId)
-                                                : Container()
-                                            : Container();
+                                        return Container();
                                       }
-                                    },
-                                  );
-                                } else {
-                                  // print('Here Loading');
-                                  // print(snapshot.data?.dailyAttendanceReportList.length);
-                                  // print(showLoader);
-                                  return Center(
-                                      child: CupertinoActivityIndicator());
-                                }
-                              }),
-                            )),
+                                    } else {
+                                      if (!isTeaching && matchesSearch) {
+                                        return DailyStaffAttendanceReportRow(
+                                            staffMember, _token, _schoolId);
+                                      } else {
+                                        return Container();
+                                      }
+                                    }
+                                  },
+                                );
+                              } else {
+                                return Center(
+                                    child: CupertinoActivityIndicator());
+                              }
+                            },
+                          ),
+                        ),
                       )
                     : Expanded(
                         child: Center(child: CupertinoActivityIndicator()))
@@ -322,34 +268,51 @@ class _DailyAttendanceReportState extends State<DailyAttendanceReport> {
 
   Widget getStaffTypeDropDown(List<String> staffType) {
     return Builder(builder: (context) {
-      return Container(
-        width: MediaQuery.of(context).size.width,
-        padding: EdgeInsets.symmetric(horizontal: 10.0),
-        child: DropdownButton(
-          elevation: 0,
-          isExpanded: true,
-          items: staffType.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Text(
-                  item,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ),
-            );
-          }).toList(),
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium!
-              .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (dynamic value) {
-            setState(() {
-              _selectedStaffType = value;
-            });
-          },
-          value: _selectedStaffType,
+      return Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: 'Staff Type',
+            labelStyle: Theme.of(context).textTheme.headlineMedium,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+            ),
+            contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton(
+              isDense: true,
+              isExpanded: true,
+              items: staffType.map((item) {
+                return DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(
+                    item,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                );
+              }).toList(),
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium!
+                  .copyWith(fontSize: ScreenUtil().setSp(15)),
+              onChanged: (dynamic value) {
+                setState(() {
+                  _selectedStaffType = value;
+                });
+              },
+              value: _selectedStaffType,
+            ),
+          ),
         ),
       );
     });
