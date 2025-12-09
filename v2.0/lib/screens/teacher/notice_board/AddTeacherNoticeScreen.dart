@@ -194,8 +194,8 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                       pickerTheme: DateTimePickerTheme(
                         confirm:
                             Text('Done', style: TextStyle(color: Colors.red)),
-                        cancel:
-                            Text('cancel', style: TextStyle(color: Colors.cyan)),
+                        cancel: Text('cancel',
+                            style: TextStyle(color: Colors.cyan)),
                       ),
                       minDateTime: DateTime.parse(minDateTime),
                       maxDateTime: DateTime.parse(maxDateTime),
@@ -221,7 +221,8 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                     );
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey),
                       borderRadius: BorderRadius.circular(5.0),
@@ -269,8 +270,8 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                       pickerTheme: DateTimePickerTheme(
                         confirm:
                             Text('Done', style: TextStyle(color: Colors.red)),
-                        cancel:
-                            Text('cancel', style: TextStyle(color: Colors.cyan)),
+                        cancel: Text('cancel',
+                            style: TextStyle(color: Colors.cyan)),
                       ),
                       minDateTime: DateTime.parse(minDateTime),
                       maxDateTime: DateTime.parse(maxDateTime),
@@ -296,7 +297,8 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                     );
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey),
                       borderRadius: BorderRadius.circular(5.0),
@@ -376,10 +378,12 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                         margin: MediaQuery.of(context).viewInsets,
                         child: HtmlEditor(
                           callbacks: Callbacks(
-                              onInit: () {}, onImageUpload: (FileUpload file) {}),
+                              onInit: () {},
+                              onImageUpload: (FileUpload file) {}),
                           controller: controller,
                           htmlEditorOptions: HtmlEditorOptions(
-                            mobileLongPressDuration: Duration(milliseconds: 200),
+                            mobileLongPressDuration:
+                                Duration(milliseconds: 200),
                             autoAdjustHeight: true,
                             adjustHeightForKeyboard: false,
                             hint: "Type your text here",

@@ -21,7 +21,6 @@ import 'package:infixedu/utils/CustomAppBarWidget.dart';
 import 'package:infixedu/utils/Utils.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/TeacherSubject.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class AddHomeworkScrren extends StatefulWidget {
   @override
@@ -64,7 +63,6 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
     initDateTime =
         '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
     _dateTime = DateTime.parse(initDateTime);
-    checkPermissions(context);
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
@@ -251,49 +249,53 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
                       SizedBox(
                         height: 5,
                       ),
-                      InkWell(
-                        onTap: () {
-                          DatePicker.showDatePicker(
-                            context,
-                            pickerTheme: DateTimePickerTheme(
-                              confirm: Text('Done',
-                                  style: TextStyle(color: Colors.red)),
-                              cancel: Text('cancel',
-                                  style: TextStyle(color: Colors.cyan)),
-                            ),
-                            minDateTime: DateTime.parse(initDateTime),
-                            maxDateTime: DateTime.parse(maxDateTime),
-                            initialDateTime: _dateTime,
-                            dateFormat: _format,
-                            locale: _locale,
-                            onClose: () => print("----- onClose -----"),
-                            onCancel: () => print('onCancel'),
-                            onChange: (dateTime, List<int> index) {
-                              setState(() {
-                                _dateTime = dateTime;
-                              });
-                            },
-                            onConfirm: (dateTime, List<int> index) {
-                              setState(() {
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: InkWell(
+                          onTap: () {
+                            DatePicker.showDatePicker(
+                              context,
+                              pickerTheme: DateTimePickerTheme(
+                                confirm: Text('Done',
+                                    style: TextStyle(color: Colors.red)),
+                                cancel: Text('cancel',
+                                    style: TextStyle(color: Colors.cyan)),
+                              ),
+                              minDateTime: DateTime.parse(initDateTime),
+                              maxDateTime: DateTime.parse(maxDateTime),
+                              initialDateTime: _dateTime,
+                              dateFormat: _format,
+                              locale: _locale,
+                              onClose: () => print("----- onClose -----"),
+                              onCancel: () => print('onCancel'),
+                              onChange: (dateTime, List<int> index) {
                                 setState(() {
                                   _dateTime = dateTime;
-                                  print(
-                                      '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
-                                  _selectedaAssignDate =
-                                      '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                                 });
-                              });
-                            },
-                          );
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.0),
-                          child: Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 8.0, top: 8.0),
+                              },
+                              onConfirm: (dateTime, List<int> index) {
+                                setState(() {
+                                  setState(() {
+                                    _dateTime = dateTime;
+                                    print(
+                                        '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
+                                    _selectedaAssignDate =
+                                        '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
+                                  });
+                                });
+                              },
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 16.0),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey.shade400),
+                              borderRadius: BorderRadius.circular(5.0),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
                                   child: Text(
                                     _selectedaAssignDate == null
                                         ? 'Assign Date'
@@ -302,74 +304,69 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
                                         .textTheme
                                         .headlineMedium!
                                         .copyWith(
-                                            fontSize: ScreenUtil().setSp(12)),
+                                            fontSize: ScreenUtil().setSp(15)),
                                   ),
                                 ),
-                              ),
-                              Icon(
-                                Icons.calendar_today,
-                                color: Colors.black12,
-                                size: ScreenUtil().setSp(16),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(10.0),
-                        child: Container(
-                          height: 1,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
+                                Icon(
+                                  Icons.calendar_today,
+                                  color: Colors.grey.shade600,
+                                  size: ScreenUtil().setSp(20),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                       SizedBox(
                         height: 5,
                       ),
-                      InkWell(
-                        onTap: () {
-                          DatePicker.showDatePicker(
-                            context,
-                            pickerTheme: DateTimePickerTheme(
-                              confirm: Text('Done',
-                                  style: TextStyle(color: Colors.red)),
-                              cancel: Text('cancel',
-                                  style: TextStyle(color: Colors.cyan)),
-                            ),
-                            minDateTime: DateTime.parse(initDateTime),
-                            maxDateTime: DateTime.parse(maxDateTime),
-                            initialDateTime: _dateTime,
-                            dateFormat: _format,
-                            locale: _locale,
-                            onClose: () => print("----- onClose -----"),
-                            onCancel: () => print('onCancel'),
-                            onChange: (dateTime, List<int> index) {
-                              setState(() {
-                                _dateTime = dateTime;
-                              });
-                            },
-                            onConfirm: (dateTime, List<int> index) {
-                              setState(() {
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: InkWell(
+                          onTap: () {
+                            DatePicker.showDatePicker(
+                              context,
+                              pickerTheme: DateTimePickerTheme(
+                                confirm: Text('Done',
+                                    style: TextStyle(color: Colors.red)),
+                                cancel: Text('cancel',
+                                    style: TextStyle(color: Colors.cyan)),
+                              ),
+                              minDateTime: DateTime.parse(initDateTime),
+                              maxDateTime: DateTime.parse(maxDateTime),
+                              initialDateTime: _dateTime,
+                              dateFormat: _format,
+                              locale: _locale,
+                              onClose: () => print("----- onClose -----"),
+                              onCancel: () => print('onCancel'),
+                              onChange: (dateTime, List<int> index) {
                                 setState(() {
                                   _dateTime = dateTime;
-                                  print(
-                                      '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
-                                  _selectedSubmissionDate =
-                                      '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                                 });
-                              });
-                            },
-                          );
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.0),
-                          child: Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 8.0, top: 8.0),
+                              },
+                              onConfirm: (dateTime, List<int> index) {
+                                setState(() {
+                                  setState(() {
+                                    _dateTime = dateTime;
+                                    print(
+                                        '${_dateTime!.year}-0${_dateTime!.month}-${_dateTime!.day}');
+                                    _selectedSubmissionDate =
+                                        '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
+                                  });
+                                });
+                              },
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 16.0),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey.shade400),
+                              borderRadius: BorderRadius.circular(5.0),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
                                   child: Text(
                                     _selectedSubmissionDate == null
                                         ? 'Submission Date'
@@ -378,77 +375,66 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
                                         .textTheme
                                         .headlineMedium!
                                         .copyWith(
-                                            fontSize: ScreenUtil().setSp(12)),
+                                            fontSize: ScreenUtil().setSp(15)),
                                   ),
                                 ),
-                              ),
-                              Icon(
-                                Icons.calendar_today,
-                                color: Colors.black12,
-                                size: ScreenUtil().setSp(16),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(10.0),
-                        child: Container(
-                          height: 1,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
+                                Icon(
+                                  Icons.calendar_today,
+                                  color: Colors.grey.shade600,
+                                  size: ScreenUtil().setSp(20),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                       SizedBox(
                         height: 5,
                       ),
-                      InkWell(
-                        onTap: () {
-                          pickDocument();
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.0),
-                          child: Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 8.0),
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: InkWell(
+                          onTap: () {
+                            pickDocument();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 16.0),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey.shade400),
+                              borderRadius: BorderRadius.circular(5.0),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
                                   child: Text(
-                                    _file == null ? 'Select file' : _file!.path,
+                                    _file == null
+                                        ? 'Select file'
+                                        : _file!.path.split('\\').last.split('/').last,
                                     style: Theme.of(context)
                                         .textTheme
                                         .headlineMedium!
                                         .copyWith(
-                                            fontSize: ScreenUtil().setSp(12)),
+                                            fontSize: ScreenUtil().setSp(15)),
                                     maxLines: 2,
                                   ),
                                 ),
-                              ),
-                              Text('Browse',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium!
-                                      .copyWith(
-                                          decoration:
-                                              TextDecoration.underline)),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(10.0),
-                        child: Container(
-                          height: 1,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
+                                Text('Browse',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium!
+                                        .copyWith(
+                                            decoration:
+                                                TextDecoration.underline)),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
-                          keyboardType: TextInputType.text,
+                          keyboardType: TextInputType.number,
                           style: Theme.of(context).textTheme.headlineMedium,
                           controller: markController,
                           decoration: InputDecoration(
@@ -457,16 +443,31 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
                               labelStyle:
                                   Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
+                                  color: Colors.pinkAccent,
+                                  fontSize: ScreenUtil().setSp(12)),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade400),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade600),
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade400),
                               )),
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
-                          keyboardType: TextInputType.text,
+                          minLines: 4,
+                          maxLines: 6,
+                          keyboardType: TextInputType.multiline,
                           style: Theme.of(context).textTheme.headlineMedium,
                           controller: descriptionController,
                           decoration: InputDecoration(
@@ -475,9 +476,22 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
                               labelStyle:
                                   Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
-                                  color: Colors.pinkAccent, fontSize: 15.0),
+                                  color: Colors.pinkAccent,
+                                  fontSize: ScreenUtil().setSp(12)),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade400),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade600),
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade400),
                               )),
                         ),
                       ),
@@ -495,10 +509,17 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
   }
 
   Widget getClassDropdown(List<SubjectClasses> classes, int _schoolId) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
-      child: DropdownButton(
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade400),
+          borderRadius: BorderRadius.circular(5.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
         elevation: 0,
         isExpanded: true,
         items: classes.map((item) {
@@ -569,16 +590,25 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
           });
         },
         value: _selectedClass,
+          ),
+        ),
       ),
     );
   }
 
   Widget getSectionDropdown(
       List<SubjectSection> sectionlist, int _schoolId, int? classId) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
-      child: DropdownButton(
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade400),
+          borderRadius: BorderRadius.circular(5.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
         elevation: 0,
         isExpanded: true,
         items: sectionlist.map((item) {
@@ -631,15 +661,24 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
           });
         },
         value: _selectedSection,
+          ),
+        ),
       ),
     );
   }
 
   Widget getSubjectDropdown(List<TeacherSubject> subjectList) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
-      child: DropdownButton(
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade400),
+          borderRadius: BorderRadius.circular(5.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
         elevation: 0,
         isExpanded: true,
         items: subjectList.map((item) {
@@ -666,6 +705,8 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
           });
         },
         value: _selectedSubject,
+          ),
+        ),
       ),
     );
   }
@@ -812,34 +853,18 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
   }
 
   Future pickDocument() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
-    if (result != null) {
-      setState(() {
-        _file = File(result.files.single.path!);
-      });
-    } else {
-      Utils.showToast('Cancelled');
-    }
-  }
-
-  Future<void> checkPermissions(BuildContext context) async {
-    // await Permission.manageExternalStorage.request();
-    PermissionStatus permissionStatus = await Permission.storage.status;
-    if (permissionStatus != PermissionStatus.granted) {
-      try {
-        openAppSettings();
-        await Permission.storage.request();
-        permissionStatus = await Permission.storage.status;
-      } on Exception {
-        debugPrint("Error");
+    try {
+      FilePickerResult? result = await FilePicker.platform.pickFiles();
+      if (result != null) {
+        setState(() {
+          _file = File(result.files.single.path!);
+        });
+      } else {
+        Utils.showToast('Cancelled');
       }
-
-      if (permissionStatus == PermissionStatus.granted)
-        print("write  permission ok");
-      else
-        permissionsDenied(context);
-    } else {
-      print("write permission ok");
+    } catch (e) {
+      print('Error picking file: $e');
+      Utils.showToast('Error selecting file');
     }
   }
 
@@ -852,25 +877,5 @@ class _AddHomeworkScrrenState extends State<AddHomeworkScrren> {
             '$sectionCode',
             '$_schoolId')));
     if (response.statusCode == 200) {}
-  }
-
-  void permissionsDenied(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (BuildContext _context) {
-          return SimpleDialog(
-            title: const Text("Permission denied"),
-            children: <Widget>[
-              Container(
-                padding:
-                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
-                child: const Text(
-                  "You must grant all permission to use this application",
-                  style: TextStyle(fontSize: 18, color: Colors.black54),
-                ),
-              )
-            ],
-          );
-        });
   }
 }
