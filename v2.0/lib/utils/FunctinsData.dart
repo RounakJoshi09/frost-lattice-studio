@@ -119,7 +119,7 @@ class AppFunction {
     // 'Library',
     'Transport',
     // 'Dormitory',
-    'Zoom',
+    // 'Zoom',
     'Notifications',
     'Settings',
   ];
@@ -141,7 +141,7 @@ class AppFunction {
     // 'assets/images/library.png',
     'assets/images/transport.png',
     //  'assets/images/dormitory.png',
-    'assets/images/zoom.png',
+    // 'assets/images/zoom.png',
     'assets/images/classroutine1.png',
     'assets/images/addhw.png',
   ];
@@ -200,7 +200,7 @@ class AppFunction {
     'Calendar',
     // 'Library',
     'Assignment',
-    'Zoom',
+    // 'Zoom',
     'About',
     'Notifications',
     'Settings',
@@ -218,7 +218,7 @@ class AppFunction {
     'assets/images/classattendane.png',
     // 'assets/images/library.png',
     'assets/images/homework.png',
-    'assets/images/zoom.png',
+    // 'assets/images/zoom.png',
     'assets/images/about.png',
     'assets/images/classroutine1.png',
     'assets/images/addhw.png',
@@ -296,7 +296,7 @@ class AppFunction {
     'Contents',
     // 'Library',
     'Transport',
-    'Zoom',
+    // 'Zoom',
     'Settings',
   ];
   static var adminIcons = [
@@ -309,7 +309,7 @@ class AppFunction {
     'assets/images/contents.png',
     // 'assets/images/library.png',
     'assets/images/transport.png',
-    'assets/images/zoom.png',
+    // 'assets/images/zoom.png',
     'assets/images/addhw.png',
   ];
 
@@ -341,13 +341,13 @@ class AppFunction {
   static var parent = [
     'Child',
     'About',
-    'Zoom',
+    // 'Zoom',
     'Settings',
   ];
   static var parentIcons = [
     'assets/images/child.png',
     'assets/images/about.png',
-    'assets/images/zoom.png',
+    // 'assets/images/zoom.png',
     'assets/images/addhw.png',
   ];
 
