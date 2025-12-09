@@ -76,7 +76,6 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
         '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
     _dateTime = DateTime.parse(initDateTime);
     _selectedContentType = contentType[0];
-    checkAndRequestPermissions(context);
     Utils.getStringValue('token').then((value) {
       setState(() {
         _token = value;
@@ -228,8 +227,20 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent,
                                 fontSize: ScreenUtil().setSp(12)),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade400),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade600),
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(5.0),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade400),
                             )),
                       ),
                     ),
@@ -278,27 +289,32 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                               //     });
                               //   },
                               // ),
-                              Container(
-                                width: MediaQuery.of(context).size.width,
-                                padding: EdgeInsets.symmetric(horizontal: 10.0),
-                                child: DropdownButton(
-                                  elevation: 0,
-                                  isExpanded: true,
-                                  items: snapshot.data!.classes.map((item) {
-                                    return DropdownMenuItem<String>(
-                                      value: item.name,
-                                      child: Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 8.0),
-                                        child: Text(item.name!),
-                                      ),
-                                    );
-                                  }).toList(),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium!
-                                      .copyWith(fontSize: 15.0),
-                                  onChanged: (dynamic value) {
+                              Padding(
+                                padding: const EdgeInsets.all(10.0),
+                                child: Container(
+                                  width: MediaQuery.of(context).size.width,
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 12.0, vertical: 4.0),
+                                  decoration: BoxDecoration(
+                                    border:
+                                        Border.all(color: Colors.grey.shade400),
+                                    borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton(
+                                      elevation: 0,
+                                      isExpanded: true,
+                                      items: snapshot.data!.classes.map((item) {
+                                        return DropdownMenuItem<String>(
+                                          value: item.name,
+                                          child: Text(item.name!),
+                                        );
+                                      }).toList(),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium!
+                                          .copyWith(fontSize: 15.0),
+                                      onChanged: (dynamic value) {
                                     setState(() {
                                       showSectionDropdown = false;
                                       showSubjectDropdown = false;
@@ -350,12 +366,14 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                         showSubjectDropdown = true;
                                       });
 
-                                      debugPrint('User select $classId');
-                                    });
-                                  },
-                                  value: _selectedClass,
+                                        debugPrint('User select $classId');
+                                      });
+                                    },
+                                    value: _selectedClass,
+                                  ),
                                 ),
                               ),
+                            ),
                               FutureBuilder<SubjectSectionList>(
                                 future: sections,
                                 builder: (context, secSnap) {
@@ -368,29 +386,34 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                               .headlineMedium!
                                               .copyWith(fontSize: 15.0));
                                     }
-                                    return Container(
-                                      width: MediaQuery.of(context).size.width,
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 10.0),
-                                      child: DropdownButton(
-                                        elevation: 0,
-                                        isExpanded: true,
-                                        items:
-                                            secSnap.data!.sections.map((item) {
-                                          return DropdownMenuItem<String>(
-                                            value: item.sectionName,
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 8.0),
-                                              child: Text(item.sectionName!),
-                                            ),
-                                          );
-                                        }).toList(),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineMedium!
-                                            .copyWith(fontSize: 15.0),
-                                        onChanged: (dynamic value) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(10.0),
+                                      child: Container(
+                                        width: MediaQuery.of(context).size.width,
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 12.0, vertical: 4.0),
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: Colors.grey.shade400),
+                                          borderRadius:
+                                              BorderRadius.circular(5.0),
+                                        ),
+                                        child: DropdownButtonHideUnderline(
+                                          child: DropdownButton(
+                                            elevation: 0,
+                                            isExpanded: true,
+                                            items: secSnap.data!.sections
+                                                .map((item) {
+                                              return DropdownMenuItem<String>(
+                                                value: item.sectionName,
+                                                child: Text(item.sectionName!),
+                                              );
+                                            }).toList(),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineMedium!
+                                                .copyWith(fontSize: 15.0),
+                                            onChanged: (dynamic value) {
                                           setState(() {
                                             showSubjectDropdown = false;
                                           });
@@ -427,12 +450,14 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                                       selectedSubject);
                                             });
 
-                                            showSubjectDropdown = true;
-                                          });
-                                        },
-                                        value: _selectedSection,
+                                              showSubjectDropdown = true;
+                                            });
+                                          },
+                                          value: _selectedSection,
+                                        ),
                                       ),
-                                    );
+                                    ),
+                                  );
                                   } else {
                                     return Center(
                                         child: CupertinoActivityIndicator());
@@ -440,35 +465,43 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                 },
                               ),
                               subjectList != null && showSubjectDropdown == true
-                                  ? Container(
-                                      width: MediaQuery.of(context).size.width,
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 10.0),
-                                      child: DropdownButton(
-                                        elevation: 0,
-                                        isExpanded: true,
-                                        items: subjectList!.map((item) {
-                                          return DropdownMenuItem<String>(
-                                            value: item.subjectName,
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 8.0),
-                                              child: Text(item.subjectName!),
-                                            ),
-                                          );
-                                        }).toList(),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineMedium!
-                                            .copyWith(fontSize: 15.0),
-                                        onChanged: (dynamic value) {
-                                          setState(() {
-                                            selectedSubject = value;
-                                            selectedSubjectId = getSubjectCode(
-                                                subjectList, value);
-                                          });
-                                        },
-                                        value: selectedSubject,
+                                  ? Padding(
+                                      padding: const EdgeInsets.all(10.0),
+                                      child: Container(
+                                        width: MediaQuery.of(context).size.width,
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 12.0, vertical: 4.0),
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: Colors.grey.shade400),
+                                          borderRadius:
+                                              BorderRadius.circular(5.0),
+                                        ),
+                                        child: DropdownButtonHideUnderline(
+                                          child: DropdownButton(
+                                            elevation: 0,
+                                            isExpanded: true,
+                                            items: subjectList!.map((item) {
+                                              return DropdownMenuItem<String>(
+                                                value: item.subjectName,
+                                                child: Text(item.subjectName!),
+                                              );
+                                            }).toList(),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineMedium!
+                                                .copyWith(fontSize: 15.0),
+                                            onChanged: (dynamic value) {
+                                              setState(() {
+                                                selectedSubject = value;
+                                                selectedSubjectId =
+                                                    getSubjectCode(
+                                                        subjectList, value);
+                                              });
+                                            },
+                                            value: selectedSubject,
+                                          ),
+                                        ),
                                       ),
                                     )
                                   : Center(child: CupertinoActivityIndicator())
@@ -528,10 +561,12 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                     SizedBox(
                       height: 5,
                     ),
-                    InkWell(
-                      onTap: () {
-                        DatePicker.showDatePicker(
-                          context,
+                    Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: InkWell(
+                        onTap: () {
+                          DatePicker.showDatePicker(
+                            context,
                           pickerTheme: DateTimePickerTheme(
                             confirm: Text('Done',
                                 style: TextStyle(color: Colors.red)),
@@ -560,17 +595,19 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                     '${_dateTime!.year}-${getAbsoluteDate(_dateTime!.month)}-${getAbsoluteDate(_dateTime!.day)}';
                               });
                             });
-                          },
-                        );
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10.0),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 8.0, top: 8.0),
+                            },
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 12.0, vertical: 16.0),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey.shade400),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
                                 child: Text(
                                   _selectedaAssignDate == null
                                       ? 'Assign Date'
@@ -579,42 +616,35 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                       .textTheme
                                       .headlineMedium!
                                       .copyWith(
-                                          fontSize: ScreenUtil().setSp(12)),
+                                          fontSize: ScreenUtil().setSp(15)),
                                 ),
                               ),
-                            ),
-                            Icon(
-                              Icons.calendar_today,
-                              color: Colors.black12,
-                              size: ScreenUtil().setSp(16),
-                            ),
-                          ],
+                              Icon(
+                                Icons.calendar_today,
+                                color: Colors.grey.shade600,
+                                size: ScreenUtil().setSp(20),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.all(10.0),
-                      child: Container(
-                        height: 1,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 5,
-                    ),
-                    InkWell(
-                      onTap: () {
-                        pickDocument();
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10.0),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 8.0),
+                      padding: const EdgeInsets.all(10.0),
+                      child: InkWell(
+                        onTap: () {
+                          pickDocument();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 12.0, vertical: 16.0),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey.shade400),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
                                 child: Text(
                                   _file == null
                                       ? 'Select file'
@@ -623,27 +653,19 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                       .textTheme
                                       .headlineMedium!
                                       .copyWith(
-                                          fontSize: ScreenUtil().setSp(12)),
+                                          fontSize: ScreenUtil().setSp(15)),
                                   maxLines: 2,
                                 ),
                               ),
-                            ),
-                            Text('Browse',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium!
-                                    .copyWith(
-                                        decoration: TextDecoration.underline)),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(10.0),
-                      child: Container(
-                        height: 1,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                              Text('Browse',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!
+                                      .copyWith(
+                                          decoration:
+                                              TextDecoration.underline)),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -664,8 +686,20 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
                                 Theme.of(context).textTheme.headlineMedium,
                             errorStyle: TextStyle(
                                 color: Colors.pinkAccent, fontSize: 15.0),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade400),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade600),
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(5.0),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade400),
                             )),
                       ),
                     ),
@@ -682,35 +716,41 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   Widget getContentTypeDropdown() {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
-      child: DropdownButton(
-        elevation: 0,
-        isExpanded: true,
-        items: contentType.map((item) {
-          return DropdownMenuItem<String>(
-            value: item,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, bottom: 10),
-              child: Text(
-                item,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-            ),
-          );
-        }).toList(),
-        style: Theme.of(context)
-            .textTheme
-            .headlineMedium!
-            .copyWith(fontSize: 15.0),
-        onChanged: (dynamic value) {
-          setState(() {
-            _selectedContentType = value;
-            debugPrint('User select $_selectedContentType');
-          });
-        },
-        value: _selectedContentType,
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade400),
+          borderRadius: BorderRadius.circular(5.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
+            elevation: 0,
+            isExpanded: true,
+            items: contentType.map((item) {
+              return DropdownMenuItem<String>(
+                value: item,
+                child: Text(
+                  item,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+              );
+            }).toList(),
+            style: Theme.of(context)
+                .textTheme
+                .headlineMedium!
+                .copyWith(fontSize: 15.0),
+            onChanged: (dynamic value) {
+              setState(() {
+                _selectedContentType = value;
+                debugPrint('User select $_selectedContentType');
+              });
+            },
+            value: _selectedContentType,
+          ),
+        ),
       ),
     );
   }
@@ -1065,48 +1105,32 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     if (response.statusCode == 200) {}
   }
 
-  Future<void> checkAndRequestPermissions(BuildContext context) async {
-    // Check if permission is already granted
-    var status = await Permission.storage.status;
-
-    if (status.isGranted) {
-      print("Storage permission is already granted");
-      return;
+  Future<bool> checkPermissions(BuildContext context) async {
+    PermissionStatus permissionStatus = await Permission.storage.status;
+    
+    if (permissionStatus.isGranted) {
+      print("Storage permission already granted");
+      return true;
     }
 
-    // If permission is not granted, request it
-    if (status.isDenied) {
-      status = await Permission.storage.request();
-
-      if (status.isGranted) {
+    if (permissionStatus.isDenied) {
+      permissionStatus = await Permission.storage.request();
+      
+      if (permissionStatus.isGranted) {
         print("Storage permission granted");
-      } else {
-        print("Storage permission denied");
-        showPermissionDeniedDialog(context);
+        return true;
+      } else if (permissionStatus.isDenied) {
+        print("Storage permission denied by user");
+        return false;
       }
     }
 
-    // If permission is permanently denied, open app settings
-    if (status.isPermanentlyDenied) {
+    if (permissionStatus.isPermanentlyDenied) {
       showOpenSettingsDialog(context);
+      return false;
     }
-  }
 
-  void showPermissionDeniedDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text('Permission Required'),
-        content: Text(
-            'Storage permission is required for this app to function properly.'),
-        actions: <Widget>[
-          TextButton(
-            child: Text('OK'),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-        ],
-      ),
-    );
+    return false;
   }
 
   void showOpenSettingsDialog(BuildContext context) {
