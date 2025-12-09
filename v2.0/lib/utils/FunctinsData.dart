@@ -117,7 +117,7 @@ class AppFunction {
     'Calendar',
     'Teacher',
     // 'Library',
-    'Transport',
+    //'Transport',
     // 'Dormitory',
     // 'Zoom',
     'Notifications',
@@ -139,7 +139,7 @@ class AppFunction {
     'assets/images/classattendane.png',
     'assets/images/teacher.png',
     // 'assets/images/library.png',
-    'assets/images/transport.png',
+    // 'assets/images/transport.png',
     //  'assets/images/dormitory.png',
     // 'assets/images/zoom.png',
     'assets/images/classroutine1.png',
@@ -161,7 +161,7 @@ class AppFunction {
     'Calendar',
     'Teacher',
     // 'Library',
-    'Transport',
+    // 'Transport',
     'Dormitory',
     'Notifications',
     'Settings',
@@ -182,7 +182,7 @@ class AppFunction {
     'assets/images/classattendane.png',
     'assets/images/teacher.png',
     // 'assets/images/library.png',
-    'assets/images/transport.png',
+    //  'assets/images/transport.png',
     'assets/images/dormitory.png',
     'assets/images/classroutine1.png',
     'assets/images/addhw.png',
@@ -295,7 +295,7 @@ class AppFunction {
     'Fees',
     'Contents',
     // 'Library',
-    'Transport',
+    // 'Transport',
     // 'Zoom',
     'Settings',
   ];
@@ -308,7 +308,7 @@ class AppFunction {
     'assets/images/fees_icon.png',
     'assets/images/contents.png',
     // 'assets/images/library.png',
-    'assets/images/transport.png',
+    // 'assets/images/transport.png',
     // 'assets/images/zoom.png',
     'assets/images/addhw.png',
   ];
@@ -322,7 +322,7 @@ class AppFunction {
     'Fees',
     'Contents',
     // 'Library',
-    'Transport',
+    // 'Transport',
     'Settings',
   ];
   static var adminIcons2 = [
@@ -334,7 +334,7 @@ class AppFunction {
     'assets/images/fees_icon.png',
     'assets/images/contents.png',
     // 'assets/images/library.png',
-    'assets/images/transport.png',
+    // 'assets/images/transport.png',
     'assets/images/addhw.png',
   ];
 
@@ -367,13 +367,13 @@ class AppFunction {
     'Route',
     'Vehicle',
     'Assign Vehicle',
-    'Transport',
+    // 'Transport',
   ];
   static var adminTransportIcons = [
     'assets/images/transport.png',
     'assets/images/transport.png',
     'assets/images/addhw.png',
-    'assets/images/transport.png',
+    //  'assets/images/transport.png',
   ];
 
   static var adminDormitory = [
