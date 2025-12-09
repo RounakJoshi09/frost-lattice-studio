@@ -831,6 +831,8 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
                               padding: const EdgeInsets.only(left: 0.0),
                               child: Text(
                                 widget.title!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium!

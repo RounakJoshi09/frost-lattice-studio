@@ -136,9 +136,9 @@ class Utils {
     );
   }
 
-  static Widget noDataWidget() {
+  static Widget noDataWidget([String? message]) {
     return Center(
-        child: Text('No data available.',
+        child: Text(message ?? 'No data available.',
             style: TextStyle(
               fontFamily: 'poppins',
               fontSize: ScreenUtil().setSp(16.0),
@@ -460,26 +460,8 @@ class Utils {
         dynamic progress =
             ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
         if (received == 100.0) {
-          if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-            Navigator.push(
-                context,
-                ScaleRoute(
-                    page: DownloadViewer(
-                        title: title, filePath: InfixApi.root + url)));
-          } else {
-            var file =
-                await DefaultCacheManager().getSingleFile(InfixApi.root + url);
-            OpenFile.open(file.path);
-
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-
-            // await canLaunch(InfixApi.root + url)
-            //     ? await launch(InfixApi.root + url)
-            //     : throw 'Could not launch ${InfixApi.root + url}';
-          }
+          Utils.showToast(
+              "Download Completed. File is also available in your download folder.");
         }
       });
     } catch (e) {

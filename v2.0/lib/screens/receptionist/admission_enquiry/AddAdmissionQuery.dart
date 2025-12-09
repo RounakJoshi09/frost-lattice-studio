@@ -288,20 +288,22 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                 },
               );
             },
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+            child: Container(
+              margin: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey, width: 1),
+                borderRadius: BorderRadius.circular(5.0),
+              ),
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                      child: Text(
-                        _selectedDate == null ? 'Date' : _selectedDate!,
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(fontSize: ScreenUtil().setSp(16)),
-                      ),
+                    child: Text(
+                      _selectedDate == null ? 'Date' : _selectedDate!,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium!
+                          .copyWith(fontSize: ScreenUtil().setSp(16)),
                     ),
                   ),
                   Icon(
@@ -349,22 +351,24 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                 },
               );
             },
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.0),
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 10.0),
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey, width: 1),
+                borderRadius: BorderRadius.circular(5.0),
+              ),
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                      child: Text(
-                        _selectedFollowupDate == null
-                            ? 'NEXT FOLLOWUP DATE'
-                            : _selectedFollowupDate!,
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(fontSize: ScreenUtil().setSp(16)),
-                      ),
+                    child: Text(
+                      _selectedFollowupDate == null
+                          ? 'NEXT FOLLOWUP DATE'
+                          : _selectedFollowupDate!,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium!
+                          .copyWith(fontSize: ScreenUtil().setSp(16)),
                     ),
                   ),
                   Icon(
@@ -392,6 +396,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -410,6 +422,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -428,6 +448,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -446,6 +474,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -464,6 +500,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -482,6 +526,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -500,6 +552,14 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
                   labelStyle: Theme.of(context).textTheme.headlineMedium,
                   errorStyle:
                       TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5.0),
+                    borderSide: BorderSide(color: Colors.grey, width: 1),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   )),
@@ -525,15 +585,23 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
   Widget getSourceDropdown(List<AdminSetup> source) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+      margin: EdgeInsets.symmetric(horizontal: 10.0),
+      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey, width: 1),
+        borderRadius: BorderRadius.circular(5.0),
+      ),
       child: DropdownButton(
         elevation: 0,
         isExpanded: true,
-        items: source.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.name,
+        underline: SizedBox(),
+        items: source.asMap().entries.map((entry) {
+          int idx = entry.key;
+          AdminSetup item = entry.value;
+          return DropdownMenuItem<int>(
+            value: idx,
             child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, bottom: 10),
+              padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.name!,
                 style: Theme.of(context).textTheme.headlineMedium,
@@ -548,12 +616,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
         onChanged: (dynamic value) {
           print(value);
           setState(() {
-            _selectedSource = value;
-            _selectedSourceId = getSourceId(value, source);
+            _selectedSource = source[value].name;
+            _selectedSourceId = source[value].id;
             print(_selectedSource);
           });
         },
-        value: _selectedSource,
+        value: source.indexWhere((element) => element.name == _selectedSource),
       ),
     );
   }
@@ -561,15 +629,23 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
   Widget getReferenceDropdown(List<AdminSetup> reference) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+      margin: EdgeInsets.symmetric(horizontal: 10.0),
+      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey, width: 1),
+        borderRadius: BorderRadius.circular(5.0),
+      ),
       child: DropdownButton(
         elevation: 0,
         isExpanded: true,
-        items: reference.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.name,
+        underline: SizedBox(),
+        items: reference.asMap().entries.map((entry) {
+          int idx = entry.key;
+          AdminSetup item = entry.value;
+          return DropdownMenuItem<int>(
+            value: idx,
             child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, bottom: 10),
+              padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.name!,
                 style: Theme.of(context).textTheme.headlineMedium,
@@ -584,12 +660,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
         onChanged: (dynamic value) {
           print(value);
           setState(() {
-            _selectedReference = value;
-            _selectedReferenceId = getReferenceId(value, reference);
+            _selectedReference = reference[value].name;
+            _selectedReferenceId = reference[value].id;
             print(_selectedReference);
           });
         },
-        value: _selectedReference,
+        value: reference.indexWhere((element) => element.name == _selectedReference),
       ),
     );
   }
@@ -597,15 +673,23 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
   Widget getClassDropdown(List<AllClasses> classes) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+      margin: EdgeInsets.symmetric(horizontal: 10.0),
+      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey, width: 1),
+        borderRadius: BorderRadius.circular(5.0),
+      ),
       child: DropdownButton(
         elevation: 0,
         isExpanded: true,
-        items: classes.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.className,
+        underline: SizedBox(),
+        items: classes.asMap().entries.map((entry) {
+          int idx = entry.key;
+          AllClasses item = entry.value;
+          return DropdownMenuItem<int>(
+            value: idx,
             child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, bottom: 10),
+              padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.className!,
                 style: Theme.of(context).textTheme.headlineMedium,
@@ -620,12 +704,12 @@ class _AddAdmissionQueryScreenState extends State<AddAdmissionQueryScreen> {
         onChanged: (dynamic value) {
           print(value);
           setState(() {
-            _selectedClass = value;
-            _selectedClassId = getClassId(value, classes);
+            _selectedClass = classes[value].className;
+            _selectedClassId = classes[value].classId;
             print(_selectedClass);
           });
         },
-        value: _selectedClass,
+        value: classes.indexWhere((element) => element.className == _selectedClass),
       ),
     );
   }

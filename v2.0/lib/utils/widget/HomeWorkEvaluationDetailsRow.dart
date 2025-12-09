@@ -1,26 +1,15 @@
-// Dart imports:
-import 'dart:io';
-
 // Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:dio/dio.dart';
-import 'package:file_utils/file_utils.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:open_file/open_file.dart';
-import 'package:path_provider/path_provider.dart';
 
 // Project imports:
-import 'package:infixedu/screens/student/studyMaterials/StudyMaterialViewer.dart';
 import 'package:infixedu/utils/apis/Apis.dart';
 import 'package:infixedu/utils/model/HomeworkEvaluation.dart';
-import 'package:permission_handler/permission_handler.dart';
-import '../FunctinsData.dart';
+import 'package:infixedu/utils/DownloadService.dart';
 import '../Utils.dart';
-import 'ScaleRoute.dart';
 
 class HomeWorkEvaluationDetailsRow extends StatefulWidget {
   HomeWorkEvaluationDetailsRow(this.studentHomeworkEvaluation);
@@ -34,138 +23,16 @@ class HomeWorkEvaluationDetailsRow extends StatefulWidget {
 
 class _HomeWorkEvaluationDetailsRowState
     extends State<HomeWorkEvaluationDetailsRow> {
-  var progress = "Download";
-  var received;
-
-  showDownloadAlertDialog(BuildContext context, String? title, String? fileUrl) {
-    // set up the buttons
-    Widget cancelButton = TextButton(
-      child: Text("No"),
-      onPressed: () {
-        Navigator.of(context, rootNavigator: true).pop('dialog');
-      },
-    );
-    Widget yesButton = TextButton(
-      child: Text("Download"),
-      onPressed: () {
-        fileUrl != null
-            ? downloadFile(fileUrl, context, title)
-            : Utils.showToast('no file found');
-        Navigator.of(context, rootNavigator: true).pop('dialog');
-      },
-    );
-
-    // set up the AlertDialog
-    AlertDialog alert = AlertDialog(
-      title: Text(
-        "Download",
-        style: Theme.of(context).textTheme.headlineSmall,
-      ),
-      content: Text("Would you like to download the file?"),
-      actions: [
-        cancelButton,
-        yesButton,
-      ],
-    );
-
-    // show the dialog
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return alert;
-      },
-    );
-  }
-
-  Future<void> downloadFile(
-      String url, BuildContext context, String? title) async {
-    Dio dio = Dio();
-
-    String dirloc = "";
-    if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
-    } else {
-      dirloc = (await getApplicationDocumentsDirectory()).path;
+  
+  String _getFileName(String? url) {
+    if (url == null || url.isEmpty) return 'homework_file';
+    
+    final fileName = url.split('/').last;
+    if (fileName.contains('.')) {
+      return fileName;
     }
-    Utils.showToast(dirloc);
-
-    try {
-      FileUtils.mkdir([dirloc]);
-      Utils.showToast("Downloading...");
-
-      await dio.download(
-          InfixApi.root + url, dirloc + AppFunction.getExtention(url),
-          options: Options(headers: {HttpHeaders.acceptEncodingHeader: "*"}),
-          onReceiveProgress: (receivedBytes, totalBytes) async {
-        received = ((receivedBytes / totalBytes) * 100);
-        setState(() {
-          progress =
-              ((receivedBytes / totalBytes) * 100).toStringAsFixed(0) + "%";
-        });
-        if (received == 100.0) {
-          if (url.contains('.pdf')) {
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-            Navigator.push(
-                context,
-                ScaleRoute(
-                    page: DownloadViewer(
-                        title: title, filePath: InfixApi.root + url)));
-          } else {
-            var file =
-                await DefaultCacheManager().getSingleFile(InfixApi.root + url);
-            OpenFile.open(file.path);
-
-            Utils.showToast(
-                "Download Completed. File is also available in your download folder.");
-          }
-        }
-      });
-    } catch (e) {
-      print(e);
-    }
-    // progress = "Download Completed.Go to the download folder to find the file";
-  }
-
-  Future<void> checkPermissions(BuildContext context) async {
-    // await Permission.manageExternalStorage.request();
-    PermissionStatus permissionStatus = await Permission.storage.status;
-    if (permissionStatus != PermissionStatus.granted) {
-      try {
-        openAppSettings();
-        await Permission.storage.request();
-        permissionStatus = await Permission.storage.status;
-      } on Exception {
-        debugPrint("Error");
-      }
-
-      if (permissionStatus == PermissionStatus.granted)
-        print("write  permission ok");
-      else
-        permissionsDenied(context);
-    } else {
-      print("write permission ok");
-    }
-  }
-
-  void permissionsDenied(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (BuildContext _context) {
-          return SimpleDialog(
-            title: const Text("Permission denied"),
-            children: <Widget>[
-              Container(
-                padding:
-                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
-                child: const Text(
-                  "You must grant all permission to use this application",
-                  style: TextStyle(fontSize: 18, color: Colors.black54),
-                ),
-              )
-            ],
-          );
-        });
+    
+    return 'homework_${DateTime.now().millisecondsSinceEpoch}';
   }
 
   @override
@@ -188,11 +55,23 @@ class _HomeWorkEvaluationDetailsRowState
               Container(
                 child: InkWell(
                   onTap: () {
-                    checkPermissions(context);
-                    showDownloadAlertDialog(
-                        context,
-                        widget.studentHomeworkEvaluation!.subjectName,
-                        widget.studentHomeworkEvaluation!.file);
+                    final fileUrl = widget.studentHomeworkEvaluation!.file;
+                    if (fileUrl == null || fileUrl.isEmpty) {
+                      Utils.showToast('No file available');
+                      return;
+                    }
+                    
+                    final fileName = _getFileName(fileUrl);
+                    final fullUrl = InfixApi.root + fileUrl;
+                    
+                    DownloadService.showDownloadDialog(
+                      context: context,
+                      url: fullUrl,
+                      fileName: fileName,
+                      onDownloadComplete: (filePath) {
+                        debugPrint('File downloaded to: $filePath');
+                      },
+                    );
                   },
                   child: Icon(
                     FontAwesomeIcons.download,

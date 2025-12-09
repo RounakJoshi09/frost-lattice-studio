@@ -188,15 +188,10 @@ class _ViewNoticRowLayoutState extends State<ViewNoticRowLayout> {
                       : notice?.downloadContentLink != null
                           ? TextButton(
                               onPressed: () async {
-                                Utils.checkPermissions(context).then((value) {
-                                  if (value == true) {
-                                    Utils.showDownloadAlertDialog(
-                                        context,
-                                        '${notice?.noticeTitle}',
-                                        notice?.downloadContentLink);
-                                  }
-                                });
-                                // Utils.showToast(res);
+                                Utils.showDownloadAlertDialog(
+                                    context,
+                                    '${notice?.noticeTitle}',
+                                    notice?.downloadContentLink);
                               },
                               child: Text(
                                 "Download",

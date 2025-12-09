@@ -125,9 +125,6 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                           }
                         },
                       ),
-                      SizedBox(
-                        height: 5,
-                      ),
                       Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: TextFormField(
@@ -141,8 +138,17 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                                   Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
                               )),
                         ),
                       ),
@@ -159,8 +165,17 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                                   Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
                               )),
                         ),
                       ),
@@ -177,8 +192,17 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
                                   Theme.of(context).textTheme.headlineMedium,
                               errorStyle: TextStyle(
                                   color: Colors.pinkAccent, fontSize: 15.0),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
                               )),
                         ),
                       ),
@@ -298,88 +322,117 @@ class _StudentProfileSearchState extends State<StudentProfileSearch> {
 
   Widget getClassDropdown(List<AllClasses> classes) {
     return Builder(builder: (context) {
-      return Container(
-        width: MediaQuery.of(context).size.width,
-        padding: EdgeInsets.symmetric(horizontal: 10.0),
-        child: DropdownButton(
-          elevation: 0,
-          isExpanded: true,
-          items: classes.map((item) {
-            return DropdownMenuItem<String>(
-              value: item.className,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Text(
-                  item.className!,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ),
-            );
-          }).toList(),
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium!
-              .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (dynamic value) {
-            setState(() {
-              _selectedClass = value;
-              classId = getClassCode(classes, value);
-              print("CLass Id $classId");
-              // final uniqueClass = Set();
-              // value.classes
-              //     .retainWhere((element) => uniqueClass.add(element.name));
-
-              sections = getAllSection(
-                  int.parse(_id!), classId, int.parse(_schoolId!));
-              sections!.then((sectionValue) {
+      return Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: 'Class',
+            labelStyle: Theme.of(context).textTheme.headlineMedium,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+            ),
+            contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton(
+              isDense: true,
+              isExpanded: true,
+              items: classes.map((item) {
+                return DropdownMenuItem<String>(
+                  value: item.className,
+                  child: Text(
+                    item.className!,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                );
+              }).toList(),
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium!
+                  .copyWith(fontSize: ScreenUtil().setSp(15)),
+              onChanged: (dynamic value) {
                 setState(() {
-                  _selectedSection = sectionValue.sections[0].name;
-                  sectionId = sectionValue.sections[0].id;
-                  url = InfixApi.getStudentByClassAndSection(
-                      classId, sectionId, _schoolId.toString());
+                  _selectedClass = value;
+                  classId = getClassCode(classes, value);
+                  print("CLass Id $classId");
+
+                  sections = getAllSection(
+                      int.parse(_id!), classId, int.parse(_schoolId!));
+                  sections!.then((sectionValue) {
+                    setState(() {
+                      _selectedSection = sectionValue.sections[0].name;
+                      sectionId = sectionValue.sections[0].id;
+                      url = InfixApi.getStudentByClassAndSection(
+                          classId, sectionId, _schoolId.toString());
+                    });
+                  });
+                  debugPrint('User select class $classId');
                 });
-              });
-              debugPrint('User select class $classId');
-            });
-          },
-          value: _selectedClass,
+              },
+              value: _selectedClass,
+            ),
+          ),
         ),
       );
     });
   }
 
   Widget getSectionDropdown(List<Section> sectionlist) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
-      child: DropdownButton(
-        elevation: 0,
-        isExpanded: true,
-        items: sectionlist.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.name,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Text(
-                item.name ?? "",
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-            ),
-          );
-        }).toList(),
-        style: Theme.of(context)
-            .textTheme
-            .headlineMedium!
-            .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (dynamic value) {
-          setState(() {
-            _selectedSection = value;
-            sectionId = getSectionCode(sectionlist, value);
-            // sections =
-            //     getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-          });
-        },
-        value: _selectedSection,
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: 'Section',
+          labelStyle: Theme.of(context).textTheme.headlineMedium,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            borderSide: BorderSide(color: Colors.grey, width: 1.0),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            borderSide: BorderSide(color: Colors.grey, width: 1.0),
+          ),
+          contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
+            isDense: true,
+            isExpanded: true,
+            items: sectionlist.map((item) {
+              return DropdownMenuItem<String>(
+                value: item.name,
+                child: Text(
+                  item.name ?? "",
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+              );
+            }).toList(),
+            style: Theme.of(context)
+                .textTheme
+                .headlineMedium!
+                .copyWith(fontSize: ScreenUtil().setSp(15)),
+            onChanged: (dynamic value) {
+              setState(() {
+                _selectedSection = value;
+                sectionId = getSectionCode(sectionlist, value);
+              });
+            },
+            value: _selectedSection,
+          ),
+        ),
       ),
     );
   }

@@ -123,6 +123,14 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                               )),
                         ),
                       ),
@@ -140,6 +148,14 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                               )),
                         ),
                       ),
@@ -157,6 +173,14 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
                                   color: Colors.pinkAccent, fontSize: 15.0),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(5.0),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.0),
+                                borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                               )),
                         ),
                       ),

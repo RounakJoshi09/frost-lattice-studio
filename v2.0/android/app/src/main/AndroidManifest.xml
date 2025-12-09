@@ -11,6 +11,10 @@
         android:icon="@mipmap/launcher_icon"
         android:usesCleartextTraffic="true"
         android:requestLegacyExternalStorage="true">
+        
+        <property
+            android:name="android.supports_16kb_page_size"
+            android:value="true" />
         <activity
             android:name=".MainActivity"
             android:launchMode="singleTop"

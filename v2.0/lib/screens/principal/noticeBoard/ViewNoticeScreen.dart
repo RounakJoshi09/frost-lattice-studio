@@ -122,7 +122,30 @@ class _ViewNoticeScreenState extends State<ViewNoticeScreen> {
                       ),
                     );
                   } else {
-                    return Container();
+                    return Center(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black12,
+                              blurRadius: 4,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          'No Notice added',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey[700],
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    );
                   }
                 } else {
                   return Center(

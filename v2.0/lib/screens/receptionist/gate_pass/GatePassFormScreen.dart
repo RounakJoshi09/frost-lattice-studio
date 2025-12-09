@@ -147,9 +147,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                     ),
                   ),
                 ),
-                onTap: () => imageFile == null
-                    ? Utils.showToast('Please Take Guardian Photo')
-                    : _createPDF),
+                onTap: () {
+                  if (imageFile == null) {
+                    Utils.showToast('Please Take Guardian Photo');
+                  } else {
+                    _createPDF();
+                  }
+                }),
             isResponse == true
                 ? LinearProgressIndicator(
                     backgroundColor: Colors.transparent,
@@ -203,6 +207,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -232,6 +244,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -261,6 +281,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -290,6 +318,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -319,6 +355,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -348,6 +392,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -377,6 +429,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -406,6 +466,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  disabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey.shade300, width: 1.0),
                                   )),
                             ),
                           ),
@@ -435,6 +503,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                                   )),
                             ),
                           ),
@@ -464,6 +540,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                                   )),
                             ),
                           ),
@@ -493,6 +577,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                                   )),
                             ),
                           ),
@@ -522,6 +614,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                                   )),
                             ),
                           ),
@@ -551,6 +651,14 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                                       color: Colors.pinkAccent, fontSize: 15.0),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.0),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.0),
+                                    borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                                   )),
                             ),
                           ),
@@ -601,16 +709,28 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
   }
 
   Future<void> _createPDF() async {
-    var url = InfixApi.root + logo!;
-    print(url);
-    var response = await http.get(Uri.parse(url));
-    var data = response.bodyBytes;
+    setState(() {
+      isResponse = true;
+    });
 
-    PdfBitmap image = PdfBitmap(data);
-    final pdf = pw.Document();
-    final imageLogo = pw.MemoryImage(data);
-    final imageGaurdian =
-        pw.MemoryImage(File(imageFile!.path).readAsBytesSync());
+    try {
+      final pdf = pw.Document();
+      
+      pw.MemoryImage? imageLogo;
+      try {
+        var url = InfixApi.root + logo!;
+        print('Loading logo from: $url');
+        var response = await http.get(Uri.parse(url));
+        var data = response.bodyBytes;
+        imageLogo = pw.MemoryImage(data);
+        print('Logo loaded successfully');
+      } catch (logoError) {
+        print('Error loading logo: $logoError');
+        imageLogo = null;
+      }
+      
+      final imageGaurdian =
+          pw.MemoryImage(File(imageFile!.path).readAsBytesSync());
 
     pdf.addPage(pw.Page(
         pageFormat: PdfPageFormat.a4,
@@ -634,12 +754,13 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
                     child: pw.Text("Email: $schoolEmail ,Web:$schoolWeb",
                         style: pw.TextStyle(fontSize: 12))),
               ]),
-              pw.Container(
-                padding:
-                    pw.EdgeInsets.only(left: 10, bottom: 0, right: 0, top: 10),
-                child: pw.Image(imageLogo,
-                    width: 120, height: 120, fit: pw.BoxFit.fitHeight),
-              )
+              if (imageLogo != null)
+                pw.Container(
+                  padding:
+                      pw.EdgeInsets.only(left: 10, bottom: 0, right: 0, top: 10),
+                  child: pw.Image(imageLogo,
+                      width: 120, height: 120, fit: pw.BoxFit.fitHeight),
+                )
             ]),
             pw.Container(
                 padding:
@@ -834,14 +955,22 @@ class _GatePassFormScreenState extends State<GatePassFormScreen> {
           ]);
         }));
 
-    try {
       final dir = (await getExternalStorageDirectory())!;
       final file = File('${dir.path}/filename.pdf');
       await file.writeAsBytes(await pdf.save());
-      OpenFile.open('${dir.path}/filename.pdf');
-      Utils.showToast('success');
+      
+      setState(() {
+        isResponse = false;
+      });
+      
+      await OpenFile.open('${dir.path}/filename.pdf');
+      Utils.showToast('Gate Pass created successfully');
     } catch (e) {
-      print('error' + e.toString());
+      setState(() {
+        isResponse = false;
+      });
+      print('error: ' + e.toString());
+      Utils.showToast('Error creating Gate Pass: ${e.toString()}');
     }
   }
 

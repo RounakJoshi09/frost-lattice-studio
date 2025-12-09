@@ -51,10 +51,14 @@ class _VisitorsListState extends State<VisitorsList> {
           _schoolId = value;
 
           date = DateTime.now();
-          initDateTime =
+          DateTime startDate = DateTime(date.year, date.month - 4, date.day);
+          
+          _selectedStartDate =
+              '${startDate.year}-${getAbsoluteDate(startDate.month)}-${getAbsoluteDate(startDate.day)}';
+          _selectedEndDate =
               '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-          _selectedStartDate = initDateTime;
-          _selectedEndDate = initDateTime;
+          
+          initDateTime = _selectedEndDate!;
           _dateTime = DateTime.parse(initDateTime);
           visitors =
               fetchVisitorList(_schoolId, _selectedStartDate, _selectedEndDate);
@@ -136,29 +140,31 @@ class _VisitorsListState extends State<VisitorsList> {
                   },
                 );
               },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.0, vertical: 5.0),
+              child: Container(
+                margin: EdgeInsets.symmetric(horizontal: 5.0, vertical: 5.0),
+                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 12.0),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade300, width: 1.5),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
                 child: Row(
                   children: <Widget>[
                     Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 8.0),
-                        child: Text(
-                          _selectedStartDate == null
-                              ? 'FROM'
-                              : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(_selectedStartDate!))
-                                  .toString(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(fontSize: ScreenUtil().setSp(18)),
-                        ),
+                      child: Text(
+                        _selectedStartDate == null
+                            ? 'FROM'
+                            : DateFormat('dd-MM-yyyy')
+                                .format(DateTime.parse(_selectedStartDate!))
+                                .toString(),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(fontSize: ScreenUtil().setSp(18)),
                       ),
                     ),
                     Icon(
                       Icons.calendar_today,
-                      color: Colors.black12,
+                      color: Colors.black54,
                       size: ScreenUtil().setSp(16),
                     ),
                   ],
@@ -212,29 +218,31 @@ class _VisitorsListState extends State<VisitorsList> {
                   },
                 );
               },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.0, vertical: 5.0),
+              child: Container(
+                margin: EdgeInsets.symmetric(horizontal: 5.0, vertical: 5.0),
+                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 12.0),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade300, width: 1.5),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
                 child: Row(
                   children: <Widget>[
                     Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 8.0),
-                        child: Text(
-                          _selectedEndDate == null
-                              ? 'TO'
-                              : DateFormat('dd-MM-yyyy')
-                                  .format(DateTime.parse(_selectedEndDate!))
-                                  .toString(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium!
-                              .copyWith(fontSize: ScreenUtil().setSp(18)),
-                        ),
+                      child: Text(
+                        _selectedEndDate == null
+                            ? 'TO'
+                            : DateFormat('dd-MM-yyyy')
+                                .format(DateTime.parse(_selectedEndDate!))
+                                .toString(),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(fontSize: ScreenUtil().setSp(18)),
                       ),
                     ),
                     Icon(
                       Icons.calendar_today,
-                      color: Colors.black12,
+                      color: Colors.black54,
                       size: ScreenUtil().setSp(16),
                     ),
                   ],

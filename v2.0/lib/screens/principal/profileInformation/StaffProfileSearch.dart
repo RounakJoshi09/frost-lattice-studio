@@ -78,29 +78,35 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               getStaffTypeDropDown(staffType),
-              Container(
-                height: 60,
-                child: Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: TextFormField(
-                    onChanged: (text) {
-                      setState(() {
-                        _searchString = text;
-                      });
-                    },
-                    keyboardType: TextInputType.text,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                    controller: searchController,
-                    decoration: InputDecoration(
-                        hintText: "Search By Name",
-                        labelText: "Search By Name",
-                        labelStyle: Theme.of(context).textTheme.headlineMedium,
-                        errorStyle:
-                            TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(5.0),
-                        )),
-                  ),
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: TextFormField(
+                  onChanged: (text) {
+                    setState(() {
+                      _searchString = text;
+                    });
+                  },
+                  keyboardType: TextInputType.text,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  controller: searchController,
+                  decoration: InputDecoration(
+                      hintText: "Search By Name",
+                      labelText: "Search By Name",
+                      labelStyle: Theme.of(context).textTheme.headlineMedium,
+                      errorStyle:
+                          TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1.0),
+                      )),
                 ),
               ),
               _schoolId != null
@@ -172,34 +178,51 @@ class _StaffProfileSearchState extends State<StaffProfileSearch> {
 
   Widget getStaffTypeDropDown(List<String> staffType) {
     return Builder(builder: (context) {
-      return Container(
-        width: MediaQuery.of(context).size.width,
-        padding: EdgeInsets.symmetric(horizontal: 10.0),
-        child: DropdownButton(
-          elevation: 0,
-          isExpanded: true,
-          items: staffType.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Text(
-                  item,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ),
-            );
-          }).toList(),
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium!
-              .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (dynamic value) {
-            setState(() {
-              _selectedStaffType = value;
-            });
-          },
-          value: _selectedStaffType,
+      return Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: 'Staff Type',
+            labelStyle: Theme.of(context).textTheme.headlineMedium,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Color.fromARGB(255, 255, 190, 0), width: 1.5),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5.0),
+              borderSide: BorderSide(color: Colors.grey, width: 1.0),
+            ),
+            contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton(
+              isDense: true,
+              isExpanded: true,
+              items: staffType.map((item) {
+                return DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(
+                    item,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                );
+              }).toList(),
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium!
+                  .copyWith(fontSize: ScreenUtil().setSp(15)),
+              onChanged: (dynamic value) {
+                setState(() {
+                  _selectedStaffType = value;
+                });
+              },
+              value: _selectedStaffType,
+            ),
+          ),
         ),
       );
     });

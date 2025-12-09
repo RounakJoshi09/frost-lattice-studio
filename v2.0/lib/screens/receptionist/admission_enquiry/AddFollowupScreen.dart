@@ -186,22 +186,24 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                 },
               );
             },
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+            child: Container(
+              margin: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey, width: 1),
+                borderRadius: BorderRadius.circular(5.0),
+              ),
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                      child: Text(
-                        _selectedFollowupDate == null
-                            ? 'Followup Date'
-                            : _selectedFollowupDate!,
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(fontSize: ScreenUtil().setSp(15)),
-                      ),
+                    child: Text(
+                      _selectedFollowupDate == null
+                          ? 'Followup Date'
+                          : _selectedFollowupDate!,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium!
+                          .copyWith(fontSize: ScreenUtil().setSp(15)),
                     ),
                   ),
                   Icon(
@@ -249,22 +251,24 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                 },
               );
             },
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.0),
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 10.0),
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey, width: 1),
+                borderRadius: BorderRadius.circular(5.0),
+              ),
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                      child: Text(
-                        _selectedNextFollowupDate == null
-                            ? 'Next Followup Date'
-                            : _selectedNextFollowupDate!,
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(fontSize: ScreenUtil().setSp(15)),
-                      ),
+                    child: Text(
+                      _selectedNextFollowupDate == null
+                          ? 'Next Followup Date'
+                          : _selectedNextFollowupDate!,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium!
+                          .copyWith(fontSize: ScreenUtil().setSp(15)),
                     ),
                   ),
                   Icon(
@@ -296,6 +300,14 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                       labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1),
+                      ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
                       )),
@@ -314,6 +326,14 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
                       labelStyle: Theme.of(context).textTheme.headlineMedium,
                       errorStyle:
                           TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        borderSide: BorderSide(color: Colors.grey, width: 1),
+                      ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5.0),
                       )),
@@ -341,15 +361,21 @@ class _AddFollowupScreenState extends State<AddFollowupScreen> {
   Widget getActiveDropdown(List<AdmissionQueryStatus> status) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+      margin: EdgeInsets.symmetric(horizontal: 10.0),
+      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey, width: 1),
+        borderRadius: BorderRadius.circular(5.0),
+      ),
       child: DropdownButton(
         elevation: 0,
         isExpanded: true,
+        underline: SizedBox(),
         items: status.map((item) {
           return DropdownMenuItem<String>(
             value: item.status,
             child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, bottom: 10),
+              padding: const EdgeInsets.only(left: 8.0),
               child: Text(
                 item.status!,
                 style: Theme.of(context).textTheme.headlineMedium,

@@ -37,7 +37,7 @@ class _ChildRowState extends State<ChildRow> {
 
   @override
   Widget build(BuildContext context) {
-    String image = child.photo == ""
+    String image = (child.photo == null || child.photo == "")
         ? "http://saskolhmg.com/images/studentprofile.png"
         : InfixApi.root + child.photo!;
     return InkWell(

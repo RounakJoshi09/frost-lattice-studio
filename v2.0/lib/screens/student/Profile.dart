@@ -331,7 +331,7 @@ class _ProfileState extends State<Profile> {
                         //         title: "Weight",
                         //         value: snapshot.data.weight,
                         //       ),
-                        casteCertifiacte == ""
+                        (casteCertifiacte == null || casteCertifiacte == "")
                             ? ProfileDetailsRow(
                                 title: "Caste Certificate No.",
                                 value: "NA",
@@ -340,14 +340,14 @@ class _ProfileState extends State<Profile> {
                                 title: "Caste Certificate No.",
                                 value: casteCertifiacte,
                               ),
-                        snapshot.data!.nationalIdNo == ""
+                        (snapshot.data!.nationalIdNo == null || snapshot.data!.nationalIdNo == "")
                             ? ProfileDetailsRow(
                                 title: "Aadhar Number",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Aadhar Number",
-                                value: snapshot.data!.nationalIdNo,
+                                value: snapshot.data!.nationalIdNo!,
                               ),
                         // snapshot.data.localIdNo == null ||
                         //         snapshot.data.localIdNo == ""
@@ -356,52 +356,53 @@ class _ProfileState extends State<Profile> {
                         //         title: "Local ID Number",
                         //         value: snapshot.data.localIdNo,
                         //       ),
-                        snapshot.data!.bankName == ""
+                        (snapshot.data!.bankName == null || snapshot.data!.bankName == "")
                             ? ProfileDetailsRow(
                                 title: "Bank Name",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Bank Name",
-                                value: snapshot.data!.bankName,
+                                value: snapshot.data!.bankName!,
                               ),
-                        snapshot.data!.bankAccountNo == ""
+                        (snapshot.data!.bankAccountNo == null || snapshot.data!.bankAccountNo == "")
                             ? ProfileDetailsRow(
                                 title: "Bank Account Number",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Bank Account Number",
-                                value: snapshot.data!.bankAccountNo,
+                                value: snapshot.data!.bankAccountNo!,
                               ),
-                        snapshot.data!.ifscCode == ""
+                        (snapshot.data!.ifscCode == null || snapshot.data!.ifscCode == "")
                             ? ProfileDetailsRow(
                                 title: "IFSC Code",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "IFSC Code",
-                                value: snapshot.data!.ifscCode,
+                                value: snapshot.data!.ifscCode!,
                               ),
-                        snapshot.data!.sssmStudentId == ""
+                        (snapshot.data!.sssmStudentId == null || snapshot.data!.sssmStudentId == "")
                             ? ProfileDetailsRow(
                                 title: "SSSM Student ID",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "SSSM Student ID",
-                                value: snapshot.data!.sssmStudentId,
+                                value: snapshot.data!.sssmStudentId!,
                               ),
-                        snapshot.data!.sssmFamilyId == ""
+                        (snapshot.data!.sssmFamilyId == null || snapshot.data!.sssmFamilyId == "")
                             ? ProfileDetailsRow(
                                 title: "SSSM Family ID",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "SSSM Family ID",
-                                value: snapshot.data!.sssmFamilyId,
+                                value: snapshot.data!.sssmFamilyId!,
                               ),
-                        (snapshot.data!.previousSchoolDetails == "" ||
+                        (snapshot.data!.previousSchoolDetails == null ||
+                                snapshot.data!.previousSchoolDetails == "" ||
                                 snapshot.data!.previousSchoolDetails == "NULL")
                             ? ProfileDetailsRow(
                                 title: "Previous School Details",
@@ -409,25 +410,25 @@ class _ProfileState extends State<Profile> {
                               )
                             : ProfileDetailsRow(
                                 title: "Previous School Details",
-                                value: snapshot.data!.previousSchoolDetails,
+                                value: snapshot.data!.previousSchoolDetails!,
                               ),
-                        snapshot.data!.bloodGroup == ""
+                        (snapshot.data!.bloodGroup == null || snapshot.data!.bloodGroup == "")
                             ? ProfileDetailsRow(
                                 title: "Blood Group",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Blood Group",
-                                value: snapshot.data!.bloodGroup,
+                                value: snapshot.data!.bloodGroup!,
                               ),
-                        snapshot.data!.groupName == ""
+                        (snapshot.data!.groupName == null || snapshot.data!.groupName == "")
                             ? ProfileDetailsRow(
                                 title: "Group",
                                 value: "NA",
                               )
                             : ProfileDetailsRow(
                                 title: "Group",
-                                value: snapshot.data!.groupName,
+                                value: snapshot.data!.groupName!,
                               ),
                         SizedBox(
                           height: 5,
@@ -666,19 +667,21 @@ class _ProfileState extends State<Profile> {
                               children: [
                                 ParentsDetailsRow(
                                   title: "Name",
-                                  value: snapshot.data!.fathersName,
+                                  value: snapshot.data!.fathersName ?? "N/A",
                                 ),
                                 GestureDetector(
                                   onTap: () async {
-                                    await canLaunch(
-                                            'tel:${snapshot.data!.fathersMobile}')
-                                        ? await launch(
-                                            'tel:${snapshot.data!.fathersMobile}')
-                                        : throw 'Could not launch ${snapshot.data!.fathersMobile}';
+                                    if (snapshot.data!.fathersMobile != null && snapshot.data!.fathersMobile!.isNotEmpty) {
+                                      await canLaunch(
+                                              'tel:${snapshot.data!.fathersMobile}')
+                                          ? await launch(
+                                              'tel:${snapshot.data!.fathersMobile}')
+                                          : throw 'Could not launch ${snapshot.data!.fathersMobile}';
+                                    }
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Phone",
-                                    value: snapshot.data!.fathersMobile,
+                                    value: snapshot.data!.fathersMobile ?? "N/A",
                                   ),
                                 ),
                                 ParentsDetailsRow(
@@ -754,19 +757,21 @@ class _ProfileState extends State<Profile> {
                               children: [
                                 ParentsDetailsRow(
                                   title: "Name",
-                                  value: snapshot.data!.mothersName,
+                                  value: snapshot.data!.mothersName ?? "N/A",
                                 ),
                                 GestureDetector(
                                   onTap: () async {
-                                    await canLaunch(
-                                            'tel:${snapshot.data!.mothersMobile}')
-                                        ? await launch(
-                                            'tel:${snapshot.data!.mothersMobile}')
-                                        : throw 'Could not launch ${snapshot.data!.mothersMobile}';
+                                    if (snapshot.data!.mothersMobile != null && snapshot.data!.mothersMobile!.isNotEmpty) {
+                                      await canLaunch(
+                                              'tel:${snapshot.data!.mothersMobile}')
+                                          ? await launch(
+                                              'tel:${snapshot.data!.mothersMobile}')
+                                          : throw 'Could not launch ${snapshot.data!.mothersMobile}';
+                                    }
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Phone",
-                                    value: snapshot.data!.mothersMobile,
+                                    value: snapshot.data!.mothersMobile ?? "N/A",
                                   ),
                                 ),
                                 ParentsDetailsRow(
@@ -838,32 +843,36 @@ class _ProfileState extends State<Profile> {
                               children: [
                                 ParentsDetailsRow(
                                   title: "Name",
-                                  value: snapshot.data!.guardiansName,
+                                  value: snapshot.data!.guardiansName ?? "N/A",
                                 ),
                                 GestureDetector(
                                   onTap: () async {
-                                    await canLaunch(
-                                            'mailto:${snapshot.data!.guardiansEmail}')
-                                        ? await launch(
-                                            'mailto:${snapshot.data!.guardiansEmail}')
-                                        : throw 'Could not launch ${snapshot.data!.guardiansEmail}';
+                                    if (snapshot.data!.guardiansEmail != null && snapshot.data!.guardiansEmail!.isNotEmpty) {
+                                      await canLaunch(
+                                              'mailto:${snapshot.data!.guardiansEmail}')
+                                          ? await launch(
+                                              'mailto:${snapshot.data!.guardiansEmail}')
+                                          : throw 'Could not launch ${snapshot.data!.guardiansEmail}';
+                                    }
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Email",
-                                    value: snapshot.data!.guardiansEmail,
+                                    value: snapshot.data!.guardiansEmail ?? "N/A",
                                   ),
                                 ),
                                 GestureDetector(
                                   onTap: () async {
-                                    await canLaunch(
-                                            'tel:${snapshot.data!.guardiansMobile}')
-                                        ? await launch(
-                                            'tel:${snapshot.data!.guardiansMobile}')
-                                        : throw 'Could not launch ${snapshot.data!.guardiansMobile}';
+                                    if (snapshot.data!.guardiansMobile != null && snapshot.data!.guardiansMobile!.isNotEmpty) {
+                                      await canLaunch(
+                                              'tel:${snapshot.data!.guardiansMobile}')
+                                          ? await launch(
+                                              'tel:${snapshot.data!.guardiansMobile}')
+                                          : throw 'Could not launch ${snapshot.data!.guardiansMobile}';
+                                    }
                                   },
                                   child: ParentsDetailsRow(
                                     title: "Phone",
-                                    value: snapshot.data!.guardiansMobile,
+                                    value: snapshot.data!.guardiansMobile ?? "N/A",
                                   ),
                                 ),
                                 ParentsDetailsRow(
@@ -879,7 +888,7 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 ParentsDetailsRow(
                                   title: "Relation",
-                                  value: snapshot.data!.guardiansRelation,
+                                  value: snapshot.data!.guardiansRelation ?? "N/A",
                                 ),
                               ],
                             ),
@@ -964,6 +973,17 @@ class _ProfileState extends State<Profile> {
             builder:
                 (BuildContext context, AsyncSnapshot<List<InfixMap>> snapshot) {
               if (snapshot.hasData) {
+                if (snapshot.data!.isEmpty) {
+                  return Center(
+                    child: Text(
+                      "No Data Available",
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                            color: Color(0xff727fc8),
+                            fontSize: ScreenUtil().setSp(14),
+                          ),
+                    ),
+                  );
+                }
                 return ListView.builder(
                   itemCount: snapshot.data!.length,
                   itemBuilder: (BuildContext context, int index) {
@@ -1350,4 +1370,4 @@ class ParentsDetailsRow extends StatelessWidget {
   }
 }
 
-bool isNullOrEmpty(Object? o) => o == "";
+bool isNullOrEmpty(Object? o) => o == null || o == "";
