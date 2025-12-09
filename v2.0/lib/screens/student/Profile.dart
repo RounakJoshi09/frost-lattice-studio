@@ -1350,4 +1350,4 @@ class ParentsDetailsRow extends StatelessWidget {
   }
 }
 
-bool isNullOrEmpty(Object? o) => o == "";
+bool isNullOrEmpty(Object? o) => o == null || o == "";
