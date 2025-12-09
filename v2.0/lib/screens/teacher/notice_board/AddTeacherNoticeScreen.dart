@@ -185,56 +185,50 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                       color: AllColors.mainColor),
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  DatePicker.showDatePicker(
-                    context,
-                    pickerTheme: DateTimePickerTheme(
-                      confirm:
-                          Text('Done', style: TextStyle(color: Colors.red)),
-                      cancel:
-                          Text('cancel', style: TextStyle(color: Colors.cyan)),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
+                  onTap: () {
+                    DatePicker.showDatePicker(
+                      context,
+                      pickerTheme: DateTimePickerTheme(
+                        confirm:
+                            Text('Done', style: TextStyle(color: Colors.red)),
+                        cancel:
+                            Text('cancel', style: TextStyle(color: Colors.cyan)),
+                      ),
+                      minDateTime: DateTime.parse(minDateTime),
+                      maxDateTime: DateTime.parse(maxDateTime),
+                      initialDateTime: date,
+                      dateFormat: _format,
+                      locale: _locale,
+                      onClose: () => print("----- onClose -----"),
+                      onCancel: () => print('onCancel'),
+                      onChange: (dateTime, List<int> index) {},
+                      onConfirm: (dateTime, List<int> index) {
+                        setState(() {
+                          date = dateTime;
+                          year = '${date.year}';
+                          month = getAbsoluteDate(date.month);
+                          day = getAbsoluteDate(date.day);
+                          print(
+                              ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                          _selectedNoticeDate =
+                              '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                          showLoader = true;
+                        });
+                      },
+                    );
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(5.0),
                     ),
-                    minDateTime: DateTime.parse(minDateTime),
-                    maxDateTime: DateTime.parse(maxDateTime),
-                    initialDateTime: date,
-                    dateFormat: _format,
-                    locale: _locale,
-                    onClose: () => print("----- onClose -----"),
-                    onCancel: () => print('onCancel'),
-                    onChange: (dateTime, List<int> index) {
-                      // setState(() {
-                      //   date = dateTime;
-                      //   print(
-                      //       ' --onChange-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                      //   _selectedDate =
-                      //       '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                      // });
-                    },
-                    onConfirm: (dateTime, List<int> index) {
-                      setState(() {
-                        date = dateTime;
-                        year = '${date.year}';
-                        month = getAbsoluteDate(date.month);
-                        day = getAbsoluteDate(date.day);
-                        print(
-                            ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                        _selectedNoticeDate =
-                            '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                        showLoader = true;
-                        // dailyAttendanceReportList =
-                        //     getDailyAttendanceReport(_schoolId, _selectedDate);
-                      });
-                    },
-                  );
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
                           child: Text(
                             _selectedNoticeDate!,
                             style: Theme.of(context)
@@ -246,13 +240,13 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                                     color: Colors.black),
                           ),
                         ),
-                      ),
-                      Icon(
-                        Icons.calendar_today,
-                        color: Theme.of(context).textTheme.titleMedium!.color,
-                        size: 20.0,
-                      ),
-                    ],
+                        Icon(
+                          Icons.calendar_today,
+                          color: AllColors.mainColor,
+                          size: 20.0,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -266,56 +260,50 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                       color: AllColors.mainColor),
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  DatePicker.showDatePicker(
-                    context,
-                    pickerTheme: DateTimePickerTheme(
-                      confirm:
-                          Text('Done', style: TextStyle(color: Colors.red)),
-                      cancel:
-                          Text('cancel', style: TextStyle(color: Colors.cyan)),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
+                  onTap: () {
+                    DatePicker.showDatePicker(
+                      context,
+                      pickerTheme: DateTimePickerTheme(
+                        confirm:
+                            Text('Done', style: TextStyle(color: Colors.red)),
+                        cancel:
+                            Text('cancel', style: TextStyle(color: Colors.cyan)),
+                      ),
+                      minDateTime: DateTime.parse(minDateTime),
+                      maxDateTime: DateTime.parse(maxDateTime),
+                      initialDateTime: date,
+                      dateFormat: _format,
+                      locale: _locale,
+                      onClose: () => print("----- onClose -----"),
+                      onCancel: () => print('onCancel'),
+                      onChange: (dateTime, List<int> index) {},
+                      onConfirm: (dateTime, List<int> index) {
+                        setState(() {
+                          date = dateTime;
+                          year = '${date.year}';
+                          month = getAbsoluteDate(date.month);
+                          day = getAbsoluteDate(date.day);
+                          print(
+                              ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                          _selectedPublishDate =
+                              '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                          showLoader = true;
+                        });
+                      },
+                    );
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(5.0),
                     ),
-                    minDateTime: DateTime.parse(minDateTime),
-                    maxDateTime: DateTime.parse(maxDateTime),
-                    initialDateTime: date,
-                    dateFormat: _format,
-                    locale: _locale,
-                    onClose: () => print("----- onClose -----"),
-                    onCancel: () => print('onCancel'),
-                    onChange: (dateTime, List<int> index) {
-                      // setState(() {
-                      //   date = dateTime;
-                      //   print(
-                      //       ' --onChange-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                      //   _selectedDate =
-                      //       '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                      // });
-                    },
-                    onConfirm: (dateTime, List<int> index) {
-                      setState(() {
-                        date = dateTime;
-                        year = '${date.year}';
-                        month = getAbsoluteDate(date.month);
-                        day = getAbsoluteDate(date.day);
-                        print(
-                            ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                        _selectedPublishDate =
-                            '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                        showLoader = true;
-                        // dailyAttendanceReportList =
-                        //     getDailyAttendanceReport(_schoolId, _selectedDate);
-                      });
-                    },
-                  );
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
                           child: Text(
                             _selectedPublishDate!,
                             style: Theme.of(context)
@@ -327,13 +315,13 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                                     color: Colors.black),
                           ),
                         ),
-                      ),
-                      Icon(
-                        Icons.calendar_today,
-                        color: Theme.of(context).textTheme.titleMedium!.color,
-                        size: 20.0,
-                      ),
-                    ],
+                        Icon(
+                          Icons.calendar_today,
+                          color: AllColors.mainColor,
+                          size: 20.0,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -372,44 +360,56 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                   },
                 ),
               ),
-              SingleChildScrollView(
-                reverse: false,
-                primary: true,
+              Padding(
+                padding: const EdgeInsets.all(8.0),
                 child: Container(
-                  margin: MediaQuery.of(context).viewInsets,
-                  child: HtmlEditor(
-                    callbacks: Callbacks(
-                        onInit: () {}, onImageUpload: (FileUpload file) {}),
-                    controller: controller, //required
-                    htmlEditorOptions: HtmlEditorOptions(
-                      mobileLongPressDuration: Duration(milliseconds: 200),
-                      autoAdjustHeight: true,
-                      adjustHeightForKeyboard: false,
-                      hint: "Type you Text here",
-                    ),
-                    htmlToolbarOptions: HtmlToolbarOptions(
-                        toolbarType: ToolbarType.nativeGrid,
-                        defaultToolbarButtons: [
-                          FontSettingButtons(fontSizeUnit: false),
-                          StyleButtons(),
-                          ColorButtons(),
-                          InsertButtons(
-                              video: false,
-                              audio: false,
-                              table: false,
-                              hr: false,
-                              otherFile: false,
-                              picture: false),
-                          ListButtons(),
-                          FontButtons(
-                              clearAll: false,
-                              strikethrough: false,
-                              subscript: false,
-                              superscript: false),
-                          OtherButtons()
-                        ]),
-                    otherOptions: OtherOptions(
-                      height: 700,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(5.0),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5.0),
+                    child: SingleChildScrollView(
+                      reverse: false,
+                      primary: true,
+                      child: Container(
+                        margin: MediaQuery.of(context).viewInsets,
+                        child: HtmlEditor(
+                          callbacks: Callbacks(
+                              onInit: () {}, onImageUpload: (FileUpload file) {}),
+                          controller: controller,
+                          htmlEditorOptions: HtmlEditorOptions(
+                            mobileLongPressDuration: Duration(milliseconds: 200),
+                            autoAdjustHeight: true,
+                            adjustHeightForKeyboard: false,
+                            hint: "Type your text here",
+                          ),
+                          htmlToolbarOptions: HtmlToolbarOptions(
+                              toolbarType: ToolbarType.nativeGrid,
+                              defaultToolbarButtons: [
+                                FontSettingButtons(fontSizeUnit: false),
+                                StyleButtons(),
+                                ColorButtons(),
+                                InsertButtons(
+                                    video: false,
+                                    audio: false,
+                                    table: false,
+                                    hr: false,
+                                    otherFile: false,
+                                    picture: false),
+                                ListButtons(),
+                                FontButtons(
+                                    clearAll: false,
+                                    strikethrough: false,
+                                    subscript: false,
+                                    superscript: false),
+                                OtherButtons()
+                              ]),
+                          otherOptions: OtherOptions(
+                            height: 700,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -418,7 +418,11 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
                 padding: const EdgeInsets.all(8.0),
                 child: TextButton(
                   style: TextButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.secondary),
+                      backgroundColor: Theme.of(context).colorScheme.secondary,
+                      padding: EdgeInsets.symmetric(vertical: 16.0),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                      )),
                   onPressed: () async {
                     ImagePicker imagePicker = ImagePicker();
                     XFile compressedImage = (await imagePicker.pickImage(
@@ -476,6 +480,12 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(vertical: 16.0),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                      ),
+                    ),
                     onPressed: () async {
                       if (noticeTitleController.text.isEmpty == true) {
                         Utils.showToast('Please Add Notice Title');
@@ -567,19 +577,76 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
     return Builder(builder: (context) {
       return Container(
         width: MediaQuery.of(context).size.width,
-        padding: EdgeInsets.symmetric(horizontal: 10.0),
-        child: DropdownButton(
-          elevation: 0,
-          isExpanded: true,
-          items: classes.map((item) {
-            return DropdownMenuItem<String>(
-              value: item.className,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
+        margin: EdgeInsets.symmetric(horizontal: 0.0, vertical: 4.0),
+        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(5.0),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
+            elevation: 0,
+            isExpanded: true,
+            items: classes.map((item) {
+              return DropdownMenuItem<String>(
+                value: item.className,
                 child: Text(
                   item.className!,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
+              );
+            }).toList(),
+            style: Theme.of(context)
+                .textTheme
+                .headlineMedium!
+                .copyWith(fontSize: ScreenUtil().setSp(15)),
+            onChanged: (dynamic value) {
+              setState(() {
+                _selectedClass = value;
+                classId = getClassCode(classes, value);
+                print("CLass Id $classId");
+
+                sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
+                sections!.then((sectionValue) {
+                  sectionValue.classes = sectionValue.classes
+                      .where((sec) => sec.classId == classId)
+                      .toList();
+                  final set = Set();
+                  sectionValue.classes
+                      .retainWhere((element) => set.add(element.sectionName));
+                  _selectedSection = sectionValue.classes[0].sectionName;
+                  sectionId = sectionValue.classes[0].sectionId;
+                });
+                debugPrint('User select class $classId');
+              });
+            },
+            value: _selectedClass,
+            icon: Icon(Icons.arrow_drop_down, color: AllColors.mainColor),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget getSectionDropdown(List<Classes> sectionlist) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      margin: EdgeInsets.symmetric(horizontal: 0.0, vertical: 4.0),
+      padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey),
+        borderRadius: BorderRadius.circular(5.0),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton(
+          elevation: 0,
+          isExpanded: true,
+          items: sectionlist.map((item) {
+            return DropdownMenuItem<String>(
+              value: item.sectionName,
+              child: Text(
+                item.sectionName ?? "",
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             );
           }).toList(),
@@ -589,69 +656,16 @@ class _AddTeacherNoticeScreenState extends State<AddTeacherNoticeScreen> {
               .copyWith(fontSize: ScreenUtil().setSp(15)),
           onChanged: (dynamic value) {
             setState(() {
-              _selectedClass = value;
-              classId = getClassCode(classes, value);
-              print("CLass Id $classId");
-              // final uniqueClass = Set();
-              // value.classes
-              //     .retainWhere((element) => uniqueClass.add(element.name));
+              _selectedSection = value;
 
-              sections = getAllClass(int.parse(_id!), int.parse(_schoolId!));
-              sections!.then((sectionValue) {
-                sectionValue.classes = sectionValue.classes
-                    .where((sec) => sec.classId == classId)
-                    .toList();
-                final set = Set();
-                sectionValue.classes
-                    .retainWhere((element) => set.add(element.sectionName));
-                _selectedSection = sectionValue.classes[0].sectionName;
-                sectionId = sectionValue.classes[0].sectionId;
-              });
-              debugPrint('User select class $classId');
+              sectionId = getSectionCode(sectionlist, value);
+
+              debugPrint('User select section $sectionId');
             });
           },
-          value: _selectedClass,
+          value: _selectedSection,
+          icon: Icon(Icons.arrow_drop_down, color: AllColors.mainColor),
         ),
-      );
-    });
-  }
-
-  Widget getSectionDropdown(List<Classes> sectionlist) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
-      child: DropdownButton(
-        elevation: 0,
-        isExpanded: true,
-        items: sectionlist.map((item) {
-          return DropdownMenuItem<String>(
-            value: item.sectionName,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Text(
-                item.sectionName ?? "",
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-            ),
-          );
-        }).toList(),
-        style: Theme.of(context)
-            .textTheme
-            .headlineMedium!
-            .copyWith(fontSize: ScreenUtil().setSp(15)),
-        onChanged: (dynamic value) {
-          setState(() {
-            _selectedSection = value;
-
-            sectionId = getSectionCode(sectionlist, value);
-
-            // sections =
-            //     getAllSection(int.parse(_id), classId, int.parse(_schoolId));
-
-            debugPrint('User select section $sectionId');
-          });
-        },
-        value: _selectedSection,
       ),
     );
   }
