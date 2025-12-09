@@ -1078,13 +1078,18 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
   }
 
   Future pickDocument() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
-    if (result != null) {
-      setState(() {
-        _file = File(result.files.single.path!);
-      });
-    } else {
-      Utils.showToast('Cancelled');
+    try {
+      FilePickerResult? result = await FilePicker.platform.pickFiles();
+      if (result != null) {
+        setState(() {
+          _file = File(result.files.single.path!);
+        });
+      } else {
+        Utils.showToast('Cancelled');
+      }
+    } catch (e) {
+      print('Error picking file: $e');
+      Utils.showToast('Error selecting file');
     }
   }
 
@@ -1105,75 +1110,4 @@ class _AddContentScreeenState extends State<AddContentScreeen> {
     if (response.statusCode == 200) {}
   }
 
-  Future<bool> checkPermissions(BuildContext context) async {
-    PermissionStatus permissionStatus = await Permission.storage.status;
-    
-    if (permissionStatus.isGranted) {
-      print("Storage permission already granted");
-      return true;
-    }
-
-    if (permissionStatus.isDenied) {
-      permissionStatus = await Permission.storage.request();
-      
-      if (permissionStatus.isGranted) {
-        print("Storage permission granted");
-        return true;
-      } else if (permissionStatus.isDenied) {
-        print("Storage permission denied by user");
-        return false;
-      }
-    }
-
-    if (permissionStatus.isPermanentlyDenied) {
-      showOpenSettingsDialog(context);
-      return false;
-    }
-
-    return false;
-  }
-
-  void showOpenSettingsDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text('Permission Required'),
-        content: Text(
-            'Storage permission is required. Please enable it in app settings.'),
-        actions: <Widget>[
-          TextButton(
-            child: Text('Cancel'),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          TextButton(
-            child: Text('Open Settings'),
-            onPressed: () {
-              openAppSettings();
-              Navigator.of(context).pop();
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  void permissionsDenied(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (BuildContext _context) {
-          return SimpleDialog(
-            title: const Text("Permission denied"),
-            children: <Widget>[
-              Container(
-                padding:
-                    EdgeInsets.only(left: 30, right: 30, top: 15, bottom: 15),
-                child: const Text(
-                  "You must grant all permission to use this application",
-                  style: TextStyle(fontSize: 18, color: Colors.black54),
-                ),
-              )
-            ],
-          );
-        });
-  }
 }
