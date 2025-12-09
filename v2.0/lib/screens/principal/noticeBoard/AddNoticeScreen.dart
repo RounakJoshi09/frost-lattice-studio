@@ -57,6 +57,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
   Set<int?> checkedClassId = new Set();
   HtmlEditorController controller = HtmlEditorController();
   FileUpload? _imageFile;
+  
   @override
   void initState() {
     super.initState();
@@ -75,8 +76,6 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
           setState(() {
             _schoolId = value;
             allClassList = fetchClassList(_schoolId);
-            // dailyAttendanceReportList =
-            //     getDailyAttendanceReport(_schoolId, _selectedDate);
 
             year = '${date.year}';
             month = getAbsoluteDate(date.month);
@@ -89,7 +88,6 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     controller.clear();
     super.dispose();
   }
@@ -98,8 +96,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor:
-          AllColors.mainColor, //or set color with: Color(0xFF0000FF)
+      statusBarColor: AllColors.mainColor,
     ));
 
     return Padding(
@@ -108,7 +105,7 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
         appBar: CustomAppBarWidget(
           title: 'Add Notice',
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.grey[50],
         body: GestureDetector(
           onTap: () {
             FocusScope.of(context).unfocus();
@@ -116,356 +113,401 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
           onHorizontalDragDown: (DragDownDetails) {
             FocusScope.of(context).unfocus();
           },
-          child: ListView(
-            primary: false,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
-                child: Text(
-                  'Enter Notice Title',
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                      color: AllColors.mainColor),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: TextFormField(
-                  onChanged: (text) {},
-                  keyboardType: TextInputType.text,
-                  style: Theme.of(context).textTheme.headlineMedium,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildSectionTitle(context, 'Notice Title'),
+                SizedBox(height: 8),
+                _buildTextField(
+                  context: context,
                   controller: noticeTitleController,
-                  decoration: InputDecoration(
-                    hintText: "Enter Notice Title",
-                    labelText: "Enter Notice Title",
-                    labelStyle: Theme.of(context).textTheme.headlineMedium,
-                    errorStyle:
-                        TextStyle(color: Colors.pinkAccent, fontSize: 15.0),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(5.0),
-                      borderSide:
-                          BorderSide(color: Colors.grey), // Add this line
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      // Add this block
-                      borderRadius: BorderRadius.circular(5.0),
-                      borderSide: BorderSide(color: Colors.grey),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      // Add this block
-                      borderRadius: BorderRadius.circular(5.0),
-                      borderSide: BorderSide(color: Colors.blue),
-                    ),
-                  ),
+                  hintText: 'Enter notice title',
+                  labelText: 'Notice Title',
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
-                child: Text(
-                  'Enter Notice Date',
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                      color: AllColors.mainColor),
-                ),
-              ),
-              InkWell(
-                onTap: () {
-                  DatePicker.showDatePicker(
-                    context,
-                    pickerTheme: DateTimePickerTheme(
-                      confirm:
-                          Text('Done', style: TextStyle(color: Colors.red)),
-                      cancel:
-                          Text('cancel', style: TextStyle(color: Colors.cyan)),
-                    ),
-                    minDateTime: DateTime.parse(minDateTime),
-                    maxDateTime: DateTime.parse(maxDateTime),
-                    initialDateTime: date,
-                    dateFormat: _format,
-                    locale: _locale,
-                    onClose: () => print("----- onClose -----"),
-                    onCancel: () => print('onCancel'),
-                    onChange: (dateTime, List<int> index) {
-                      // setState(() {
-                      //   date = dateTime;
-                      //   print(
-                      //       ' --onChange-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                      //   _selectedDate =
-                      //       '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                      // });
-                    },
-                    onConfirm: (dateTime, List<int> index) {
-                      setState(() {
-                        date = dateTime;
-                        year = '${date.year}';
-                        month = getAbsoluteDate(date.month);
-                        day = getAbsoluteDate(date.day);
-                        print(
-                            ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                        _selectedNoticeDate =
-                            '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                        showLoader = true;
-                        // dailyAttendanceReportList =
-                        //     getDailyAttendanceReport(_schoolId, _selectedDate);
-                      });
-                    },
-                  );
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                          child: Text(
-                            _selectedNoticeDate!,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(
-                                    fontSize: ScreenUtil().setSp(16),
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black),
-                          ),
-                        ),
+                SizedBox(height: 20),
+                _buildSectionTitle(context, 'Notice Date'),
+                SizedBox(height: 8),
+                _buildDateSelector(
+                  context: context,
+                  selectedDate: _selectedNoticeDate!,
+                  onTap: () {
+                    DatePicker.showDatePicker(
+                      context,
+                      pickerTheme: DateTimePickerTheme(
+                        confirm:
+                            Text('Done', style: TextStyle(color: Colors.red)),
+                        cancel:
+                            Text('cancel', style: TextStyle(color: Colors.cyan)),
                       ),
-                      Icon(
-                        Icons.calendar_today,
-                        color: Theme.of(context).textTheme.titleMedium!.color,
-                        size: 20.0,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
-                child: Text(
-                  'Publish On',
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                      color: AllColors.mainColor),
-                ),
-              ),
-              InkWell(
-                onTap: () {
-                  DatePicker.showDatePicker(
-                    context,
-                    pickerTheme: DateTimePickerTheme(
-                      confirm:
-                          Text('Done', style: TextStyle(color: Colors.red)),
-                      cancel:
-                          Text('cancel', style: TextStyle(color: Colors.cyan)),
-                    ),
-                    minDateTime: DateTime.parse(minDateTime),
-                    maxDateTime: DateTime.parse(maxDateTime),
-                    initialDateTime: date,
-                    dateFormat: _format,
-                    locale: _locale,
-                    onClose: () => print("----- onClose -----"),
-                    onCancel: () => print('onCancel'),
-                    onChange: (dateTime, List<int> index) {
-                      // setState(() {
-                      //   date = dateTime;
-                      //   print(
-                      //       ' --onChange-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                      //   _selectedDate =
-                      //       '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                      // });
-                    },
-                    onConfirm: (dateTime, List<int> index) {
-                      setState(() {
-                        date = dateTime;
-                        year = '${date.year}';
-                        month = getAbsoluteDate(date.month);
-                        day = getAbsoluteDate(date.day);
-                        print(
-                            ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
-                        _selectedPublishDate =
-                            '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
-                        showLoader = true;
-                        // dailyAttendanceReportList =
-                        //     getDailyAttendanceReport(_schoolId, _selectedDate);
-                      });
-                    },
-                  );
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                          child: Text(
-                            _selectedPublishDate!,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium!
-                                .copyWith(
-                                    fontSize: ScreenUtil().setSp(16),
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black),
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        Icons.calendar_today,
-                        color: Theme.of(context).textTheme.titleMedium!.color,
-                        size: 20.0,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, right: 8.0, left: 8.0),
-                child: Text(
-                  'Message To',
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                      color: AllColors.mainColor),
-                ),
-              ),
-              getMessageToDropDown(messageToType),
-              _messageToType == 'Other Staff'
-                  ? otherStaffOptions()
-                  : FutureBuilder<AllClassesList>(
-                      future: allClassList,
-                      builder: (context, snapshot) {
-                        if (snapshot.hasData) {
-                          //return getClassDropdown(snapshot.data.allClasses);
-                          return allClassesOption(snapshot.data!.allClasses);
-                        } else {
-                          return Center(child: CupertinoActivityIndicator());
-                        }
-                      }),
-              SingleChildScrollView(
-                reverse: false,
-                primary: true,
-                child: Container(
-                  margin: MediaQuery.of(context).viewInsets,
-                  child: HtmlEditor(
-                    callbacks: Callbacks(
-                        onInit: () {}, onImageUpload: (FileUpload file) => {}),
-                    controller: controller, //required
-                    htmlEditorOptions: HtmlEditorOptions(
-                      mobileLongPressDuration: Duration(milliseconds: 200),
-                      autoAdjustHeight: false,
-                      adjustHeightForKeyboard: false,
-                      hint: "Type you Text here",
-                    ),
-                    htmlToolbarOptions: HtmlToolbarOptions(
-                        toolbarType: ToolbarType.nativeGrid,
-                        defaultToolbarButtons: [
-                          FontSettingButtons(fontSizeUnit: false),
-                          StyleButtons(),
-                          ColorButtons(),
-                          InsertButtons(
-                              video: false,
-                              audio: false,
-                              table: false,
-                              hr: false,
-                              otherFile: false,
-                              picture: false),
-                          ListButtons(),
-                          FontButtons(
-                              clearAll: false,
-                              strikethrough: false,
-                              subscript: false,
-                              superscript: false),
-                          OtherButtons()
-                        ]),
-                    otherOptions: OtherOptions(
-                      height: 700,
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: TextButton(
-                  style: TextButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.secondary),
-                  onPressed: () async {
-                    ImagePicker imagePicker = ImagePicker();
-                    XFile compressedImage = (await imagePicker.pickImage(
-                      source: ImageSource.gallery,
-                      imageQuality: 50,
-                    ))!;
-
-                    String? serverImageUrl;
-                    late Response response;
-                    print(InfixApi.uploadImage());
-                    response = await dio.post(
-                      InfixApi.uploadImage(),
-                      data: FormData.fromMap({
-                        "image":
-                            await MultipartFile.fromFile(compressedImage.path),
-                      }),
-                      options: Options(
-                        headers: {
-                          "Accept": "application/json",
-                          "Authorization": _token.toString(),
-                        },
-                      ),
-                      onSendProgress: (received, total) {
-                        if (total != -1) {
-                          print((received / total * 100).toStringAsFixed(0) +
-                              '%');
-                        }
+                      minDateTime: DateTime.parse(minDateTime),
+                      maxDateTime: DateTime.parse(maxDateTime),
+                      initialDateTime: date,
+                      dateFormat: _format,
+                      locale: _locale,
+                      onClose: () => print("----- onClose -----"),
+                      onCancel: () => print('onCancel'),
+                      onChange: (dateTime, List<int> index) {},
+                      onConfirm: (dateTime, List<int> index) {
+                        setState(() {
+                          date = dateTime;
+                          year = '${date.year}';
+                          month = getAbsoluteDate(date.month);
+                          day = getAbsoluteDate(date.day);
+                          print(
+                              ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                          _selectedNoticeDate =
+                              '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                          showLoader = true;
+                        });
                       },
-                    ).catchError((e) {
-                      print(response.statusCode);
-                      // final errorMessage =
-                      //     DioExceptions.fromDioError(e).toString();
-                      // print(errorMessage);
-                      // Utils.showToast(errorMessage);
-                    });
-                    print(response.statusCode);
-                    if (response.statusCode == 200) {
-                      print(response.data);
-                      Map<String, dynamic> data =
-                          new Map<String, dynamic>.from(response.data);
-                      serverImageUrl = data['data'];
-                      print(serverImageUrl);
-                      controller.insertNetworkImage(
-                          InfixApi.root + serverImageUrl!,
-                          filename: 'Notice Image');
-                    } else {
-                      Utils.showToast('Something Went Wrong');
-                    }
+                    );
                   },
-                  child: Text(
-                    'Insert Image',
-                    style: TextStyle(color: Colors.white),
+                ),
+                SizedBox(height: 20),
+                _buildSectionTitle(context, 'Publish On'),
+                SizedBox(height: 8),
+                _buildDateSelector(
+                  context: context,
+                  selectedDate: _selectedPublishDate!,
+                  onTap: () {
+                    DatePicker.showDatePicker(
+                      context,
+                      pickerTheme: DateTimePickerTheme(
+                        confirm:
+                            Text('Done', style: TextStyle(color: Colors.red)),
+                        cancel:
+                            Text('cancel', style: TextStyle(color: Colors.cyan)),
+                      ),
+                      minDateTime: DateTime.parse(minDateTime),
+                      maxDateTime: DateTime.parse(maxDateTime),
+                      initialDateTime: date,
+                      dateFormat: _format,
+                      locale: _locale,
+                      onClose: () => print("----- onClose -----"),
+                      onCancel: () => print('onCancel'),
+                      onChange: (dateTime, List<int> index) {},
+                      onConfirm: (dateTime, List<int> index) {
+                        setState(() {
+                          date = dateTime;
+                          year = '${date.year}';
+                          month = getAbsoluteDate(date.month);
+                          day = getAbsoluteDate(date.day);
+                          print(
+                              ' --onConfirm-- ${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}');
+                          _selectedPublishDate =
+                              '${date.year}-${getAbsoluteDate(date.month)}-${getAbsoluteDate(date.day)}';
+                          showLoader = true;
+                        });
+                      },
+                    );
+                  },
+                ),
+                SizedBox(height: 20),
+                _buildSectionTitle(context, 'Message To'),
+                SizedBox(height: 8),
+                _buildDropdownContainer(
+                  child: getMessageToDropDown(messageToType),
+                ),
+                SizedBox(height: 16),
+                _messageToType == 'Other Staff'
+                    ? otherStaffOptions()
+                    : FutureBuilder<AllClassesList>(
+                        future: allClassList,
+                        builder: (context, snapshot) {
+                          if (snapshot.hasData) {
+                            return allClassesOption(snapshot.data!.allClasses);
+                          } else {
+                            return Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: CupertinoActivityIndicator(),
+                              ),
+                            );
+                          }
+                        }),
+                SizedBox(height: 20),
+                _buildSectionTitle(context, 'Notice Message'),
+                SizedBox(height: 8),
+                Container(
+                  height: 600,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.grey[300]!, width: 1.5),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 4,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: HtmlEditor(
+                      callbacks: Callbacks(
+                          onInit: () {}, onImageUpload: (FileUpload file) => {}),
+                      controller: controller,
+                      htmlEditorOptions: HtmlEditorOptions(
+                        mobileLongPressDuration: Duration(milliseconds: 200),
+                        autoAdjustHeight: false,
+                        shouldEnsureVisible: true,
+                        adjustHeightForKeyboard: false,
+                        hint: "Type your message here...",
+                      ),
+                      htmlToolbarOptions: HtmlToolbarOptions(
+                          toolbarType: ToolbarType.nativeScrollable,
+                          defaultToolbarButtons: [
+                            FontSettingButtons(fontSizeUnit: false),
+                            StyleButtons(),
+                            ColorButtons(),
+                            InsertButtons(
+                                video: false,
+                                audio: false,
+                                table: false,
+                                hr: false,
+                                otherFile: false,
+                                picture: false),
+                            ListButtons(),
+                            FontButtons(
+                                clearAll: false,
+                                strikethrough: false,
+                                subscript: false,
+                                superscript: false),
+                            OtherButtons()
+                          ]),
+                      otherOptions: OtherOptions(
+                        height: 600,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: ElevatedButton(
+                SizedBox(height: 16),
+                Container(
+                  width: double.infinity,
+                  height: 48,
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: AllColors.mainColor, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    icon: Icon(Icons.image, color: AllColors.mainColor),
+                    label: Text(
+                      'Insert Image',
+                      style: TextStyle(
+                        color: AllColors.mainColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    onPressed: () async {
+                      ImagePicker imagePicker = ImagePicker();
+                      XFile compressedImage = (await imagePicker.pickImage(
+                        source: ImageSource.gallery,
+                        imageQuality: 50,
+                      ))!;
+
+                      String? serverImageUrl;
+                      late Response response;
+                      print(InfixApi.uploadImage());
+                      response = await dio.post(
+                        InfixApi.uploadImage(),
+                        data: FormData.fromMap({
+                          "image":
+                              await MultipartFile.fromFile(compressedImage.path),
+                        }),
+                        options: Options(
+                          headers: {
+                            "Accept": "application/json",
+                            "Authorization": _token.toString(),
+                          },
+                        ),
+                        onSendProgress: (received, total) {
+                          if (total != -1) {
+                            print((received / total * 100).toStringAsFixed(0) +
+                                '%');
+                          }
+                        },
+                      ).catchError((e) {
+                        print(response.statusCode);
+                      });
+                      print(response.statusCode);
+                      if (response.statusCode == 200) {
+                        print(response.data);
+                        Map<String, dynamic> data =
+                            new Map<String, dynamic>.from(response.data);
+                        serverImageUrl = data['data'];
+                        print(serverImageUrl);
+                        controller.insertNetworkImage(
+                            InfixApi.root + serverImageUrl!,
+                            filename: 'Notice Image');
+                      } else {
+                        Utils.showToast('Something Went Wrong');
+                      }
+                    },
+                  ),
+                ),
+                SizedBox(height: 24),
+                Container(
+                  width: double.infinity,
+                  height: 54,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AllColors.mainColor,
+                      foregroundColor: Colors.white,
+                      elevation: 2,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
                     onPressed: sendNotice,
                     child: Text(
                       'Add Notice',
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium!
-                          .copyWith(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400,
-                              color: AllColors.mainColor),
-                    )),
-              )
-            ],
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildSectionTitle(BuildContext context, String title) {
+    return Text(
+      title,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Colors.grey[800],
+          ),
+    );
+  }
+
+  Widget _buildTextField({
+    required BuildContext context,
+    required TextEditingController controller,
+    required String hintText,
+    required String labelText,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: TextFormField(
+        controller: controller,
+        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              fontSize: 15,
+            ),
+        decoration: InputDecoration(
+          hintText: hintText,
+          labelText: labelText,
+          labelStyle: TextStyle(color: Colors.grey[600], fontSize: 14),
+          hintStyle: TextStyle(color: Colors.grey[400]),
+          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey[300]!, width: 1.5),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey[300]!, width: 1.5),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: AllColors.mainColor, width: 2),
+          ),
+          filled: true,
+          fillColor: Colors.white,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDateSelector({
+    required BuildContext context,
+    required String selectedDate,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.grey[300]!, width: 1.5),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 4,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.calendar_today,
+              color: AllColors.mainColor,
+              size: 22,
+            ),
+            SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                selectedDate,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black87,
+                    ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_drop_down,
+              color: Colors.grey[600],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdownContainer({required Widget child}) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey[300]!, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: child,
     );
   }
 
@@ -515,9 +557,6 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
         }
       },
     ).catchError((e) {
-      // final errorMessage = DioExceptions.fromDioError(e).toString();
-      // print(errorMessage);
-      // Utils.showToast(errorMessage);
       Navigator.of(context).pop();
     });
     print(response.statusCode);
@@ -528,8 +567,6 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
     } else {
       Utils.showToast('Something Went Wrong');
     }
-    //controller.toggleCodeView();
-    //debugPrint(data, wrapWidth: 1024);
   }
 
   Widget getClassDropdown(List<AllClasses> classes) {
@@ -597,33 +634,61 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
   }
 
   Widget otherStaffOptions() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Container(
-        height: 200,
-        child: GridView.builder(
-          physics: NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, mainAxisSpacing: 0, mainAxisExtent: 50),
-          itemCount: Role.rolesList.length,
-          itemBuilder: (context, index) {
-            return Row(
+    return Container(
+      padding: EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey[300]!, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+          mainAxisExtent: 50,
+        ),
+        itemCount: Role.rolesList.length,
+        itemBuilder: (context, index) {
+          return Container(
+            padding: EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: Colors.grey[50],
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: checkedRole.contains(Role.rolesList[index].id)
+                    ? AllColors.mainColor
+                    : Colors.grey[300]!,
+                width: 1.5,
+              ),
+            ),
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  Role.rolesList[index].name!,
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
-                      ),
+                Expanded(
+                  child: Text(
+                    Role.rolesList[index].name!,
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black87,
+                        ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 Checkbox(
                   value: checkedRole.contains(Role.rolesList[index].id),
+                  activeColor: AllColors.mainColor,
                   onChanged: (bool? value) {
-                    // checkedRole.forEach((value) {
-                    //   print(value);
-                    // });
                     setState(() {
                       if (checkedRole.contains(Role.rolesList[index].id) ==
                           false) {
@@ -635,136 +700,162 @@ class _AddNoticeScreenState extends State<AddNoticeScreen> {
                   },
                 ),
               ],
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
 
   Widget allClassesOption(List<AllClasses> classes) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
+    return Container(
+      padding: EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey[300]!, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.grey[50],
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: allClasses ? AllColors.mainColor : Colors.grey[300]!,
+                width: 1.5,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
                   'All Classes',
                   style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black87,
                       ),
                 ),
-              ),
-              Expanded(
-                child: Checkbox(
+                Checkbox(
                   value: allClasses,
+                  activeColor: AllColors.mainColor,
                   onChanged: (bool? value) {
                     setState(() {
                       allClasses = !allClasses;
                     });
                   },
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-          allClasses == false
-              ? Container(
-                  height: classes.length / 3 * 60,
-                  child: GridView.builder(
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        mainAxisSpacing: 0,
-                        mainAxisExtent: 50),
-                    itemCount: classes.length,
-                    itemBuilder: (context, index) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              classes[index].className!,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineMedium!
-                                  .copyWith(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400,
-                                    color: Colors.black,
-                                  ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Checkbox(
-                              value: checkedClassId
-                                  .contains(classes[index].classId),
-                              onChanged: (bool? value) {
-                                // checkedRole.forEach((value) {
-                                //   print(value);
-                                // });
-                                setState(() {
-                                  if (checkedClassId
-                                          .contains(classes[index].classId) ==
-                                      false) {
-                                    checkedClassId.add(classes[index].classId);
-                                  } else {
-                                    checkedClassId
-                                        .remove(classes[index].classId);
-                                  }
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      );
-                    },
+          if (allClasses == false) ...[
+            SizedBox(height: 12),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                mainAxisExtent: 50,
+              ),
+              itemCount: classes.length,
+              itemBuilder: (context, index) {
+                return Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[50],
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: checkedClassId.contains(classes[index].classId)
+                          ? AllColors.mainColor
+                          : Colors.grey[300]!,
+                      width: 1.5,
+                    ),
                   ),
-                )
-              : Container(),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          classes[index].className!,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium!
+                              .copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black87,
+                              ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Checkbox(
+                        value:
+                            checkedClassId.contains(classes[index].classId),
+                        activeColor: AllColors.mainColor,
+                        onChanged: (bool? value) {
+                          setState(() {
+                            if (checkedClassId
+                                    .contains(classes[index].classId) ==
+                                false) {
+                              checkedClassId.add(classes[index].classId);
+                            } else {
+                              checkedClassId.remove(classes[index].classId);
+                            }
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
         ],
       ),
     );
   }
 
   Widget getMessageToDropDown(List<String> messageToType) {
-    return Builder(builder: (context) {
-      return Container(
-        width: MediaQuery.of(context).size.width,
-        padding: EdgeInsets.symmetric(horizontal: 10.0),
-        child: DropdownButton(
-          elevation: 0,
-          isExpanded: true,
-          items: messageToType.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Text(
-                  item,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ),
-            );
-          }).toList(),
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium!
-              .copyWith(fontSize: ScreenUtil().setSp(15)),
-          onChanged: (dynamic value) {
-            print(value);
-            setState(() {
-              _messageToType = value;
-            });
-          },
-          value: _messageToType,
-        ),
-      );
-    });
+    return DropdownButton(
+      elevation: 2,
+      isExpanded: true,
+      underline: SizedBox(),
+      items: messageToType.map((item) {
+        return DropdownMenuItem<String>(
+          value: item,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            child: Text(
+              item,
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontSize: 15,
+                  ),
+            ),
+          ),
+        );
+      }).toList(),
+      style: Theme.of(context)
+          .textTheme
+          .headlineMedium!
+          .copyWith(fontSize: 15),
+      onChanged: (dynamic value) {
+        setState(() {
+          _messageToType = value;
+        });
+      },
+      value: _messageToType,
+    );
   }
 
   String getAbsoluteDate(int date) {
