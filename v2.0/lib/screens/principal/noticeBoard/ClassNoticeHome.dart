@@ -85,17 +85,7 @@ class _ClassNoticeHome extends State<ClassNoticeHome> {
                   return ListView(
                     children: <Widget>[
                       getClassDropdown(
-                          snapshot.data!.classat, int.parse(_schoolId!)),
-                      SizedBox(height: 5),
-                      Padding(
-                        padding: EdgeInsets.all(10.0),
-                        child: Container(
-                          height: 1,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
-                          ),
-                        ),
-                      ),
+                          snapshot.data!.classat, int.parse(_schoolId!))
                     ],
                   );
                 } else {
