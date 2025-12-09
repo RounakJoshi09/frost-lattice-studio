@@ -964,6 +964,17 @@ class _ProfileState extends State<Profile> {
             builder:
                 (BuildContext context, AsyncSnapshot<List<InfixMap>> snapshot) {
               if (snapshot.hasData) {
+                if (snapshot.data!.isEmpty) {
+                  return Center(
+                    child: Text(
+                      "No Data Available",
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                            color: Color(0xff727fc8),
+                            fontSize: ScreenUtil().setSp(14),
+                          ),
+                    ),
+                  );
+                }
                 return ListView.builder(
                   itemCount: snapshot.data!.length,
                   itemBuilder: (BuildContext context, int index) {

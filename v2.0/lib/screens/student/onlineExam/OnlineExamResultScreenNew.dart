@@ -85,7 +85,7 @@ class _OnlineExamResultScreenNewState extends State<OnlineExamResultScreenNew> {
                   },
                 );
               } else {
-                return Utils.noDataWidget();
+                return Utils.noDataWidget('No exam result found.');
               }
             } else {
               return Center(child: CupertinoActivityIndicator());

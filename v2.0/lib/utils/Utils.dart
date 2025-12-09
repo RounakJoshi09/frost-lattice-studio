@@ -136,9 +136,9 @@ class Utils {
     );
   }
 
-  static Widget noDataWidget() {
+  static Widget noDataWidget([String? message]) {
     return Center(
-        child: Text('No data available.',
+        child: Text(message ?? 'No data available.',
             style: TextStyle(
               fontFamily: 'poppins',
               fontSize: ScreenUtil().setSp(16.0),

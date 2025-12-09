@@ -40,44 +40,41 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
     Utils.getStringValue('token').then((value) {
       _token = value;
       Utils.getStringValue('id').then((value) {
-      setState(() {
-        id = id != null ? id : value;
-        updateExam(id, schoolId);
+        setState(() {
+          id = id != null ? id : value;
+          updateExam(id, schoolId);
+        });
       });
-    });
     });
     super.initState();
   }
-  updateExam(id,schoolId)
-  {
-    if(mounted){
+
+  updateExam(id, schoolId) {
+    if (mounted) {
       setState(() {
         exams = getAllActiveExam(id, schoolId);
       });
-      Future.delayed(Duration(minutes: 2),() => updateExam(id,schoolId));
-}
+      Future.delayed(Duration(minutes: 2), () => updateExam(id, schoolId));
+    }
   }
 
   @override
   void dispose() {
     // TODO: implement dispose
     super.dispose();
-
   }
-  
 
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
-    
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Color.fromARGB(
           255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
     ));
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
-  ));
+      systemNavigationBarColor: Color.fromARGB(255, 255, 213, 88),
+    ));
 
     return Padding(
       padding: EdgeInsets.only(top: statusBarHeight),
@@ -93,7 +90,7 @@ class _ActiveOnlineExamScreenState extends State<ActiveOnlineExamScreen> {
                   children: <Widget>[Expanded(child: getExamList())],
                 );
               } else {
-                return Utils.noDataWidget();
+                return Utils.noDataWidget('No active exam found.');
               }
             } else {
               return Center(child: CupertinoActivityIndicator());

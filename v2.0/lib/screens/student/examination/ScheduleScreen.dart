@@ -150,16 +150,25 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       future: examlist,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          snapshot.data!.exams.sort((a, b) =>
-              DateTime.parse(a.date!).compareTo(DateTime.parse(b.date!)));
+          if (snapshot.data!.exams.length > 0) {
+            snapshot.data!.exams.sort((a, b) =>
+                DateTime.parse(a.date!).compareTo(DateTime.parse(b.date!)));
 
-          return ListView.builder(
-            itemCount: snapshot.data!.exams.length,
-            shrinkWrap: true,
-            itemBuilder: (context, index) {
-              return StudentExamRow(snapshot.data!.exams[index]);
-            },
-          );
+            return ListView.builder(
+              itemCount: snapshot.data!.exams.length,
+              shrinkWrap: true,
+              itemBuilder: (context, index) {
+                return StudentExamRow(snapshot.data!.exams[index]);
+              },
+            );
+          } else {
+            return Center(
+              child: Text(
+                'No schedule present for this exam',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            );
+          }
         } else {
           return Center(
             child: CupertinoActivityIndicator(),
