@@ -327,11 +327,11 @@ class _HomeState extends State<Home> {
       padding: EdgeInsets.only(top: statusBarHeight),
       child: Scaffold(
         appBar: PreferredSize(
-          preferredSize: Size.fromHeight(80.h),
+          preferredSize: Size.fromHeight(100.h),
           child: AppBar(
             centerTitle: false,
             flexibleSpace: Container(
-              height: 90.h,
+              height: 100.h,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(AppConfig.appToolbarBackground),
