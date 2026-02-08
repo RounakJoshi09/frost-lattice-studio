@@ -582,9 +582,9 @@ class _TeacherHomeworkRowState extends State<TeacherHomeworkRow> {
 
     String dirloc = "";
     if (Platform.isAndroid) {
-      dirloc = "/sdcard/download/";
+      dirloc = "/storage/emulated/0/Download/Eduwhiz";
     } else {
-      dirloc = (await getApplicationDocumentsDirectory()).path;
+      dirloc = (await getApplicationDocumentsDirectory()).path + "/Downloads/Eduwhiz";
     }
     Utils.showToast(dirloc);
 
