@@ -4,6 +4,7 @@ import 'dart:convert';
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:cached_network_image/cached_network_image.dart';
@@ -747,6 +748,10 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+      statusBarColor: Color.fromARGB(255, 255, 190, 0),
+    ));
+    
     return Container(
       height: 100.h,
       child: StatefulBuilder(
@@ -774,19 +779,18 @@ class _CustomAppBarWidgetState extends State<CustomAppBarWidget> {
             child: AppBar(
               centerTitle: false,
               automaticallyImplyLeading: false,
-              backgroundColor: Colors.transparent,
+              backgroundColor: Color.fromARGB(255, 255, 190, 0),
               elevation: 0.0,
-              flexibleSpace: SafeArea(
-                child: Container(
-                  height: 100.h,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(AppConfig.appToolbarBackground),
-                      //fit: BoxFit.fill,
-                      opacity: 0.05,
-                    ),
-                    color: Color.fromARGB(255, 255, 190, 0),
+              flexibleSpace: Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(AppConfig.appToolbarBackground),
+                    //fit: BoxFit.fill,
+                    opacity: 0.05,
                   ),
+                  color: Color.fromARGB(255, 255, 190, 0),
+                ),
+                child: SafeArea(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [

@@ -641,15 +641,6 @@ class _HomeState extends State<Home> {
                       ],
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 0.0),
-                    child: Text(
-                      schoolName!,
-                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                          fontSize: ScreenUtil().setSp(20),
-                          color: Colors.black),
-                    ),
-                  ),
                 ],
               ),
             ),
