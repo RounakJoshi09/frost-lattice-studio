@@ -342,7 +342,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      (snapshot1.data as Iterable).elementAt(0).value,
+                      (snapshot1.data as Iterable).elementAt(0).value ?? 'NA',
                       style:
                           Theme.of(context).textTheme.headlineSmall!.copyWith(
                                 fontWeight: FontWeight.bold,
@@ -354,7 +354,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                     ),
                     Text(
                       'Staff Number | ' +
-                          (snapshot1.data as Iterable).elementAt(1).value,
+                          ((snapshot1.data as Iterable).elementAt(1).value ?? 'NA'),
                       style: Theme.of(context).textTheme.titleLarge!.copyWith(
                             color: Color(0xFF727FC8),
                             fontWeight: FontWeight.normal,

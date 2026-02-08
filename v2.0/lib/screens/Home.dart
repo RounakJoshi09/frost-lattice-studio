@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:convert';
+import 'dart:io';
 
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
@@ -222,13 +223,27 @@ class _HomeState extends State<Home> {
       provisional: false,
       sound: true,
     );
-    messaging.getToken().then((value) {
-      setState(() {
-        _notificationToken = value;
-        sendTokenToServer(_notificationToken);
-        print('Notify TOKEN Got: $_notificationToken');
-      });
-    });
+    
+    if (Platform.isIOS) {
+      String? apnsToken = await messaging.getAPNSToken();
+      if (apnsToken == null) {
+        await Future.delayed(const Duration(seconds: 3));
+        apnsToken = await messaging.getAPNSToken();
+      }
+    }
+    
+    try {
+      final token = await messaging.getToken();
+      if (token != null && mounted) {
+        setState(() {
+          _notificationToken = token;
+          sendTokenToServer(_notificationToken);
+          print('Notify TOKEN Got: $_notificationToken');
+        });
+      }
+    } catch (e) {
+      print('Error getting FCM token: $e');
+    }
     print('User granted permission: ${settings.authorizationStatus}');
 
     // sendTokenToServer(_notificationToken); // TODO:: SEND TOKEN TO API

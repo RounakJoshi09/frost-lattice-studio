@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:async';
+import 'dart:io';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
@@ -57,8 +58,9 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
      print('Show Fuctions ${showFunctions}');
      //getting language code from memory and using this code we fetch translated data from asset/locale
     Utils.getStringValue('lang').then((value) {
-      _newLocaleDelegate = AppTranslationsDelegate(newLocale: Locale(value!));
-      _newLocaleDelegate.load(Locale(value)).then((val) {
+      final langCode = value ?? 'en';
+      _newLocaleDelegate = AppTranslationsDelegate(newLocale: Locale(langCode));
+      _newLocaleDelegate.load(Locale(langCode)).then((val) {
         if (!mounted) return;
         setState(() {
           appTranslations = val;
@@ -71,26 +73,26 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
         AnimationController(duration: Duration(seconds: 3), vsync: this);
     animation = Tween(begin: 30.0, end: 90.0).animate(controller);
     controller.forward();
-   InAppUpdate.checkForUpdate().then((updateInfo) {
-  if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
-      if (updateInfo.immediateUpdateAllowed) {
-          // Perform immediate update
-          InAppUpdate.performImmediateUpdate().then((appUpdateResult) {
-              if (appUpdateResult == AppUpdateResult.success) {
-                   Utils.showToast('App Updated Successfully');
-              }
-          });
-      } else if (updateInfo.flexibleUpdateAllowed) {
-        //Perform flexible update
-        InAppUpdate.startFlexibleUpdate().then((appUpdateResult) {
-              if (appUpdateResult == AppUpdateResult.success) {
-                Utils.showToast('App Updated Successfully');
-                InAppUpdate.completeFlexibleUpdate();
-              }
-          });
-      }
-  }
-});
+   if (Platform.isAndroid) {
+     InAppUpdate.checkForUpdate().then((updateInfo) {
+       if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+         if (updateInfo.immediateUpdateAllowed) {
+           InAppUpdate.performImmediateUpdate().then((appUpdateResult) {
+             if (appUpdateResult == AppUpdateResult.success) {
+               Utils.showToast('App Updated Successfully');
+             }
+           });
+         } else if (updateInfo.flexibleUpdateAllowed) {
+           InAppUpdate.startFlexibleUpdate().then((appUpdateResult) {
+             if (appUpdateResult == AppUpdateResult.success) {
+               Utils.showToast('App Updated Successfully');
+               InAppUpdate.completeFlexibleUpdate();
+             }
+           });
+         }
+       }
+     });
+   }
     Future.delayed(Duration(seconds: 3), () {
       getBooleanValue('isLogged').then((value) {
         if (value) {

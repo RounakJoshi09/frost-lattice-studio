@@ -17,21 +17,16 @@ import 'package:infixedu/utils/error.dart';
 import 'package:infixedu/utils/theme.dart';
 
 Future<void> main() async {
-//  await dotenv.load(fileName: Environment.fileName);
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
     statusBarColor:
-        Color.fromARGB(255, 255, 190, 0), //or set color with: Color(0xFF0000FF)
+        Color.fromARGB(255, 255, 190, 0),
   ));
-  // Firebase.initializeApp();
-
-  // DevicePreview(
-  //   enabled: !kReleaseMode,
-  //   builder: (context) => MyApp(), // Wrap your app
-  // );
-
   runApp(MyApp());
 }
 
@@ -41,9 +36,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final Future<FirebaseApp> _initialization = Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
   bool? isRTL;
 
   @override
@@ -79,18 +71,8 @@ class _MyAppState extends State<MyApp> {
                                 title: "Eduwhiz",
                                 debugShowCheckedModeBanner: false,
                                 theme: basicTheme(),
-                                home: Stack(
-                                  children: [
-                                    FutureBuilder(
-                                        future: _initialization,
-                                        builder: (context, snapshot) {
-                                          if (true) {
-                                            return Scaffold(
-                                              body: Splash(),
-                                            );
-                                          }
-                                        }),
-                                  ],
+                                home: Scaffold(
+                                  body: Splash(),
                                 ),
                                 localizationsDelegates: [
                                   GlobalMaterialLocalizations.delegate,
@@ -99,7 +81,6 @@ class _MyAppState extends State<MyApp> {
                                 ],
                                 supportedLocales: [
                                   Locale("fa", "IR"),
-                                  // OR Locale('ar', 'AE') OR Other RTL locales
                                 ],
                               ))
                       : ScreenUtilInit(

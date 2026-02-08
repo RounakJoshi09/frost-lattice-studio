@@ -306,18 +306,22 @@ class _StaffProfileState extends State<StaffProfile> {
                           //     ? InfixApi.root + (snapshot1.data as Iterable).elementAt(1).value
                           //     : image!,
                           imageUrl: (snapshot1.data as Iterable)
+                                              .elementAt(2)
+                                              .value !=
+                                          null &&
+                                      (snapshot1.data as Iterable)
+                                              .elementAt(2)
+                                              .value !=
+                                          '' &&
+                                      (snapshot1.data as Iterable)
+                                              .elementAt(2)
+                                              .value !=
+                                          'null'
+                                  ? InfixApi.root +
+                                      (snapshot1.data as Iterable)
                                           .elementAt(2)
-                                          .value !=
-                                      null ||
-                                  (snapshot1.data as Iterable)
-                                          .elementAt(2)
-                                          .value !=
-                                      ''
-                              ? InfixApi.root +
-                                  (snapshot1.data as Iterable)
-                                      .elementAt(2)
-                                      .value
-                              : 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg',
+                                          .value
+                                  : 'https://eduwhiz.in/public/uploads/staff/demo/staff.jpg',
                           imageBuilder: (context, imageProvider) => Container(
                             decoration: BoxDecoration(
                               image: DecorationImage(
@@ -360,7 +364,7 @@ class _StaffProfileState extends State<StaffProfile> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            (snapshot1.data as Iterable).elementAt(0).value,
+                            (snapshot1.data as Iterable).elementAt(0).value ?? 'NA',
                             style: Theme.of(context)
                                 .textTheme
                                 .headlineSmall!
@@ -374,7 +378,7 @@ class _StaffProfileState extends State<StaffProfile> {
                           ),
                           Text(
                             'Staff Number | ' +
-                                (snapshot1.data as Iterable).elementAt(1).value,
+                                ((snapshot1.data as Iterable).elementAt(1).value ?? 'NA'),
                             style: Theme.of(context)
                                 .textTheme
                                 .titleLarge!

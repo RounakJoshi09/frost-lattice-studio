@@ -56,8 +56,29 @@
 			<true/>
 		</dict>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>Flutter requires acess to microphone.</string>
+		<string>This app requires access to microphone for voice recording.</string>
 		<key>NSCameraUsageDescription</key>
-		<string>Flutter requires acess to camera.</string>
+		<string>This app requires access to camera to take photos.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app requires access to photo library to select images.</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>This app requires access to save photos to your library.</string>
+		<key>NSDocumentsFolderUsageDescription</key>
+		<string>This app requires access to documents folder for file management.</string>
+		<key>UIFileSharingEnabled</key>
+		<true/>
+		<key>LSSupportsOpeningDocumentsInPlace</key>
+		<true/>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>fetch</string>
+			<string>remote-notification</string>
+		</array>
+		<key>FirebaseAppDelegateProxyEnabled</key>
+		<false/>
+		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<true/>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
 	</dict>
 </plist>

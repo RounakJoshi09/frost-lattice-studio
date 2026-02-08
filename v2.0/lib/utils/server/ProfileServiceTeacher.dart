@@ -1,11 +1,8 @@
 // Dart imports:
-import 'dart:async';
 import 'dart:convert';
 
 // Package imports:
-// import 'package:age/age.dart';
 import 'package:http/http.dart' as http;
-import 'package:intl/intl.dart';
 
 // Project imports:
 import 'package:infixedu/utils/Utils.dart';
@@ -23,7 +20,6 @@ class ProfileServiceTeacher {
   Future<List<InfixMap>> fetchPersonalServices(int index) async {
     infixMap.clear();
 
-    String uri;
     print(InfixApi.teacherInfo(userId));
     final response = await http.get(
       Uri.parse(InfixApi.teacherInfo(userId)),
@@ -37,33 +33,19 @@ class ProfileServiceTeacher {
     print(jsonData);
     var details = jsonData['data']['userDetails'];
     print(details);
-    String dob = details['date_of_birth'];
-    String? dateOfJoining = details['date_of_joining'];
-    String replaced = dob.replaceAll('-', '/');
-    var formatted = DateFormat('y/M/d').parse(replaced);
-    DateTime birthday =
-        DateTime(formatted.year, formatted.month, formatted.day);
-    DateTime today = DateTime.now();
-    // AgeDuration age;
-    // age = Age.dateDifference(
-    //     fromDate: birthday, toDate: today, includeToDate: false);
-    // print(age.years);
     switch (index) {
       case 0:
         infixMap.add(
-            InfixMap('Date of birth', details['date_of_birth'].toString()));
-        // infixMap.add(InfixMap('Age', '${age.years.toString()} years'));
-        infixMap.add(InfixMap('Date Of Joining', details['date_of_joining']));
-        infixMap.add(InfixMap('Phone number', details['mobile'].toString()));
+            InfixMap('Date of birth', details['date_of_birth']?.toString() ?? 'NA'));
+        infixMap.add(InfixMap('Date Of Joining', details['date_of_joining']?.toString() ?? 'NA'));
+        infixMap.add(InfixMap('Phone number', details['mobile']?.toString() ?? 'NA'));
         infixMap.add(InfixMap('Email address',
             details['email'] != null ? details['email'].toString() : "NA"));
         infixMap.add(
-            InfixMap('Present address', details['current_address'].toString()));
+            InfixMap('Present address', details['current_address']?.toString() ?? 'NA'));
         infixMap.add(InfixMap(
-            'Permanent address', details['permanent_address'].toString()));
-        infixMap.add(InfixMap('Aadhar Number', details['aadhaar'].toString()));
-        // infixMap
-        //     .add(InfixMap('Blood group', blood != null ? blood['name'] : null));
+            'Permanent address', details['permanent_address']?.toString() ?? 'NA'));
+        infixMap.add(InfixMap('Aadhar Number', details['aadhaar']?.toString() ?? 'NA'));
         break;
       // case 1:
       //   details['fathers_photo'] != null
@@ -116,9 +98,9 @@ class ProfileServiceTeacher {
       //   infixMap.add(InfixMap('Bank Account ', details['bank_account_no']));
       //   break;
       case 4:
-        infixMap.add(InfixMap('Name', details['full_name']));
-        infixMap.add(InfixMap('Staff No.', details['staff_no'].toString()));
-        infixMap.add(InfixMap('Staff Photo', details['staff_photo'].toString()));
+        infixMap.add(InfixMap('Name', details['full_name']?.toString() ?? 'NA'));
+        infixMap.add(InfixMap('Staff No.', details['staff_no']?.toString() ?? 'NA'));
+        infixMap.add(InfixMap('Staff Photo', details['staff_photo']?.toString()));
         break;
     }
 
