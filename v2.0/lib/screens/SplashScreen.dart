@@ -74,8 +74,6 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     animation = Tween(begin: 30.0, end: 90.0).animate(controller);
     controller.forward();
     
-    // Check for app updates (works on both Android and iOS)
-    AppUpdateService.checkAndUpdate(context);
     Future.delayed(Duration(seconds: 3), () {
       getBooleanValue('isLogged').then((value) {
         if (value) {
@@ -89,6 +87,10 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
           Navigator.pushReplacement(context, route);
         }
       });
+    });
+    
+    AppUpdateService.checkAndUpdate(context).catchError((error) {
+      print('Update check failed: $error');
     });
   }
 
