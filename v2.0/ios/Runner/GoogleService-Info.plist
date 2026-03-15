@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.edu.whiz</string>
+	<string>com.schoolerp.eduwhiz</string>
 	<key>PROJECT_ID</key>
 	<string>eduwhiz-c1121</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:971863160853:ios:e8e820910cb8ed4599361c</string>
+	<string>1:971863160853:ios:b7265b56f7b1725e99361c</string>
 </dict>
 </plist>
