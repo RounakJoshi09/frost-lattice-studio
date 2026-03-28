@@ -172,7 +172,7 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
                         markFormIds.add(e.id);
                         marksStore.addAll(<String, Map<String, dynamic>>{
                           element.id.toString(): <String, dynamic>{
-                            e.id.toString(): 0
+                            e.id.toString(): null
                           }
                         });
                         remarksStore.addAll(<String, Map<String, String?>>{
@@ -240,23 +240,27 @@ class _ExamGradeStudentListState extends State<ExamGradeStudentList> {
             isShow = true;
           });
 
-          if (valueSRM.remarks.isNotEmpty && valueSM.marksList.isNotEmpty) {
-            newStudents!.then((studentList) {
-              marksEntryForm!.then((marksFormList) {
+          newStudents!.then((studentList) {
+            marksEntryForm!.then((marksFormList) {
+              if (valueSM.marksList.isNotEmpty) {
                 studentList.examStudents.forEach((student) {
                   marksFormList.marksEntries.forEach((form) {
                     marksStore[student.id.toString()]![form.id.toString()] =
-                        valueSM.marksList[student.id.toString()]!
-                            [form.id.toString()];
-                    remarksStore[student.id.toString()]!
-                            [widget.subjectCode.toString()] =
-                        valueSRM.remarks[student.id.toString()]!
-                            [widget.subjectCode.toString()];
+                        valueSM.marksList[student.id.toString()]
+                            ?[form.id.toString()];
                   });
                 });
-              });
+              }
+              if (valueSRM.remarks.isNotEmpty) {
+                studentList.examStudents.forEach((student) {
+                  remarksStore[student.id.toString()]!
+                          [widget.subjectCode.toString()] =
+                      valueSRM.remarks[student.id.toString()]
+                          ?[widget.subjectCode.toString()];
+                });
+              }
             });
-          }
+          });
         });
       });
     });

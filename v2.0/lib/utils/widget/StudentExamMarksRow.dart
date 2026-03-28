@@ -211,20 +211,21 @@ class _StudentExamMarksRowState extends State<StudentExamMarksRow> {
                                                 "${widget.examStudent!.id}"][
                                                 "${widget.marksEntryList![index].id}"]
                                             .toString() ==
-                                        "null" ||
-                                    widget.marksStore[
-                                                "${widget.examStudent!.id}"][
-                                                "${widget.marksEntryList![index].id}"]
-                                            .toString() ==
-                                        "0"
+                                        "null"
                                 ? ""
                                 : widget.marksStore["${widget.examStudent!.id}"]
                                         ["${widget.marksEntryList![index].id}"]
                                     .toString(),
                             onChanged: (String marks) {
-                              widget.marksStore["${widget.examStudent!.id}"]
-                                      ["${widget.marksEntryList![index].id}"] =
-                                  marks != null ? double.parse(marks) : 0;
+                              if (marks.trim().isEmpty) {
+                                widget.marksStore["${widget.examStudent!.id}"]
+                                        ["${widget.marksEntryList![index].id}"] =
+                                    null;
+                              } else {
+                                widget.marksStore["${widget.examStudent!.id}"]
+                                        ["${widget.marksEntryList![index].id}"] =
+                                    double.tryParse(marks);
+                              }
 
                               // widget.marksStore["${widget.examStudent.id}"]
                             },

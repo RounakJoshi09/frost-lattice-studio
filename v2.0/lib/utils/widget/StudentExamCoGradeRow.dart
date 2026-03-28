@@ -119,7 +119,7 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
     if (widget.studentGrade["${widget.examStudent!.id}"] == null ||
         widget.studentGrade["${widget.examStudent!.id}"] == 'null') {
       widget.marksStore["${widget.examStudent!.id}"]
-          ["${widget.marksEntryList![0].id}"] = 0;
+          ["${widget.marksEntryList![0].id}"] = null;
       widget.studentGrade.addAll(<String, String>{
         "${widget.examStudent!.id}":
             widget.marksGradeList!.marksGrades[0].id.toString()
@@ -132,7 +132,7 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
       String? gradeId = widget.studentGrade["${widget.examStudent!.id}"];
       if (gradeId == '0') {
         widget.marksStore["${widget.examStudent!.id}"]
-            ["${widget.marksEntryList![0].id}"] = 0;
+            ["${widget.marksEntryList![0].id}"] = null;
         widget.studentGrade.addAll(<String, String>{
           "${widget.examStudent!.id}":
               widget.marksGradeList!.marksGrades[0].id.toString()
@@ -314,7 +314,7 @@ class _StudentExamCoGradeRowState extends State<StudentExamCoGradeRow> {
 //          dynamic marks = getMarks(marksGradeList.marksGrades, value);
                 dynamic gradeId = getGradeId(marksGradeList.marksGrades, value);
                 widget.marksStore["${widget.examStudent!.id}"]
-                    ["${widget.marksEntryList![0].id}"] = 0;
+                    ["${widget.marksEntryList![0].id}"] = null;
                 widget.studentGrade.addAll(<String, String>{
                   "${widget.examStudent!.id}": gradeId.toString()
                 });
